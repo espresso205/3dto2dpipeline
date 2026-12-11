@@ -1,0 +1,581 @@
+{
+  "schema": "step-drawing-dataset/1",
+  "recipe": "orthographic-v2",
+  "repository": "https://github.com/espresso205/3dto2dpipeline",
+  "members": [
+    {
+      "name": "通孔板 01",
+      "family": "板件",
+      "sha256": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc",
+      "step": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc/source.step",
+      "drawing": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc/drawing/manifest.json",
+      "drawing_manifest_sha256": "b3ca1991fc9c00ea8819b8c6901f1c64de565632091d991b3423a26ef4de78bc",
+      "sources": [
+        {
+          "origin": "https://github.com/espresso205/3dto2dpipeline",
+          "path": "calibration/through-01.step",
+          "revision": "analytic-v1",
+          "updated": "2026-12-11T07:46:09+00:00"
+        }
+      ],
+      "attribution": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "nominals": {
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          40,
+          24,
+          8
+        ],
+        "volume_mm3": 7478.938070170254,
+        "bores": [
+          [
+            "Z",
+            8,
+            9,
+            4,
+            0,
+            8
+          ],
+          [
+            "Z",
+            31,
+            18,
+            4,
+            0,
+            8
+          ]
+        ],
+        "features": []
+      },
+      "checks": {
+        "passed": true,
+        "covered": 5,
+        "total": 5,
+        "dxf_sha256": "997cf647bcdb2ab33f4bdcb8403712b704bde064f09d823f7ef6521f4dcc3baa",
+        "review_binding": "cc7283831c872ebae6820a2aee1ee357265a163f5de2821b775dc50d50ad003d"
+      }
+    },
+    {
+      "name": "通孔板 02",
+      "family": "板件",
+      "sha256": "257b7f00ce56c112d138ad36c94f8ed6822789aa9178ef7027b5b84d47612c0e",
+      "step": "257b7f00ce56c112d138ad36c94f8ed6822789aa9178ef7027b5b84d47612c0e/source.step",
+      "drawing": "257b7f00ce56c112d138ad36c94f8ed6822789aa9178ef7027b5b84d47612c0e/drawing/manifest.json",
+      "drawing_manifest_sha256": "b798ad789702100759709df6e04e72e299a29716fd75c84d86475fe93a5239b5",
+      "sources": [
+        {
+          "origin": "https://github.com/espresso205/3dto2dpipeline",
+          "path": "calibration/through-02.step",
+          "revision": "analytic-v1",
+          "updated": "2026-12-11T07:46:11+00:00"
+        }
+      ],
+      "attribution": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "nominals": {
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          46,
+          26,
+          9
+        ],
+        "volume_mm3": 10255.061990118455,
+        "bores": [
+          [
+            "Z",
+            10,
+            10,
+            6,
+            0,
+            9
+          ],
+          [
+            "Z",
+            37,
+            20,
+            6,
+            0,
+            9
+          ]
+        ],
+        "features": []
+      },
+      "checks": {
+        "passed": true,
+        "covered": 5,
+        "total": 5,
+        "dxf_sha256": "90630c12cb58b0fdd53d791059d67e7df9a367f1892df821eb62e7eac1435b21",
+        "review_binding": "b203e0531ef35411eddac349c2684adbc777ba391f6e6d6e5fc8c4005d011249"
+      }
+    },
+    {
+      "name": "盲孔板 01",
+      "family": "板件",
+      "sha256": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d",
+      "step": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d/source.step",
+      "drawing": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d/drawing/manifest.json",
+      "drawing_manifest_sha256": "b54301ac8cba11f0cddb6fac28146476c9f6d7da36227e38687f173b479919c0",
+      "sources": [
+        {
+          "origin": "https://github.com/espresso205/3dto2dpipeline",
+          "path": "calibration/blind-01.step",
+          "revision": "analytic-v1",
+          "updated": "2026-12-11T07:46:13+00:00"
+        }
+      ],
+      "attribution": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "nominals": {
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          40,
+          24,
+          8
+        ],
+        "volume_mm3": 7642.300888156922,
+        "bores": [
+          [
+            "Z",
+            8,
+            9,
+            4,
+            5,
+            8
+          ]
+        ],
+        "features": []
+      },
+      "checks": {
+        "passed": true,
+        "covered": 5,
+        "total": 5,
+        "dxf_sha256": "d4fe2127432c5c0deb4aabfca547c53e982de43bebf1c73914e691af4bf1c1fc",
+        "review_binding": "47c9ef005310afd8b93829491f6250aae74e16046af7551c824290ea6937bae7"
+      }
+    },
+    {
+      "name": "盲孔板 02",
+      "family": "板件",
+      "sha256": "8b89a5b1a450ceaf284e6e9abb7a6302e6899dd361adc8c551114276fad36577",
+      "step": "8b89a5b1a450ceaf284e6e9abb7a6302e6899dd361adc8c551114276fad36577/source.step",
+      "drawing": "8b89a5b1a450ceaf284e6e9abb7a6302e6899dd361adc8c551114276fad36577/drawing/manifest.json",
+      "drawing_manifest_sha256": "23fa9c576fad197b4f08ce2d1d7e2868a05f94d4d29b3329c25798d7de0fdbdb",
+      "sources": [
+        {
+          "origin": "https://github.com/espresso205/3dto2dpipeline",
+          "path": "calibration/blind-02.step",
+          "revision": "analytic-v1",
+          "updated": "2026-12-11T07:46:16+00:00"
+        }
+      ],
+      "attribution": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "nominals": {
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          46,
+          26,
+          9
+        ],
+        "volume_mm3": 10650.902664470768,
+        "bores": [
+          [
+            "Z",
+            10,
+            10,
+            6,
+            5,
+            9
+          ]
+        ],
+        "features": []
+      },
+      "checks": {
+        "passed": true,
+        "covered": 5,
+        "total": 5,
+        "dxf_sha256": "242feb7c7be978bc705973c992650fd949ceaf90ab441de21325b06e6106b18f",
+        "review_binding": "b985f409ba9a4ea68ab6222677d3f8b09305028f1ec151c4a34693d394df0fef"
+      }
+    },
+    {
+      "name": "长圆槽板 01",
+      "family": "板件",
+      "sha256": "53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8",
+      "step": "53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8/source.step",
+      "drawing": "53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8/drawing/manifest.json",
+      "drawing_manifest_sha256": "12dbb3555ab32b812133a363a8983ee74a547cfc0e47208e9d09676ebe5ba730",
+      "sources": [
+        {
+          "origin": "https://github.com/espresso205/3dto2dpipeline",
+          "path": "calibration/slot-01.step",
+          "revision": "analytic-v1",
+          "updated": "2026-12-11T07:46:18+00:00"
+        }
+      ],
+      "attribution": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "nominals": {
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          40,
+          24,
+          8
+        ],
+        "volume_mm3": 7099.469035085127,
+        "bores": [],
+        "features": [
+          [
+            "slot",
+            "Z",
+            8,
+            9,
+            23,
+            9,
+            4,
+            0,
+            8
+          ]
+        ]
+      },
+      "checks": {
+        "passed": true,
+        "covered": 6,
+        "total": 6,
+        "dxf_sha256": "51e4cab2ed6057b445a8a63f6e7d2e69800196219f5d04613aee4a773ab6de0c",
+        "review_binding": "02e019054df0a5ca94f8374a59dfc32078419641c0cd8aecdd230ae29d81d997"
+      }
+    },
+    {
+      "name": "长圆槽板 02",
+      "family": "板件",
+      "sha256": "50419f1e432adb2e9e6c9e647a1aa13953d7fe19e7a4ad99f6dbca56c2b8cee6",
+      "step": "50419f1e432adb2e9e6c9e647a1aa13953d7fe19e7a4ad99f6dbca56c2b8cee6/source.step",
+      "drawing": "50419f1e432adb2e9e6c9e647a1aa13953d7fe19e7a4ad99f6dbca56c2b8cee6/drawing/manifest.json",
+      "drawing_manifest_sha256": "8de94b5450744c132131a9a3bd892ca22155cd33c3ae549e59eebcc00a40474f",
+      "sources": [
+        {
+          "origin": "https://github.com/espresso205/3dto2dpipeline",
+          "path": "calibration/slot-02.step",
+          "revision": "analytic-v1",
+          "updated": "2026-12-11T07:46:19+00:00"
+        }
+      ],
+      "attribution": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "nominals": {
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          46,
+          26,
+          9
+        ],
+        "volume_mm3": 9645.530995059227,
+        "bores": [],
+        "features": [
+          [
+            "slot",
+            "Z",
+            10,
+            10,
+            26,
+            10,
+            6,
+            0,
+            9
+          ]
+        ]
+      },
+      "checks": {
+        "passed": true,
+        "covered": 6,
+        "total": 6,
+        "dxf_sha256": "8819815a3bc422256458d9cc713a3468630a330947666f2a9cecde18de383d66",
+        "review_binding": "d56f21238a6d528da5707400a5a9c43bddbf7830f83f8feb0a9dce96801e891d"
+      }
+    },
+    {
+      "name": "台阶轴 01",
+      "family": "回转件",
+      "sha256": "172becf1f1c70dca28aca063025f2fcdb70eb747cef9f41c97cc2da414cde732",
+      "step": "172becf1f1c70dca28aca063025f2fcdb70eb747cef9f41c97cc2da414cde732/source.step",
+      "drawing": "172becf1f1c70dca28aca063025f2fcdb70eb747cef9f41c97cc2da414cde732/drawing/manifest.json",
+      "drawing_manifest_sha256": "7ff6b1dfef3d0b31cc98f7c67799478208a758e9c4e520fd4e00bb1d01b72f4d",
+      "sources": [
+        {
+          "origin": "https://github.com/espresso205/3dto2dpipeline",
+          "path": "calibration/shaft-01.step",
+          "revision": "analytic-v1",
+          "updated": "2026-12-11T07:46:21+00:00"
+        }
+      ],
+      "attribution": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "nominals": {
+        "bounds_mm": [
+          -8,
+          -8,
+          0,
+          8,
+          8,
+          19
+        ],
+        "volume_mm3": 2349.9113048851655,
+        "bores": [],
+        "features": [
+          [
+            "outer cylinder",
+            "Z",
+            8,
+            8,
+            10,
+            0,
+            12
+          ],
+          [
+            "outer cylinder",
+            "Z",
+            8,
+            8,
+            16,
+            12,
+            19
+          ]
+        ]
+      },
+      "checks": {
+        "passed": true,
+        "covered": 6,
+        "total": 6,
+        "dxf_sha256": "f88513702e2ab35136e046cf9e27375f8c6edc820d66d7fcf0552587c97d5578",
+        "review_binding": "d41eca07693573ecec60372eac272d90ad1342471c2d9b14bda3373d155a7e44"
+      }
+    },
+    {
+      "name": "台阶轴 02",
+      "family": "回转件",
+      "sha256": "751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d",
+      "step": "751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d/source.step",
+      "drawing": "751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d/drawing/manifest.json",
+      "drawing_manifest_sha256": "5d198e601b670e3b1be716f14b32291d601113f13ac96eb5f9a3fd8c13e13a3f",
+      "sources": [
+        {
+          "origin": "https://github.com/espresso205/3dto2dpipeline",
+          "path": "calibration/shaft-02.step",
+          "revision": "analytic-v1",
+          "updated": "2026-12-11T07:46:23+00:00"
+        }
+      ],
+      "attribution": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "nominals": {
+        "bounds_mm": [
+          -9,
+          -9,
+          0,
+          9,
+          9,
+          22
+        ],
+        "volume_mm3": 3619.1147369354417,
+        "bores": [],
+        "features": [
+          [
+            "outer cylinder",
+            "Z",
+            9,
+            9,
+            12,
+            0,
+            14
+          ],
+          [
+            "outer cylinder",
+            "Z",
+            9,
+            9,
+            18,
+            14,
+            22
+          ]
+        ]
+      },
+      "checks": {
+        "passed": true,
+        "covered": 6,
+        "total": 6,
+        "dxf_sha256": "7724b89a9d40bbab62d9bb5c32e72c8018df52843072e35adc540538e94c1e44",
+        "review_binding": "3573b36c58aac048ab5aff4bd9a9fbaa3eebf9637852b6c36ef0192051dc8b37"
+      }
+    },
+    {
+      "name": "非对称支架 01",
+      "family": "支架",
+      "sha256": "41b2315154506fd04cce7886b3c95a3935bbd80e7ba6cef827086133760360b5",
+      "step": "41b2315154506fd04cce7886b3c95a3935bbd80e7ba6cef827086133760360b5/source.step",
+      "drawing": "41b2315154506fd04cce7886b3c95a3935bbd80e7ba6cef827086133760360b5/drawing/manifest.json",
+      "drawing_manifest_sha256": "8d8db8099dd4db2f3333fad99cd2f5198bafa0c52f411c4fd674ca5eda0d03ae",
+      "sources": [
+        {
+          "origin": "https://github.com/espresso205/3dto2dpipeline",
+          "path": "calibration/bracket-01.step",
+          "revision": "analytic-v1",
+          "updated": "2026-12-11T07:46:26+00:00"
+        }
+      ],
+      "attribution": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "nominals": {
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          40,
+          24,
+          21
+        ],
+        "volume_mm3": 8684.469035085127,
+        "bores": [
+          [
+            "Z",
+            8,
+            9,
+            4,
+            0,
+            8
+          ]
+        ],
+        "features": [
+          [
+            "plane",
+            "X",
+            35
+          ],
+          [
+            "plane",
+            "Y",
+            17
+          ],
+          [
+            "plane",
+            "Z",
+            8
+          ]
+        ]
+      },
+      "checks": {
+        "passed": true,
+        "covered": 7,
+        "total": 7,
+        "dxf_sha256": "96880d23f9ae98117effe1f243e9f1a3fde9413f54e85292d99f8b9bbe4a9659",
+        "review_binding": "955db6604d02628d92fe892ac58d430604655cc5f18f6c4ddcd150e7f2a970c0"
+      }
+    },
+    {
+      "name": "非对称支架 02",
+      "family": "支架",
+      "sha256": "c7659c774c7fb8a747408b7ddf8a5503fa13500a602e6f76da4097c810c9f637",
+      "step": "c7659c774c7fb8a747408b7ddf8a5503fa13500a602e6f76da4097c810c9f637/source.step",
+      "drawing": "c7659c774c7fb8a747408b7ddf8a5503fa13500a602e6f76da4097c810c9f637/drawing/manifest.json",
+      "drawing_manifest_sha256": "a89f3490482b7398fd00bfcb2959c67e31fe6eba84ba05e20412029bef50c38c",
+      "sources": [
+        {
+          "origin": "https://github.com/espresso205/3dto2dpipeline",
+          "path": "calibration/bracket-02.step",
+          "revision": "analytic-v1",
+          "updated": "2026-12-11T07:46:28+00:00"
+        }
+      ],
+      "attribution": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "nominals": {
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          46,
+          26,
+          22
+        ],
+        "volume_mm3": 11991.530995059227,
+        "bores": [
+          [
+            "Z",
+            10,
+            10,
+            6,
+            0,
+            9
+          ]
+        ],
+        "features": [
+          [
+            "plane",
+            "X",
+            40
+          ],
+          [
+            "plane",
+            "Y",
+            19
+          ],
+          [
+            "plane",
+            "Z",
+            9
+          ]
+        ]
+      },
+      "checks": {
+        "passed": true,
+        "covered": 7,
+        "total": 7,
+        "dxf_sha256": "0236ec42cfb9d6efa267de72974d4b679189100ae78009714fcf66baf476f3a0",
+        "review_binding": "601e17b0c198b84120e692cd1e9f9dca7eaad26be70eead07bc5b9fc0c90e094"
+      }
+    }
+  ]
+}

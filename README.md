@@ -1,14 +1,35 @@
-# STEP 批量转二维工程图
+# STEP 批量制图与审图工作台
 
 从 GitHub 仓库或本地目录自动发现 STEP/STP，分批入库，再从库存生成可编辑 DXF、A4 PDF 和 200 dpi 逐页 PNG。仓库附有 L 形连接板、T 形连接板和 NEMA‑17 电机支架的完整三维与二维配对数据。[浏览样例和署名](data/README.md)
 
-## 开始运行
+## 打开工作台
 
 在仓库根目录用 Windows PowerShell 安装 64 位 Python 3.12 环境和制图依赖。
 
 ```powershell
 uv venv --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe -r case_tools/requirements.txt
+.\.venv\Scripts\python.exe pipeline.py serve --work-dir .pipeline/platform-demo
+```
+
+在浏览器打开工作台。首页展示 NEMA‑17 图版 03，左侧切换零件库、采集与转换、数据集和评测记录。前端的 Three.js 随仓库提供。首次启动会导入 11 题的冻结快照，包含十个解析样件及其三维与二维配对数据。[本机工作台](http://127.0.0.1:8765) · [冻结的公开题包](data/acceptance-2026-12-11/mechanical-v1-public.zip) · [本轮验收记录](docs/workbench-acceptance.md)
+
+![审图工作台中同时选中的中心孔、DXF 尺寸与 STEP 圆柱面](docs/workbench-current.png)
+
+- **采集与转换** 可选择 GitHub 仓库、目录与提交，分别填写抓取数、转换数、并行进程数，查看进度和逐批结果。抽取盲审图页后，解压下载的 ZIP，审图人用浏览器打开 `review.html` 填写，导出的 JSON 可在同页登记。
+- **审图工作台** 支持旋转、缩放、剖切、点选面、切换图页和 STEP 参考投影。审图决定绑定图纸、页图和报告摘要，可记录问题的页和特征。新建修订可替换 DXF、重新渲染并回读。来源与许可页可登记逐件署名、依据和分发用途。
+- **数据集** 支持按族、复杂度、许可、页数和输入媒介筛选，查看逐题附件顺序、重复组、实际划分和排除原因。不同快照可追溯到当时的图版。公开 ZIP 供读题者使用，协调器的标准件、探针和审核证据保存在工作目录。
+- **评测记录** 可查看 r02 的 F3D、重开导出的 STEP 及原始评分报告。r03 预检回执记录了 `CadCallUnknown` 和零次模型调用。正式派题会读取插件报告的隔离能力。本机管理接口与周统计见 [API 文档](http://127.0.0.1:8765/docs)。
+
+Q01 新修订依赖固定提交的上游审图规则。在首次生成此类修订前，可执行以下命令，或将 `CAD_DRAFTING_UPSTREAM` 指向已有的本地检出。
+
+```powershell
+git clone --bare https://git.hitices.com/interx1/cad-drafting-3d-2-2d.git .pipeline/review-upstream.git
+```
+
+## 从命令行采集
+
+```powershell
 .\.venv\Scripts\python.exe pipeline.py run --fetch-count 20 --convert-count 8 --workers 2
 ```
 
@@ -41,6 +62,8 @@ python pipeline.py status --details
 
 入图前校验单位、完整转入的根、有效 BRep、单一封闭实体与正体积。遇到多实体、孤立曲面、缺失或混合单位，记录 `rejected` 和原因。单件几何进程超时或运行出错记为 `failed`，同批其余模型可继续。
 
+`orthographic-v2` 将一次单位换算后的实体写成规范 STEP，再重读核对实体数、包围盒和体积。轴对齐平面、外圆柱轴段及共享两条平侧壁的长圆槽有独立特征表。每个解析样件另存构造尺寸，可对照生成的坐标、孔深、直径及材料体积。[解析样件与独立名义值](data/calibration-v1/dataset.json)
+
 ## 库存、续跑与数据集
 
 同一 `--work-dir` 共享一份 SQLite 库存。默认目录为 `.pipeline/`，其中 `models/` 保存原件，`drawings/<规则版本>/<SHA-256>/` 保存图纸，`catalog.json` 关联来源与产物，`runs/` 保存每次的数量、逐件结果及错误。已发布的图纸通过完整文件校验后可在中断恢复时复用。状态查询和数据导出可以与正在运行的批次并行。
@@ -64,4 +87,16 @@ python pipeline.py verify --dataset data/examples-v1
 python -m unittest case_tools.test_batch_pipeline case_tools.test_drawing case_tools.test_sheet_format case_tools.test_compare_step
 ```
 
-历史尺寸审查的另外四项测试使用固定提交的外部审图仓库，将 `CAD_DRAFTING_UPSTREAM` 指向该本地仓库后，可运行 `python -m unittest discover -s case_tools`。[设计文档与版本记录](docs/pipeline-design.md)
+全套回归包含 HTTP 工作流、反例和固定提交的上游审图规则。用以下命令执行。备份和恢复均使用新的目标目录。
+
+```powershell
+uv pip install --python .venv/Scripts/python.exe -r case_tools/requirements-test.txt
+$env:CAD_DRAFTING_UPSTREAM = (Resolve-Path .pipeline/review-upstream.git).Path
+.\.venv\Scripts\python.exe -m unittest discover -s case_tools
+.\.venv\Scripts\python.exe pipeline.py verify --dataset data/calibration-v1
+.\.venv\Scripts\python.exe pipeline.py verify-workbench --work-dir .pipeline/platform-demo
+.\.venv\Scripts\python.exe pipeline.py backup --work-dir .pipeline/platform-demo --out .pipeline/backup-01
+.\.venv\Scripts\python.exe pipeline.py restore --work-dir .pipeline/backup-01 --out .pipeline/restored-01
+```
+
+[设计文档与版本记录](docs/pipeline-design.md)

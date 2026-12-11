@@ -1,0 +1,29 @@
+{
+  "candidates": 100,
+  "downloaded": 99,
+  "conversions": {
+    "converted": 91,
+    "rejected": 8
+  },
+  "batch_release_eligible": 0,
+  "exclusions": {
+    "缺少逐件许可或署名": 89,
+    "等待审图通过": 2
+  },
+  "calibrated_parts": 10,
+  "release": "mechanical-v1",
+  "split": {
+    "test": 1,
+    "train": 8,
+    "validation": 2
+  },
+  "cross_split_conflicts": [],
+  "public_zip_sha256": "0a28db4833ea0527aa27e405271180324bdeb094393f1bb5fa0113dd511ec324",
+  "public_zip_bytes": 2273095,
+  "plugin_validated": 11,
+  "blind_sheets": 20,
+  "human_reviewed": 0,
+  "r03_probe": "CadCallUnknown",
+  "r03_model_called": false,
+  "coordinator_evidence_sha256": "07ce5e684deaf6aaab34227075a855323336918ff7d04a675726e82036cc2069"
+}

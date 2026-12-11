@@ -137,11 +137,15 @@ class GitHub:
                     rows.append(Candidate(self.origin, sha, path, int(entry["size"]), entry["sha"]))
 
         tree_url = f"{self.api}/git/trees"
-        tree = json.loads(self.get(f"{tree_url}/{sha}?recursive=1", TREE_LIMIT))
+        cursor=index.with_suffix(".cursor.json")
+        tree = ({"truncated": True} if cursor.is_file() else
+                json.loads(self.get(f"{tree_url}/{sha}?recursive=1", TREE_LIMIT)))
         if not tree["truncated"]:
             collect(tree["tree"])
         else:
-            pending = [(sha, "")]
+            saved=json.loads(cursor.read_bytes()) if cursor.is_file() else {}
+            pending = saved.get("pending",[(sha, "")])
+            rows=[Candidate(**item) for item in saved.get("rows",[])]
             while pending:
                 tree_sha, base = pending.pop()
                 listing = json.loads(self.get(f"{tree_url}/{tree_sha}", TREE_LIMIT))
@@ -153,10 +157,12 @@ class GitHub:
                     if entry["type"] == "tree" and (not prefix or path.startswith(prefix + "/") or
                                                      (prefix + "/").startswith(path)):
                         pending.append((entry["sha"], path))
+                atomic_json(cursor,dict(pending=pending,rows=[asdict(item) for item in rows]))
         # Start the default mechanical collection with brackets, plates and rails.
         rows.sort(key=lambda item: (self.repo == DEFAULT_REPO and prefix == DEFAULT_PREFIX and
                                     not item.path.startswith("Mechanical Parts/Mountings/"), item.path))
         atomic_json(index, [asdict(item) for item in rows])
+        index.with_suffix(".cursor.json").unlink(missing_ok=True)
         return iter(rows)
 
     def download(self, item, limit):

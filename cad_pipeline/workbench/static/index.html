@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#172e32" />
+    <title>零件档案 · 制图工作台</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="#review/Q01-r03"><span class="brand-icon"></span><span>零件档案</span></a>
+      <nav id="nav" aria-label="工作区"></nav>
+      <div class="aside-foot"><i class="lamp"></i>本地工作空间</div>
+    </aside>
+    <main>
+      <header class="crumb">
+        <div id="breadcrumb">工作区 / 审图工作台</div>
+        <a href="/docs" target="_blank">API 文档 ↗</a>
+      </header>
+      <section id="app" aria-live="polite">正在读取本地零件库…</section>
+    </main>
+    <dialog id="modal">
+      <form id="dialog-form">
+        <div class="dialog-head">
+          <h2 id="dialog-title"></h2>
+          <button type="button" class="icon" id="dialog-close" aria-label="关闭">×</button>
+        </div>
+        <div id="dialog-body"></div>
+        <p id="dialog-error" role="alert"></p>
+        <footer id="dialog-actions"></footer>
+      </form>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

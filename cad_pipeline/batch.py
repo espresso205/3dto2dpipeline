@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
@@ -121,18 +122,22 @@ def convert(db, root, args, report):
                            ready.stderr.strip()[-1000:])
     remaining = args.convert_count
     offset = 0
+    def timed(sha):
+        started=time.monotonic()
+        status,detail=convert_one(root,sha,args.part_timeout)
+        return status,detail,round(time.monotonic()-started,3)
     with ThreadPoolExecutor(max_workers=min(args.workers, remaining, len(queue))) as pool:
         while remaining and offset < len(queue):
             group = queue[offset:offset+remaining]
             offset += len(group)
-            jobs = {pool.submit(convert_one, root, sha, args.part_timeout): sha for sha in group}
+            jobs = {pool.submit(timed,sha): sha for sha in group}
             for job in as_completed(jobs):
                 sha = jobs[job]
-                status, detail = job.result()
+                status, detail, seconds = job.result()
                 with db:
                     db.execute("INSERT OR REPLACE INTO drawings VALUES (?,?,?,?,?)",
                                (sha, RECIPE, status, detail, now()))
-                report.append(dict(sha=sha, status=status, detail=detail))
+                report.append(dict(sha=sha, status=status, detail=detail,seconds=seconds))
                 if not args.fill or status == "converted":
                     remaining -= 1
                 print(f"[convert {args.convert_count-remaining}/{args.convert_count}] {status}  {sha[:12]}"

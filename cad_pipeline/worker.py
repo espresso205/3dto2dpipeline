@@ -24,7 +24,8 @@ def code_commit():
 
 def main():
     if sys.argv[1:] == ["--check"]:
-        import matplotlib.backends.backend_pdf  # check the rendering backend before claiming work
+        from importlib import import_module
+        import_module("matplotlib.backends.backend_pdf")  # check the renderer before claiming work
         return 0
     source, output = map(Path, sys.argv[1:])
     sha = source.stem

@@ -1,0 +1,52 @@
+{
+  "schema": "cad-probe/1",
+  "stage": "connect",
+  "status": "failed",
+  "cad_backend": "fusion",
+  "cad_config_sha256": "2b0fddb1e28bf022331d9ff1d6f0817beaeea2c77f8a4d0986c49cd8de7d9ee4",
+  "launch_if_needed": false,
+  "capabilities": {
+    "backend": "fusion",
+    "declared_support": true,
+    "dependency_discovered": true,
+    "missing_dependencies": [],
+    "mcp_handshake": {
+      "executed": false,
+      "status": "not_tested"
+    },
+    "cad_connection": {
+      "executed": false,
+      "status": "not_tested"
+    },
+    "trusted_export": {
+      "executed": false,
+      "status": "not_tested"
+    },
+    "available": false,
+    "cad_config_sha256": "2b0fddb1e28bf022331d9ff1d6f0817beaeea2c77f8a4d0986c49cd8de7d9ee4"
+  },
+  "mcp_handshake": {
+    "executed": true,
+    "status": "failed"
+  },
+  "cad_connection": {
+    "executed": false,
+    "status": "not_tested"
+  },
+  "trusted_export": {
+    "executed": false,
+    "status": "not_tested"
+  },
+  "reconciliation_required": false,
+  "model_called": false,
+  "lease_owner": {
+    "pid": 40068,
+    "run": "E:\\3dto2dpipeline\\.pipeline\\platform-fusion-probe",
+    "attempt_id": "probe-13e4328232b04e3d8455a23e32c9490d",
+    "cad_backend": "fusion",
+    "started_at": "2026-12-11T07:20:12.461541+00:00"
+  },
+  "error_type": "CadCallUnknown",
+  "error": "MCP initialize did not return a confirmed result; reconciliation required",
+  "ended_at_utc": "2026-12-11T07:20:12.506853+00:00"
+}

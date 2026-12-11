@@ -1,0 +1,206 @@
+{
+  "solids": 1,
+  "shells_closed": true,
+  "faces": 10,
+  "volume_mm3": 7099.469035085128,
+  "solid_volumes_mm3": [
+    7099.469035085128
+  ],
+  "area_mm2": 3139.3982236861534,
+  "bounds_mm": [
+    0.0,
+    0.0,
+    0.0,
+    40.0,
+    24.0,
+    8.0
+  ],
+  "centroid_mm": [
+    20.367969679029414,
+    12.245313119352641,
+    4.000000000000001
+  ],
+  "source_sha256": "53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8",
+  "source_mm_per_unit": 1.0,
+  "output_unit": "mm",
+  "normalized": {
+    "sha256": "3648643040db483c2b338e9fbaa6f46a4d43a3d3fbd74fc467cd82b827bdc92e",
+    "bounds_mm": [
+      0.0,
+      0.0,
+      0.0,
+      40.0,
+      24.0,
+      8.0
+    ],
+    "volume_mm3": 7099.469035085137,
+    "source_mm_to_normalized_mm": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "template": "third-angle-a4",
+  "views": [
+    {
+      "name": "Front  /  X-Z",
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "offset_mm": [
+        62.0,
+        61.0
+      ],
+      "visible_edges": 4
+    },
+    {
+      "name": "Right  /  Y-Z",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        1,
+        0
+      ],
+      "offset_mm": [
+        205.0,
+        61.0
+      ],
+      "visible_edges": 4
+    },
+    {
+      "name": "Top  /  X-Y",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "offset_mm": [
+        62.0,
+        137.0
+      ],
+      "visible_edges": 8
+    },
+    {
+      "name": "Isometric",
+      "normal": [
+        1,
+        -1,
+        1
+      ],
+      "right": [
+        1,
+        1,
+        0
+      ],
+      "offset_mm": [
+        194.37258300203047,
+        149.0
+      ],
+      "visible_edges": 15
+    }
+  ],
+  "paper_scale": "1:1",
+  "review": "needs_feature_review",
+  "dimensions": [
+    {
+      "handle": "CE",
+      "value_mm": 40.0
+    },
+    {
+      "handle": "DD",
+      "value_mm": 8.0
+    },
+    {
+      "handle": "FE",
+      "value_mm": 24.0
+    }
+  ],
+  "bore_walls": [],
+  "feature_schedule": [
+    {
+      "kind": "plane",
+      "axis": "Y",
+      "faces": [
+        7
+      ],
+      "values": [
+        7.0
+      ],
+      "handle": "AA",
+      "page": 2,
+      "text": "7"
+    },
+    {
+      "kind": "plane",
+      "axis": "Y",
+      "faces": [
+        9
+      ],
+      "values": [
+        11.0
+      ],
+      "handle": "AC",
+      "page": 2,
+      "text": "11"
+    },
+    {
+      "kind": "slot",
+      "axis": "Z",
+      "faces": [
+        8,
+        10,
+        7,
+        9
+      ],
+      "values": [
+        23.0,
+        9.0,
+        8.0,
+        9.0,
+        4.0,
+        0.0,
+        8.0
+      ],
+      "handle": "AE",
+      "page": 2,
+      "text": "23    9    8    9    4    0    8"
+    }
+  ]
+}

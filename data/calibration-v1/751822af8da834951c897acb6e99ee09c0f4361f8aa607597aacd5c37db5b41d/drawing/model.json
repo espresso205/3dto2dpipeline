@@ -1,0 +1,205 @@
+{
+  "solids": 1,
+  "shells_closed": true,
+  "faces": 5,
+  "volume_mm3": 3619.1147369354417,
+  "solid_volumes_mm3": [
+    3619.1147369354417
+  ],
+  "area_mm2": 1489.1149178015621,
+  "bounds_mm": [
+    -9.0,
+    -9.0,
+    0.0,
+    9.0,
+    9.0,
+    22.0
+  ],
+  "centroid_mm": [
+    6.28257714856991e-17,
+    -7.026705276002916e-16,
+    13.187500000000002
+  ],
+  "source_sha256": "751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d",
+  "source_mm_per_unit": 1.0,
+  "output_unit": "mm",
+  "normalized": {
+    "sha256": "a96d4d76ab659bbd6b3b6e48261061859f31137bc6353d0604a7c4ee349cba6f",
+    "bounds_mm": [
+      -9.0,
+      -9.0,
+      0.0,
+      9.0,
+      9.0,
+      22.0
+    ],
+    "volume_mm3": 3619.1147369354417,
+    "source_mm_to_normalized_mm": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "template": "third-angle-a4",
+  "views": [
+    {
+      "name": "Front  /  X-Z",
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "offset_mm": [
+        41.0,
+        21.5
+      ],
+      "visible_edges": 7
+    },
+    {
+      "name": "Right  /  Y-Z",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        1,
+        0
+      ],
+      "offset_mm": [
+        108.5,
+        21.5
+      ],
+      "visible_edges": 10
+    },
+    {
+      "name": "Top  /  X-Y",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "offset_mm": [
+        41.0,
+        74.5
+      ],
+      "visible_edges": 1
+    },
+    {
+      "name": "Isometric",
+      "normal": [
+        1,
+        -1,
+        1
+      ],
+      "right": [
+        1,
+        1,
+        0
+      ],
+      "offset_mm": [
+        108.5,
+        64.64417190795449
+      ],
+      "visible_edges": 11
+    }
+  ],
+  "paper_scale": "2:1",
+  "review": "needs_feature_review",
+  "dimensions": [
+    {
+      "handle": "C3",
+      "value_mm": 18.0
+    },
+    {
+      "handle": "D2",
+      "value_mm": 22.0
+    },
+    {
+      "handle": "F3",
+      "value_mm": 18.0
+    }
+  ],
+  "bore_walls": [],
+  "feature_schedule": [
+    {
+      "kind": "plane",
+      "axis": "Z",
+      "faces": [
+        3
+      ],
+      "values": [
+        14.0
+      ],
+      "handle": "AA",
+      "page": 2,
+      "text": "14"
+    },
+    {
+      "kind": "outer cylinder",
+      "axis": "Z",
+      "faces": [
+        1
+      ],
+      "values": [
+        9.0,
+        9.0,
+        18.0,
+        14.0,
+        22.0
+      ],
+      "handle": "AC",
+      "page": 2,
+      "text": "9    9    18    14    22"
+    },
+    {
+      "kind": "outer cylinder",
+      "axis": "Z",
+      "faces": [
+        4
+      ],
+      "values": [
+        9.0,
+        9.0,
+        12.0,
+        0.0,
+        14.0
+      ],
+      "handle": "AE",
+      "page": 2,
+      "text": "9    9    12    0    14"
+    }
+  ]
+}

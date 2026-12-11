@@ -31,6 +31,15 @@ def positive(value):
 def parser():
     cli = argparse.ArgumentParser(description="自动抓取 STEP/STP，批量生成 DXF、PDF 和逐页 PNG。")
     subs = cli.add_subparsers(dest="command", required=True)
+    web = subs.add_parser("serve", help="启动本机零件库、审图、数据集和评测工作台")
+    web.add_argument("--work-dir", type=Path, default=Path(".pipeline"))
+    web.add_argument("--port", type=positive, default=8765)
+    for name in ("backup","restore","verify-workbench"):
+        sub=subs.add_parser(name,help={"backup":"备份工作台与库存","restore":"验签并恢复备份",
+                                      "verify-workbench":"核对冻结快照的公私文件及审图报告"}[name])
+        sub.add_argument("--work-dir",type=Path,default=Path(".pipeline"))
+        if name!="verify-workbench":
+            sub.add_argument("--out",type=Path,required=True)
     for name, description in (("run", "抓取后从库存转换"), ("fetch", "只抓取"),
                               ("convert", "只转换库存"), ("status", "查看库存和队列"),
                               ("verify", "核验库存和图纸摘要"), ("export", "导出可随 Git 提交的配对数据集")):
@@ -100,7 +109,20 @@ def main(argv=None):
     args = parser().parse_args(argv)
     root = args.work_dir.resolve()
     try:
-        if args.command == "verify" and args.dataset is not None:
+        if args.command == "serve":
+            import uvicorn
+            from cad_pipeline.workbench.api import create_app
+            uvicorn.run(create_app(root), host="127.0.0.1", port=args.port)
+            return 0
+        if args.command in {"backup","restore","verify-workbench"}:
+            from cad_pipeline.workbench import maintenance
+            from cad_pipeline.workbench.library import Library
+            if args.command=="verify-workbench":
+                result=maintenance.verify(Library(root))
+            else:
+                result=maintenance.checkpoint(root,args.out,restore=args.command=="restore")
+            code=int(bool(result["issues"]))
+        elif args.command == "verify" and args.dataset is not None:
             result = batch.verify_dataset(args.dataset)
             code = int(bool(result["issues"]))
         elif args.command in {"status", "verify", "export"}:

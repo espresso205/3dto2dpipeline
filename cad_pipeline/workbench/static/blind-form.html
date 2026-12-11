@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工程图盲审记录</title><style>body{max-width:900px;margin:2em auto;padding:0 1em;font:16px/1.5 system-ui;color:#203638}img{width:100%}article{border-top:1px solid #ccd7d7;padding:1em 0}textarea{width:95%;display:block}button,select,input{font:inherit;padding:.45em}</style>
+<h1>工程图盲审记录</h1><p>逐张查看原图，核对复原所需的尺寸、基准、孔深、剖切、可读性与裁切。发现问题时填写位置和依据。完成后下载记录并交回工作台。</p>
+<form><label>审图人 <input id="author" required></label><div id="sheets"></div><button>下载审图记录</button></form>
+<script>
+const sample=__SAMPLE__;
+const form=document.querySelector("form");
+for(const s of sample.sheets){
+  const row=document.createElement("article");
+  row.innerHTML='<h2>'+s.sheet+'</h2><a target="_blank" href="'+s.sheet+'.png"><img alt="抽样工程图" src="'+s.sheet+'.png"></a><label>处置 <select required><option value="">请选择</option><option value="pass">通过</option><option value="return">待修图</option><option value="critical">关键漏标</option></select></label><label>位置与依据<textarea rows="2"></textarea></label>';
+  row.querySelector("select").onchange=e=>row.querySelector("textarea").required=e.target.value!=="pass";
+  document.querySelector("#sheets").append(row);
+}
+form.onsubmit=e=>{
+  e.preventDefault();
+  const rows=[...form.querySelectorAll("article")];
+  const observations=sample.sheets.map((s,i)=>({...s,verdict:rows[i].querySelector("select").value,note:rows[i].querySelector("textarea").value}));
+  const data={pack:sample.pack,reviewer:form.querySelector("input").value,observations};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download=sample.pack+"-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+</script></html>

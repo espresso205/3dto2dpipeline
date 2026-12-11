@@ -1,0 +1,862 @@
+{
+  "id": "mechanical-v1",
+  "name": "mechanical",
+  "version": "v1",
+  "created": "2026-12-11T07:56:23+00:00",
+  "plan_digest": "6ae760b0b138af223b85862a185552c3784475e0402c02cf28da1ffcb6eea28d",
+  "settings": {
+    "dataset": "mechanical",
+    "seed": 42,
+    "ratios": [
+      80,
+      10,
+      10
+    ],
+    "family": "",
+    "source": "",
+    "license": "",
+    "max_pages": 0,
+    "max_faces": 0,
+    "revisions": [],
+    "input_profile": "mixed"
+  },
+  "members": [
+    {
+      "case": "Q01",
+      "revision": "Q01-r03",
+      "name": "NEMA-17 电机安装支架",
+      "sha": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+      "group": "nema17-mount",
+      "split": "test",
+      "family": "支架",
+      "binding": "999c3130c2f73620feb4983d3875b2046b324461018fe13fb441507527ecba19",
+      "dimension_digest": "b5fa36c1e0ebfb0b8119a9bc119cc98b940676ae54ed7abcb09ab5ad6df5dfa9",
+      "format_digest": "daeabe4880fcd7ce6b25493936794fa9e11c61bdbe8bbb27a389860ad94df509",
+      "credit": {
+        "author": "Juan Jose Luna Espinosa",
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Motors/Stepper/NEMA/Nema-17_Mount_Bracket/Nema-17_Mount_Bracket.fcstd",
+        "changes": "Projected, sectioned, dimensioned and rendered two drawing sheets."
+      },
+      "inputs": {
+        "schema": "fusion-public-inputs/1",
+        "case_id": "Q01",
+        "task": {
+          "id": "task",
+          "role": "task",
+          "path": "TASK.md",
+          "mime": "text/markdown",
+          "bytes": 686,
+          "sha256": "aeccb55bcc9de5a2bc3746f3a449a993d7a1268e1a79c44756af2e858cb5012c",
+          "display_name": "TASK.md"
+        },
+        "attachments": [
+          {
+            "id": "drawing",
+            "role": "drawing",
+            "path": "drawing.dxf",
+            "mime": "application/dxf",
+            "bytes": 165731,
+            "sha256": "d2c71a3a8e892dcc070ff1329b46a1e65686091ab8ed26502941817c148c0338",
+            "display_name": "drawing.dxf"
+          },
+          {
+            "id": "sheet-1",
+            "role": "view",
+            "path": "sheet-1.png",
+            "mime": "image/png",
+            "bytes": 172260,
+            "sha256": "d4f193b347c7565e780292625e5a14a4fefb60b51b7f3aeed142707192853d15",
+            "display_name": "sheet-1.png"
+          },
+          {
+            "id": "sheet-2",
+            "role": "view",
+            "path": "sheet-2.png",
+            "mime": "image/png",
+            "bytes": 147428,
+            "sha256": "a79448c035897e389c61f9f9638075c4cad4ad6b3a6cf5fb0a711cc0b9f63c38",
+            "display_name": "sheet-2.png"
+          }
+        ]
+      },
+      "source_manifest_sha256": "8c9b3662e10ea4e4b10c39e8189683605bcb47052b2046faaa0a116bc887a2c0",
+      "projection_check": {
+        "passed": true,
+        "curves": 105,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines"
+      },
+      "inputs_sha256": "8c9b3662e10ea4e4b10c39e8189683605bcb47052b2046faaa0a116bc887a2c0",
+      "annotations_sha256": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8",
+      "probe_validation": "fusion-v4"
+    },
+    {
+      "case": "Q02",
+      "revision": "P-0c75bc85895c-d4fe2127432c",
+      "name": "盲孔板 01",
+      "sha": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d",
+      "group": "3f800898217e095788f3",
+      "split": "train",
+      "family": "板件",
+      "binding": "47c9ef005310afd8b93829491f6250aae74e16046af7551c824290ea6937bae7",
+      "dimension_digest": "b207da5369456373d93031c544f7717e2f9a88e797ac0bb7f8326591fdcfd974",
+      "format_digest": "93bfbe6b11a99e984970e0b0f93b2bab38bcae0924a292ad30c1ae81ebad06bd",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "inputs": {
+        "schema": "fusion-public-inputs/1",
+        "case_id": "Q02",
+        "task": {
+          "id": "task",
+          "role": "task",
+          "path": "TASK.md",
+          "mime": "text/markdown",
+          "bytes": 199,
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266",
+          "display_name": "TASK.md"
+        },
+        "attachments": [
+          {
+            "id": "drawing",
+            "role": "drawing",
+            "path": "drawing.dxf",
+            "mime": "application/dxf",
+            "bytes": 79690,
+            "sha256": "d4fe2127432c5c0deb4aabfca547c53e982de43bebf1c73914e691af4bf1c1fc",
+            "display_name": "drawing.dxf"
+          },
+          {
+            "id": "sheet-1",
+            "role": "view",
+            "path": "sheet-1.png",
+            "mime": "image/png",
+            "bytes": 84196,
+            "sha256": "8842cb3b919ff196a1be6633dd3098a248ba3f203a6f4f1670b6abeca7e97b97",
+            "display_name": "sheet-1.png"
+          },
+          {
+            "id": "sheet-2",
+            "role": "view",
+            "path": "sheet-2.png",
+            "mime": "image/png",
+            "bytes": 108081,
+            "sha256": "1d9528517a1ea301d196e56db3f546af497fb9d4144bd9b3cae1a28c73dcd04e",
+            "display_name": "sheet-2.png"
+          },
+          {
+            "id": "sheet-3",
+            "role": "view",
+            "path": "sheet-3.png",
+            "mime": "image/png",
+            "bytes": 92422,
+            "sha256": "a9a70a1d648221b8c34e2db62f5f1d30c842d0cfa64e2b923b3e65284a0c2b69",
+            "display_name": "sheet-3.png"
+          }
+        ]
+      },
+      "source_manifest_sha256": "b54301ac8cba11f0cddb6fac28146476c9f6d7da36227e38687f173b479919c0",
+      "projection_check": {
+        "passed": true,
+        "curves": 25,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines"
+      },
+      "inputs_sha256": "7c0bb905845fdd04a58ca2d593fecf2f3469340f7ea5f84f804fe2007b623b0e",
+      "annotations_sha256": "c8f900b0f2b6abc3fa5e65b1cdb108ac7d767c1782896ef9a230361343925b0e",
+      "probe_validation": "fusion-v4"
+    },
+    {
+      "case": "Q03",
+      "revision": "P-172becf1f1c7-f88513702e2a",
+      "name": "台阶轴 01",
+      "sha": "172becf1f1c70dca28aca063025f2fcdb70eb747cef9f41c97cc2da414cde732",
+      "group": "3bb97a19c8c095973804",
+      "split": "train",
+      "family": "回转件",
+      "binding": "d41eca07693573ecec60372eac272d90ad1342471c2d9b14bda3373d155a7e44",
+      "dimension_digest": "68fac4cf5be61745d1f6d4ad535884dd42befbbc515f79954953daa665a21c70",
+      "format_digest": "5ea62c5eff9704c6e5f951521dc6798239c4ba4d1cb56bef214e3620b419c233",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "inputs": {
+        "schema": "fusion-public-inputs/1",
+        "case_id": "Q03",
+        "task": {
+          "id": "task",
+          "role": "task",
+          "path": "TASK.md",
+          "mime": "text/markdown",
+          "bytes": 199,
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266",
+          "display_name": "TASK.md"
+        },
+        "attachments": [
+          {
+            "id": "drawing",
+            "role": "drawing",
+            "path": "drawing.dxf",
+            "mime": "application/dxf",
+            "bytes": 79112,
+            "sha256": "f88513702e2ab35136e046cf9e27375f8c6edc820d66d7fcf0552587c97d5578",
+            "display_name": "drawing.dxf"
+          },
+          {
+            "id": "sheet-1",
+            "role": "view",
+            "path": "sheet-1.png",
+            "mime": "image/png",
+            "bytes": 92792,
+            "sha256": "54b292b761e285264dc7211e05fcaecd767b85ff3d536de3736ec4859515b3aa",
+            "display_name": "sheet-1.png"
+          },
+          {
+            "id": "sheet-2",
+            "role": "view",
+            "path": "sheet-2.png",
+            "mime": "image/png",
+            "bytes": 107579,
+            "sha256": "156c7b1a4cbfea97a7e190f971e77f0db32e512bd2f34b2f34a5a898f3ca5262",
+            "display_name": "sheet-2.png"
+          }
+        ]
+      },
+      "source_manifest_sha256": "7ff6b1dfef3d0b31cc98f7c67799478208a758e9c4e520fd4e00bb1d01b72f4d",
+      "projection_check": {
+        "passed": true,
+        "curves": 29,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines"
+      },
+      "inputs_sha256": "6462777a7c084cc757c18e32b0ddad11d9bd601d0675e87d7cdcbf79f4c15753",
+      "annotations_sha256": "a9f0cd9e7ff8d0c08b34b5874b4b627e40b13c3b98e26153e728e0c7a9307200",
+      "probe_validation": "fusion-v4"
+    },
+    {
+      "case": "Q04",
+      "revision": "P-257b7f00ce56-90630c12cb58",
+      "name": "通孔板 02",
+      "sha": "257b7f00ce56c112d138ad36c94f8ed6822789aa9178ef7027b5b84d47612c0e",
+      "group": "f89efe6e99f1c5afd520",
+      "split": "train",
+      "family": "板件",
+      "binding": "b203e0531ef35411eddac349c2684adbc777ba391f6e6d6e5fc8c4005d011249",
+      "dimension_digest": "ce8993e1e8630833849f2d6bfa7d51f6ce07c4cf8b8e076df3ca1bdb29b8985c",
+      "format_digest": "a296ce1417d0a6f329e0aaa0d40d456a101fa0b6b9fdb3e82f339f03f3b75664",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "inputs": {
+        "schema": "fusion-public-inputs/1",
+        "case_id": "Q04",
+        "task": {
+          "id": "task",
+          "role": "task",
+          "path": "TASK.md",
+          "mime": "text/markdown",
+          "bytes": 199,
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266",
+          "display_name": "TASK.md"
+        },
+        "attachments": [
+          {
+            "id": "drawing",
+            "role": "drawing",
+            "path": "drawing.dxf",
+            "mime": "application/dxf",
+            "bytes": 85874,
+            "sha256": "90630c12cb58b0fdd53d791059d67e7df9a367f1892df821eb62e7eac1435b21",
+            "display_name": "drawing.dxf"
+          },
+          {
+            "id": "sheet-1",
+            "role": "view",
+            "path": "sheet-1.png",
+            "mime": "image/png",
+            "bytes": 93501,
+            "sha256": "cfacfc858212f3ac701d6d1ec16611a89d017c013048f78b2a3bb0bc00a23381",
+            "display_name": "sheet-1.png"
+          },
+          {
+            "id": "sheet-2",
+            "role": "view",
+            "path": "sheet-2.png",
+            "mime": "image/png",
+            "bytes": 114332,
+            "sha256": "4a3910ac9d245ca6ab573421e6c026fc69dff5899162bebe377543d51539b043",
+            "display_name": "sheet-2.png"
+          }
+        ]
+      },
+      "source_manifest_sha256": "b798ad789702100759709df6e04e72e299a29716fd75c84d86475fe93a5239b5",
+      "projection_check": {
+        "passed": true,
+        "curves": 29,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines"
+      },
+      "inputs_sha256": "7fed1e39f21808e80d2a5c7f18631fd3f1539cc05872a2affc3fe0d905631c33",
+      "annotations_sha256": "f10edef729f4d6a462023bdf2fb5a73ea3df810d678328503c2883c9d03d880a",
+      "probe_validation": "fusion-v4"
+    },
+    {
+      "case": "Q05",
+      "revision": "P-41b231515450-96880d23f9ae",
+      "name": "非对称支架 01",
+      "sha": "41b2315154506fd04cce7886b3c95a3935bbd80e7ba6cef827086133760360b5",
+      "group": "91fe0c432cf1839812f9",
+      "split": "train",
+      "family": "支架",
+      "binding": "955db6604d02628d92fe892ac58d430604655cc5f18f6c4ddcd150e7f2a970c0",
+      "dimension_digest": "9236fe503d054edb4c4d72d00ae6ce6110545d59a17f7f1f622dba802f3c67b7",
+      "format_digest": "3ed416a59a05a2f6df78277b25204c520fd36a474f727adb3abad1622b471094",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "inputs": {
+        "schema": "fusion-public-inputs/1",
+        "case_id": "Q05",
+        "task": {
+          "id": "task",
+          "role": "task",
+          "path": "TASK.md",
+          "mime": "text/markdown",
+          "bytes": 199,
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266",
+          "display_name": "TASK.md"
+        },
+        "attachments": [
+          {
+            "id": "drawing",
+            "role": "drawing",
+            "path": "drawing.dxf",
+            "mime": "application/dxf",
+            "bytes": 85284,
+            "sha256": "96880d23f9ae98117effe1f243e9f1a3fde9413f54e85292d99f8b9bbe4a9659",
+            "display_name": "drawing.dxf"
+          },
+          {
+            "id": "sheet-1",
+            "role": "view",
+            "path": "sheet-1.png",
+            "mime": "image/png",
+            "bytes": 87216,
+            "sha256": "0ae7fc93487af65b038b6875fe33da131849b63a1a8c574157e1ce87a4009947",
+            "display_name": "sheet-1.png"
+          },
+          {
+            "id": "sheet-2",
+            "role": "view",
+            "path": "sheet-2.png",
+            "mime": "image/png",
+            "bytes": 108435,
+            "sha256": "8f3a0c31af100599691c219f03701a33bb5c4d2cfffd1196ea2c609fddfa4375",
+            "display_name": "sheet-2.png"
+          },
+          {
+            "id": "sheet-3",
+            "role": "view",
+            "path": "sheet-3.png",
+            "mime": "image/png",
+            "bytes": 99646,
+            "sha256": "256854bec09fc7158fb0c9a6bedb4c2ddd119b74ae460a84ce5c92c220b32d19",
+            "display_name": "sheet-3.png"
+          }
+        ]
+      },
+      "source_manifest_sha256": "8d8db8099dd4db2f3333fad99cd2f5198bafa0c52f411c4fd674ca5eda0d03ae",
+      "projection_check": {
+        "passed": true,
+        "curves": 43,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines"
+      },
+      "inputs_sha256": "0358bf466cf419d5e9094e7849f66d74a25e345592540f53e0529354c841b7a7",
+      "annotations_sha256": "704b1bbd960c37b42326d8a2b2b88130c3fc780825270524bd51ee423e85992d",
+      "probe_validation": "fusion-v4"
+    },
+    {
+      "case": "Q06",
+      "revision": "P-50419f1e432a-8819815a3bc4",
+      "name": "长圆槽板 02",
+      "sha": "50419f1e432adb2e9e6c9e647a1aa13953d7fe19e7a4ad99f6dbca56c2b8cee6",
+      "group": "6a32b1a80a70e0007799",
+      "split": "validation",
+      "family": "板件",
+      "binding": "d56f21238a6d528da5707400a5a9c43bddbf7830f83f8feb0a9dce96801e891d",
+      "dimension_digest": "b0257ce50480621fa162343a3898a0f4962047314135f7f87744d3cb564e2352",
+      "format_digest": "15a8853e38feaf203814ce336bb679c58c0da9df6767e0dc44c98a48149b75f1",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "inputs": {
+        "schema": "fusion-public-inputs/1",
+        "case_id": "Q06",
+        "task": {
+          "id": "task",
+          "role": "task",
+          "path": "TASK.md",
+          "mime": "text/markdown",
+          "bytes": 199,
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266",
+          "display_name": "TASK.md"
+        },
+        "attachments": [
+          {
+            "id": "drawing",
+            "role": "drawing",
+            "path": "drawing.dxf",
+            "mime": "application/dxf",
+            "bytes": 77862,
+            "sha256": "8819815a3bc422256458d9cc713a3468630a330947666f2a9cecde18de383d66",
+            "display_name": "drawing.dxf"
+          },
+          {
+            "id": "sheet-1",
+            "role": "view",
+            "path": "sheet-1.png",
+            "mime": "image/png",
+            "bytes": 92805,
+            "sha256": "ce3d560e4ec360b26e8081986a90da4cd0fa211f9bcb464972e649a609269435",
+            "display_name": "sheet-1.png"
+          },
+          {
+            "id": "sheet-2",
+            "role": "view",
+            "path": "sheet-2.png",
+            "mime": "image/png",
+            "bytes": 101657,
+            "sha256": "4d4df4acf42415f45be6b93a5857a9f15204a5d99e5aa72c2677b230a000b58b",
+            "display_name": "sheet-2.png"
+          }
+        ]
+      },
+      "source_manifest_sha256": "8de94b5450744c132131a9a3bd892ca22155cd33c3ae549e59eebcc00a40474f",
+      "projection_check": {
+        "passed": true,
+        "curves": 31,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines"
+      },
+      "inputs_sha256": "d4d78f6d2ae1728a39be07e24c5dc29b8dff050a965cd4480a4c083925003a81",
+      "annotations_sha256": "4a35d1224acbfeddb5ca4d47d747d1cb19423bc01fd95d044e8c29c5d46b4eda",
+      "probe_validation": "fusion-v4"
+    },
+    {
+      "case": "Q07",
+      "revision": "P-53fd65ce98f5-51e4cab2ed60",
+      "name": "长圆槽板 01",
+      "sha": "53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8",
+      "group": "6a32b1a80a70e0007799",
+      "split": "validation",
+      "family": "板件",
+      "binding": "02e019054df0a5ca94f8374a59dfc32078419641c0cd8aecdd230ae29d81d997",
+      "dimension_digest": "b0fc62dc96b605ae657635caf0bcf2cff6f99b2461b066c1698b696e8fc0ded4",
+      "format_digest": "b3ca6a50d2eca09e46a36802970a2ff1486db3dae446fcafa4f80403b0ee5ef8",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "inputs": {
+        "schema": "fusion-public-inputs/1",
+        "case_id": "Q07",
+        "task": {
+          "id": "task",
+          "role": "task",
+          "path": "TASK.md",
+          "mime": "text/markdown",
+          "bytes": 199,
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266",
+          "display_name": "TASK.md"
+        },
+        "attachments": [
+          {
+            "id": "drawing",
+            "role": "drawing",
+            "path": "drawing.dxf",
+            "mime": "application/dxf",
+            "bytes": 77663,
+            "sha256": "51e4cab2ed6057b445a8a63f6e7d2e69800196219f5d04613aee4a773ab6de0c",
+            "display_name": "drawing.dxf"
+          },
+          {
+            "id": "sheet-1",
+            "role": "view",
+            "path": "sheet-1.png",
+            "mime": "image/png",
+            "bytes": 88310,
+            "sha256": "a600eb3a2580401e5653383ab7cd2af3243d3bd6eba1117775c12bd6264b4261",
+            "display_name": "sheet-1.png"
+          },
+          {
+            "id": "sheet-2",
+            "role": "view",
+            "path": "sheet-2.png",
+            "mime": "image/png",
+            "bytes": 100894,
+            "sha256": "aa232d2920e3597343700c37e4040c9a7f31b4e522f4e519cf20ddcd81756d97",
+            "display_name": "sheet-2.png"
+          }
+        ]
+      },
+      "source_manifest_sha256": "12dbb3555ab32b812133a363a8983ee74a547cfc0e47208e9d09676ebe5ba730",
+      "projection_check": {
+        "passed": true,
+        "curves": 31,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines"
+      },
+      "inputs_sha256": "1977d5db7481e1da040d94143fbfdc43376c52530640334c5256272d88cc96e7",
+      "annotations_sha256": "26feb6c28e0d7e5ed1e16664f77494bfa865f7a30072fb643f4f08433c472cbd",
+      "probe_validation": "fusion-v4"
+    },
+    {
+      "case": "Q08",
+      "revision": "P-751822af8da8-7724b89a9d40",
+      "name": "台阶轴 02",
+      "sha": "751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d",
+      "group": "3bb97a19c8c095973804",
+      "split": "train",
+      "family": "回转件",
+      "binding": "3573b36c58aac048ab5aff4bd9a9fbaa3eebf9637852b6c36ef0192051dc8b37",
+      "dimension_digest": "a4072b97315528198555457eb7c895f6f7cff4e11ebf786b9bf2f2c3eeebdd88",
+      "format_digest": "90d8eb16c98b073831e9ffddb058684bd62436cf45e02c0b94f41434244f7d74",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "inputs": {
+        "schema": "fusion-public-inputs/1",
+        "case_id": "Q08",
+        "task": {
+          "id": "task",
+          "role": "task",
+          "path": "TASK.md",
+          "mime": "text/markdown",
+          "bytes": 199,
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266",
+          "display_name": "TASK.md"
+        },
+        "attachments": [
+          {
+            "id": "drawing",
+            "role": "drawing",
+            "path": "drawing.dxf",
+            "mime": "application/dxf",
+            "bytes": 79413,
+            "sha256": "7724b89a9d40bbab62d9bb5c32e72c8018df52843072e35adc540538e94c1e44",
+            "display_name": "drawing.dxf"
+          },
+          {
+            "id": "sheet-1",
+            "role": "view",
+            "path": "sheet-1.png",
+            "mime": "image/png",
+            "bytes": 98267,
+            "sha256": "fe32c38f8df3e535db97bee4c1c28ba368081626a68eb36a6a0c73a3458ac350",
+            "display_name": "sheet-1.png"
+          },
+          {
+            "id": "sheet-2",
+            "role": "view",
+            "path": "sheet-2.png",
+            "mime": "image/png",
+            "bytes": 107116,
+            "sha256": "bf0d203d4d496bed13f23521a9f79444395631328a47fe023c04c1d1e5d328bc",
+            "display_name": "sheet-2.png"
+          }
+        ]
+      },
+      "source_manifest_sha256": "5d198e601b670e3b1be716f14b32291d601113f13ac96eb5f9a3fd8c13e13a3f",
+      "projection_check": {
+        "passed": true,
+        "curves": 29,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines"
+      },
+      "inputs_sha256": "abbb08422391c225ffa8d93cb22cbe5a80e0c600d2df4f448687a72816ae5499",
+      "annotations_sha256": "72114b50911d6d8d604f69b8468fc29c4a6dda6b97af7ac2449468629ea5007e",
+      "probe_validation": "fusion-v4"
+    },
+    {
+      "case": "Q09",
+      "revision": "P-8b89a5b1a450-242feb7c7be9",
+      "name": "盲孔板 02",
+      "sha": "8b89a5b1a450ceaf284e6e9abb7a6302e6899dd361adc8c551114276fad36577",
+      "group": "3f800898217e095788f3",
+      "split": "train",
+      "family": "板件",
+      "binding": "b985f409ba9a4ea68ab6222677d3f8b09305028f1ec151c4a34693d394df0fef",
+      "dimension_digest": "24796240304fa38c001cb5c4399892ec34815a81f7287a7c1890bd562e756475",
+      "format_digest": "fd125119ac40279873fa5483205a457615a0efe1abd7fa3bb9ac2c48ec890e0c",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "inputs": {
+        "schema": "fusion-public-inputs/1",
+        "case_id": "Q09",
+        "task": {
+          "id": "task",
+          "role": "task",
+          "path": "TASK.md",
+          "mime": "text/markdown",
+          "bytes": 199,
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266",
+          "display_name": "TASK.md"
+        },
+        "attachments": [
+          {
+            "id": "drawing",
+            "role": "drawing",
+            "path": "drawing.dxf",
+            "mime": "application/dxf",
+            "bytes": 80288,
+            "sha256": "242feb7c7be978bc705973c992650fd949ceaf90ab441de21325b06e6106b18f",
+            "display_name": "drawing.dxf"
+          },
+          {
+            "id": "sheet-1",
+            "role": "view",
+            "path": "sheet-1.png",
+            "mime": "image/png",
+            "bytes": 88576,
+            "sha256": "55650f3bb3e92d6b113968d6283be2e5a9614a7d9594810b9522ab3365a37125",
+            "display_name": "sheet-1.png"
+          },
+          {
+            "id": "sheet-2",
+            "role": "view",
+            "path": "sheet-2.png",
+            "mime": "image/png",
+            "bytes": 108327,
+            "sha256": "3f48337e76b42437dd006394369c62a21b3a7d3595fae2c1729560c947b10035",
+            "display_name": "sheet-2.png"
+          },
+          {
+            "id": "sheet-3",
+            "role": "view",
+            "path": "sheet-3.png",
+            "mime": "image/png",
+            "bytes": 92422,
+            "sha256": "a9a70a1d648221b8c34e2db62f5f1d30c842d0cfa64e2b923b3e65284a0c2b69",
+            "display_name": "sheet-3.png"
+          }
+        ]
+      },
+      "source_manifest_sha256": "23fa9c576fad197b4f08ce2d1d7e2868a05f94d4d29b3329c25798d7de0fdbdb",
+      "projection_check": {
+        "passed": true,
+        "curves": 26,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines"
+      },
+      "inputs_sha256": "0b2cc8c5a96d6cc5def9fd4b99a57e6d9e5f1e4ac06674f3075c2c568fccedd6",
+      "annotations_sha256": "e579bccf9b2afb65a48cd052357d6e3ed9c34aab6bdddde8b224affcaf553271",
+      "probe_validation": "fusion-v4"
+    },
+    {
+      "case": "Q10",
+      "revision": "P-c7659c774c7f-0236ec42cfb9",
+      "name": "非对称支架 02",
+      "sha": "c7659c774c7fb8a747408b7ddf8a5503fa13500a602e6f76da4097c810c9f637",
+      "group": "91fe0c432cf1839812f9",
+      "split": "train",
+      "family": "支架",
+      "binding": "601e17b0c198b84120e692cd1e9f9dca7eaad26be70eead07bc5b9fc0c90e094",
+      "dimension_digest": "c69c9577c5e12f0bf9b785f48ffa4792e236aeb31d2c181678046280d25596f1",
+      "format_digest": "c2257b7ea70cbcef94edf183743c7e3eab500ea83bc262f544d3888c4acf0960",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "inputs": {
+        "schema": "fusion-public-inputs/1",
+        "case_id": "Q10",
+        "task": {
+          "id": "task",
+          "role": "task",
+          "path": "TASK.md",
+          "mime": "text/markdown",
+          "bytes": 199,
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266",
+          "display_name": "TASK.md"
+        },
+        "attachments": [
+          {
+            "id": "drawing",
+            "role": "drawing",
+            "path": "drawing.dxf",
+            "mime": "application/dxf",
+            "bytes": 85627,
+            "sha256": "0236ec42cfb9d6efa267de72974d4b679189100ae78009714fcf66baf476f3a0",
+            "display_name": "drawing.dxf"
+          },
+          {
+            "id": "sheet-1",
+            "role": "view",
+            "path": "sheet-1.png",
+            "mime": "image/png",
+            "bytes": 92103,
+            "sha256": "6f435f4a1a2df42b2c0a9c0ab4c28ccfdc26c71ef7d1bc26e91207d7d691d24e",
+            "display_name": "sheet-1.png"
+          },
+          {
+            "id": "sheet-2",
+            "role": "view",
+            "path": "sheet-2.png",
+            "mime": "image/png",
+            "bytes": 108484,
+            "sha256": "56dfce820883b660b6e0b51c8e230dba41a70a15991b5e0063cee1637c3e0488",
+            "display_name": "sheet-2.png"
+          },
+          {
+            "id": "sheet-3",
+            "role": "view",
+            "path": "sheet-3.png",
+            "mime": "image/png",
+            "bytes": 99698,
+            "sha256": "00ca66f1f80bb813e94a6aebb2362f8556cf3cf24fffc9c8f25e023a51702b08",
+            "display_name": "sheet-3.png"
+          }
+        ]
+      },
+      "source_manifest_sha256": "a89f3490482b7398fd00bfcb2959c67e31fe6eba84ba05e20412029bef50c38c",
+      "projection_check": {
+        "passed": true,
+        "curves": 43,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines"
+      },
+      "inputs_sha256": "2c0208363beab6a8235cd5e5263ea8627a23e2e22abd74bbff060eded2665a78",
+      "annotations_sha256": "51d672a93695de3aba92fd907ad661580d04ac76d3378c37f1480a023bde7a43",
+      "probe_validation": "fusion-v4"
+    },
+    {
+      "case": "Q11",
+      "revision": "P-e1ce00080be3-997cf647bcdb",
+      "name": "通孔板 01",
+      "sha": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc",
+      "group": "f89efe6e99f1c5afd520",
+      "split": "train",
+      "family": "板件",
+      "binding": "cc7283831c872ebae6820a2aee1ee357265a163f5de2821b775dc50d50ad003d",
+      "dimension_digest": "a7e82a86bde5f3d45c57fc72c838863295264c05b3109bfc08b8ff51209d38e9",
+      "format_digest": "75d829a1e448e534272eb6f7b7b4f63dd14cc823c1bad3e97c3025f059370a56",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "inputs": {
+        "schema": "fusion-public-inputs/1",
+        "case_id": "Q11",
+        "task": {
+          "id": "task",
+          "role": "task",
+          "path": "TASK.md",
+          "mime": "text/markdown",
+          "bytes": 199,
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266",
+          "display_name": "TASK.md"
+        },
+        "attachments": [
+          {
+            "id": "drawing",
+            "role": "drawing",
+            "path": "drawing.dxf",
+            "mime": "application/dxf",
+            "bytes": 85256,
+            "sha256": "997cf647bcdb2ab33f4bdcb8403712b704bde064f09d823f7ef6521f4dcc3baa",
+            "display_name": "drawing.dxf"
+          },
+          {
+            "id": "sheet-1",
+            "role": "view",
+            "path": "sheet-1.png",
+            "mime": "image/png",
+            "bytes": 88075,
+            "sha256": "22985129998f40740753aedcf150f3ada30f8feea241316dd2339dac2bb5a4aa",
+            "display_name": "sheet-1.png"
+          },
+          {
+            "id": "sheet-2",
+            "role": "view",
+            "path": "sheet-2.png",
+            "mime": "image/png",
+            "bytes": 113648,
+            "sha256": "07b2840b88ac8477c796fd9f5578388f7fe25795180277c888914ba761ec11b3",
+            "display_name": "sheet-2.png"
+          }
+        ]
+      },
+      "source_manifest_sha256": "b3ca1991fc9c00ea8819b8c6901f1c64de565632091d991b3423a26ef4de78bc",
+      "projection_check": {
+        "passed": true,
+        "curves": 29,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines"
+      },
+      "inputs_sha256": "3e2c1013f952730225dfd224ad4014d96c222f6e75bdab7210e7917b2f916af0",
+      "annotations_sha256": "62f163639567f98b7f22de767be7851fa964d50b9b6b8f24675d81f66b933160",
+      "probe_validation": "fusion-v4"
+    }
+  ],
+  "group_links": [
+    {
+      "left": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d",
+      "right": "8b89a5b1a450ceaf284e6e9abb7a6302e6899dd361adc8c551114276fad36577",
+      "method": "source-template"
+    },
+    {
+      "left": "172becf1f1c70dca28aca063025f2fcdb70eb747cef9f41c97cc2da414cde732",
+      "right": "751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d",
+      "method": "source-template"
+    },
+    {
+      "left": "257b7f00ce56c112d138ad36c94f8ed6822789aa9178ef7027b5b84d47612c0e",
+      "right": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc",
+      "method": "source-template"
+    },
+    {
+      "left": "41b2315154506fd04cce7886b3c95a3935bbd80e7ba6cef827086133760360b5",
+      "right": "c7659c774c7fb8a747408b7ddf8a5503fa13500a602e6f76da4097c810c9f637",
+      "method": "source-template"
+    },
+    {
+      "left": "50419f1e432adb2e9e6c9e647a1aa13953d7fe19e7a4ad99f6dbca56c2b8cee6",
+      "right": "53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8",
+      "method": "source-template"
+    }
+  ],
+  "conflicts": [],
+  "protocol": "fusion-step-adapted-v4.0"
+}

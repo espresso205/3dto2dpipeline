@@ -15,6 +15,7 @@ from case_tools import draw
 from case_tools.compare_step import describe, read_step
 from case_tools.model import SOURCE_SHA256, indexed
 from .storage import atomic_json
+from .features import feature_schedule
 
 
 class RejectedModel(ValueError):
@@ -147,7 +148,9 @@ def orthographic(shape, facts, sha, folder):
     m = doc.modelspace()
     bounds = facts["bounds_mm"]
     walls = bore_walls(shape, bounds)
-    pages = 1 + (len(walls)+11)//12
+    features = feature_schedule(shape, bounds)
+    bore_pages = (len(walls)+11)//12
+    pages = 1 + bore_pages + (len(features)+11)//12
 
     def pt(x, y):
         return x * scale, y * scale
@@ -164,12 +167,25 @@ def orthographic(shape, facts, sha, folder):
                          close=True, dxfattribs={"layer": "BORDER"})
         for y in (22, 185):
             draw.line(m, pt(x+10, y), pt(x+287, y), "BORDER")
-        caption(x+15, 190, "Orthographic drawing" if page == 0 else "Cylindrical bore measurements", 4.5)
-        caption(x+217, 191, f"Part  {sha[:12]}")
+        caption(x+15, 190, "Orthographic drawing" if page == 0 else
+                "Cylindrical bore measurements" if page <= bore_pages else "Feature coordinates", 4.5)
         caption(x+15, 14, f"Third angle     /     mm     /     {ratio}     /     A4")
         caption(x+198, 14, f"For review     /     Sheet {page+1} of {pages}")
-        if page:
+        if 0 < page <= bore_pages:
             bore_table(m, x, scale, walls[(page-1)*12:page*12])
+        if page > bore_pages:
+            start = 12*(page-bore_pages-1)
+            for i, note in enumerate(("Origin: minimum X, Y, Z. All dimensions in mm.",
+                    "Transverse axes U,V: X -> Y,Z; Y -> X,Z; Z -> X,Y.",
+                    "Plane: axial station. Cylinder: U, V, diameter, start, end.",
+                    "Slot: U1, V1, U2, V2 (end centres), width, axial start, end.")):
+                caption(x+16, 174-i*8, note)
+            for i, row in enumerate(features[start:start+12]):
+                y = 134-i*8
+                caption(x+16, y, row["kind"]+"   "+row["axis"])
+                numbers = "    ".join(f"{n:.3f}".rstrip("0").rstrip(".") or "0" for n in row["values"])
+                entity = draw.label(m, pt(x+90, y), numbers, 2.8*scale)
+                row.update(handle=entity.dxf.handle, page=page+1, text=numbers)
         name = f"A4-{page+1:02}"
         layout = doc.layouts.new(name) if page else doc.layouts.get(name)
         layout.page_setup(size=(297, 210), units="mm", scale=(1, 1), name="A4")
@@ -227,7 +243,8 @@ def orthographic(shape, facts, sha, folder):
             raise ValueError(f"DXF dimension {handle} differs from STEP envelope")
     draw.render(dxf, folder, "03", sheet_windows=windows)
     return dict(template="third-angle-a4", views=plans, paper_scale=ratio, review="needs_feature_review",
-                dimensions=[dict(handle=k, value_mm=v) for k, v in dimensions], bore_walls=walls)
+                dimensions=[dict(handle=k, value_mm=v) for k, v in dimensions], bore_walls=walls,
+                feature_schedule=features)
 
 
 def generate(source, folder, sha):
@@ -239,7 +256,21 @@ def generate(source, folder, sha):
             raise RejectedModel(f"Expected one solid, found {facts['solids']}")
     except ValueError as error:
         raise RejectedModel(str(error)) from error
-    facts.update(source_sha256=sha, source_mm_per_unit=scale, output_unit="mm")
+    normalized = folder/"normalized.step"
+    exporter = occ.STEPControl_Writer()
+    if (exporter.Transfer(shape, occ.STEPControl_AsIs) != occ.IFSelect_RetDone or
+            exporter.Write(str(normalized)) != occ.IFSelect_RetDone):
+        raise RejectedModel("Failed to write normalized STEP")
+    reread = describe(read_step(normalized), "normalized")
+    if (reread["solids"] != 1 or length_scale(normalized) != 1 or
+            max(abs(x-y) for x,y in zip(facts["bounds_mm"], reread["bounds_mm"])) > .0001 or
+            not math.isclose(facts["volume_mm3"], reread["volume_mm3"], rel_tol=1e-7, abs_tol=1e-6)):
+        raise RejectedModel("Normalized STEP round-trip changed the units, bounds, solid count or volume")
+    from .storage import digest
+    facts.update(source_sha256=sha, source_mm_per_unit=scale, output_unit="mm",
+                 normalized=dict(sha256=digest(normalized),bounds_mm=reread["bounds_mm"],
+                    volume_mm3=reread["volume_mm3"],source_mm_to_normalized_mm=[
+                        [1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]))
     if sha == SOURCE_SHA256:
         # Run the actual geometry-bound recipe, including its saved-layout check.
         with TemporaryDirectory(dir=folder) as tmp:

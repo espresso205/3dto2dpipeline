@@ -1,0 +1,44 @@
+{
+  "schema": "step-drawing/1",
+  "recipe": "orthographic-v2",
+  "source_sha256": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d",
+  "template": "third-angle-a4",
+  "review": "needs_feature_review",
+  "files": {
+    "drawing.dxf": {
+      "sha256": "d4fe2127432c5c0deb4aabfca547c53e982de43bebf1c73914e691af4bf1c1fc",
+      "bytes": 79690
+    },
+    "drawing.pdf": {
+      "sha256": "c2463cc2d1f5e530bed45edcb664abfe6f11d3b80cb251cde24f497acd16aa00",
+      "bytes": 598209
+    },
+    "model.json": {
+      "sha256": "42ac0d899cc1c3d9f95c558feb922b354171badad27a8c8cf4b828ff5c8d0b54",
+      "bytes": 2727
+    },
+    "normalized.step": {
+      "sha256": "02879499c888ca798a208f8b85e182e3c0526db66f63029b84eaaea03ddc97d4",
+      "bytes": 19217
+    },
+    "sheet-1.png": {
+      "sha256": "8842cb3b919ff196a1be6633dd3098a248ba3f203a6f4f1670b6abeca7e97b97",
+      "bytes": 84196
+    },
+    "sheet-2.png": {
+      "sha256": "1d9528517a1ea301d196e56db3f546af497fb9d4144bd9b3cae1a28c73dcd04e",
+      "bytes": 108081
+    },
+    "sheet-3.png": {
+      "sha256": "a9a70a1d648221b8c34e2db62f5f1d30c842d0cfa64e2b923b3e65284a0c2b69",
+      "bytes": 92422
+    }
+  },
+  "repository": "https://github.com/espresso205/3dto2dpipeline",
+  "code_commit": null,
+  "tools": {
+    "simplecadapi": "2.3.0.post1",
+    "ezdxf": "1.4.5",
+    "matplotlib": "3.10.7"
+  }
+}

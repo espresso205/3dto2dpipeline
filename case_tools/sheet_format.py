@@ -87,7 +87,7 @@ def add_sheet(doc, page, description):
     vp.dxf.flags |= 16384  # Lock viewport magnification.
 
 
-def check_print_layout(path):
+def check_print_layout(path, revision="03"):
     """Reopen the delivered drawing and measure the paper, frame and description cells."""
     doc = ezdxf.readfile(path)
     m = doc.modelspace()
@@ -123,7 +123,7 @@ def check_print_layout(path):
             raise ValueError(f"Sheet {page}: title block does not meet the bottom-right frame")
         fields = {a.dxf.tag: a.dxf.text for a in ref.attribs}
         if (fields["SCALE"], fields["SHEET"], fields["FORMAT"], fields["NUMBER"], fields["REVISION"]) != (
-                "1:1", f"{page} / 2", "A4", "Q01-001", "03"):
+                "1:1", f"{page} / 2", "A4", "Q01-001", revision):
             raise ValueError(f"Sheet {page}: incorrect title fields")
         boxes = []
         for tag in ("DESC_1", "DESC_2"):
