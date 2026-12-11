@@ -341,6 +341,7 @@ export async function evaluationPage(key, t) {
       存档回执: run.receipt,
       预检: run.preflight,
       运行状态: run.job_status,
+      逐题附件与导出: run.case_evidence,
       评分: run.result,
     })
       .filter(([, v]) => v)

@@ -39,7 +39,11 @@ def weekly(lib, runs, start=None):
         if status(lib, revisions[key]) == "withdrawn"
     }
     actual = [r for r in runs if period(r["created"])]
-    exports = sum(r.get("receipt", {}).get("reopened") is True for r in actual)
+    exports = sum(
+        "reopened_step_exported" in r.get("receipt", {}).get("stages", [])
+        and bool(r["receipt"].get("exported_step_sha256"))
+        for r in actual
+    )
     newer = [s for r in actual for s in r.get("result", {}).get("scores", [])]
     with_score = sum(r.get("score") is not None and not r.get("plugin_job_id") for r in actual) + sum(
         s.get("final_score") is not None for s in newer
@@ -54,11 +58,7 @@ def weekly(lib, runs, start=None):
         median_conversion_seconds=median(durations) if durations else None,
         timed_conversions=len(durations),
         exports=exports
-        + sum(
-            c.get("trusted_export", {}).get("status") == "passed"
-            for r in actual
-            for c in r.get("job_status", {}).get("cases", [])
-        ),
+        + sum(bool(c.get("trusted_step_sha256")) for r in actual for c in r.get("case_evidence", [])),
         scored=with_score,
         full_measurement=sum(r.get("coverage") == 1 for r in actual if not r.get("plugin_job_id"))
         + sum(s.get("measurement_weight_coverage") == 1 for s in newer),

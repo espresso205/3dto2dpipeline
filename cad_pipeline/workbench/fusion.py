@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from ..storage import atomic_json, digest, now
+from ..storage import atomic_bytes, atomic_json, digest, now
 from .library import ROOT, read
 from .releases import Conflict
 
@@ -156,6 +156,62 @@ def historical():
         ),
     )
     return rows
+
+
+def capture_evidence(lib, run, status):
+    """Archive only hash-bound submissions and exports reported by this managed job."""
+    run_root = (lib.home / "fusion-runs").resolve()
+    if not status.get("run_path"):
+        return
+    directory = Path(status["run_path"]).resolve()
+    if directory.parent != run_root:
+        raise Conflict("插件返回了当前运行库之外的目录")
+    progress = directory / "pipeline-status.json"
+    if not progress.is_file():
+        return
+    evidence = []
+    outputs = dict(run.get("artifacts", {}))
+    for row in read(progress).get("cases", []):
+        case = row["case_id"]
+        if case not in run["cases"]:
+            raise Conflict("插件返回了其他任务的题号")
+        item = {"case": case, "state": row["state"], "workspace_inputs": row.get("input_manifest")}
+        workspace = Path(row["workspace"]) if row.get("workspace") else None
+        exported = directory / "trusted_export" / case
+        native = row.get("native_document") or {}
+        artifacts = [
+            (
+                "submission.f3d",
+                workspace / "submission.f3d" if workspace else None,
+                native.get("sha256") or row.get("f3d_sha256"),
+            ),
+            ("reopened.step", row.get("trusted_step"), row.get("trusted_step_sha256")),
+            (
+                "reopen-report.json",
+                row.get("trusted_report") or exported / "reopen_report.json",
+                row.get("trusted_report_sha256"),
+            ),
+            ("export-receipt.json", exported / "export-receipt.json", row.get("export_receipt_sha256")),
+        ]
+        for name, source, expected in artifacts:
+            if not source or not expected:
+                continue
+            path = Path(source).resolve()
+            if not path.is_relative_to(directory) or not path.is_file() or digest(path) != expected:
+                raise Conflict(case + " · " + name + " 与插件回执不符")
+            target = lib.home / "objects" / expected[:2] / expected
+            if not target.exists():
+                raw = path.read_bytes()
+                import hashlib
+
+                if hashlib.sha256(raw).hexdigest() != expected:
+                    raise Conflict(case + " · 读取时产物发生变化")
+                atomic_bytes(target, raw)
+            outputs[case + "-" + name] = expected
+            if name == "reopened.step":
+                item["trusted_step_sha256"] = expected
+        evidence.append(item)
+    run.update(case_evidence=evidence, artifacts=outputs, files=list(outputs))
 
 
 def start(lib, release, request, run):

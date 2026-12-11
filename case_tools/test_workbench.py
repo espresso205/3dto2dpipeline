@@ -15,7 +15,7 @@ from zipfile import ZipFile
 import ezdxf
 from fastapi.testclient import TestClient
 
-from cad_pipeline.storage import digest
+from cad_pipeline.storage import atomic_json, digest
 from cad_pipeline.workbench import fusion, maintenance
 from cad_pipeline.workbench.api import Build, create_app
 from cad_pipeline.workbench.contours import compare
@@ -47,6 +47,27 @@ class Workbench(unittest.TestCase):
         )
         self.assertEqual(self.client.get("/v1/evaluations/r03-probe").json()["model_called"], False)
         self.assertEqual(self.client.get("/v1/evaluations/r02-reopened").json()["score"], 99.791)
+        week = self.client.get("/v1/metrics/weekly?start=2026-12-05").json()
+        self.assertEqual((week["exports"], week["scored"], week["full_measurement"]), (1, 2, 2))
+
+    def test_managed_run_artifacts_bind_to_plugin_hash(self):
+        directory = self.lib.home / "fusion-runs" / "test-job"
+        workspace = directory / "ledger" / "candidate" / "Q01"
+        workspace.mkdir(parents=True)
+        part = workspace / "submission.f3d"
+        part.write_bytes(b"protocol-test-candidate")
+        expected = digest(part)
+        run = dict(id="eval-test", cases=["Q01"])
+        row = dict(case_id="Q01", state="candidate_frozen", workspace=str(workspace), f3d_sha256=expected)
+        atomic_json(directory / "pipeline-status.json", dict(cases=[row]))
+        fusion.capture_evidence(self.lib, run, dict(run_path=str(directory)))
+        self.lib.save("evaluation", run["id"], run)
+        self.assertEqual(
+            self.client.get("/v1/evaluations/eval-test/files/Q01-submission.f3d").content, part.read_bytes()
+        )
+        part.write_bytes(b"changed")
+        with self.assertRaises(Conflict):
+            fusion.capture_evidence(self.lib, run, dict(run_path=str(directory)))
 
     def test_swapped_png_or_review_blocks_freeze(self):
         r = self.revs["Q01-r03"]

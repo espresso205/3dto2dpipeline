@@ -497,6 +497,7 @@ def create_app(work):
             config = lib.home / "evaluations" / key / "config.json"
             state = fusion.tool(config, "status", {"run_id": run["plugin_job_id"]})
             result = fusion.tool(config, "results", {"run_id": run["plugin_job_id"]})
+            fusion.capture_evidence(lib, run, state)
             run["job_status"] = state
             run.update(state=result.get("state", run["state"]), result=result)
             if result.get("batch_mean") is not None:
@@ -516,6 +517,12 @@ def create_app(work):
 
     @app.get("/v1/evaluations/{key}/files/{name}")
     def evidence(key: str, name: str):
+        if key.startswith("eval-"):
+            sha = lib.record("evaluation", key).get("artifacts", {})[name]
+            path = lib.home / "objects" / sha[:2] / sha
+            if digest(path) != sha:
+                raise Conflict("评测归档摘要冲突")
+            return FileResponse(path, filename=name)
         base = ROOT / "cases/nema17-r02/evidence"
         paths = {
             "r02-reopened": {
