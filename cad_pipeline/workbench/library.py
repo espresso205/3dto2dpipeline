@@ -217,7 +217,7 @@ class Library:
                 key,
                 sha,
                 name,
-                f"{number:02d}",
+                data.get("version", f"{number:02d}"),
                 step,
                 folder / "drawing.dxf",
                 pages,
@@ -230,17 +230,20 @@ class Library:
                 family(path),
                 credits.get(sha),
                 src["revision"],
-                max(prior,key=lambda r:int(r.version)).id if prior else "",
+                data.get("parent", max(prior,key=lambda r:int(r.version)).id if prior else ""),
             )
             output[key].updated = src["updated"]
             if benchmark:
-                entry=output[key]
-                entry.benchmark=True
-                entry.updated=src.get("drawn") or entry.updated
+                entry = output[key]
+                entry.benchmark = True
+                entry.updated = src.get("drawn") or entry.updated
                 if prior:
-                    entry.name,entry.family=prior[0].name,prior[0].family
-                if read(entry.facts).get("assembly"):
-                    entry.family="装配体"
+                    entry.name, entry.family = prior[0].name, prior[0].family
+                drawing_facts = read(entry.facts)
+                if drawing_facts.get("part_name"):
+                    entry.name = drawing_facts["part_name"]
+                if drawing_facts.get("assembly") or drawing_facts.get("solids", 0) > 1:
+                    entry.family = "装配体"
 
         for m in members:
             append(
@@ -277,10 +280,15 @@ class Library:
         for sha, choices in folders.items():
             for _,_,folder,step,src,manifest_hash in sorted(choices,key=lambda row:row[:2]):
                 append(sha,folder,step,src,manifest_hash)
-        for entry in collection:
-            rev=output[entry["revision"]]
-            rev.name=entry["name"]
-            rev.family=family(rev.source_path) if entry["family"]=="回转件" else entry["family"]
+        # Every recipe and its future repairs share the catalogue identity of the same STEP.
+        # Imported aliases and bundled filenames such as "source.step" are provenance only.
+        known = {entry["sha"]: (entry["name"], output[entry["revision"]].source_path, entry["family"])
+                 for entry in collection}
+        for rev in output.values():
+            if rev.benchmark and rev.sha in known:
+                name, source_path, group = known[rev.sha]
+                rev.name = name
+                rev.family = family(source_path) if group == "回转件" else group
         for row in reversed(self.records("revision")):
             parent = output[row["parent"]]
             folder = self.home / "revisions" / row["id"]
@@ -293,6 +301,7 @@ class Library:
                         id=row["id"],
                         version=row["version"],
                         parent=parent.id,
+                        benchmark=row.get("benchmark", parent.benchmark),
                         dxf=folder / "drawing.dxf",
                         pdf=folder / "drawing.pdf",
                         pages=[folder / p for p in row["pages"]],

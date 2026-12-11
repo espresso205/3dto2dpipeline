@@ -1,14 +1,81 @@
 """Windows Task Scheduler starts the same standalone pipeline command used for manual batches."""
 
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 import json
 import os
+from pathlib import Path
+import re
 import subprocess
 import sys
 from uuid import uuid4
 
 from ..storage import now
 from .library import ROOT, fingerprint
+
+
+def job_results(job, report):
+    """Keep the original batch's revision and issue, even after a later revision is approved."""
+    outputs = {}
+    progress = {}
+    source_batch = (report.get("scope") == "source" or
+                    job.get("source") in {"browser", "github", "examples", "upload"})
+    owned = {row["sha"] for row in report.get("fetch", []) if row.get("sha")}
+    if sha := job.get("result", {}).get("model_sha256"):
+        owned.add(sha)
+    for phase, entries, state_key in (
+        ("fetch", report.get("fetch", []), "status"),
+        ("convert", report.get("convert", []), "status"),
+        ("review", report.get("reviews", []), "state"),
+    ):
+        if source_batch and phase != "fetch":
+            entries = [row for row in entries if row.get("sha") in owned]
+        progress[phase] = dict(Counter(entry[state_key] for entry in entries))
+        for entry in entries:
+            if not (sha := entry.get("sha")):
+                continue
+            row = outputs.setdefault(sha, dict(sha=sha, name=entry.get("filename") or Path(entry.get("path", sha[:12])).name))
+            if phase == "fetch":
+                row.update({k: entry[k] for k in ("source_page", "download_url", "archive_member", "source_sha256")
+                            if entry.get(k)})
+            elif phase == "convert" and entry.get("detail"):
+                row["reason"] = entry["detail"]
+            row["state"] = entry[state_key]
+            row.update({k: entry[k] for k in ("revision", "reason", "repair_task") if phase == "review" and entry.get(k)})
+    if sha := job.get("result", {}).get("model_sha256"):
+        outputs.setdefault(sha, dict(sha=sha, name=job["request"].get("filename", sha[:12]), state="reused"))
+    job.update(progress=progress, outputs=list(outputs.values()))
+    if source_batch and (result := job.get("result")) is not None:
+        result.update(convert=progress["convert"], converted=progress["convert"].get("converted", 0),
+                      reviews=progress["review"])
+        remaining = result.setdefault("remaining", {})
+        consumed = result["converted"] if report.get("counting") == "success" else sum(progress["convert"].values())
+        remaining["convert"] = max(0, report.get("convert_limit", 0) - consumed)
+    if source := report.get("web_source"):
+        job["detail"] = source["detail"]
+        if result := job.get("result"):
+            result["web_source"] = source
+        if source["state"] not in {"acquired", "scanning"}:
+            job["state"] = source["state"]
+    elif job.get("source") == "browser" and not outputs and not report.get("errors"):
+        job.update(state="no_valid_step", detail="这份历史批次报告没有记录来自该网页的有效 STEP")
+
+
+def live_progress(log):
+    progress = {name: Counter() for name in ("fetch", "convert", "review")}
+    last = []
+    stage = ""
+    if log.exists():
+        with log.open(encoding="utf-8", errors="replace") as stream:
+            for line in stream:
+                if line.startswith("[stage] "):
+                    stage = line[8:].strip()
+                    continue
+                if event := re.match(r"^\[(fetch|convert|review) \d+/\d+\]\s+(\w+)", line):
+                    progress[event[1]][event[2]] += 1
+                if line.strip():
+                    last = [line.strip()]
+    return dict(progress=progress, last_event=last, active_stage=stage)
 
 
 def batch_args(lib, source, req):
@@ -68,7 +135,11 @@ def run_job(lib, job):
             if proc.stdout.strip():
                 job["result"] = json.loads(proc.stdout)
             job.update(state="completed" if proc.returncode == 0 else "failed")
-        if proc.returncode:
+        if source := job.get("result", {}).get("web_source"):
+            job["detail"] = source["detail"]
+            if source["state"] not in {"acquired", "scanning"}:
+                job["state"] = source["state"]
+        elif proc.returncode:
             job["detail"] = log.read_text(encoding="utf-8", errors="replace")[-600:]
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         job.update(state="failed", detail=str(error))

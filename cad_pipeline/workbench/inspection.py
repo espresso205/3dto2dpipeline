@@ -106,11 +106,35 @@ def marks(doc, handles, boxes):
     return result
 
 
+def nema_rows(doc, catalog, dim, boxes):
+    rows = []
+    reqs = {r["id"]: r for r in catalog["dimensions"]}
+    for row in dim["items"]:
+        key = row["id"]
+        feature = reqs[key]["feature"]
+        handles = row.get("outline_handles", []) + row.get("handles", [])
+        rows.append(
+            dict(
+                id=key,
+                label=LABELS.get(key, key),
+                expected=row["expected_mm"],
+                measured=row.get("geometry_mm"),
+                display=row.get("display_text", ""),
+                issues=row["issues"],
+                faces=catalog["feature_faces"].get(feature, []),
+                handles=handles,
+                view=reqs[key]["view"],
+                marks=marks(doc, handles, boxes),
+            )
+        )
+    return rows
+
+
 def inspect(rev):
     if rev.benchmark:
         from ..storage import check_drawing
         folder = rev.dxf.parent
-        manifest = check_drawing(folder,rev.sha)
+        manifest = check_drawing(folder, rev.sha, read(rev.manifest)["recipe"])
         numeric = read(folder/"numeric-review.json")
         signature = fingerprint(manifest)
         return dict(dxf_sha256=manifest["files"]["drawing.dxf"]["sha256"],binding=signature,
@@ -139,6 +163,32 @@ def inspect(rev):
         tuple(sorted(rev.expected().items())),
         signature,
     )
+
+
+def geometry_issues(rev, report):
+    """Collect blocking source and DXF discrepancies for a manual decision or a new pack."""
+    issues = list(report["issues"])
+    if not report["total"] or report["total"] != report["covered"]:
+        issues.append(f"必标尺寸仅覆盖 {report['covered']} / {report['total']} 项")
+    if digest(rev.step) != rev.sha:
+        return [*issues, "标准 STEP 摘要不符"]
+    if rev.benchmark:
+        from ..drawing_checks import check_documents
+        facts = report["facts"]
+        if facts.get("drawing_format") and not facts.get("master") and facts["documents"][0].get("part_name") != rev.name:
+            issues.append("图纸标题栏名称与所选零件不符")
+        reopened = check_documents(rev.dxf.parent, facts, source=rev.step)
+        issues.extend(reopened["issues"])
+        if reopened["covered"] != reopened["total"]:
+            issues.extend(r["label"] for r in reopened["rows"] if r["issues"])
+        if facts.get("drawing_format") and not facts.get("master"):
+            from .contours import benchmark_contours
+            issues.extend(benchmark_contours(rev.step, rev.dxf.parent, facts)["issues"])
+    else:
+        from .contours import compare
+        if not compare(rev)["passed"]:
+            issues.append("STEP 重新投影发现图纸轮廓冲突")
+    return list(dict.fromkeys(issues))
 
 
 @lru_cache(maxsize=256)
@@ -194,25 +244,7 @@ def _inspect(rev_id, sha, version, dxf, model, evidence, pages, expected, signat
             if fmt["dxf_sha256"] != actual:
                 problems.append("版面报告引用了其他 DXF")
             problems.extend(fmt.get("issues", []))
-        reqs = {r["id"]: r for r in catalog["dimensions"]}
-        for row in dim["items"]:
-            key = row["id"]
-            feature = reqs[key]["feature"]
-            handles = row.get("outline_handles", []) + row.get("handles", [])
-            rows.append(
-                dict(
-                    id=key,
-                    label=LABELS.get(key, key),
-                    expected=row["expected_mm"],
-                    measured=row.get("geometry_mm"),
-                    display=row.get("display_text", ""),
-                    issues=row["issues"],
-                    faces=catalog["feature_faces"].get(feature, []),
-                    handles=handles,
-                    view=reqs[key]["view"],
-                    marks=marks(doc, handles, boxes),
-                )
-            )
+        rows = nema_rows(doc, catalog, dim, boxes)
         policy = "nema17-r03" if version != "01" else "legacy"
     else:
         b = facts["bounds_mm"]

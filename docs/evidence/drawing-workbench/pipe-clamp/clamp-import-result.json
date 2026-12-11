@@ -1,0 +1,58 @@
+{
+  "id": "upload-f7e3b8930d684b87a32f4dc15c966788",
+  "state": "completed",
+  "source": "upload",
+  "request": {
+    "upload_id": "upload-f7e3b8930d684b87a32f4dc15c966788",
+    "filename": "910506.1.2.3.0 管夹.step",
+    "workers": 1,
+    "fetch_count": 1,
+    "convert_count": 1,
+    "source_author": "",
+    "source_license": "",
+    "license_url": "",
+    "retry_failed": true
+  },
+  "created": "2026-12-11T15:47:14+00:00",
+  "result": {
+    "fetch": {
+      "fetched": 1
+    },
+    "convert": {
+      "converted": 1
+    },
+    "new_models": 1,
+    "converted": 1,
+    "reviews": {
+      "returned": 1
+    },
+    "remaining": {
+      "fetch": 0,
+      "convert": 0
+    },
+    "report": "E:\\3dto2dpipeline\\.pipeline\\platform-demo\\runs\\102109eb795e474cae5133df1c70d625.json",
+    "errors": [],
+    "model_sha256": "851e647fc4f888a5aba0f242a07c3a9f0366c590f53ff3f9819d84c671d29fe3"
+  },
+  "finished": "2026-12-11T15:47:53+00:00",
+  "progress": {
+    "fetch": {
+      "fetched": 1
+    },
+    "convert": {
+      "converted": 1
+    },
+    "review": {
+      "returned": 1
+    }
+  },
+  "outputs": [
+    {
+      "sha": "851e647fc4f888a5aba0f242a07c3a9f0366c590f53ff3f9819d84c671d29fe3",
+      "name": "910506.1.2.3.0 管夹.step",
+      "state": "returned",
+      "revision": "P-851e647fc4f8-4bf4909bcf3c",
+      "reason": "几何、尺寸或图页核验未通过"
+    }
+  ]
+}

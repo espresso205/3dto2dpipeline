@@ -1,0 +1,73 @@
+{
+  "name": "省煤器管排管夹",
+  "revision": "P-9e10e88fc64a-55ba62d72a93",
+  "version": "01",
+  "source_sha256": "9e10e88fc64ad7bc261707799884f12745641a0278e70a9c8334b78721a3563c",
+  "drawing_binding": "35b60972afc48bd622035e4712c73d7000bb90c7451b077e2d6e8bd49aa5bf2e",
+  "status": "approved",
+  "reviewed_by": "codex-cli",
+  "requested_review_model": null,
+  "verified": 30,
+  "total": 30,
+  "step_projection": {
+    "passed": true,
+    "pages": [
+      {
+        "passed": true,
+        "curves": 222,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "910506.1.2.3.0",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 20,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "910506.1.2.3.0",
+        "page": 2
+      },
+      {
+        "passed": true,
+        "curves": 36,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "910506.1.2.3.0",
+        "page": 3
+      }
+    ],
+    "issues": []
+  },
+  "sheets": [
+    {
+      "document": "910506.1.2.3.0",
+      "local_page": 1,
+      "page": 1,
+      "reviewed_png_sha256": "e570a3cffe39be230f0e9842b9d54670a3fa5fc5f79dfde540c017dfb8f38a0f",
+      "observation": "俯视图注明从窄片侧观察，B—B 纵剖面位于宽度中面正侧 17.099 mm。10 个管位的尺寸链闭合：180＋9×160＋100＝1720 mm。明细表列宽、窄片各 1 件，两片端面齐平、宽度中面重合。A—A 和 C—C 分别给出管间与管座中心处的片宽。"
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "local_page": 2,
+      "page": 2,
+      "reviewed_png_sha256": "5d18ea736292533eae7cacf65ceaf52df6d7b8fe00aef8c8c9cb2ba35c438387",
+      "observation": "单管位放大剖面标明管座内 R22、外 R26，反向过渡内 R12、外 R8，与片厚 4 mm 一致。翼缘内面净距为 2 mm。宽度表中宽片由 60 收至 48 mm，窄片由 50 收至 38 mm，两端数值与第 1 页剖面相符。"
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "local_page": 3,
+      "page": 3,
+      "reviewed_png_sha256": "8f1ea1f7e402f6eb6e3f618230897976f872e7e4623e98300e107872b316caeb",
+      "observation": "图中以 s、x 和每片向外的局部 z 定义坐标，给出横拱、纵向管座及肩部的分段轮廓和切点。内表面向外法向偏置 4 mm 后按半余弦侧缘裁切。D—D 在距管轴 30 mm 处标出窄片宽 44 mm、宽片宽 54 mm，与第 2 页表值一致。"
+    }
+  ],
+  "print_pdf_sha256": "1edc9a7dc9873bd670396900c8a66e2fc60a2febf0dbb047dfab2c3802342e12",
+  "printed_size_mm": [
+    297,
+    210
+  ]
+}

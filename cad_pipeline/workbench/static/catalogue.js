@@ -4,16 +4,16 @@ import {
   button,
   current,
   date,
-  dialog,
   esc,
   field,
   hero,
   input,
-  options,
   select,
   statusBadge,
   toast,
 } from "./app.js";
+import { reviewActive, reviewLabel, startReview } from "./review-actions.js";
+import { removeRecord, recycleBin } from "./record-management.js";
 
 const selection = new Set(JSON.parse(sessionStorage.drawings || "[]"));
 function toggle(id, on) {
@@ -25,22 +25,24 @@ export function pickDrawing(id) {
   toggle(id, true);
   toast("图版已选入题包");
 }
-const links = (s) => `<a class="btn" href="/v1/releases/${encodeURIComponent(s.id)}/public.zip">仅题面 ↓</a>
-  ${s.schema === "step-benchmark/1" ? `<a class="btn primary" href="/v1/releases/${encodeURIComponent(s.id)}/paired.zip">题面与 GT ↓</a>` : ""}`;
+const links = (s) => `<div class="drawing-links"><a class="btn" href="/v1/releases/${encodeURIComponent(s.id)}/public.zip">仅题面，发给建模 Agent</a>
+  ${s.schema === "step-benchmark/1" ? `<a class="btn" href="/v1/releases/${encodeURIComponent(s.id)}/paired.zip">题面与标准 STEP，供评分</a>` : ""}</div>`;
 
 export async function libraryPage(key, token) {
-  const { parts, admission } = await api("library");
+  const processing = key === "processing";
+  const { parts } = await api("library" + (processing ? "?scope=processing" : ""));
   if (!current(token)) return;
   const filters = (values) => [...new Set(values)].sort().map((v) => [v, v]);
   $("#app").innerHTML =
     hero(
-      "零件库",
-      `<span>准入线 ${admission.minimum} / 100</span><span>${parts.length} 件模型</span><span>${parts.filter((p) => p.kind === "assembly").length} 件装配</span>`,
+      processing ? "图纸处理区" : "零件库",
+      processing ? "待审、修订和未通过的图纸" : "已通过核验的图纸",
       '<a class="btn" href="#sources">采集模型</a><a class="btn primary" id="pack-count" href="#datasets"></a>',
     ) +
-    `<div class="body catalogue"><div class="collection-bar"><div id="kinds" class="segments"></div>
+    `<div class="body catalogue"><nav class="collection-scope" aria-label="图纸状态"><a class="${!processing ? "chosen" : ""}" href="#parts">已入库</a><a class="${processing ? "chosen" : ""}" href="#parts/processing">处理中</a></nav>
+    <div class="collection-bar"><div id="kinds" class="segments"></div>
     <label class="library-search"><span aria-hidden="true">⌕</span><input id="search" placeholder="搜索模型名称、来源或图号" aria-label="搜索模型"></label></div>
-    <div class="filter-row">
+    <details class="filters-fold"><summary>筛选与排序</summary><div class="filter-row">
     ${field("", "零件族", select("family", [["", "全部零件族"], ...filters(parts.map((p) => p.family))]))}
     ${field("", "特征", select("feature", [["", "全部特征"], ...filters(parts.flatMap((p) => p.features))]))}
     ${field(
@@ -58,25 +60,22 @@ export async function libraryPage(key, token) {
       "审查状态",
       select("state", [
         ["", "全部状态"],
-        ["approved", "审图通过"],
-        ["eligible", "可打包"],
-        ["returned", "待修图"],
-        ["pending", "待 AI 审查"],
-        ["rejected", "几何退回"],
+        ...(processing ? [["returned", "待修图"], ["pending", "待 AI 审查"], ["rejected", "几何退回"]]
+          : [["approved", "审图通过"], ["eligible", "可打包"]]),
       ]),
     )}
     ${field(
       "",
       "排序",
       select("sort", [
-        ["eligible", "难例优先 · 分类展示"],
+        ["eligible", "难例优先　分类展示"],
         ["easy", "难度升序"],
         ["hard", "难度降序"],
         ["new", "最新处理"],
         ["old", "最早处理"],
       ]),
     )}
-    </div><div class="collection-count"><span id="part-count"></span><button class="link" id="pick-visible">选择本页可打包图版</button></div>
+    </div></details><div class="collection-count"><span id="part-count"></span><button class="link" id="pick-visible" ${processing ? "hidden" : ""}>选择本页可打包图版</button></div>
     <div class="part-grid" id="cards"></div><div id="pager" class="pager"></div></div>`;
   let kind = "all",
     page = 0,
@@ -104,8 +103,12 @@ export async function libraryPage(key, token) {
     );
     const value = (n) => document.querySelector('[name="' + n + '"]').value;
     const q = $("#search").value.trim().toLowerCase(),
-      sort = value("sort");
-    const filtered = parts.filter(
+      sort = value("sort"),
+      pending = value("state") === "pending";
+    const candidates = processing
+      ? parts.flatMap(p => p.versions.length ? p.versions.map(v => ({ ...p, current: v, eligible: false, updated: v.updated })) : [p])
+      : parts;
+    const filtered = candidates.filter(
       (p) =>
         (kind === "all" || p.kind === kind) &&
         (!value("family") || value("family") === p.family) &&
@@ -120,7 +123,8 @@ export async function libraryPage(key, token) {
           (value("state") === "eligible"
             ? p.eligible
             : value("state") === (p.current?.review || p.status))) &&
-        [p.name, p.path, p.origin, p.sha, ...p.versions.map((v) => v.id)].join(" ").toLowerCase().includes(q),
+        [p.name, p.path, p.origin, p.sha, ...(pending ? [p.current] : p.versions)
+          .flatMap(v => [v.id, ...(v.numbers || [])])].join(" ").toLowerCase().includes(q),
     );
     filtered.sort((a, b) => {
       if (sort === "easy" || sort === "hard")
@@ -147,21 +151,33 @@ export async function libraryPage(key, token) {
     const pages = Math.max(1, Math.ceil(filtered.length / 15));
     page = Math.min(page, pages - 1);
     visible = filtered.slice(page * 15, page * 15 + 15);
-    $("#part-count").textContent = filtered.length + " 件";
+    $("#part-count").textContent = filtered.length + (pending ? " 个待审图版" : " 件");
     $("#cards").innerHTML =
       visible
         .map((p) => {
           const r = p.current,
             url = r ? "/v1/drawings/" + encodeURIComponent(r.id) + "/assets/" : "";
           const preview = r
-            ? `<div class="paired-preview"><figure><img loading="lazy" src="${url}model-preview.png" alt="${esc(p.name)}三维模型"><figcaption>模型</figcaption></figure><figure><img loading="lazy" src="${url}sheet-1.png" alt="第 1 页工程图"><figcaption>图纸 · ${r.pages} 页</figcaption></figure></div>`
+            ? `<div class="paired-preview"><figure><img loading="lazy" src="${url}model-preview.png" alt="${esc(p.name)}三维模型"><figcaption>模型</figcaption></figure><figure><img loading="lazy" src="${url}sheet-1.png" alt="第 1 页工程图"><figcaption>图纸　${r.pages} 页</figcaption></figure></div>`
             : '<div class="part-empty">尚无有效图版</div>';
           return `<article class="part-card"><a class="card-open" href="${r ? "#review/" + encodeURIComponent(r.id) : "#sources"}">${preview}
-      <div class="part-info"><div class="spread"><small>${esc(p.family)}</small><b class="level" title="${esc(p.difficulty_reasons.join(" · "))}">${p.difficulty != null ? "难度 " + p.difficulty + " / 100" : "待定级"}</b></div>
-      <h2>${esc(p.name)}</h2><p>${esc(p.features.join(" · ") || p.detail || "待识别")}</p></div></a>
-      <div class="part-foot">${statusBadge(r?.review || p.status)}${r ? `<label><input type="checkbox" data-pick="${esc(r.id)}" ${selection.has(r.id) ? "checked" : ""} ${p.eligible ? "" : "disabled"}> 选入题包</label>` : ""}</div></article>`;
+      <div class="part-info"><div class="spread"><small>${esc(p.family)}${processing && r ? "　图版 " + esc(r.version) : ""}</small></div>
+      <h2>${esc(p.name)}</h2><p>${esc(p.features.join("　") || p.detail || "待识别")}</p></div></a>
+      <div class="part-foot">${statusBadge(r?.review || p.status)}
+      ${r?.can_review && r.review === "pending" ? (reviewActive(r.ai_task)
+        ? `<a href="#review/${encodeURIComponent(r.id)}/ai">${reviewLabel(r.ai_task)}，查看进度</a>`
+        : `<button type="button" class="primary" data-start-review="${esc(r.id)}">${reviewLabel(r.ai_task, false)}</button>`) : ""}
+      ${r?.review === "returned" ? `<a href="#review/${encodeURIComponent(r.id)}">查看原因与修图</a>` : ""}
+      ${r && p.eligible ? `<label><input type="checkbox" data-pick="${esc(r.id)}" ${selection.has(r.id) ? "checked" : ""}> 选入题包</label>` : ""}</div></article>`;
         })
         .join("") || '<p class="empty">没有匹配的模型。</p>';
+    document.querySelectorAll("[data-start-review]").forEach(control => {
+      control.onclick = async () => {
+        const id = control.dataset.startReview;
+        const job = await startReview(control, id);
+        if (job && current(token)) location.hash = "review/" + encodeURIComponent(id) + "/ai";
+      };
+    });
     document.querySelectorAll("[data-pick]").forEach(
       (b) =>
         (b.onchange = () => {
@@ -204,6 +220,11 @@ export async function datasetPage(key, token) {
   if (!current(token)) return;
   const revisions = new Map(lib.parts.flatMap((p) => p.versions.map((r) => [r.id, { p, r }])));
   const rows = [...selection].map((id) => revisions.get(id)).filter(Boolean);
+  const nextVersion = (name) => {
+    const versions = releases.filter(pack => pack.name === name && /^v\d+$/.test(pack.version));
+    return "v" + (1 + Math.max(0, ...versions.map(pack => Number(pack.version.slice(1)))));
+  };
+  const docList = (docs) => (docs || []).map(d => esc(d.number) + "（" + d.pages + " 页）").join("　");
   $("#app").innerHTML =
     hero(
       "评测题包",
@@ -211,30 +232,36 @@ export async function datasetPage(key, token) {
       '<a class="btn" href="#parts">选择零件</a>',
     ) +
     `<div class="body support"><form class="card pad" id="pack-form"><h2>所选图版（${rows.length}）</h2>
-    ${rows.map(({ p, r }) => `<div class="spread pick-row"><a href="#review/${esc(r.id)}">${esc(p.name)} · 图版 ${esc(r.version)}</a><button type="button" data-drop="${esc(r.id)}" class="link">移除</button></div>`).join("") || '<p><a href="#parts">前往零件库勾选可打包图版 →</a></p>'}
-    <div class="form-grid">${field("", "题包名称", input("dataset", "mechanical", "text", 'required pattern="[a-zA-Z0-9_-]{1,64}"'))}
-    ${field("", "版本", input("version", "v" + (releases.length + 1), "text", 'required pattern="[a-zA-Z0-9_.-]{1,48}"'))}
+    ${rows.map(({ p, r }) => `<div class="spread pick-row"><div><a href="#review/${esc(r.id)}">${esc(p.name)}　图版 ${esc(r.version)}</a>
+    <small>图号 ${esc(r.numbers.join("、"))}　共 ${r.pages} 页</small></div><button type="button" data-drop="${esc(r.id)}" class="link">移除</button></div>`).join("") || '<p><a href="#parts">前往零件库勾选图版</a></p>'}
+    <div class="form-grid">${field("", "题包名称", input("dataset", "机械零件", "text", 'required maxlength="64" pattern="[㐀-鿿a-zA-Z0-9_\\-]{1,64}"'))}
+    ${field("", "版本", input("version", nextVersion("机械零件"), "text", 'required pattern="[a-zA-Z0-9_.\\-]{1,48}"'))}
     ${field(
       "",
       "公开题面格式",
       select("format", [
-        ["pdf", "每图号一份 PDF"],
+        ["pdf", "每题一份 PDF（多图号合订）"],
         ["png", "逐页 PNG"],
         ["jpeg", "逐页 JPEG"],
       ]),
       true,
     )}</div>
     <p><label><input type="checkbox" name="include_dxf"> 同时附上可编辑 DXF</label></p>
-    <button type="submit" class="primary" ${rows.length ? "" : "disabled"}>生成题包</button><div id="pack-result" role="status"></div></form>
-    <article class="card"><div class="panel-head"><h2>已冻结题包</h2></div>${releases
+    <button type="submit" class="primary" ${rows.length ? "" : "disabled"}>预览准入清单</button>
+    <div id="pack-result" role="status"></div></form>
+    <article class="card" id="snapshots"><div class="panel-head"><h2>已冻结题包</h2></div>${releases
       .map(
         (
           s,
-        ) => `<div class="record"><b>${esc(s.name)} / ${esc(s.version)}</b> ${s.admission ? "准入线 " + s.admission.minimum : "历史快照"}
-    <small>${s.members.length} 个图版 · ${date(s.created)}</small><p>${links(s)}</p><details><summary>查看成员</summary>
-    ${s.members.map((m) => `<p><a href="#review/${esc(m.revision)}">${esc(m.case)} · ${esc(m.name)}</a></p>`).join("")}</details></div>`,
+        ) => `<div class="record pack-record"><div class="spread"><b>${esc(s.name)}　${esc(s.version)}</b><button type="button" class="link danger" data-remove-pack="${esc(s.id)}">删除</button></div>
+    <small>${s.members.length} 个图版　${date(s.created)}　${esc((s.settings?.format || "").toUpperCase())}</small>${links(s)}<details><summary>查看成员及图页</summary>
+    ${s.members.map((m) => `<p><a href="#review/${esc(m.revision)}">${esc(m.case)}　${esc(m.name)}</a><small>${docList(m.documents)}</small></p>`).join("")}</details></div>`,
       )
-      .join("")}</article></div>`;
+      .join("") || '<p class="empty">冻结后可在这里下载和回看版本。</p>'}<div id="pack-trash"></div></article></div>`;
+  const refreshPacks = () => datasetPage(key, token);
+  recycleBin($("#pack-trash"), "releases", refreshPacks);
+  for (const control of document.querySelectorAll("[data-remove-pack]"))
+    control.onclick = () => removeRecord("releases", control.dataset.removePack, "题包", refreshPacks);
   document.querySelectorAll("[data-drop]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -242,11 +269,18 @@ export async function datasetPage(key, token) {
         datasetPage(key, token);
       }),
   );
-  $("#pack-form").onsubmit = async (e) => {
+  const form = $("#pack-form");
+  form.elements.dataset.onchange = () => { form.elements.version.value = nextVersion(form.elements.dataset.value); };
+  const result = $("#pack-result");
+  let generation = 0;
+  form.oninput = () => { generation++; result.replaceChildren(); };
+  form.onsubmit = async (e) => {
     e.preventDefault();
     const f = new FormData(e.target),
       b = e.target.querySelector("[type=submit]");
+    const request = ++generation;
     b.disabled = true;
+    result.textContent = "正在核对选定图版…";
     try {
       const plan = await api("dataset-builds/preview", {
         dataset: f.get("dataset"),
@@ -254,17 +288,29 @@ export async function datasetPage(key, token) {
         format: f.get("format"),
         include_dxf: f.has("include_dxf"),
       });
-      if (plan.excluded.length)
-        throw Error(plan.excluded.map((x) => x.revision + " · " + x.reason).join("；"));
-      const snap = await api("datasets/" + encodeURIComponent(f.get("dataset")) + "/releases", {
-        plan_id: plan.plan_id,
-        plan_digest: plan.plan_digest,
-        version: f.get("version"),
-      });
-      await datasetPage(key, token);
-      $("#pack-result").innerHTML = `<p>已冻结 ${snap.members.length} 个图版</p>${links(snap)}`;
+      if (!current(token) || request !== generation) return;
+      result.innerHTML = `<h3>准入结果</h3>${plan.members.map(m =>
+        `<div class="pick-row"><b>${esc(m.case)}　${esc(m.name)}</b><small>准入通过　${docList(m.documents)}　共 ${m.pages} 页</small></div>`).join("")}
+        ${plan.excluded.map(x => `<div class="pick-row reasons"><b>${esc(revisions.get(x.revision)?.p.name || x.revision)}</b><small>排除原因　${esc(x.reason)}</small></div>`).join("")}
+        ${plan.excluded.length ? "<p>移除排除项后可重新预览。</p>" : button("freeze-pack", "确认冻结题包", "primary")}`;
+      const freeze = $("#freeze-pack");
+      if (freeze) freeze.onclick = async () => {
+        if (!form.reportValidity() || request !== generation) return;
+        freeze.disabled = true;
+        try {
+          const snap = await api("datasets/" + encodeURIComponent(plan.settings.dataset) + "/releases", {
+            plan_id: plan.plan_id, plan_digest: plan.plan_digest, version: f.get("version"),
+          });
+          if (!current(token)) return;
+          await datasetPage(key, token);
+          if (current(token)) $("#pack-result").innerHTML = `<p>已冻结 ${esc(snap.id)}，共 ${snap.members.length} 题</p>${links(snap)}`;
+        } catch (error) {
+          toast(error.message);
+          freeze.disabled = false;
+        }
+      };
     } catch (error) {
-      $("#pack-result").textContent = error.message;
+      if (request === generation) result.textContent = error.message;
     } finally {
       b.disabled = false;
     }

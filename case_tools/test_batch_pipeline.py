@@ -57,6 +57,26 @@ class BatchPipeline(unittest.TestCase):
         self.assertEqual(self.cli("fetch", "--local-dir", self.inputs)["fetch"], {})
         self.assertEqual(self.cli("status")["models"], {"pending": 2})
 
+    def test_import_of_bundled_step_generates_current_recipe_once(self):
+        source = Path(__file__).resolve().parents[1] / "data/calibration-v1"
+        row = next(m for m in json.loads((source / "dataset.json").read_bytes())["members"]
+                   if m["name"] == "通孔板 01")
+        first = self.cli("run", "--local-file", source / row["step"])
+        self.assertEqual(first["fetch"], {"reused": 1})
+        self.assertEqual(first["convert"], {"converted": 1})
+        again = self.cli("run", "--local-file", source / row["step"])
+        self.assertEqual(again["convert"], {})
+        self.assertEqual(again["model_sha256"], row["sha256"])
+
+    def test_imported_assembly_keeps_catalogue_name_for_later_repair(self):
+        from cad_pipeline.workbench.library import Library, read
+
+        source = Path(__file__).resolve().parents[1] / "data/benchmark-v1/b6bcab46c8e0/source.step"
+        result = self.cli("run", "--local-file", source)
+        revision = Library(self.work).resolve(read(Path(result["report"]))["reviews"][0]["revision"])
+        self.assertEqual(revision.name, "双销定位装配")
+        self.assertEqual(read(revision.facts)["documents"][0]["part_name"], revision.name)
+
     def test_fill_successful_drawings_and_detect_tampering(self):
         (self.inputs/"a.step").write_bytes(b"ISO-10303-21;\ninvalid geometry")
         # A non-origin plate with a blind cylindrical bore.
@@ -79,7 +99,11 @@ class BatchPipeline(unittest.TestCase):
         member, = json.loads((dest/"dataset.json").read_bytes())["members"]
         drawing = (dest / member["drawing"]).parent
         facts = json.loads((drawing/"model.json").read_bytes())
-        self.assertTrue({"front","right","top","iso"} <= {v["name"] for v in facts["views"]})
+        self.assertTrue({"front", "right", "top"} <= {v["name"] for v in facts["views"]})
+        sections = [v for v in facts["views"] if "section" in v]
+        self.assertEqual(len(sections), 1)
+        self.assertEqual(sections[0]["page"], 1)
+        self.assertAlmostEqual(sections[0]["section"][1], 32)
         wall, = facts["bore_walls"]
         self.assertEqual(wall["axis"], "Z")
         self.assertAlmostEqual(wall["diameter_mm"], 4)
@@ -89,7 +113,8 @@ class BatchPipeline(unittest.TestCase):
         self.assertEqual(sorted(round(d.get_measurement()*d.override().get("dimlfac",1), 5)
                                 for d in doc.modelspace().query("DIMENSION")), [4,8,18,35])
         self.assertEqual(report["reviews"],{"pending":1})
-        self.assertTrue((drawing/"sheet-2.png").is_file())
+        self.assertEqual(facts["documents"][0]["pages"], ["sheet-1.png"])
+        self.assertEqual([p.name for p in drawing.glob("sheet-*.png")], ["sheet-1.png"])
         self.assertEqual(self.cli("verify", "--dataset", dest)["issues"], [])
         (drawing/"sheet-1.png").write_bytes(b"corrupted")
         self.assertEqual(len(self.cli("verify", "--dataset", dest, expected=1)["issues"]), 1)

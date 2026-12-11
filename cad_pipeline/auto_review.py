@@ -1,7 +1,9 @@
 """Idempotent visual review and bounded layout repair, independent from conversion timeouts."""
 
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import json
 import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -23,21 +25,39 @@ def directory(root, sha, attempt):
     )
 
 
-def review_revision(lib, folder, key, sha, attempt):
-    manifest = check_drawing(folder, sha)
+def benchmark_receipt(work, folder, key, sha, attempt, repair_task=None, *, geometry=None, progress=None):
+    manifest = check_drawing(folder, sha, read(folder / "manifest.json")["recipe"])
     facts = read(folder / "model.json")
     numeric = read(folder / "numeric-review.json")
     issues = numeric["issues"] + [r["label"] for r in numeric["rows"] if r["issues"]]
-    inventory = {
-        d["number"]: dict(
-            pages=len(d["pages"]),
-            features=[a["display"] for a in d["annotations"]],
-            drawings=[x["number"] for x in facts["documents"]],
-        )
-        for d in facts["documents"]
-    }
-    result = review(folder, facts["documents"], inventory, issues,work=lib.work)
-    entry = dict(
+    if geometry is not None:
+        issues = list(dict.fromkeys(issues + geometry))
+    documents = facts["documents"]
+    inventory = {d["number"]: {"by_page": {}} for d in documents}
+    for row in numeric["rows"]:
+        number = row.get("document") or documents[0]["number"]
+        pages = {row["page"]} if row.get("page") else {m["page"] for m in row.get("marks", [])}
+        feature = {"label": row["label"], "drawing": row.get("display")}
+        if (reference := row.get("source_values")) is not None:
+            feature["step"] = reference
+        for page in pages:
+            inventory[number]["by_page"].setdefault(page, []).append(feature)
+    repair_context = None
+    if repair_task:
+        repair_context = dict(parent=repair_task["parent_revision"], task=repair_task["id"],
+                              issues=repair_task["issues"], source_sha256=sha,
+                              plan=repair_task.get("agent", {}).get("response"),
+                              target_version=repair_task.get("version"), profile=repair_task.get("profile"),
+                              delivered_titles=[
+                                  {"number": s.get("fields", {}).get("NUMBER", d["number"]),
+                                   "sheet": s["layout"]}
+                                  for d in facts["documents"] for s in d["sheets"]
+                              ],
+                              geometry=dict(covered=numeric["covered"], total=numeric["total"],
+                                            issues=numeric["issues"]))
+    result = review(folder, facts["documents"], inventory, issues, work=work, repair_context=repair_context,
+                    review_all_pages=geometry is not None, progress=progress)
+    return dict(
         result,
         revision=key,
         sha=sha,
@@ -45,12 +65,23 @@ def review_revision(lib, folder, key, sha, attempt):
         manifest_sha256=digest(folder / "manifest.json"),
         numeric_sha256=manifest["files"]["numeric-review.json"]["sha256"],
     )
-    lib.save("ai-event", fingerprint(entry), entry, replace=True)
-    lib.save("ai-review", key, entry, replace=True)
+
+
+def record_receipt(db, entry, *, publish=True):
+    body = json.dumps(entry, ensure_ascii=False)
+    db.execute("INSERT OR REPLACE INTO records VALUES ('ai-event', ?, ?)", (fingerprint(entry), body))
+    if publish:
+        db.execute("INSERT OR REPLACE INTO records VALUES ('ai-review', ?, ?)", (entry["revision"], body))
+
+
+def review_revision(lib, folder, key, sha, attempt, repair_task=None, *, progress=None):
+    entry = benchmark_receipt(lib.work, folder, key, sha, attempt, repair_task, progress=progress)
+    with lib.db() as db:
+        record_receipt(db, entry)
     return entry
 
 
-def audit_one(root, sha, timeout=240):
+def audit_one(root, sha, timeout=240, *, retry_returned=False):
     lib = Library(root)
     target = lib.home / "review-locks" / sha
     try:
@@ -79,33 +110,38 @@ def audit_one(root, sha, timeout=240):
                     and any(len(d["pages"]) > 4 for d in entry.get("documents", []))
                 )
                 if entry.get("state") not in {"returned", "approved"} or stale_visual:
-                    entry = review_revision(lib, folder, key, sha, attempt)
-                radial_repair = attempt == 0 and entry.get("issues") == [
-                    "源件存在尚缺少独立定形尺寸的曲面 · GeomAbs_Torus"
-                ]
+                    from .workbench import review_jobs
+                    task = review_jobs.request(lib, lib.resolve(key), queue=None)
+                    return dict(sha=sha, revision=task.get("result_revision", key),
+                                review_task=task["id"], repair_task=task.get("repair_task"),
+                                state="pending" if task["state"] == "failed" else task["state"],
+                                job_state=task["state"], reason=task.get("reason", ""), attempt=attempt)
                 if attempt < 2 and directory(root, sha, attempt + 1).is_dir():
                     continue
-                if (
-                    entry["state"] != "returned"
-                    or (entry.get("repair") not in {"spread", "enlarge"} and not radial_repair)
-                    or attempt == 2
-                ):
-                    return dict(
-                        sha=sha,
-                        revision=key,
-                        state=entry["state"],
-                        attempt=attempt,
-                        reason=entry.get("reason", ""),
-                    )
+                from .workbench.repair import request, tasks_for
+                if entry["state"] == "returned":
+                    previous = tasks_for(lib, key) if retry_returned else []
+                    retry_id = previous[0]["id"] if previous and previous[0]["state"] == "failed" else None
+                    task = request(lib, key, queue=None, retry_of=retry_id)
+                    state = {"completed": "approved", "failed": "returned"}.get(task["state"], task["state"])
+                    return dict(sha=sha, revision=task.get("revision", key), repair_task=task["id"], state=state,
+                                attempt=task["attempt"], reason=task.get("failure_reason", ""))
+                return dict(sha=sha, revision=key, state=entry["state"], attempt=attempt, reason=entry.get("reason", ""))
     except (OSError, RuntimeError, ValueError, TimeoutError, subprocess.SubprocessError) as error:
         return dict(sha=sha, state="pending", reason=str(error))
 
 
-def review_batch(root, items, workers):
+def review_batch(root, items, workers, *, retry_returned=False):
     if not items:
         return []
+    results = [None] * len(items)
     with ThreadPoolExecutor(max_workers=min(len(items), workers)) as pool:
-        results = list(pool.map(lambda sha: audit_one(root, sha), items))
+        jobs = {pool.submit(audit_one, root, sha, retry_returned=retry_returned): i for i, sha in enumerate(items)}
+        for done, future in enumerate(as_completed(jobs), 1):
+            entry = future.result()
+            results[jobs[future]] = entry
+            print(f"[review {done}/{len(items)}] {entry['state']}  {entry.get('revision', entry['sha'])}",
+                  file=sys.stderr, flush=True)
     return results
 
 

@@ -30,6 +30,9 @@ def source_projection(rev):
     facts = read(rev.facts)
     template = facts.get("layout_template", rev.version)
     if rev.sha == NEMA:
+        if facts.get("master"):
+            from case_tools.model import measure
+            _, facts = measure(rev.step)
         style = "02" if template == "02" else "03"
         doc = draw.document(style)
         sheet = draw.Sheet(doc, style)

@@ -125,12 +125,12 @@ def check_drawing(directory, sha, recipe=RECIPE):
         raise ValueError(f"Incorrect drawing identity at {directory}")
     files = manifest["files"]
     required = {"drawing.dxf", "drawing.pdf", "sheet-1.png", "model.json"}
-    if recipe in {"orthographic-v2", "reconstruction-v3"}:
+    if recipe in {"orthographic-v2", "reconstruction-v3", RECIPE}:
         required.add("normalized.step")
         facts=json.loads((directory/"model.json").read_bytes())
         if facts.get("normalized",{}).get("sha256")!=files.get("normalized.step",{}).get("sha256"):
             raise ValueError(f"Incorrect normalized STEP binding at {directory}")
-    if recipe == "reconstruction-v3":
+    if recipe in {"reconstruction-v3", RECIPE}:
         required.update(("model-preview.png","numeric-review.json"))
         for drawing in facts["documents"]:
             required.update([drawing["pdf"],drawing["dxf"],*drawing["pages"]])

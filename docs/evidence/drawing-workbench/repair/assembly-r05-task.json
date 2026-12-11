@@ -1,0 +1,69 @@
+{
+  "id": "repair-f251d1dbd216450f",
+  "parent_revision": "P-b6bcab46c8e0-ad20dac8c60f",
+  "revision": "P-b6bcab46c8e0-f260b8233b74",
+  "version": "05",
+  "drawing_binding": "524636549c6e48881416afc4813a4c5dc105eefb6b0cc7bc633b4d8e706fa80b",
+  "step_sha256": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+  "issues": [
+    "第 1 页 A001 标题栏误写源文件名 source。零件库和原始模型对应双销定位装配，请恢复真实装配名称并逐页复核。"
+  ],
+  "stage": "完成几何核验与逐页复核",
+  "state": "completed",
+  "created": "2026-12-11T12:44:09+00:00",
+  "updated": "2026-12-11T12:46:06+00:00",
+  "geometry": {
+    "covered": 12,
+    "total": 12,
+    "pages": 3,
+    "issues": [],
+    "source_sha256": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952"
+  },
+  "visual": {
+    "state": "approved",
+    "engine": "codex-cli",
+    "started": "2026-12-11T12:44:39+00:00",
+    "finished": "2026-12-11T12:46:06+00:00"
+  },
+  "unresolved": [],
+  "agent": {
+    "started": "2026-12-11T12:44:09+00:00",
+    "finished": "2026-12-11T12:44:37+00:00",
+    "engine": "codex-cli",
+    "state": "received",
+    "response": {
+      "action": "regenerate",
+      "issues": [
+        "第 1 页按现行图框重出装配图，将标题栏“零件名称”从“source”改为“双销定位装配”，图号沿用 A001，版本填 05。",
+        "第 2 页核对矩形底板详图与 A001 明细表中的 P001 对应，数量为 1。标题栏沿用父图的零件标识 P001 和图号 P001，版本填 05。",
+        "第 3 页核对 Ø6 × 12 mm 圆柱销详图与 A001 明细表中的 P002 对应，数量为 2。标题栏沿用父图的零件标识 P002 和图号 P002，版本填 05。"
+      ],
+      "reason": "退回项涉及标题栏名称。STEP 产品记录使用转换器默认名称，并列出三个装配实例，与父图所示一块底板和两根销相符。装配名称采用退回项给定的“双销定位装配”。"
+    }
+  },
+  "inputs": {
+    "parent_revision": "P-b6bcab46c8e0-ad20dac8c60f",
+    "drawing_binding": "524636549c6e48881416afc4813a4c5dc105eefb6b0cc7bc633b4d8e706fa80b",
+    "issues": [
+      "第 1 页 A001 标题栏误写源文件名 source。零件库和原始模型对应双销定位装配，请恢复真实装配名称并逐页复核。"
+    ],
+    "source": "source/b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952.step",
+    "files": {
+      "parent/drawing.dxf": "71f0ba9a20822fca05a323929808b8c06939c4c3bf24742b1231812d32ca6bf6",
+      "parent/sheet-1.png": "75e3edab061b9f9b28f7d9b6cd23a2cac265dddcdd2a0acee2da069ce38c6042",
+      "parent/sheet-2.png": "bdfa493cca2ee06e3dd1d74e8c9ad4425fca6678f1987b0071a1ad86f22f0e23",
+      "parent/sheet-3.png": "c3269d888a21a8ec811c827ea59178a77655caa8e90616435244a6db28376613",
+      "parent/drawing.pdf": "c96d34961ee7c75730b6e33c9ff112269b7c63f1ec9a6db56716923fc075be90",
+      "parent/P001.dxf": "48e77ac02d91841292192a1b96e7c0f1ea9e62130aaa101ce76494665abf39a7",
+      "parent/P001.pdf": "1bce8a9596b28db85fd54791ee398720ba85fe735014f34d36750904c0cb9a6c",
+      "parent/P002.dxf": "4c88b15d8eaa619b341894de1430687730559206335dd9b40187ab67575abb3a",
+      "parent/P002.pdf": "2366293aff3dd06f06a15d2e682acfa29bc86913ac34162be8f442852495fbe3",
+      "source/b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952.step": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952"
+    },
+    "pages": [
+      "parent/sheet-1.png",
+      "parent/sheet-2.png",
+      "parent/sheet-3.png"
+    ]
+  }
+}

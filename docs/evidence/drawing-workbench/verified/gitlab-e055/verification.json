@@ -1,0 +1,121 @@
+{
+  "name": "reference",
+  "revision": "P-7ba3d05cdacc-fdd3807b5287",
+  "version": "03",
+  "source_sha256": "7ba3d05cdacc50effb3ff5473f559eff1bd11d0285aa5bc2b172eaa6737b5164",
+  "drawing_binding": "b6c5feeea381cc9c55c6c5342ef0d771441fa6ecd03fdb1a543ecbe3190032fd",
+  "status": "approved",
+  "reviewed_by": "codex-cli",
+  "requested_review_model": "gpt-6.2-astra",
+  "verified": 30,
+  "total": 30,
+  "step_projection": {
+    "passed": true,
+    "pages": [
+      {
+        "passed": true,
+        "curves": 79,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P001",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 20,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P001",
+        "page": 2
+      },
+      {
+        "passed": true,
+        "curves": 32,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P001",
+        "page": 3
+      },
+      {
+        "passed": true,
+        "curves": 23,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P001",
+        "page": 4
+      },
+      {
+        "passed": true,
+        "curves": 20,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P001",
+        "page": 5
+      },
+      {
+        "passed": true,
+        "curves": 22,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P001",
+        "page": 6
+      }
+    ],
+    "issues": []
+  },
+  "sheets": [
+    {
+      "document": "P001",
+      "local_page": 1,
+      "page": 1,
+      "reviewed_png_sha256": "af4dad6071269ad7a53565637386709db226e4eba83631f9ca90c008f5f2f20b",
+      "observation": "俯、主、右视图的投影方向与第三角法一致。主视图给出长 84、高 30，右视图给出宽 45。Z 向台阶 20 和 1.28 各有引线，俯视图的 A—A 标记对应第 3 页。"
+    },
+    {
+      "document": "P001",
+      "local_page": 2,
+      "page": 2,
+      "reviewed_png_sha256": "4ab9a13fcba0e2984f087c8e9c86cb26b6fbe50c3e2a14924883c8d43ee8639c",
+      "observation": "六条引线可分别追溯到对应孔缘。四处 Ø11 沉孔从顶面加工，Z 范围为 20～30。两处 Ø11.4 沉孔位于 (20,27) 和 (70,27)，从底面加工，Z 范围为 0～1.28。各孔心与所给特征一致。"
+    },
+    {
+      "document": "P001",
+      "local_page": 3,
+      "page": 3,
+      "reviewed_png_sha256": "c4565529ef83bc97c66c5f9b0421e28467ef403491bf5db5ae284bfa04259382",
+      "observation": "A—A 剖面位于 Y=38，两端沉孔的台肩距顶面 10，剖面线清楚区分实体与孔腔。中间盲孔轴线在 Y=39，此处呈偏轴截形。第 6 页已给出该孔的轴向剖面和锥尖坐标。"
+    },
+    {
+      "document": "P001",
+      "local_page": 4,
+      "page": 4,
+      "reviewed_png_sha256": "f1f9da4719f43c8a3d9398c228e65570f02cd1defa3888e6b33ed9200781fb9d",
+      "observation": "孔段表分别列出四段 Ø5 和四段 Ø6.6 的孔心及 Z 范围，可按孔心与第 2 页配对。两处盲孔的圆柱段均为 Z=11～30，其锥底由第 6 页补全。"
+    },
+    {
+      "document": "P001",
+      "local_page": 5,
+      "page": 5,
+      "reviewed_png_sha256": "36742d2c12cfc8d742e694b748ed65473f55433aca59d56e1a3b3ce69bce5a7e",
+      "observation": "原报八组文字重叠均已消除。S01～S04 各占一行，F29～F32 的裁边范围各占独立子行。四角引线逐一对应右上、右下、左下、左上角。各面三点坐标、指向实体的内法向、面号及投影裁边与所给 STEP 特征一致，四处斜面均贯穿 Z=0～30。"
+    },
+    {
+      "document": "P001",
+      "local_page": 6,
+      "page": 6,
+      "reviewed_png_sha256": "85ab08375db5388453a63a781b814d17112b833b88782e8fa04cc4823c2a8b4f",
+      "observation": "两幅局部剖面分别通过 (6,6) 和 (57,39) 的孔轴。两孔均标明 Ø5、锥顶角 118°、直壁端 Z=11 和锥尖 Z=9.498。两者高差 1.502 mm，与孔径和锥角相符，可独立重建两个锥底。"
+    }
+  ],
+  "print_pdf_sha256": "e4073c494ab50276835153bc95c4d19ccb2979cf407f553566df6c29b5b76162",
+  "printed_size_mm": [
+    297,
+    210
+  ]
+}

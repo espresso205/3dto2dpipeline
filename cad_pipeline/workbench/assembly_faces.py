@@ -53,7 +53,10 @@ def map_faces(lib, rev, facts, rows):
     for row in rows:
         number = row.get("document")
         if number == "A001":
-            faces = mapping.get(row["label"], [])
+            label = row["label"]
+            if row.get("kind") == "instance":
+                label = "Instance " + label.split()[-1]
+            faces = mapping.get(label, [])
         else:
             faces = sorted({j for i in row["faces"] for j in mapping.get(f"{number}-{i}", [])})
         out.append(dict(row, faces=faces))

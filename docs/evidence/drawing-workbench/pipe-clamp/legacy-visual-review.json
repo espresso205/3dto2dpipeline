@@ -1,0 +1,54 @@
+{
+  "engine": "codex-cli",
+  "review_protocol": "pdf-visual/2",
+  "started": "2026-12-11T16:02:21+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "第1页可清晰读取60×60×4毫米三角板外形、第三角投影方向及5个圆孔位置，正视图和等轴测图中的斜边、孔阵列与厚度表示一致。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "50470dd9d3aa3bf7bff28e3ca14f8250c824274a63ac1b81e6dacf1be280481d"
+    },
+    {
+      "issues": [],
+      "observed": "第2页表格清晰列出5个Y轴圆柱孔，U/V坐标分别为(10,10)、(30,10)、(50,10)、(50,30)、(50,50)，孔径均为5.5毫米，起止深度0.5至3.5毫米，数据完整且无碰撞。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "0031f621b349b256a5156fbf0301c23442199266838913bbc749ffced5887ac5"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "37619a34a9d5f47c2c869232e2a35bf4ffc2bb170dd707c5b18420ca9fc7fe2e",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "第1页可清晰读取60×60×4毫米三角板外形、第三角投影方向及5个圆孔位置，正视图和等轴测图中的斜边、孔阵列与厚度表示一致。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "50470dd9d3aa3bf7bff28e3ca14f8250c824274a63ac1b81e6dacf1be280481d"
+        },
+        {
+          "issues": [],
+          "observed": "第2页表格清晰列出5个Y轴圆柱孔，U/V坐标分别为(10,10)、(30,10)、(50,10)、(50,30)、(50,50)，孔径均为5.5毫米，起止深度0.5至3.5毫米，数据完整且无碰撞。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "0031f621b349b256a5156fbf0301c23442199266838913bbc749ffced5887ac5"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T16:03:08+00:00",
+  "revision": "P-c38dd6fc5132-dceb68216367",
+  "sha": "c38dd6fc5132cee0d660daad78eda3a7928cc4ea2c5b04bbd97443312de6a90b",
+  "binding": "f985174904b639bb4a8983bac42862de2cb3a6ab6c22aa05fceead682ce2d05a",
+  "job_id": "review-b2f08c3339894538"
+}

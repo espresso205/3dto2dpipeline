@@ -114,46 +114,39 @@ def fetch(db, root, args, report):
     if browser:
         from .browser_source import listing
 
+        args.web_source.update(state="scanning", detail="")
+        reconsider = set()
+        if getattr(args, "convert_count", 0) or args.retry_failed:
+            reconsider = {row[0] + ":" + row[1] for row in db.execute("""
+                SELECT s.revision,s.path FROM sources s
+                LEFT JOIN drawings d ON d.sha=s.sha AND d.recipe=?
+                WHERE (s.sha IS NOT NULL AND ? AND d.status IS NULL)
+                   OR (? AND (s.status IN ('skipped','failed','deferred') OR d.status IN ('rejected','failed')))
+            """, (RECIPE, bool(getattr(args, "convert_count", 0)), args.retry_failed))}
+        if args.retry_failed and getattr(args, "convert_count", 0):
+            from .workbench.library import Library
+            from .workbench.releases import status as review_status
+
+            lib = Library(root)
+            latest = {}
+            for rev in lib.revisions().values():
+                if rev.sha not in latest or int(rev.version) > int(latest[rev.sha].version):
+                    latest[rev.sha] = rev
+            args.review_retries = {
+                sha for sha, rev in latest.items() if review_status(lib, rev) in ("pending", "returned")
+            }
+            reconsider.update(revision + ":" + path for sha, revision, path in
+                              db.execute("SELECT sha,revision,path FROM sources WHERE sha IS NOT NULL")
+                              if sha in args.review_retries)
+
         def pages(keyword):
             search = " ".join(s for s in [args.search, keyword] if s)
             return listing(
-                browser, root / "browser-cursors", args.max_mib * 1024 * 1024, search, not args.links_only
+                browser, root / "browser-cursors", args.max_mib * 1024 * 1024, search, not args.links_only,
+                summary=args.web_source, reconsider=reconsider
             )
 
-        def has_more(t):
-            from .browser_source import cursor_path
-
-            search = " ".join(s for s in [args.search, t] if s)
-            state = json.loads(
-                cursor_path(browser, root / "browser-cursors", search, not args.links_only).read_bytes()
-            )
-            return state["files"] or state["pages"]
-
-        def browse(t):
-            # One live Playwright sync context per thread. Commit its cursor before switching terms.
-            while True:
-                stream = pages(t)
-                try:
-                    row = next(stream, None)
-                    if row is None:
-                        return
-                    item, payload, ack = row
-                    ack_marker = []
-
-                    def advance():
-                        ack()
-                        ack_marker.append(True)
-                finally:
-                    stream.close()
-                yield item, payload, advance
-                if not ack_marker or not has_more(t):
-                    return
-
-        items = (
-            rotate((t, browse(t)) for t in sorted(query, key=lambda t: history[t]))
-            if len(query) > 1
-            else ((query[0] if query else "", r) for r in pages(query[0] if query else ""))
-        )
+        items = rotate((t, pages(t)) for t in sorted(query or [""], key=lambda t: history.get(t, 0)))
     elif single:
         path = single.resolve(strict=True)
         if not path.is_file() or path.suffix.lower() not in SUFFIXES:
@@ -197,9 +190,15 @@ def fetch(db, root, args, report):
         ):
             if single:
                 args.target_sha = previous[1]
-            if acknowledge:
-                acknowledge()
-            continue
+            # A repeated web download is evidence for this batch. Other scanners skip
+            # known paths unless this run can convert that source's pending model.
+            pending_source = (previous[1] and getattr(args, "convert_count", 0) and
+                              not db.execute("SELECT 1 FROM drawings WHERE sha=? AND recipe=?",
+                                             (previous[1], RECIPE)).fetchone())
+            if not (browser and previous[1]) and not pending_source:
+                if acknowledge:
+                    acknowledge()
+                continue
         stop = False
         try:
             status, sha, detail = acquire(db, root, item, download, args.max_mib * 1024 * 1024)
@@ -221,6 +220,12 @@ def fetch(db, root, args, report):
             )
         if single:
             args.target_sha = sha
+        source_info = {}
+        if browser:
+            source_info = {k: getattr(item, k) for k in
+                           ("source_page", "download_url", "filename", "archive_member") if getattr(item, k)}
+            if payload:
+                source_info["source_sha256"] = hashlib.sha256(payload).hexdigest()
         report.append(
             dict(
                 keyword=keyword,
@@ -231,6 +236,7 @@ def fetch(db, root, args, report):
                 sha=sha,
                 new_model=new,
                 detail=detail,
+                **source_info,
             )
         )
         if acknowledge and not stop:
@@ -254,6 +260,16 @@ def fetch(db, root, args, report):
         print(f"[fetch {counted}/{args.fetch_count}] {status}  {item.path}", file=sys.stderr)
         if stop or counted >= args.fetch_count:
             break
+    if browser:
+        if any(row.get("sha") for row in report):
+            args.web_source.update(state="acquired", detail=f"本批次获得 {len({r['sha'] for r in report if r.get('sha')})} 个有效 STEP 模型")
+        elif report:
+            args.web_source.update(
+                state="no_valid_step",
+                detail=report[0].get("detail") or "下载的候选文件未通过 STEP 验证",
+            )
+        elif args.web_source["state"] == "scanning":
+            args.web_source.update(state="no_step", detail="已检查此来源，未发现可下载的 STEP/STP 文件")
 
 
 def worker(args, timeout):
@@ -267,7 +283,7 @@ def worker(args, timeout):
     )
 
 
-def convert_one(root, sha, timeout):
+def convert_one(root, sha, timeout, part_name=None, version=None, parent=None):
     final = root / drawing_path(sha)
     try:
         if final.exists():
@@ -277,7 +293,10 @@ def convert_one(root, sha, timeout):
             with TemporaryDirectory(dir=final.parent, prefix=".job-") as temp:
                 staging = Path(temp) / "drawing"
                 staging.mkdir()
-                result = worker([root / model_path(sha), staging], timeout)
+                args = [root / model_path(sha), staging, 0, part_name or sha[:12]]
+                if version:
+                    args.extend([version, parent or ""])
+                result = worker(args, timeout)
                 if result.returncode:
                     detail = (
                         result.stderr.strip() or result.stdout.strip() or f"worker exit {result.returncode}"
@@ -291,17 +310,14 @@ def convert_one(root, sha, timeout):
 
 
 def convert(db, root, args, report):
-    queue = pending(db, -1 if args.fill else args.convert_count, args.retry_failed)
-    if getattr(args, "local_file", None):
-        sha = args.target_sha
-        row = db.execute("SELECT status FROM drawings WHERE sha=? AND recipe=?", (sha, RECIPE)).fetchone()
-        from .identity import bundled
-
-        queue = (
-            [sha]
-            if sha and sha not in bundled() and (not row or (args.retry_failed and row[0] != "converted"))
-            else []
-        )
+    if hasattr(args, "input_shas"):
+        queue = []
+        for sha in args.input_shas:
+            row = db.execute("SELECT status FROM drawings WHERE sha=? AND recipe=?", (sha, RECIPE)).fetchone()
+            if not row or (args.retry_failed and row[0] != "converted"):
+                queue.append(sha)
+    else:
+        queue = pending(db, -1 if args.fill else args.convert_count, args.retry_failed)
     if not queue:
         return
     ready = worker(["--check"], 90)
@@ -313,9 +329,23 @@ def convert(db, root, args, report):
     remaining = args.convert_count
     offset = 0
 
+    # Resolve titles on the inventory connection before submitting geometry workers.
+    names = {row["sha"]: Path(row["path"]).stem for row in
+             db.execute("SELECT sha,path FROM sources WHERE sha IS NOT NULL ORDER BY updated,path")}
+    names.update(getattr(args, "input_names", {}))
+    from .workbench.library import Library
+
+    latest = {}
+    for rev in Library(root).revisions().values():
+        if rev.sha not in latest or int(rev.version) > int(latest[rev.sha].version):
+            latest[rev.sha] = rev
+
     def timed(sha):
         started = time.monotonic()
-        status, detail = convert_one(root, sha, args.part_timeout)
+        parent = latest.get(sha)
+        name = parent.name if parent else names.get(sha)
+        version = f"{int(parent.version) + 1:02d}" if parent else "01"
+        status, detail = convert_one(root, sha, args.part_timeout, name, version, parent.id if parent else None)
         return status, detail, round(time.monotonic() - started, 3)
 
     with ThreadPoolExecutor(max_workers=min(args.workers, remaining, len(queue))) as pool:
@@ -400,6 +430,8 @@ def export_dataset(db, root, destination, selected, credits_path=None):
                     ref = {k: src[k] for k in ("origin", "path", "revision", "blob", "updated")}
                     if ref["origin"].startswith("file:"):
                         ref["origin"] = "local"
+                    elif ref["path"].startswith(("https://", "http://")):
+                        ref["url"] = ref["path"]
                     else:
                         ref["url"] = f"{ref['origin']}/blob/{ref['revision']}/{quote(ref['path'])}"
                     refs.append(ref)

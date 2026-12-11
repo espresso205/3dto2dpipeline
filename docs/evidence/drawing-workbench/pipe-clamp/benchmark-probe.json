@@ -1,0 +1,41 @@
+{
+  "id": "probe-afd507fd6d1445f2",
+  "kind": "connection_probe",
+  "title": "本机 Fusion 连接检测",
+  "created": "2026-12-11T15:38:40+00:00",
+  "state": "blocked",
+  "score": null,
+  "invocations": [],
+  "model_called": false,
+  "stage": "desktop_lease",
+  "last_completed_stage": "configuration",
+  "config_source": "已注册插件 mcp.json / pipeline-v4-rollback-20261125.json",
+  "provider": "claude",
+  "requested_model": "glm-5.1[1m]",
+  "execution_backend": "unified_gateway",
+  "connection_status": "not_tested",
+  "files": [
+    "probe.json"
+  ],
+  "artifacts": {
+    "probe.json": "f8bb127edba1cf2b339a85aeed0baf15a68c73ac42cd3ca7ec4bec7c75d1424c"
+  },
+  "receipt": {
+    "status": "failed",
+    "error_type": "FileExistsError",
+    "model_called": false,
+    "reconciliation_required": false,
+    "mcp_handshake": {
+      "executed": false,
+      "status": "not_tested"
+    },
+    "cad_connection": {
+      "executed": false,
+      "status": "not_tested"
+    },
+    "ended_at_utc": "2026-12-11T15:38:40.095619+00:00"
+  },
+  "detail": "[Errno 17] File exists: 'C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Temp\\\\fusion-benchmark-desktop.lock'",
+  "receipt_sha256": "f8bb127edba1cf2b339a85aeed0baf15a68c73ac42cd3ca7ec4bec7c75d1424c",
+  "finished": "2026-12-11T15:38:40+00:00"
+}

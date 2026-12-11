@@ -1,0 +1,57 @@
+{
+  "name": "910506.1.2.3.0 管夹",
+  "revision": "P-851e647fc4f8-acb4a5cb4c2b",
+  "version": "05",
+  "source_sha256": "851e647fc4f888a5aba0f242a07c3a9f0366c590f53ff3f9819d84c671d29fe3",
+  "drawing_binding": "9b0546bf4848d92b302b9dce5eb4667edb8d44d082d06e0281ff0a4fc28ea781",
+  "status": "approved",
+  "reviewed_by": "codex-cli",
+  "requested_review_model": null,
+  "verified": 26,
+  "total": 26,
+  "step_projection": {
+    "passed": true,
+    "pages": [
+      {
+        "passed": true,
+        "curves": 13,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "910506.1.2.3.0",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 6,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "910506.1.2.3.0",
+        "page": 2
+      }
+    ],
+    "issues": []
+  },
+  "sheets": [
+    {
+      "document": "910506.1.2.3.0",
+      "local_page": 1,
+      "page": 1,
+      "reviewed_png_sha256": "766ac1304d0b5997d2181c8e71fb9e9ffe18d9862f5f2b2d6d9b2f3e9875ba60",
+      "observation": "图号 910506.1.2.3.0，第 1 页。俯视图的宽度 60 已移至右端轮廓上方，两条尺寸界线分别对准两侧边，A—A 剖切线和箭头均避开数字。上片内面最低点 L（s=1352.137，z=0.015）与外面最高点 H（s=1619.985，z=26.054）分别标在局部轮廓上，共用 z 基准，可复算单片总高 26.054−0.015=26.039 mm。高度文字与引线、尺寸线均有净空。纵剖可数出 10 个管位，总长尺寸闭合为 180+9×160+100=1720 mm。明细表列上、下夹片各一件，两片共用端面，下片关于 z=0 镜像并保持独立。原 A001、P001 的对应关系已列出。"
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "local_page": 2,
+      "page": 2,
+      "reviewed_png_sha256": "35e9341046d1de926cf59c672c1749a93a389b0df21ddb215293cf54ee3ae120",
+      "observation": "图号 910506.1.2.3.0，第 2 页。首管位局部纵剖标出成形区宽 102.09 mm，B—B 截面位于 s=180，朝首端观察。剖面线明确上下夹片的实体侧。52.105 的界线对准两片外表面，22.051 的界线对准 z=0 中面和上片内表面，尺寸文字均清晰。图中另列平端厚 4、端部净隙 0.1、六个站位的内外表面实测坐标及中线构造式，并指定第 1 页 DXF 原生样条为实物截形依据。"
+    }
+  ],
+  "print_pdf_sha256": "34b37eedc3ad9598d03b346f4531e7b7ac20a8b05f790458afedcbff50763c58",
+  "printed_size_mm": [
+    297,
+    210
+  ]
+}

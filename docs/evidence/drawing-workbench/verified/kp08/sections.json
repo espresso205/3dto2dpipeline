@@ -1,0 +1,154 @@
+{
+  "source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "method": "DXF TEXT cells read by position; GCE arcs, wire, face and revolved solid constructed only from the printed endpoints/centres/radii. Independently section both original and reconstructed solids with OCP.BRepAlgoAPI_Section at three azimuths. Directed distances are sampled, against trimmed curves by OCCT projection.",
+  "parts": {
+    "P005": {
+      "printed_segments": 14,
+      "closed": true,
+      "valid_solid": true,
+      "printed_arc_endpoint_residual_mm": {
+        "F2 圆弧": 1.6653345369377348e-16,
+        "F6 圆弧": 7.216449660063518e-16
+      },
+      "printed_source_limits_mm": {},
+      "dxf_sha256": "9ab299f4a01b50a25a7105ebf6ae91a78c8be2b123039a55466c15d33e56fb95",
+      "source_volume_mm3": 69.87680484194235,
+      "rebuilt_volume_mm3": 69.8768048417894,
+      "sections": [
+        {
+          "azimuth_degrees": 17,
+          "source_to_drawing": {
+            "points": 812,
+            "max_mm": 1.5000278928336096e-11
+          },
+          "drawing_to_source": {
+            "points": 812,
+            "max_mm": 1.5000278928336096e-11
+          }
+        },
+        {
+          "azimuth_degrees": 63,
+          "source_to_drawing": {
+            "points": 812,
+            "max_mm": 1.500022341718535e-11
+          },
+          "drawing_to_source": {
+            "points": 812,
+            "max_mm": 1.5000278928336096e-11
+          }
+        },
+        {
+          "azimuth_degrees": 108,
+          "source_to_drawing": {
+            "points": 812,
+            "max_mm": 1.5000278928336096e-11
+          },
+          "drawing_to_source": {
+            "points": 812,
+            "max_mm": 1.5000278928336096e-11
+          }
+        }
+      ]
+    },
+    "P006": {
+      "printed_segments": 16,
+      "closed": true,
+      "valid_solid": true,
+      "printed_arc_endpoint_residual_mm": {
+        "F2 圆弧": 7.216449660063518e-16,
+        "F6 圆弧": 7.216449660063518e-16,
+        "F13 圆弧": 2.9412622559732426e-08
+      },
+      "printed_source_limits_mm": {},
+      "dxf_sha256": "7e7d81f5768cdc0e43e6eafde86f00f457dd27a50665c7616a9fa51c6ccc98a3",
+      "source_volume_mm3": 800.27451957962,
+      "rebuilt_volume_mm3": 800.2745179125509,
+      "sections": [
+        {
+          "azimuth_degrees": 17,
+          "source_to_drawing": {
+            "points": 928,
+            "max_mm": 4.2627544576496067e-07
+          },
+          "drawing_to_source": {
+            "points": 928,
+            "max_mm": 2.977029256144905e-08
+          }
+        },
+        {
+          "azimuth_degrees": 63,
+          "source_to_drawing": {
+            "points": 928,
+            "max_mm": 4.2627544510102056e-07
+          },
+          "drawing_to_source": {
+            "points": 928,
+            "max_mm": 6.849869456601486e-08
+          }
+        },
+        {
+          "azimuth_degrees": 108,
+          "source_to_drawing": {
+            "points": 928,
+            "max_mm": 4.2627544414713234e-07
+          },
+          "drawing_to_source": {
+            "points": 928,
+            "max_mm": 3.2975263995525946e-08
+          }
+        }
+      ]
+    },
+    "P007": {
+      "printed_segments": 16,
+      "closed": true,
+      "valid_solid": true,
+      "printed_arc_endpoint_residual_mm": {
+        "F1 圆弧": 2.9412622559732426e-08,
+        "F2 样条弧 #14015": 1.179002442897037e-08,
+        "F6 圆弧": 1.6653345369377348e-16
+      },
+      "printed_source_limits_mm": {
+        "F2 样条弧 #14015": "≤0.000162"
+      },
+      "dxf_sha256": "0cc148a9e6625f80af2ad8bf3a258917cbab6bb82b2e8789cd0974041ac68a09",
+      "source_volume_mm3": 706.46547211386,
+      "rebuilt_volume_mm3": 706.4654715283273,
+      "sections": [
+        {
+          "azimuth_degrees": 17,
+          "source_to_drawing": {
+            "points": 928,
+            "max_mm": 2.8182396493725985e-06
+          },
+          "drawing_to_source": {
+            "points": 928,
+            "max_mm": 2.81765121402797e-06
+          }
+        },
+        {
+          "azimuth_degrees": 63,
+          "source_to_drawing": {
+            "points": 928,
+            "max_mm": 6.237696364598507e-06
+          },
+          "drawing_to_source": {
+            "points": 928,
+            "max_mm": 6.236042292389201e-06
+          }
+        },
+        {
+          "azimuth_degrees": 108,
+          "source_to_drawing": {
+            "points": 928,
+            "max_mm": 1.0606628493471474e-06
+          },
+          "drawing_to_source": {
+            "points": 928,
+            "max_mm": 1.0605345573601833e-06
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,19 +1,22 @@
 """Dimensioned A4 sheets, editable drawing-number DXFs and native multipage vector PDFs."""
 
 import math
+from datetime import date
 from types import SimpleNamespace
 
 import ezdxf
+from ezdxf import bbox
 from ezdxf.addons.drawing import Frontend, RenderContext, layout
 from ezdxf.addons.drawing.config import BackgroundPolicy, ColorPolicy, Configuration
 from ezdxf.addons.drawing.pymupdf import PyMuPdfBackend
+from ezdxf.enums import TextEntityAlignment
 from ezdxf.math import BoundingBox2d
 import pymupdf
 from simplecadapi.dxf_engine import ViewDecl
 from simplecadapi.dxf_engine.render import _draw_view_edges
 from simplecadapi.dxf_engine.views import build_view
 
-from case_tools import draw
+from case_tools import draw, sheet_format
 
 
 FRAMES = {
@@ -23,6 +26,16 @@ FRAMES = {
     "iso": ((1, -1, 1), (1, 1, 0), None),
 }
 ALONG = {"X": "right", "Y": "front", "Z": "top"}
+VIEW_NAMES = {"front": "主视图", "right": "右视图", "top": "俯视图", "iso": "轴测图"}
+VIEW_DIRECTIONS = {"front": "-Y 向 +Y", "right": "+X 向 -X", "top": "+Z 向 -Z"}
+SHEET_SUBJECTS = {
+    "General arrangement": "总览与主要尺寸",
+    "Longitudinal section A-A": "A—A 纵向剖面",
+    "Assembly overview / bill of materials": "装配总图与明细表",
+    "Instance locations / assembly datum": "装配实例位置与基准",
+    "Detail T / one tooth at mid-thickness": "齿形局部详图",
+    "Axial section / revolved tooth crown": "冠部轴向剖面",
+}
 
 
 def n(value):
@@ -44,14 +57,20 @@ def fit(view, width, height):
 
 
 class Drawing:
-    def __init__(self, number, title):
+    def __init__(self, number, title, part_name=None, revision="01"):
         self.number, self.title = number, title
+        self.part_name = part_name or title
+        self.revision = revision
         self.doc = draw.document("02")
         self.doc.layers.new("VIEWPORTS", dxfattribs={"plot": 0})
         self.doc.layers.get("08_DASHED").dxf.linetype = "DASHED"
         self.doc.header["$LTSCALE"] = 0.22
+        for layer, weight in ((sheet_format.FRAME, 50), (sheet_format.RULE, 25), (sheet_format.FIELD, 18)):
+            self.doc.layers.new(layer, dxfattribs={"color": 7, "lineweight": weight})
+        self.doc.styles.new(sheet_format.TEXT_STYLE, dxfattribs={"font": "Deng.ttf"})
+        sheet_format.add_title_grid(self.doc)
         self.m = self.doc.modelspace()
-        self.sheets, self.rows, self.views = [], [], []
+        self.sheets, self.rows, self.views, self.title_blocks = [], [], [], []
         self.offset = 0
 
     def sheet(self, subtitle):
@@ -70,23 +89,45 @@ class Drawing:
             dxfattribs={"layer": "VIEWPORTS"},
         )
         vp.dxf.flags |= 16384
-        self.sheets.append(dict(layout=name, paper_mm=[297, 210], handles=[]))
+        subject = SHEET_SUBJECTS.get(subtitle)
+        if subject is None and subtitle.endswith("view / feature dimensions"):
+            slot = subtitle.split(" ", 1)[0].lower()
+            subject = VIEW_NAMES.get(slot, "视图") + "与特征尺寸"
+        if subject is None:
+            subject = subtitle
+        self.sheets.append(dict(layout=name, paper_mm=[297, 210], subject=subject))
         self.m.add_lwpolyline(
             [self.xy(p) for p in [(9, 9), (288, 9), (288, 201), (9, 201)]],
             close=True,
-            dxfattribs={"layer": "BORDER"},
+            dxfattribs={"layer": sheet_format.FRAME},
         )
-        self.line((9, 25), (288, 25), "BORDER")
-        for x in (138, 206, 253):
-            self.line((x, 9), (x, 25), "BORDER")
-        self.text(13, 18, self.title, 3.6)
-        self.text(13, 12, subtitle, 2.5)
-        self.text(142, 18, "THIRD ANGLE", 2.7)
-        self.text(142, 12, "Nominal dimensions in mm", 2.25)
-        self.text(210, 18, self.number, 3.5)
-        self.text(210, 12, "Drawing number", 2.25)
-        self.text(257, 12, "A4  /  Sheet", 2.25)
-        self.text(257, 18, str(i + 1), 3.5)
+        title = self.m.add_blockref(
+            "A4_TITLE_GRID", (self.offset + 108, 9), dxfattribs={"layer": sheet_format.RULE}
+        )
+        title.add_auto_attribs(
+            dict(
+                PART=self.part_name,
+                NUMBER=self.number,
+                DESC_1="按源 STEP 特征生成并核对名义尺寸。",
+                DESC_2="尺寸单位 mm；未提供材料资料时标为未指定。",
+                SUBJECT=subject,
+                MATERIAL="未指定",
+                SCALE="按视图",
+                UNITS="mm",
+                PROJECTION="第三角法",
+                REVISION=self.revision,
+                SHEET=f"{i + 1} / 1",
+                DRAWN_BY="",
+                CHECKED_BY="",
+                FORMAT="A4",
+                DATE=date.today().isoformat(),
+            )
+        )
+        name = title.get_attrib("PART")
+        width = bbox.extents([name]).size.x
+        if width > 80:
+            name.dxf.height *= 80 / width
+        self.title_blocks.append(title)
 
     def xy(self, p):
         return (p[0] + self.offset, p[1])
@@ -95,9 +136,14 @@ class Drawing:
         return draw.line(self.m, self.xy(p), self.xy(q), layer)
 
     def text(self, x, y, value, height=2.7):
-        return draw.label(self.m, self.xy((x, y)), value, height)
+        item = self.m.add_text(
+            value,
+            dxfattribs={"layer": draw.NOTES, "height": height, "style": sheet_format.TEXT_STYLE},
+        )
+        item.set_placement(self.xy((x, y)), align=TextEntityAlignment.MIDDLE_LEFT)
+        return item
 
-    def record(self, feature, entities, text, value=None, faces=(), points=None):
+    def record(self, feature, entities, text, value=None, faces=(), points=None, values_mm=(), kind=""):
         self.rows.append(
             dict(
                 id=f"{self.number}-{len(self.rows) + 1}",
@@ -109,6 +155,8 @@ class Drawing:
                 expected=value,
                 faces=list(faces),
                 points=points,
+                values_mm=list(values_mm),
+                kind=kind,
             )
         )
 
@@ -126,10 +174,12 @@ class Drawing:
                 hatch.paths.add_polyline_path(
                     [(self.offset + ox + scale * u, oy + scale * v) for u, v in loop], is_closed=True
                 )
-        self.text(*label, f"{slot.upper()}   {n(scale)}:1", 2.5)
+        direction = f" 自 {VIEW_DIRECTIONS[slot]}" if slot in VIEW_DIRECTIONS else ""
+        title = self.text(*label, f"{VIEW_NAMES[slot]}{direction}   {n(scale)}:1", 2.5)
         self.views.append(
             dict(
                 name=slot,
+                title_handle=title.dxf.handle,
                 page=len(self.sheets),
                 scale=scale,
                 normal=data["frame"][2],
@@ -151,23 +201,40 @@ class Drawing:
             override={"dimlfac": 1 / scale, "dimdec": 3},
             dxfattribs={"layer": draw.DIM},
         )
+        paper_length = abs(value * scale)
+        if paper_length < 2.1 * len(n(value)) + 4.5:
+            # Outside text has its own landing beyond the two closely spaced witnesses.
+            if angle == 0:
+                point = (max(p[0], q[0]) + 5 + len(n(value)), base[1] + 2.5)
+            else:
+                point = (base[0] - 2.5, max(p[1], q[1]) + 5 + len(n(value)))
+            dim.set_location(self.xy(point), leader=False)
         dim.render()
         self.record(name, [dim.dimension], n(value), value, faces, [self.xy(p), self.xy(q)])
 
-    def callout(self, target, x, y, lines, name, faces=()):
+    def callout(self, target, x, y, lines, name, faces=(), values_mm=(), kind="",
+                text_height=2.55, line_spacing=4.0):
         # Draw the leader all the way to the named feature and retain both endpoints for audit.
         end = (x - 1, y - 0.8)
         elbow = (x - 5, y - 0.8)
         entities = [self.line(target, elbow), self.line(elbow, end)]
         self.m.add_circle(self.xy(target), radius=0.55, dxfattribs={"layer": draw.DIM})
         for index, line in enumerate(lines):
-            entities.append(self.text(x, y - index * 4, line, 2.55))
+            entities.append(self.text(x, y - index * line_spacing, line, text_height))
         self.record(
-            name, entities, " | ".join(lines), faces=faces, points=[self.xy(target), self.xy(elbow)]
+            name,
+            entities,
+            " | ".join(lines),
+            faces=faces,
+            points=[self.xy(target), self.xy(elbow)],
+            values_mm=values_mm,
+            kind=kind,
         )
 
     def save(self, folder, stem):
         # Read modelspace back before rendering. Each PDF page is generated from exactly its own entities.
+        for page, title in enumerate(self.title_blocks, 1):
+            title.get_attrib("SHEET").dxf.text = f"{page} / {len(self.title_blocks)}"
         self.doc.layouts.set_active_layout(self.sheets[0]["layout"])
         self.doc.header["$TILEMODE"] = 0
         dxf = folder / (stem + ".dxf")
@@ -175,6 +242,8 @@ class Drawing:
         render_native(dxf, folder / (stem + ".pdf"), self.sheets)
         return dict(
             number=self.number,
+            part_name=self.part_name,
+            revision=self.revision,
             pdf=stem + ".pdf",
             dxf=dxf.name,
             sheets=self.sheets,
@@ -189,8 +258,6 @@ def render_native(dxf, output, sheets):
         raise ValueError("Native drawing failed DXF readback")
     ctx = RenderContext(saved)
     config = Configuration(background_policy=BackgroundPolicy.WHITE, color_policy=ColorPolicy.BLACK)
-    from ezdxf import bbox
-
     groups = [[] for _ in sheets]
     for e in saved.modelspace():
         box = bbox.extents([e], fast=True)

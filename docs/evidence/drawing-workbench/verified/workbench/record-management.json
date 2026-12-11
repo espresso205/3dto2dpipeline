@@ -1,0 +1,23 @@
+[
+  {
+    "section": "evaluations",
+    "key": "probe-13aa558587674802",
+    "delete_status": 200,
+    "restore_status": 200,
+    "identical_after_restore": true
+  },
+  {
+    "section": "releases",
+    "key": "challenge-v2",
+    "delete_status": 200,
+    "restore_status": 200,
+    "identical_after_restore": true
+  },
+  {
+    "section": "jobs",
+    "key": "job-5dbe6103262a82431366c5b1",
+    "delete_status": 200,
+    "restore_status": 200,
+    "identical_after_restore": true
+  }
+]

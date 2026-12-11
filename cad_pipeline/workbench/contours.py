@@ -52,9 +52,57 @@ def deviation(source, target):
 
 
 def compare(rev):
+    facts = read(rev.facts)
+    if facts.get("drawing_format"):
+        return benchmark_contours(rev.step, rev.dxf.parent, facts)
     reference, _, _ = source_projection(rev)
     expected = paths(reference)
     actual = paths(ezdxf.readfile(rev.dxf))
+    scale = 1.0
+    if rev.sha != NEMA:
+        num, den = map(float, read(rev.facts)["paper_scale"].split(":"))
+        scale = num / den
+    return compare_paths(expected, actual, scale)
+
+
+def benchmark_contours(source, folder, facts):
+    from case_tools.compare_step import read_step
+    from ..components import components
+    from .reference import page_projection
+
+    shape = read_step(source)
+    parts = {}
+    issues, reports = [], []
+    if assembly := facts.get("assembly"):
+        definitions, instances, solids = components(source, facts)
+        if instances != assembly["instances"]:
+            issues.append("装配实例或相对位姿与原始 STEP 不符")
+        parts = {d["number"]: solid for d, solid in zip(definitions, solids, strict=True)}
+        if set(parts) != {d["number"] for d in facts["documents"][1:]}:
+            issues.append("缺少原始 STEP 引用的装配详图")
+    for doc in facts["documents"]:
+        part = parts.get(doc["number"], shape)
+        body = next((d["facts"] for d in facts.get("assembly", {}).get("definitions", [])
+                     if d["number"] == doc["number"]), facts)
+        actual = paths(ezdxf.readfile(folder / doc["dxf"]))
+        clamp_data = None
+        if doc.get("clamp_sections"):
+            from .. import clamp
+            clamp_data = clamp.profile(part)
+        for i in range(len(doc["pages"])):
+            reference = (clamp.reproject(clamp_data, doc, i) if clamp_data is not None
+                         else page_projection(part, body, doc, i))
+            expected = paths(reference)
+            offset = 310 * i
+            page = [(p - [offset, 0], h) for p, h in actual if int(p[:, 0].mean() // 310) == i]
+            report = compare_paths(expected, page)
+            reports.append(dict(report, document=doc["number"], page=i + 1))
+            if not report["passed"]:
+                issues.append(f"{doc['number']} 第 {i+1} 页轮廓与原始 STEP 不符")
+    return dict(passed=not issues, pages=reports, issues=issues)
+
+
+def compare_paths(expected, actual, scale=1):
     a, b = Counter(signature(p) for p, _ in expected), Counter(signature(p) for p, _ in actual)
     if not a:
         raise ValueError("参考投影缺少可核对轮廓")
@@ -73,10 +121,6 @@ def compare(rev):
                 missing.append((p, handle))
         return missing
 
-    scale = 1.0
-    if rev.sha != NEMA:
-        num, den = map(float, read(rev.facts)["paper_scale"].split(":"))
-        scale = num / den
     forward = deviation(unmatched(expected, b), actual)
     reverse = deviation(unmatched(actual, a), expected)
     values = [v for v in (forward, reverse) if v["max_mm"] is not None]

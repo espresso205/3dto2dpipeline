@@ -1,0 +1,106 @@
+{
+  "id": "probe-13aa558587674802",
+  "kind": "model_probe",
+  "title": "模型与 Fusion 只读诊断",
+  "state": "completed",
+  "provider": "codex",
+  "requested_model": "gpt-6.1-sol",
+  "config_source": "本次诊断的配置副本 / config.json",
+  "stage": "cad_connection",
+  "last_completed_stage": "cad_connection",
+  "created": "2026-12-11T17:28:00+00:00",
+  "score": null,
+  "invocations": [
+    {
+      "scope": "model_smoke",
+      "session": "01a26625-c5de-70f0-be12-6383704ca789",
+      "model": null,
+      "verified": true,
+      "source": "requested_only",
+      "receipt": "model-session.json",
+      "receipt_sha256": "d6bd0c72db24bbfd03807fea43f739f580b6de0fd84b927ab3b092895e95477a"
+    }
+  ],
+  "files": [
+    "model-session.json",
+    "desktop-read.json"
+  ],
+  "artifacts": {
+    "model-session.json": "d6bd0c72db24bbfd03807fea43f739f580b6de0fd84b927ab3b092895e95477a",
+    "desktop-read.json": "ead394d2f7d4e0b5646dc6acf772cb2a6102fd6ec478857d63268cb2362553ba"
+  },
+  "execution_backend": "unified_gateway",
+  "configuration_sha256": "14f943965bf7f21ab3f3dc58a3d271f37814a73bdc47f72d5bfe9c9b7c847492",
+  "detail": null,
+  "cli_version": "codex-cli 0.165.0",
+  "connection_status": "passed",
+  "model_called": true,
+  "receipt": {
+    "desktop_read": {
+      "status": "passed",
+      "tool": "fusion_mcp_read",
+      "arguments": {
+        "queryType": "activeCommand"
+      },
+      "started": "2026-12-11T17:28:10.234577+00:00",
+      "events": [
+        {
+          "event": "mcp_request_started",
+          "request_id": "5a84899f90374873badac6dbb523e953",
+          "method": "initialize"
+        },
+        {
+          "event": "mcp_request_completed",
+          "request_id": "5a84899f90374873badac6dbb523e953",
+          "method": "initialize"
+        },
+        {
+          "event": "mcp_request_started",
+          "request_id": null,
+          "method": "notifications/initialized"
+        },
+        {
+          "event": "mcp_request_started",
+          "request_id": "cead63b8ffcc4e5cb5e1e79f089e0552",
+          "method": "tools/list"
+        },
+        {
+          "event": "mcp_request_completed",
+          "request_id": "cead63b8ffcc4e5cb5e1e79f089e0552",
+          "method": "tools/list"
+        },
+        {
+          "event": "mcp_request_started",
+          "request_id": "a4ad2c24e37240a2870cde8b2f7ea613",
+          "method": "tools/call"
+        },
+        {
+          "event": "mcp_request_completed",
+          "request_id": "a4ad2c24e37240a2870cde8b2f7ea613",
+          "method": "tools/call"
+        }
+      ],
+      "server": {
+        "name": "MCP Server Adapter",
+        "version": "1.0.0"
+      },
+      "protocol": "2025-03-26",
+      "result": {
+        "activeCommand": null
+      },
+      "finished": "2026-12-11T17:28:10.339717+00:00"
+    },
+    "session": {
+      "verified": true,
+      "errors": [],
+      "session_id": "01a26625-c5de-70f0-be12-6383704ca789",
+      "requested_model": "gpt-6.1-sol",
+      "actual_model": null,
+      "expected_actual_model": "gpt-6.1-sol",
+      "model_verified": false,
+      "model_identity_source": "requested_only",
+      "smoke_tail_acknowledged": true
+    }
+  },
+  "finished": "2026-12-11T17:28:24+00:00"
+}

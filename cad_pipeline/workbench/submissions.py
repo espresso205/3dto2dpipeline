@@ -2,12 +2,14 @@
 
 import subprocess
 import sys
+from pathlib import PureWindowsPath
 from uuid import uuid4
 
 from fastapi import APIRouter, File, Form, UploadFile
 from ..storage import atomic_bytes, digest, now
 from .library import ROOT, read
 from .releases import Conflict
+from .trash import require_visible
 
 
 def routes(lib, queue):
@@ -73,6 +75,7 @@ def routes(lib, queue):
 
     @router.post("/v1/step-submissions", status_code=202)
     def submit(release: str = Form(), case: str = Form(), candidate: UploadFile = File()):
+        require_visible(lib, "releases", release)
         snap = lib.record("pack", release)
         member = next((m for m in snap["members"] if m["case"] == case), None)
         if member is None:
@@ -90,10 +93,14 @@ def routes(lib, queue):
         run = dict(
             id=key,
             state="queued",
+            kind="step_submission",
             title="STEP 复原评分",
             created=now(),
             release=release,
             case=case,
+            case_name=member["name"],
+            candidate_name=PureWindowsPath(candidate.filename or "candidate.step").name,
+            gt_sha256=member["sha"],
             revision=member["revision"],
             score=None,
             protocol="step-reconstruction/1",

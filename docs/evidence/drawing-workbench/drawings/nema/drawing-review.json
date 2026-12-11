@@ -1,0 +1,675 @@
+{
+  "dimensions_verified": true,
+  "items": [
+    {
+      "id": "width",
+      "feature": "envelope",
+      "expected_mm": 50.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "148"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 50.0,
+      "display_text": "50",
+      "displayed_mm": 50.0,
+      "range_mm": [
+        0.0,
+        50.0
+      ]
+    },
+    {
+      "id": "height",
+      "feature": "envelope",
+      "expected_mm": 50.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "157"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 50.0,
+      "display_text": "50",
+      "displayed_mm": 50.0,
+      "range_mm": [
+        0.0,
+        50.0
+      ]
+    },
+    {
+      "id": "depth",
+      "feature": "envelope",
+      "expected_mm": 50.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "1E2"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 50.0,
+      "display_text": "50",
+      "displayed_mm": 50.0,
+      "range_mm": [
+        -1.000444171950221e-11,
+        49.999999999989996
+      ]
+    },
+    {
+      "id": "bolt_y0",
+      "feature": "mount_holes",
+      "expected_mm": 9.5,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "166"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 9.5,
+      "display_text": "9.5",
+      "displayed_mm": 9.5,
+      "range_mm": [
+        0.0,
+        9.5
+      ]
+    },
+    {
+      "id": "bolt_z0",
+      "feature": "mount_holes",
+      "expected_mm": 13.35,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "184"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 13.349999999999994,
+      "display_text": "13.35",
+      "displayed_mm": 13.35,
+      "range_mm": [
+        0.0,
+        13.349999999999994
+      ]
+    },
+    {
+      "id": "bolt_pitch_y",
+      "feature": "mount_holes",
+      "expected_mm": 31.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "175"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 31.0,
+      "display_text": "31",
+      "displayed_mm": 31.0,
+      "range_mm": [
+        9.5,
+        40.5
+      ]
+    },
+    {
+      "id": "bolt_pitch_z",
+      "feature": "mount_holes",
+      "expected_mm": 31.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "193"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 31.0,
+      "display_text": "31",
+      "displayed_mm": 31.0,
+      "range_mm": [
+        13.349999999999994,
+        44.349999999999994
+      ]
+    },
+    {
+      "id": "bolt_d",
+      "feature": "mount_holes",
+      "expected_mm": 4.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "1C0"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 4.000000000000006,
+      "display_text": "4×Ø4 通孔",
+      "displayed_mm": 4.0,
+      "center_local_mm": [
+        40.5,
+        44.349999999999994
+      ],
+      "outline_handles": [
+        "FB",
+        "F9",
+        "FC",
+        "F8"
+      ]
+    },
+    {
+      "id": "bore_y",
+      "feature": "main_bore",
+      "expected_mm": 25.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "1A2"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 25.0,
+      "display_text": "25",
+      "displayed_mm": 25.0,
+      "range_mm": [
+        0.0,
+        25.0
+      ]
+    },
+    {
+      "id": "bore_z",
+      "feature": "main_bore",
+      "expected_mm": 28.75,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "1B1"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 28.749999999999986,
+      "display_text": "28.75",
+      "displayed_mm": 28.75,
+      "range_mm": [
+        0.0,
+        28.75
+      ]
+    },
+    {
+      "id": "bore_d",
+      "feature": "main_bore",
+      "expected_mm": 22.5,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "1D1"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 22.50000000000002,
+      "display_text": "Ø22.5 通孔",
+      "displayed_mm": 22.5,
+      "center_local_mm": [
+        25.0,
+        28.75
+      ],
+      "outline_handles": [
+        "FA"
+      ]
+    },
+    {
+      "id": "slot_x0",
+      "feature": "slots",
+      "expected_mm": 10.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "1F1"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 10.0,
+      "display_text": "10",
+      "displayed_mm": 10.0,
+      "range_mm": [
+        -1.000444171950221e-11,
+        9.999999999989996
+      ]
+    },
+    {
+      "id": "slot_y0",
+      "feature": "slots",
+      "expected_mm": 10.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "20F"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 10.0,
+      "display_text": "10",
+      "displayed_mm": 10.0,
+      "range_mm": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "slot_pitch_x",
+      "feature": "slots",
+      "expected_mm": 30.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "200"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 30.0,
+      "display_text": "30",
+      "displayed_mm": 30.0,
+      "range_mm": [
+        9.999999999989996,
+        39.999999999989996
+      ]
+    },
+    {
+      "id": "slot_pitch_y",
+      "feature": "slots",
+      "expected_mm": 30.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "21E"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 29.999999999999986,
+      "display_text": "30",
+      "displayed_mm": 30.0,
+      "range_mm": [
+        10.0,
+        40.0
+      ]
+    },
+    {
+      "id": "slot_width",
+      "feature": "slots",
+      "expected_mm": 4.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "22D"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 4.0,
+      "display_text": "4",
+      "displayed_mm": 4.0,
+      "range_mm": [
+        38.0,
+        42.0
+      ],
+      "slot_flank_handles": [
+        "107",
+        "109",
+        "10A",
+        "10C"
+      ]
+    },
+    {
+      "id": "slot_end_r",
+      "feature": "slots",
+      "expected_mm": 2.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "23E"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 2.000000000000016,
+      "display_text": "4×R2",
+      "displayed_mm": 2.0,
+      "center_local_mm": [
+        9.999999999989996,
+        40.0
+      ],
+      "outline_handles": [
+        "108",
+        "10B",
+        "106",
+        "10D"
+      ]
+    },
+    {
+      "id": "web_lower_x",
+      "feature": "webs",
+      "expected_mm": 34.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "29C"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 34.0,
+      "display_text": "34",
+      "displayed_mm": 34.0,
+      "range_mm": [
+        0.0,
+        34.0
+      ]
+    },
+    {
+      "id": "web_lower_z",
+      "feature": "webs",
+      "expected_mm": 4.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "2BA"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 4.0,
+      "display_text": "4",
+      "displayed_mm": 4.0,
+      "range_mm": [
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "id": "web_upper_x_delta",
+      "feature": "webs",
+      "expected_mm": 12.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "2AB"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 12.0,
+      "display_text": "12",
+      "displayed_mm": 12.0,
+      "range_mm": [
+        34.0,
+        46.0
+      ]
+    },
+    {
+      "id": "web_upper_z",
+      "feature": "webs",
+      "expected_mm": 20.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "2CB"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 20.0,
+      "display_text": "20",
+      "displayed_mm": 20.0,
+      "range_mm": [
+        0.0,
+        20.0
+      ]
+    },
+    {
+      "id": "web_blend_r",
+      "feature": "webs",
+      "expected_mm": 1.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "2DA"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 1.0000000000000202,
+      "display_text": "4×R1",
+      "displayed_mm": 1.0,
+      "center_local_mm": [
+        46.0,
+        20.0
+      ],
+      "outline_handles": [
+        "273"
+      ]
+    },
+    {
+      "id": "web_t",
+      "feature": "webs",
+      "expected_mm": 3.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "329"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 3.0,
+      "display_text": "3",
+      "displayed_mm": 3.0,
+      "range_mm": [
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "id": "base_t",
+      "feature": "root",
+      "expected_mm": 3.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "2E9"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 3.0,
+      "display_text": "3",
+      "displayed_mm": 3.0,
+      "range_mm": [
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "id": "upright_t",
+      "feature": "root",
+      "expected_mm": 3.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "2FA"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 3.0,
+      "display_text": "3",
+      "displayed_mm": 3.0,
+      "range_mm": [
+        47.0,
+        50.0
+      ]
+    },
+    {
+      "id": "inner_r",
+      "feature": "root",
+      "expected_mm": 0.5,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "30B"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 0.49999999999996386,
+      "display_text": "R0.5",
+      "displayed_mm": 0.5,
+      "center_local_mm": [
+        46.5,
+        3.5
+      ],
+      "outline_handles": [
+        "286"
+      ]
+    },
+    {
+      "id": "outer_r",
+      "feature": "root",
+      "expected_mm": 3.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "31A"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 3.000000000000014,
+      "display_text": "R3",
+      "displayed_mm": 3.0,
+      "center_local_mm": [
+        47.0,
+        3.0
+      ],
+      "outline_handles": [
+        "284"
+      ]
+    },
+    {
+      "id": "chamfer_leg",
+      "feature": "chamfers",
+      "expected_mm": 4.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "33A"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 4.0,
+      "display_text": "4",
+      "displayed_mm": 4.0,
+      "range_mm": [
+        -1.000444171950221e-11,
+        3.9999999999899956
+      ]
+    },
+    {
+      "id": "corner_r",
+      "feature": "corner_blends",
+      "expected_mm": 1.0,
+      "tolerance_mm": 0.01,
+      "handles": [
+        "34B"
+      ],
+      "issues": [],
+      "entity_type": "DIMENSION",
+      "geometry_mm": 0.9999999999999961,
+      "display_text": "8×R1",
+      "displayed_mm": 1.0,
+      "center_local_mm": [
+        4.414213562363102,
+        49.0
+      ],
+      "outline_handles": [
+        "FF"
+      ]
+    }
+  ],
+  "unexpected_ids": [],
+  "canonical_catalog_sha256": "0032787b73e96e9f1dec3cf139487578e6375014da9f18a22f487f1e5eff93b2",
+  "coverage": {
+    "operation": "supplied_ledger_audit",
+    "drawing_id": "drawing.dxf",
+    "model_sha256": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "applicable_features": 10,
+    "closed_features": 10,
+    "feature_ratio": 1.0,
+    "required_information_items": 29,
+    "covered_information_items": 29,
+    "information_ratio": 1.0,
+    "critical_features": 10,
+    "closed_critical_features": 10,
+    "critical_gaps": [],
+    "gaps": [],
+    "excluded": [],
+    "by_view": {
+      "motor": {
+        "features": 3,
+        "closed_features": 3,
+        "required_items": 10,
+        "covered_items": 10
+      },
+      "base": {
+        "features": 5,
+        "closed_features": 5,
+        "required_items": 10,
+        "covered_items": 10
+      },
+      "side": {
+        "features": 1,
+        "closed_features": 1,
+        "required_items": 5,
+        "covered_items": 5
+      },
+      "section": {
+        "features": 1,
+        "closed_features": 1,
+        "required_items": 4,
+        "covered_items": 4
+      }
+    },
+    "issues": [
+      "Independent inventory review and evidence are missing"
+    ],
+    "ledger_target_met": false,
+    "threshold": 0.95,
+    "inventory_completeness_authenticated": false,
+    "native_association_verified": false,
+    "manufacturing_release": false,
+    "note": "Statistics apply only to the supplied inventory and cited review. Native evidence, inventory completeness, source requirements and printed layout require separate verification."
+  },
+  "tagged_entity_count": 29,
+  "unbound_dimension_handles": [],
+  "view_origins_mm": {
+    "motor": [
+      68.0,
+      109.0
+    ],
+    "base": [
+      191.00000000001,
+      109.0
+    ],
+    "side": [
+      381.0,
+      108.0
+    ],
+    "section": [
+      502.0,
+      108.0
+    ]
+  },
+  "dxf_sha256": "d2c71a3a8e892dcc070ff1329b46a1e65686091ab8ed26502941817c148c0338",
+  "model_sha256": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+  "upstream_commit": "ecefef624e5a334ba2a4296f49c05bb906a7c4d4",
+  "upstream_function": "skills/nx-enterprise-drafting/scripts/drafting_review.py::audit_coverage",
+  "native_host_status": "unsupported",
+  "manufacturing_release": false,
+  "comparison_to_legacy": {
+    "legacy_dxf_sha256": "a631b02892427f36567f75c09ef5f8093d6036d86835f62e907cbe253a2e43ff",
+    "preexisting": [
+      "depth",
+      "height",
+      "width"
+    ],
+    "newly_verified": [
+      "base_t",
+      "bolt_d",
+      "bolt_pitch_y",
+      "bolt_pitch_z",
+      "bolt_y0",
+      "bolt_z0",
+      "bore_d",
+      "bore_y",
+      "bore_z",
+      "chamfer_leg",
+      "corner_r",
+      "inner_r",
+      "outer_r",
+      "slot_end_r",
+      "slot_pitch_x",
+      "slot_pitch_y",
+      "slot_width",
+      "slot_x0",
+      "slot_y0",
+      "upright_t",
+      "web_blend_r",
+      "web_lower_x",
+      "web_lower_z",
+      "web_t",
+      "web_upper_x_delta",
+      "web_upper_z"
+    ]
+  }
+}

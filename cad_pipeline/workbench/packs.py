@@ -1,6 +1,7 @@
 """Freeze selected drawing revisions as a drawing-only agent input and matching coordinator STEP files."""
 
 from pathlib import Path
+from hashlib import sha256
 import json
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -10,9 +11,10 @@ from starlette.background import BackgroundTask
 from starlette.responses import FileResponse
 
 from ..storage import atomic_bytes, atomic_json, digest, now
+from ..visual_review import REVIEW_DPI
 from ..difficulty import grade, policy
 from .catalogue import documents
-from .inspection import inspect
+from .inspection import geometry_issues, inspect
 from .library import fingerprint, read
 from .releases import Conflict, public_check, status
 
@@ -22,6 +24,36 @@ TASK = (
 )
 
 
+def combine_pdf(rev, drawing_documents):
+    assets = rev.assets()
+    with pymupdf.open() as merged:
+        for drawing in drawing_documents:
+            with pymupdf.open(assets[drawing["pdf"]]) as source:
+                if source.page_count != len(drawing["pages"]):
+                    raise Conflict("最终 PDF 与图页清单不符")
+                merged.insert_pdf(source)
+        return merged.tobytes(deflate=True, garbage=3)
+
+
+def verified_binding(lib, rev):
+    report = inspect(rev)
+    if issues := geometry_issues(rev, report):
+        raise Conflict("图纸回读失败　" + "　".join(issues))
+    if rev.benchmark:
+        from ..visual_review import receipt_issues
+
+        try:
+            ai = lib.record("ai-review", rev.id)
+        except KeyError:
+            raise Conflict("尚缺与图版匹配的逐页审图回执") from None
+        issues = receipt_issues(ai, rev.dxf.parent, rev.id, rev.sha, documents(rev))
+        if issues:
+            raise Conflict("　".join(issues))
+    else:
+        public_check(rev)
+    return report["binding"]
+
+
 def selected(lib, req):
     revisions = lib.revisions()
     rows, excluded = [], []
@@ -29,12 +61,15 @@ def selected(lib, req):
     if not keys:
         raise ValueError("请先选择图版")
     for key in keys:
+        if key not in revisions:
+            excluded.append(dict(revision=key, reason="找不到所选图版"))
+            continue
         rev = revisions[key]
         state = status(lib, rev)
         assessment = grade(lib, rev)
         reason = ""
         if state != "approved":
-            reason = "图版状态为 " + state
+            reason = {"returned": "图纸已退回修订", "pending": "等待审图", "withdrawn": "图版已撤回"}.get(state, state)
         elif not rev.credit or rev.credit.get("distributable") is False:
             reason = "缺少分发许可或已撤回"
         elif assessment["basic_primitive"]:
@@ -46,36 +81,20 @@ def selected(lib, req):
         if reason:
             excluded.append(dict(revision=key, reason=reason))
             continue
-        report = inspect(rev)
-        if (
-            report["issues"]
-            or not report["total"]
-            or report["total"] != report["covered"]
-            or digest(rev.step) != rev.sha
-        ):
-            raise Conflict("图纸、尺寸或真值摘要冲突 " + key)
-        if rev.benchmark:
-            from ..drawing_checks import check_documents
-
-            recheck = check_documents(rev.dxf.parent, report["facts"])
-            if recheck["issues"] or recheck["covered"] != recheck["total"]:
-                raise Conflict("原生工程图回读失败 " + key)
-            ai = lib.record("ai-review", key)
-            if ai.get("manifest_sha256") != digest(rev.manifest) or ai["state"] != "approved":
-                raise Conflict("图版缺少匹配的 AI 通过回执 " + key)
-            reviewed = {d["number"]: d for d in ai["documents"]}
-            for d in documents(rev):
-                check = reviewed.get(d["number"], {})
-                if check.get("pdf_sha256") != digest(rev.dxf.parent / d["pdf"]) or [
-                    p["image_sha256"] for p in check.get("pages", [])
-                ] != [digest(rev.dxf.parent / n) for n in d["pages"]]:
-                    raise Conflict("AI 审查回执未覆盖最终图页 " + key)
-        else:
-            public_check(rev)
-            from .contours import compare
-
-            if not compare(rev)["passed"]:
-                raise Conflict("历史图版与 STEP 轮廓不一致")
+        try:
+            binding = verified_binding(lib, rev)
+        except (ValueError, KeyError, OSError) as error:
+            excluded.append(dict(revision=key, reason=str(error)))
+            continue
+        reviewed_pngs = {}
+        if req["format"] == "png" and not rev.benchmark:
+            try:
+                receipt = lib.record("ai-review", key)
+            except KeyError:
+                receipt = {}
+            if receipt.get("state") == "approved" and receipt.get("binding") == binding:
+                reviewed_pngs = {d["number"]: [page["image_sha256"] for page in d["pages"]]
+                                 for d in receipt["documents"]}
         rows.append(
             dict(
                 case=f"Q{len(rows) + 1:03}",
@@ -84,11 +103,12 @@ def selected(lib, req):
                 name=rev.name,
                 credit=rev.credit,
                 assessment=assessment,
-                binding=report["binding"],
+                binding=binding,
                 pages=len(rev.pages),
                 documents=[
                     dict(
-                        number=d["number"], pages=len(d["pages"]), pdf_sha256=digest(rev.assets()[d["pdf"]])
+                        number=d["number"], pages=len(d["pages"]), pdf_sha256=digest(rev.assets()[d["pdf"]]),
+                        **({"reviewed_pngs": reviewed_pngs[d["number"]]} if d["number"] in reviewed_pngs else {}),
                     )
                     for d in documents(rev)
                 ],
@@ -100,7 +120,7 @@ def selected(lib, req):
     return dict(data, plan_digest=fingerprint(data), plan_id="selection-" + fingerprint(data)[:24])
 
 
-def export_approved(lib, destination, hashes):
+def export_approved(lib, destination, hashes, output_format="pdf"):
     if destination.exists():
         raise FileExistsError("请为导出选择新目录")
     latest = {}
@@ -110,7 +130,9 @@ def export_approved(lib, destination, hashes):
     if set(hashes) - latest.keys():
         raise ValueError("所选模型没有图版")
     keys = [latest[sha].id for sha in (hashes or sorted(latest))]
-    settings = dict(dataset="export", format="pdf", include_dxf=False, revisions=keys)
+    if output_format not in {"pdf", "png"}:
+        raise ValueError("命令行导出格式只能为 PDF 或 PNG")
+    settings = dict(dataset="export", format=output_format, include_dxf=False, revisions=keys)
     plan = preview(lib, settings)
     if not plan["members"]:
         raise ValueError("没有符合准入、授权与审图条件的图版")
@@ -173,17 +195,46 @@ def freeze(lib, name, req):
                 task += " Use the drawing's indicated view directions."
             atomic_bytes(folder / "TASK.md", task.encode())
             paths = ["TASK.md"]
-            for d in documents(rev):
+            drawing_documents = documents(rev)
+            document_pages = []
+            next_page = 1
+            for drawing in drawing_documents:
+                page_count = len(drawing["pages"])
+                document_pages.append(
+                    dict(number=drawing["number"], first=next_page, last=next_page + page_count - 1)
+                )
+                next_page += page_count
+            if settings["format"] == "pdf" and len(drawing_documents) > 1:
+                filename = "DRAWINGS.pdf"
+                atomic_bytes(folder / filename, combine_pdf(rev, drawing_documents))
+                paths.append(filename)
+            for d, planned in zip(drawing_documents, m["documents"], strict=True):
                 src = rev.assets()[d["pdf"]]
-                if settings["format"] == "pdf":
+                if digest(src) != planned["pdf_sha256"]:
+                    raise Conflict("打包期间最终 PDF 已变化")
+                if settings["format"] == "pdf" and len(drawing_documents) == 1:
                     filename = d["number"] + ".pdf"
                     atomic_bytes(folder / filename, src.read_bytes())
                     paths.append(filename)
-                else:
+                elif settings["format"] == "png" and "reviewed_pngs" not in planned:
+                    for i, image in enumerate(d["pages"], 1):
+                        filename = f"{d['number']}-{i:02}.png"
+                        atomic_bytes(folder / filename, rev.assets()[image].read_bytes())
+                        paths.append(filename)
+                elif settings["format"] in {"png", "jpeg"}:
                     with pymupdf.open(src) as pdf:
+                        reviewed = planned.get("reviewed_pngs")
+                        if reviewed is not None and pdf.page_count != len(reviewed):
+                            raise Conflict("送审 PNG 页数与最终 PDF 不符")
                         for i, page in enumerate(pdf, 1):
                             filename = f"{d['number']}-{i:02}." + settings["format"]
-                            page.get_pixmap(dpi=200, alpha=False).save(folder / filename)
+                            if reviewed is None:
+                                page.get_pixmap(dpi=200, alpha=False).save(folder / filename)
+                            else:
+                                png = page.get_pixmap(dpi=REVIEW_DPI, alpha=False).tobytes("png")
+                                if sha256(png).hexdigest() != reviewed[i - 1]:
+                                    raise Conflict(f"{d['number']} 第 {i} 页与 AI 送审 PNG 摘要不符")
+                                atomic_bytes(folder / filename, png)
                             paths.append(filename)
                 if settings["include_dxf"]:
                     filename = d["number"] + ".dxf"
@@ -195,6 +246,7 @@ def freeze(lib, name, req):
                     dict(path=n, sha256=digest(folder / n), bytes=(folder / n).stat().st_size)
                     for n in paths
                 ],
+                document_pages=document_pages,
             )
             atomic_json(folder / "inputs.json", inputs)
             gt = stage / "gt" / m["case"] / "gt.step"

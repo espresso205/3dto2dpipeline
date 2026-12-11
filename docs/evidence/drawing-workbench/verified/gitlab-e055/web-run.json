@@ -1,0 +1,65 @@
+{
+  "run_id": "25a4769af83246a88da7857a4374575c",
+  "started": "2026-12-11T19:59:48+00:00",
+  "counting": "attempt",
+  "fetch_limit": 1,
+  "convert_limit": 1,
+  "fetch": [
+    {
+      "keyword": "",
+      "origin": "https://git.hitices.com/interx1/2d23d-eval-lab",
+      "revision": "b93db6075c4f4bd2a75919e93b91f3056fd89a2f",
+      "path": "https://git.hitices.com/interx1/2d23d-eval-lab/-/blob/b93db6075c4f4bd2a75919e93b91f3056fd89a2f/datasets/enterprise/references/E055/reference.step",
+      "status": "fetched",
+      "sha": "7ba3d05cdacc50effb3ff5473f559eff1bd11d0285aa5bc2b172eaa6737b5164",
+      "new_model": true,
+      "detail": null,
+      "source_page": "https://git.hitices.com/interx1/2d23d-eval-lab/-/blob/b93db6075c4f4bd2a75919e93b91f3056fd89a2f/datasets/enterprise/references/E055/reference.step",
+      "download_url": "https://git.hitices.com/interx1/2d23d-eval-lab/-/raw/b93db6075c4f4bd2a75919e93b91f3056fd89a2f/datasets/enterprise/references/E055/reference.step",
+      "filename": "reference.step",
+      "source_sha256": "7ba3d05cdacc50effb3ff5473f559eff1bd11d0285aa5bc2b172eaa6737b5164"
+    }
+  ],
+  "convert": [
+    {
+      "sha": "7ba3d05cdacc50effb3ff5473f559eff1bd11d0285aa5bc2b172eaa6737b5164",
+      "status": "converted",
+      "detail": null,
+      "seconds": 3.609
+    }
+  ],
+  "errors": [],
+  "scope": "source",
+  "web_source": {
+    "url": "https://git.hitices.com/interx1/2d23d-eval-lab/-/tree/main/datasets/enterprise/references/E055",
+    "state": "acquired",
+    "detail": "本批次获得 1 个有效 STEP 模型",
+    "repository": "https://git.hitices.com/interx1/2d23d-eval-lab",
+    "commit": "b93db6075c4f4bd2a75919e93b91f3056fd89a2f",
+    "files_examined": 3,
+    "step_files": 1,
+    "formats": {
+      ".prt": 1,
+      ".step": 1
+    }
+  },
+  "new_models": 1,
+  "converted": 1,
+  "reviews": [
+    {
+      "sha": "7ba3d05cdacc50effb3ff5473f559eff1bd11d0285aa5bc2b172eaa6737b5164",
+      "revision": "P-7ba3d05cdacc-effcef83578a",
+      "review_task": "review-7ea05736f3dc497e",
+      "repair_task": null,
+      "state": "approved",
+      "job_state": "approved",
+      "reason": "",
+      "attempt": 0
+    }
+  ],
+  "remaining": {
+    "fetch": 0,
+    "convert": 0
+  },
+  "finished": "2026-12-11T20:00:34+00:00"
+}

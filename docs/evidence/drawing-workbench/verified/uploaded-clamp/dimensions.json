@@ -1,0 +1,345 @@
+{
+  "source_sha256": "851e647fc4f888a5aba0f242a07c3a9f0366c590f53ff3f9819d84c671d29fe3",
+  "issues": [],
+  "rows": [
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "总长",
+      "handles": [
+        "103"
+      ],
+      "display": "1720",
+      "source_values": [
+        1720.0
+      ],
+      "tolerance_mm": 0.001,
+      "measured": 1720.0,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "首端距",
+      "handles": [
+        "112"
+      ],
+      "display": "180",
+      "source_values": [
+        180
+      ],
+      "tolerance_mm": 0.001,
+      "measured": 180.0,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "管位节距",
+      "handles": [
+        "121"
+      ],
+      "display": "160",
+      "source_values": [
+        160
+      ],
+      "tolerance_mm": 0.001,
+      "measured": 160.0,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "尾端距",
+      "handles": [
+        "130"
+      ],
+      "display": "100",
+      "source_values": [
+        100.0
+      ],
+      "tolerance_mm": 0.001,
+      "measured": 100.0,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "管位阵列",
+      "handles": [
+        "13F"
+      ],
+      "display": "10 个管位，首轴 s = 180，末轴 s = 1620；相邻间隔 160。",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "夹片全宽",
+      "handles": [
+        "148"
+      ],
+      "display": "60",
+      "source_values": [
+        60.0
+      ],
+      "tolerance_mm": 0.001,
+      "measured": 60.0000000000001,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "装配基准",
+      "handles": [
+        "15A",
+        "15B",
+        "15C"
+      ],
+      "display": "s 自图左首端向右，y 自宽度中面向上（俯视），z 自装配中面向上（纵剖）。 | 两片共用首端 s = 0、末端 s = 1720，宽度范围 y = -30 至 +30。 | 上片为件 1，下片为件 2。下片由上片关于 z = 0 镜像，保持独立实体。",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "件数",
+      "handles": [
+        "15E",
+        "15F"
+      ],
+      "display": "1  上夹片  910506.1.2.3.0-(1)  1 件 | 2  下夹片  910506.1.2.3.0-(2)  1 件",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "原图对应",
+      "handles": [
+        "160",
+        "161"
+      ],
+      "display": "原 A001 总装 → 910506.1.2.3.0 | 原 P001 共用详图 → 上、下夹片",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "单片极值 L",
+      "handles": [
+        "166",
+        "167"
+      ],
+      "display": "L  内面最低点  s = 1352.137 |     z = 0.015",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "单片极值 H",
+      "handles": [
+        "16A",
+        "16B"
+      ],
+      "display": "H  外面最高点  s = 1619.985 |     z = 26.054",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "单片总高",
+      "handles": [
+        "16C"
+      ],
+      "display": "26.039",
+      "source_values": [
+        26.039177462034292
+      ],
+      "tolerance_mm": 0.001,
+      "measured": 26.039177462034303,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 1,
+      "label": "曲线使用",
+      "handles": [
+        "17E",
+        "17F",
+        "180",
+        "181"
+      ],
+      "display": "本页 DXF 纵剖含四条原生三次样条。 | 上片内外曲线用端线闭合，沿 y 拉伸全宽 60。 | 纵剖纸面原点 (20, 171) 对应 (s, z) = (0, 0)。 | 以该点恢复模型尺寸，放大倍率 1 / 0.15。",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "中线成形宽",
+      "handles": [
+        "1A2"
+      ],
+      "display": "102.09",
+      "source_values": [
+        102.08967747794271
+      ],
+      "tolerance_mm": 0.001,
+      "measured": 102.08967747794267,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "管座内面位置",
+      "handles": [
+        "1BA"
+      ],
+      "display": "22.051",
+      "source_values": [
+        22.05082573374573
+      ],
+      "tolerance_mm": 0.001,
+      "measured": 22.050825733745718,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "管座全高",
+      "handles": [
+        "1C9"
+      ],
+      "display": "52.105",
+      "source_values": [
+        52.104756026139924
+      ],
+      "tolerance_mm": 0.001,
+      "measured": 52.10475602613992,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "管顶单片厚",
+      "handles": [
+        "1D8",
+        "1D9",
+        "1DB"
+      ],
+      "display": "上片截面实测厚 4.002（s = 180）。",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "端部",
+      "handles": [
+        "1DC"
+      ],
+      "display": "首端 s = 0：平端厚 4，装配端净隙 0.1；两片各离 z = 0 面 0.05。",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "中线构造",
+      "handles": [
+        "1DD",
+        "1DE",
+        "1DF",
+        "1E0"
+      ],
+      "display": "上片中线取 s = 0, 5, …, 1720 的点作平滑拟合。管轴位置 S = 180 + 160 k，k = 0…9。 | u = |s - S| 取最近管轴；a = π√(24 × 22 / 2) = 51.045。 | u ≤ a 时 z = 2.05 + 11 [1 + cos(π u / a)]，u > a 时 z = 2.05。 | 沿中线法向两侧各偏置 2；横向沿 y 直线成形。上下片截形关于 z = 0 对称。",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "首管实测 0",
+      "handles": [
+        "1E3"
+      ],
+      "display": " 0            22.051            26.052",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "首管实测 10",
+      "handles": [
+        "1E4"
+      ],
+      "display": "10            19.874            24.173",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "首管实测 20",
+      "handles": [
+        "1E5"
+      ],
+      "display": "20            14.336            19.081",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "首管实测 30",
+      "handles": [
+        "1E6"
+      ],
+      "display": "30            7.676            12.449",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "首管实测 40",
+      "handles": [
+        "1E7"
+      ],
+      "display": "40            2.328            6.679",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "首管实测 50",
+      "handles": [
+        "1E8"
+      ],
+      "display": "50            0.068            4.077",
+      "measured": null,
+      "issues": []
+    },
+    {
+      "document": "910506.1.2.3.0",
+      "page": 2,
+      "label": "样条依据",
+      "handles": [
+        "1E9",
+        "1EA",
+        "1EB",
+        "1EC"
+      ],
+      "display": "实物截形采用第 1 页原生样条。 | 内、外曲线各 350、349 个控制点。 | 原始节点和权重保存在 DXF 曲线内。 | 坐标与曲线尺寸均为 mm。",
+      "measured": null,
+      "issues": []
+    }
+  ]
+}
