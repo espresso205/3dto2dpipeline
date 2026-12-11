@@ -1,0 +1,191 @@
+[
+  {
+    "name": "通孔板 01",
+    "sha": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc",
+    "covered": 5,
+    "total": 5,
+    "issues": []
+  },
+  {
+    "name": "通孔板 02",
+    "sha": "257b7f00ce56c112d138ad36c94f8ed6822789aa9178ef7027b5b84d47612c0e",
+    "covered": 5,
+    "total": 5,
+    "issues": []
+  },
+  {
+    "name": "盲孔板 01",
+    "sha": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d",
+    "covered": 6,
+    "total": 6,
+    "issues": []
+  },
+  {
+    "name": "盲孔板 02",
+    "sha": "8b89a5b1a450ceaf284e6e9abb7a6302e6899dd361adc8c551114276fad36577",
+    "covered": 6,
+    "total": 6,
+    "issues": []
+  },
+  {
+    "name": "长圆槽板 01",
+    "sha": "53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8",
+    "covered": 6,
+    "total": 6,
+    "issues": []
+  },
+  {
+    "name": "长圆槽板 02",
+    "sha": "50419f1e432adb2e9e6c9e647a1aa13953d7fe19e7a4ad99f6dbca56c2b8cee6",
+    "covered": 6,
+    "total": 6,
+    "issues": []
+  },
+  {
+    "name": "台阶轴 01",
+    "sha": "172becf1f1c70dca28aca063025f2fcdb70eb747cef9f41c97cc2da414cde732",
+    "covered": 6,
+    "total": 6,
+    "issues": []
+  },
+  {
+    "name": "台阶轴 02",
+    "sha": "751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d",
+    "covered": 6,
+    "total": 6,
+    "issues": []
+  },
+  {
+    "name": "非对称支架 01",
+    "sha": "41b2315154506fd04cce7886b3c95a3935bbd80e7ba6cef827086133760360b5",
+    "covered": 8,
+    "total": 8,
+    "issues": []
+  },
+  {
+    "name": "非对称支架 02",
+    "sha": "c7659c774c7fb8a747408b7ddf8a5503fa13500a602e6f76da4097c810c9f637",
+    "covered": 8,
+    "total": 8,
+    "issues": []
+  },
+  {
+    "name": "双销定位装配",
+    "sha": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+    "covered": 12,
+    "total": 12,
+    "issues": []
+  },
+  {
+    "name": "LM10uu",
+    "sha": "e37e54ea1d82012caf60b181a140e8ae30be707473f438b937729d9edd2f536d",
+    "covered": 22,
+    "total": 22,
+    "issues": []
+  },
+  {
+    "name": "LM12uu",
+    "sha": "de44417190368b8f3a80bf10be2c407b90a9921311065d4709e724768cb4c703",
+    "covered": 22,
+    "total": 22,
+    "issues": []
+  },
+  {
+    "name": "LM8uu",
+    "sha": "d06827a9321083e27ca848b6e5216be4231720e8d1d49547c8cb640868a13da5",
+    "covered": 22,
+    "total": 22,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 1¾x1¼ z08",
+    "sha": "e259780baefb92c5914ea9f5ac45b6dc916c65d78c62e23f335ac37578b7be55",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 1¾x1¼ z12",
+    "sha": "dfd9930a1f769b7ce1e51dd1011fb570e50fc16cd7a1a50756ec5f4569339fe9",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 1¾x1¼ z16",
+    "sha": "84874ebace2bf86d05a2698b8d3c92fe3b6d4d5c483440f56f523ddb6b6a9e46",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 1¾x1¼ z20",
+    "sha": "9e88f956d98727649052b1fe05fcf7350496119e0ecdcf7dece8844e6302c3ff",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 1¾x1¼ z24",
+    "sha": "c96bfb6e23ec43415d09b04b823b7a03bc96a24ec55f1b55a9ad5997bf0e405b",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 1¾x1¼ z28",
+    "sha": "9640f811097d65a7fb9537363fc985f34d1c9b5c4a48edfac1ac7587bb068ab8",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 1¾x1¼ z32",
+    "sha": "a10a74e3558e84f2ba795fa3cd09b0eead6b6a1018b02db72c33f897b5e27982",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 2x1¼ z08",
+    "sha": "8116f72aa0a5253efda6546813409eabf20122ee79d543eacdd80a2e6ac27e31",
+    "covered": 17,
+    "total": 17,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 2x1¼ z12",
+    "sha": "ef5b50633a8b80eb51efc27eed3bddaed9c947e89766658a64ab671625c0ca17",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 2x1¼ z16",
+    "sha": "931a06959ce9ce8fe45d90d57511766bcbfebfa619e86180f950771e66ffdf72",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 2x1¼ z20",
+    "sha": "732f32e5b70b729a7b25f1ec48ec5f1e3c768eb17c1de024ceb071c0d1b7a519",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 2x1¼ z24",
+    "sha": "2e2d61a2dabc4ee91d1a35293028675b9f3166755a16f78a059015d29e3ae2e1",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  },
+  {
+    "name": "Sprocket ANSI simplex 2x1¼ z28",
+    "sha": "8ef0ad60e441c3ebae433a40308e190f5e276335cdca1a794f02afa86a311150",
+    "covered": 19,
+    "total": 19,
+    "issues": []
+  }
+]

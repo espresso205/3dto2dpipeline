@@ -29,11 +29,13 @@ def main():
         return 0
     source, output = map(Path, sys.argv[1:3])
     repair = int(sys.argv[3]) if len(sys.argv)>3 else 0
+    part_name = sys.argv[4] if len(sys.argv)>4 else None
+    revision = sys.argv[5] if len(sys.argv) > 5 else None
     sha = source.stem
     if digest(source) != sha:
         raise ValueError("Cached STEP differs from its recorded SHA-256")
     try:
-        template, review = generate(source, output, sha, repair)
+        template, review = generate(source, output, sha, repair, part_name, revision)
     except RejectedModel as exc:
         print(str(exc), file=sys.stderr)
         return 3
@@ -41,6 +43,7 @@ def main():
              for p in sorted(output.iterdir()) if p.is_file()}
     atomic_json(output / "manifest.json", dict(schema="step-drawing/1", recipe=RECIPE,
                 source_sha256=sha, template=template, review=review, files=files,
+                **({"version": revision, "parent": sys.argv[6]} if len(sys.argv) > 6 else {}),
                 repository=PROJECT_URL, code_commit=code_commit(),
                 tools={name: version(name) for name in ("simplecadapi", "ezdxf", "matplotlib", "pymupdf")}))
     return 0

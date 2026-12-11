@@ -1,0 +1,132 @@
+{
+  "verified": "2026-12-11T12:46:20+00:00",
+  "server": "http://127.0.0.1:8894/",
+  "layout": {
+    "parent": "Q01-r02",
+    "task": "repair-65b35e4e40214128",
+    "previous_task": "repair-4c1a19ab8f424e69",
+    "child": "P-ee28ab7d424d-b5a807642cd8",
+    "geometry": {
+      "covered": 29,
+      "total": 29,
+      "pages": 2,
+      "issues": [],
+      "source_sha256": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41"
+    },
+    "contours": {
+      "passed": true,
+      "curves": 105,
+      "p95_mm": 0,
+      "max_mm": 0,
+      "method": "reprojected-polylines"
+    },
+    "visual_state": "approved",
+    "visual_pages": [
+      {
+        "issues": [],
+        "observed": "第1页为横向版式，标题栏标明 A4、Q01-001、版本 06、页次 1/2。B 向安装面上，Ø22.5 通孔的中心距左边 25 mm、距底边 28.75 mm。四个 Ø4 通孔的横纵孔距均为 31 mm，左下孔中心由 9.5 mm 和 13.35 mm 定位。C 向底板上的两条贯通槽宽 4 mm，四个槽端标为 R2。每槽两端圆心距及两槽中心线间距均为 30 mm，起始圆心距两条基准边各 10 mm。",
+        "page": 1,
+        "number": "Q01",
+        "image": "sheet-1.png",
+        "image_sha256": "6c080fed96384aba4f59878801594665505828a77001487567fd2154ed3d2fc7"
+      },
+      {
+        "issues": [],
+        "observed": "第2页标题栏标明 A4、Q01-001、版本 06、页次 2/2。X–Z 主视图的 B、C 箭头与第1页视图对应。侧筋斜边两端的圆弧有 4×R1 引注，圆心位置由水平尺寸 34、12 和高度尺寸 4、20 确定。Y=25 的 A–A 剖面在中心通孔处断开，剖面线清楚标出实体侧。底板与立板各厚 3 mm，根部内 R0.5、外 R3 的引线分别落在对应轮廓上。设计说明明确四处 4×45° 倒角及两端 R1 相切过渡。",
+        "page": 2,
+        "number": "Q01",
+        "image": "sheet-2.png",
+        "image_sha256": "ed752fbc3c32567c4ebdb8b9ca51ed6ab40308a8eb94e5c76b8b42269c1cb859"
+      }
+    ],
+    "visual_binding_issues": [],
+    "agent": "received",
+    "agent_engine": "codex-cli",
+    "agent_action": "regenerate",
+    "pdf_checks": {
+      "parent": {
+        "pdf_sha256": "0ce032aae005614d3fda62a23ef66af02d132cbdc888b8ff6dab67a12a6af9a1",
+        "dxf_sha256": "f2675bdc353dd38e696b7d104a3c45c329521708c1f5c4beecc3a606c58fc8f4",
+        "pdf_paper_mm": [
+          [
+            216.0,
+            172.0
+          ],
+          [
+            216.0,
+            172.0
+          ]
+        ],
+        "title_blocks": 0,
+        "titles": []
+      },
+      "child": {
+        "pdf_sha256": "7cb3f3c96696a2e9c5e311a0a263c5170c4fa70d10c1c721f03d3f8aad1cf491",
+        "dxf_sha256": "88216f9e15637aeab6eac0c0eacd1e5cf079511bff5c165c9a9851b85427ef72",
+        "pdf_paper_mm": [
+          [
+            297.0,
+            210.0
+          ],
+          [
+            297.0,
+            210.0
+          ]
+        ],
+        "title_blocks": 2,
+        "titles": [
+          {
+            "NUMBER": "Q01-001",
+            "FORMAT": "A4",
+            "REVISION": "06",
+            "SHEET": "1 / 2"
+          },
+          {
+            "NUMBER": "Q01-001",
+            "FORMAT": "A4",
+            "REVISION": "06",
+            "SHEET": "2 / 2"
+          }
+        ]
+      }
+    }
+  },
+  "missing_dimensions": {
+    "parent": "P-f19ee0e81d9d-02c97553f4e3",
+    "task": "repair-e40cd220d8e14423",
+    "state": "failed",
+    "geometry": {
+      "covered": 14,
+      "total": 14,
+      "pages": 4,
+      "issues": [
+        "源件存在尚缺少独立定形尺寸的曲面 · GeomAbs_Cone, GeomAbs_Torus"
+      ],
+      "source_sha256": "f19ee0e81d9dfac1e491cae243c698e7f74932d8a5521d83e4e62f8baf35f5e5"
+    },
+    "agent": "received",
+    "agent_engine": "codex-cli",
+    "agent_action": "remeasure",
+    "visual": {
+      "state": "skipped",
+      "reason": "几何核验未通过"
+    },
+    "failure_reason": "源件存在尚缺少独立定形尺寸的曲面 · GeomAbs_Cone, GeomAbs_Torus",
+    "unresolved": [
+      "源件存在尚缺少独立定形尺寸的曲面 · GeomAbs_Cone, GeomAbs_Torus",
+      "几何、尺寸或图页核验未通过"
+    ]
+  },
+  "pack_preview": {
+    "id": "selection-7109d5da4a28bed44a0bb145",
+    "included": [
+      "P-ee28ab7d424d-b5a807642cd8"
+    ],
+    "excluded": [
+      {
+        "revision": "P-f19ee0e81d9d-02c97553f4e3",
+        "reason": "图纸已退回修订"
+      }
+    ]
+  }
+}

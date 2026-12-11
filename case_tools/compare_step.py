@@ -58,6 +58,21 @@ def solid_properties(shape, label, allow_empty=False):
             raise ValueError(f"{label}: solid with open or missing shell")
         props = occ.GProp_GProps()
         error = occ.BRepGProp.VolumeProperties_s(solid, props, INTEGRATION_EPS, True)
+        if error > 1e-7:
+            # Trimmed spline faces can converge poorly around a point. Integrate
+            # flux through a plane instead, retaining the same acceptance bound.
+            bounds = occ.Bnd_Box()
+            occ.BRepBndLib.AddOptimal_s(solid, bounds, False, False)
+            extents = bounds.Get()
+            center = occ.gp_Pnt(*[(extents[i] + extents[i + 3]) / 2 for i in range(3)])
+            for direction in ((0, 1, 0), (0, 0, 1), (1, 0, 0)):
+                props = occ.GProp_GProps()
+                error = occ.BRepGProp.VolumePropertiesGK_s(
+                    solid, props, occ.gp_Pln(center, occ.gp_Dir(*direction)),
+                    INTEGRATION_EPS, True, True, True, True,
+                )
+                if 0 <= error <= 1e-7:
+                    break
         if not (0 <= error <= 1e-7 and math.isfinite(props.Mass()) and props.Mass() > 0):
             raise ValueError(f"{label}: unreliable solid volume {props.Mass()} (error {error})")
         properties.append(props)

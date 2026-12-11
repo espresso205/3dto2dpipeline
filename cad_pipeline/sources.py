@@ -29,6 +29,10 @@ class Candidate:
     path: str
     size: int
     blob: str = ""
+    source_page: str = ""
+    download_url: str = ""
+    filename: str = ""
+    archive_member: str = ""
 
     @property
     def key(self):
@@ -166,13 +170,17 @@ class GitHub:
         return iter(rows)
 
     def download(self, item, limit):
+        return self.download_with_url(item, limit)[0]
+
+    def download_with_url(self, item, limit):
+        blob_url = f"{self.api}/git/blobs/{item.blob}"
         raw = f"https://raw.githubusercontent.com/{self.repo}/{item.revision}/{quote(item.path)}"
         try:
-            return self.get(f"{self.api}/git/blobs/{item.blob}", limit, "application/vnd.github.raw+json")
+            return self.get(blob_url, limit, "application/vnd.github.raw+json"), blob_url
         except RateLimited:
             raise
         except (OSError, HTTPException):
-            return self.get(raw, limit, "application/octet-stream")
+            return self.get(raw, limit, "application/octet-stream"), raw
 
 
 class RateLimited(RuntimeError):

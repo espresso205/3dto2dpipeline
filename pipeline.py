@@ -59,7 +59,7 @@ def parser():
         if name != "verify-workbench":
             sub.add_argument("--out", type=Path, required=True)
     for name, description in (
-        ("run", "抓取后从库存转换"),
+        ("run", "抓取并转换本批次的 STEP"),
         ("fetch", "只抓取"),
         ("convert", "只转换库存"),
         ("status", "查看库存和队列"),
@@ -121,6 +121,8 @@ def parser():
         if name in {"export", "archive"}:
             sub.add_argument("--out", type=Path, required=True, help="新数据集目录")
             sub.add_argument("--sha", action="append", default=[], help="选取完整源件 SHA-256，可重复")
+            if name == "export":
+                sub.add_argument("--format", choices=("pdf", "png"), default="pdf", help="评测输入媒介")
             if name == "archive":
                 sub.add_argument(
                     "--credits",
@@ -154,21 +156,47 @@ def run_batch(db, root, args):
         errors=[],
     )
     args.target_sha = None
+    sourced = args.command == "run" and (
+        args.fetch_count or args.browser_url or args.local_dir or args.local_file or args.repo
+    )
+    report["scope"] = "source" if sourced or args.command == "fetch" else "inventory"
+    if getattr(args, "browser_url", None):
+        args.web_source = report["web_source"] = dict(
+            url=args.browser_url, state="fetch_disabled", detail="本批次抓取数为 0"
+        )
     for name, operation in (("fetch", batch.fetch), ("convert", batch.convert)):
         if report[name + "_limit"]:
+            print(f"[stage] {name}", file=sys.stderr)
             try:
+                if name == "convert" and sourced:
+                    args.input_shas = list(dict.fromkeys(
+                        item["sha"] for item in report["fetch"] if item.get("sha")
+                    ))
+                    if args.target_sha and args.target_sha not in args.input_shas:
+                        args.input_shas.append(args.target_sha)
+                    args.input_names = {item["sha"]: Path(item.get("filename") or item["path"]).stem
+                                        for item in report["fetch"] if item.get("sha")}
                 operation(db, root, args, report[name])
             except HANDLED as error:
                 report["errors"].append({"stage": name, "detail": str(error)})
+                if name == "fetch" and "web_source" in report:
+                    args.web_source.update(state=getattr(error, "state", "source_unavailable"), detail=str(error))
     report["new_models"] = sum(item["new_model"] for item in report["fetch"])
     report["converted"] = sum(item["status"] == "converted" for item in report["convert"])
     from cad_pipeline.auto_review import review_batch
 
-    report["reviews"] = review_batch(
-        root,
-        [item["sha"] for item in report["convert"] if item["status"] == "converted"],
-        getattr(args, "workers", 1),
-    )
+    converted = [item["sha"] for item in report["convert"] if item["status"] == "converted"]
+    review_inputs = list(converted)
+    if retries := getattr(args, "review_retries", set()):
+        room = max(0, report["convert_limit"] - len(report["convert"]))
+        acquired = dict.fromkeys(item["sha"] for item in report["fetch"]
+                                 if item.get("sha") in retries and item["sha"] not in converted
+                                 and item.get("status") in {"reused", "fetched", "duplicate"})
+        review_inputs.extend(list(acquired)[:room])
+    if review_inputs:
+        print("[stage] review", file=sys.stderr)
+    report["reviews"] = review_batch(root, review_inputs, getattr(args, "workers", 1),
+                                     retry_returned=bool(getattr(args, "retry_failed", False)))
     report["remaining"] = dict(
         fetch=report["fetch_limit"] - (report["new_models"] if args.fill else len(report["fetch"])),
         convert=report["convert_limit"] - (report["converted"] if args.fill else len(report["convert"])),
@@ -187,6 +215,8 @@ def run_batch(db, root, args):
     )
     if getattr(args, "local_file", None):
         result["model_sha256"] = args.target_sha
+    if "web_source" in report:
+        result["web_source"] = report["web_source"]
     failed = (
         report["errors"]
         or result["fetch"].get("deferred")
@@ -267,7 +297,7 @@ def main(argv=None):
                         from cad_pipeline.workbench.library import Library
                         from cad_pipeline.workbench.packs import export_approved
 
-                        result = export_approved(Library(root), args.out, args.sha)
+                        result = export_approved(Library(root), args.out, args.sha, args.format)
                     code = 0
         else:
             with writer(root), closing(connect(root)) as db:

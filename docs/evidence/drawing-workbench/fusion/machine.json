@@ -1,0 +1,50 @@
+{
+  "started_utc": "2026-12-11T12:26:48.6736225+00:00",
+  "finished_utc": "2026-12-11T12:26:50.3877812+00:00",
+  "registration": "C:/Users/Administrator/.codex/plugins/cache/espresso205-local/fusion-benchmark/4.0.0/mcp.json",
+  "registration_sha256": "a89ddcdd0acf6fdbb9c675ac44174639b748b36a80a8a352b83726053019feba",
+  "config_origin": "registered mcp.json",
+  "config_file": "pipeline-v4-rollback-20261125.json",
+  "config_sha256": "c7b053e6362716309162da4305b83feac3fcb675f24bda40db484837de4fa339",
+  "cli_adapter": "claude",
+  "requested_model": "glm-5.1[1m]",
+  "execution_backend": "unified_gateway",
+  "observer_session_id": 1,
+  "desktop_process_names_searched": [
+    "Fusion360",
+    "Fusion",
+    "FusionLauncher"
+  ],
+  "matching_desktop_processes": [],
+  "local_bridge": {
+    "host": "127.0.0.1",
+    "port": 27182,
+    "listeners": []
+  },
+  "desktop_lease_owner": {
+    "pid": 30544,
+    "run": "E:\\3dto2dpipeline\\.pipeline\\platform-demo\\workbench\\fusion-runs\\fusion-20261211T104008-d6e81fcb",
+    "started_at": "2026-12-11T18:40:08.502249+08:00",
+    "cad_backend": "fusion"
+  },
+  "desktop_lease_path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\fusion-benchmark-desktop.lock",
+  "prior_unknown_events": [
+    {
+      "timestamp_utc": "2026-12-11T18:40:16.33277+08:00",
+      "event": "mcp_request_unknown",
+      "request_id": "9c61bd6b3a31419c840e40fbe41653f6",
+      "method": "initialize"
+    }
+  ],
+  "preserved_sha256": {
+    "lease_before": "212f4b2eafc6aafe5c784c663cf94a3ee8a17d2e4e4c3d47e7eb7b17bd5ce38f",
+    "lease_after": "212f4b2eafc6aafe5c784c663cf94a3ee8a17d2e4e4c3d47e7eb7b17bd5ce38f",
+    "events_before": "2923957057c0d04604be3fdfc0fd516ca1aaec7bd84907e71e7d8444de7cb1bc",
+    "events_after": "2923957057c0d04604be3fdfc0fd516ca1aaec7bd84907e71e7d8444de7cb1bc",
+    "progress_before": "52bedb70d93d12b34abad2e6237ecfca5a097596154c4b977a3d7c5b4382087f",
+    "progress_after": "52bedb70d93d12b34abad2e6237ecfca5a097596154c4b977a3d7c5b4382087f"
+  },
+  "doctor_exit_code": 0,
+  "connect_exit_code": 2,
+  "probe_sha256": "df558edb5015109e165daa0ee09227297062980bb316848628728ca10bbf7480"
+}

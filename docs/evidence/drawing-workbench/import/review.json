@@ -1,0 +1,47 @@
+{
+  "job": "upload-55d740fc9d7f4a9d9b13872eccf5d1b4",
+  "revision": "P-e1ce00080be3-bdc97ee1c1e7",
+  "sha": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc",
+  "state": "approved",
+  "pages": 1,
+  "binding": "ea2a2f4ad0c020c56022a8267bb513f39089c719d30526a76da3c350a7604030",
+  "visual": {
+    "engine": "codex-cli",
+    "review_protocol": "pdf-visual/2",
+    "started": "2026-12-11T12:49:38+00:00",
+    "pages": [
+      {
+        "issues": [],
+        "observed": "页面显示40×24×8通孔板，两个Ø4贯通孔的中心坐标分别为X31、Y18和X8、Y9，孔位引线清楚连接至孔。俯视、主视、右视及轴测图轮廓和投影方向均清晰，尺寸与孔深信息完整。标题栏图号P001可读，材料标注为未指定。",
+        "page": 1,
+        "number": "P001",
+        "image": "sheet-1.png",
+        "image_sha256": "22c5d48bc7c670eaac67c83259cb4a8f752ad0ae6aabea6ce49f10576dd551ee"
+      }
+    ],
+    "documents": [
+      {
+        "number": "P001",
+        "pdf_sha256": "c8159333130f33abc60b33e9da766353177922275a7354bc7691af854e832e9b",
+        "pages": [
+          {
+            "issues": [],
+            "observed": "页面显示40×24×8通孔板，两个Ø4贯通孔的中心坐标分别为X31、Y18和X8、Y9，孔位引线清楚连接至孔。俯视、主视、右视及轴测图轮廓和投影方向均清晰，尺寸与孔深信息完整。标题栏图号P001可读，材料标注为未指定。",
+            "page": 1,
+            "number": "P001",
+            "image": "sheet-1.png",
+            "image_sha256": "22c5d48bc7c670eaac67c83259cb4a8f752ad0ae6aabea6ce49f10576dd551ee"
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "state": "approved",
+    "finished": "2026-12-11T12:50:32+00:00",
+    "revision": "P-e1ce00080be3-bdc97ee1c1e7",
+    "sha": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc",
+    "attempt": 0,
+    "manifest_sha256": "bdc97ee1c1e7a9e95929f24258f65ff249f806d87a494f1bb7e7143a8e65042f",
+    "numeric_sha256": "a26e9cb2d0546afa509b9a905a87ad6bc0fda22e18b38405b85253afc473ccd9"
+  }
+}

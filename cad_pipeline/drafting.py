@@ -90,7 +90,7 @@ def bore_walls(shape, bounds):
     return sorted(walls, key=lambda w: (w["axis"], w["center_uv_mm"], w["diameter_mm"]))
 
 
-def generate(source, folder, sha, repair=0):
+def generate(source, folder, sha, repair=0, part_name=None, revision=None):
     try:
         scale = length_scale(source)
         shape = read_step(source)
@@ -112,5 +112,8 @@ def generate(source, folder, sha, repair=0):
                  normalized=dict(sha256=digest(normalized),bounds_mm=reread["bounds_mm"],
                     volume_mm3=reread["volume_mm3"],source_mm_to_normalized_mm=[
                         [1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]))
+    if revision:
+        facts["drawing_revision"] = revision
+    facts["part_name"] = part_name or source.stem
     from .benchmark_drawing import build
     return build(source, folder, shape, facts, repair)

@@ -32,7 +32,8 @@ def credential(work):
 
 def public(work):
     row = credential(work)
-    return dict(mode="custom" if row else "local", model=row["model"] if row else "", configured=bool(row))
+    model = row["model"] if row else os.environ.get("CAD_CODEX_REVIEW_MODEL", "gpt-6.2-astra")
+    return dict(mode="custom" if row else "local", model=model, configured=bool(row))
 
 
 def configure(work, mode, model, key):

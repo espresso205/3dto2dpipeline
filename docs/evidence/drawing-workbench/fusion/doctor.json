@@ -1,0 +1,84 @@
+{
+  "configured": true,
+  "cad": {
+    "backend": "fusion",
+    "declared_support": true,
+    "dependency_discovered": true,
+    "missing_dependencies": [],
+    "mcp_handshake": {
+      "executed": false,
+      "status": "not_tested"
+    },
+    "cad_connection": {
+      "executed": false,
+      "status": "not_tested"
+    },
+    "trusted_export": {
+      "executed": false,
+      "status": "not_tested"
+    },
+    "available": false,
+    "cad_config_sha256": "2b0fddb1e28bf022331d9ff1d6f0817beaeea2c77f8a4d0986c49cd8de7d9ee4"
+  },
+  "configuration_validation": {
+    "status": "passed"
+  },
+  "providers": [
+    {
+      "provider": "opencode",
+      "available": true,
+      "fresh_process": true,
+      "fresh_session": true,
+      "utf8_stdin": true,
+      "budget_scope": "mcp_tools_scope",
+      "native_tools_disabled": true,
+      "native_read_tools_possible": false,
+      "os_sandbox": false,
+      "visual_input_verification": "requires_explicit_visual_check",
+      "model_identity_evidence": "CLI event metadata",
+      "executable": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\bin\\opencode.exe",
+      "version": "1.19.3",
+      "required_flags_present": true,
+      "auth": "not_checked",
+      "live_model": "not_called"
+    },
+    {
+      "provider": "codex",
+      "available": true,
+      "fresh_process": true,
+      "fresh_session": true,
+      "utf8_stdin": true,
+      "budget_scope": "mcp_tools_scope",
+      "native_tools_disabled": false,
+      "native_read_tools_possible": true,
+      "os_sandbox": false,
+      "visual_input_verification": "requires_explicit_visual_check",
+      "model_identity_evidence": "requested model; actual catalog identity not attested by exec JSON",
+      "executable": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe",
+      "version": "codex-cli 0.165.0",
+      "required_flags_present": true,
+      "auth": "not_checked",
+      "live_model": "not_called"
+    },
+    {
+      "provider": "claude",
+      "available": true,
+      "fresh_process": true,
+      "fresh_session": true,
+      "utf8_stdin": true,
+      "budget_scope": "mcp_tools_scope",
+      "native_tools_disabled": true,
+      "native_read_tools_possible": false,
+      "os_sandbox": false,
+      "visual_input_verification": "requires_explicit_visual_check",
+      "model_identity_evidence": "CLI event metadata",
+      "executable": "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WinGet\\Links\\claude.EXE",
+      "version": "2.1.218 (Claude Code)",
+      "required_flags_present": true,
+      "auth": "not_checked",
+      "live_model": "not_called"
+    }
+  ],
+  "model_and_fusion_connectivity": "not_tested",
+  "strict_gt_isolation": false
+}

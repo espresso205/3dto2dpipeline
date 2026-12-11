@@ -1,0 +1,29 @@
+{
+  "method": "OCCT intersections along drawing height. Compare each strip separately after the published datum transformation. Surface offsets at nearest and farthest crossings, plus occupied-length symmetric difference on each ray.",
+  "source_sha256": "851e647fc4f888a5aba0f242a07c3a9f0366c590f53ff3f9819d84c671d29fe3",
+  "candidate_sha256": "bec2301e1e67758ea21bd3709c9541b2489bdbb860e6f8b313df84a2b254791d",
+  "closed_valid_solids_each": 2,
+  "source_frame": "(s-180, x, z)",
+  "candidate_frame": "(s, x, z)",
+  "rays": 3838,
+  "exterior_readings": 14872,
+  "maximum_exterior_deviation_mm": 2.6484059389986214e-10,
+  "rms_exterior_deviation_mm": 4.3799907993762423e-11,
+  "maximum_per_strip_differing_material_mm": 3.5581138035922777e-10,
+  "unequal_raw_crossings": [],
+  "unresolved": [],
+  "reference_volume_mm3": 877662.2830308429,
+  "candidate_volume_mm3": 877662.2830303464,
+  "relative_volume_delta_percent": -5.657202744058543e-11,
+  "volume_method": "OCCT Gauss-Kronrod plane flux, closed solids, spline spans, epsilon 1e-10. Normal along drawing height for the formed strips and along width for the extruded strips.",
+  "volume_relative_error_estimates": {
+    "reference": [
+      1.0002832992523121e-08,
+      1.000283288929289e-08
+    ],
+    "candidate": [
+      3.836873886691022e-09,
+      1.616877890140548e-08
+    ]
+  }
+}

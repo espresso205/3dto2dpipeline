@@ -1,0 +1,124 @@
+{
+  "revision": "P-b6bcab46c8e0-f260b8233b74",
+  "source_sha256": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+  "reviewed_page_sha256": [
+    "9431eb8b974e26749768b5d462b3849c005e89102f35912fe30243bc16bf3bd1",
+    "fc24e7f3c1b46c3194ec7da495e197c5ec28973a665ecbda6c1564d2f9e35913",
+    "f4f77a1af467154e26700960cef65341d70d498ab757e9076a7f093ecf99e03f"
+  ],
+  "formats": {
+    "pdf": {
+      "web_files": [
+        {
+          "path": "TASK.md",
+          "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+          "bytes": 186
+        },
+        {
+          "path": "DRAWINGS.pdf",
+          "sha256": "e884458a7868f36d434c531ff964cdea27ce8a77bde9ae6ec77a5419980cfd31",
+          "bytes": 429768
+        }
+      ],
+      "cli_files": [
+        {
+          "path": "TASK.md",
+          "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+          "bytes": 186
+        },
+        {
+          "path": "DRAWINGS.pdf",
+          "sha256": "ffa1791fc1729cd9ba90725c4dce3a537931e4f1cf95afcbbe3e5a2c002fe62e",
+          "bytes": 429768
+        }
+      ],
+      "page_ranges": [
+        {
+          "number": "A001",
+          "first": 1,
+          "last": 1
+        },
+        {
+          "number": "P001",
+          "first": 2,
+          "last": 2
+        },
+        {
+          "number": "P002",
+          "first": 3,
+          "last": 3
+        }
+      ],
+      "cli_export": "export-88d0e0dee1470846",
+      "web_release": "handoff-assembly-pdf-r05",
+      "gt_sha256": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952"
+    },
+    "png": {
+      "web_files": [
+        {
+          "path": "TASK.md",
+          "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+          "bytes": 186
+        },
+        {
+          "path": "A001-01.png",
+          "sha256": "9431eb8b974e26749768b5d462b3849c005e89102f35912fe30243bc16bf3bd1",
+          "bytes": 174685
+        },
+        {
+          "path": "P001-01.png",
+          "sha256": "fc24e7f3c1b46c3194ec7da495e197c5ec28973a665ecbda6c1564d2f9e35913",
+          "bytes": 103407
+        },
+        {
+          "path": "P002-01.png",
+          "sha256": "f4f77a1af467154e26700960cef65341d70d498ab757e9076a7f093ecf99e03f",
+          "bytes": 109530
+        }
+      ],
+      "cli_files": [
+        {
+          "path": "TASK.md",
+          "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+          "bytes": 186
+        },
+        {
+          "path": "A001-01.png",
+          "sha256": "9431eb8b974e26749768b5d462b3849c005e89102f35912fe30243bc16bf3bd1",
+          "bytes": 174685
+        },
+        {
+          "path": "P001-01.png",
+          "sha256": "fc24e7f3c1b46c3194ec7da495e197c5ec28973a665ecbda6c1564d2f9e35913",
+          "bytes": 103407
+        },
+        {
+          "path": "P002-01.png",
+          "sha256": "f4f77a1af467154e26700960cef65341d70d498ab757e9076a7f093ecf99e03f",
+          "bytes": 109530
+        }
+      ],
+      "page_ranges": [
+        {
+          "number": "A001",
+          "first": 1,
+          "last": 1
+        },
+        {
+          "number": "P001",
+          "first": 2,
+          "last": 2
+        },
+        {
+          "number": "P002",
+          "first": 3,
+          "last": 3
+        }
+      ],
+      "cli_export": "export-17b277a041868887",
+      "web_release": "handoff-assembly-png-r05",
+      "gt_sha256": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952"
+    }
+  },
+  "merged_pdf_comparison": "identical outside PDF trailer /ID; all three 160 dpi PNG renders match the reviewed image bytes"
+}

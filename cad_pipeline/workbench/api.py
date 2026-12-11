@@ -5,7 +5,7 @@ import subprocess
 import zipfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from threading import RLock
 from typing import Literal
@@ -13,14 +13,14 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 from fastapi import FastAPI, Request, Form, File, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, SecretStr
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ..storage import digest, now
-from . import archive, fusion, nx, sampling, schedules, packs, catalogue
-from .inspection import inspect, triangulation
+from . import archive, fusion, nx, sampling, schedules, packs, catalogue, trash
+from .inspection import geometry_issues, inspect, triangulation
 from .library import ROOT, Library, read
 from .metrics import weekly
 from .releases import Conflict, status
@@ -35,6 +35,10 @@ class AgentConfig(BaseModel):
 
 class Admission(BaseModel):
     minimum: int = Field(ge=1, le=100)
+
+
+class RepairRequest(BaseModel):
+    retry_of: str | None = None
 
 
 class Sync(BaseModel):
@@ -72,7 +76,7 @@ class Decision(BaseModel):
 
 
 class Build(BaseModel):
-    dataset: str = Field("mechanical", pattern=r"^[A-Za-z0-9_-]{1,64}$")
+    dataset: str = Field("mechanical", pattern=r"^[A-Za-z0-9_\u3400-\u9fff-]{1,64}$")
     revisions: list[str] = Field(min_length=1, max_length=1000)
     format: Literal["pdf", "png", "jpeg"] = "pdf"
     include_dxf: bool = False
@@ -91,7 +95,12 @@ class Release(BaseModel):
     version: str = Field(pattern=r"^[A-Za-z0-9_.-]{1,48}$")
 
 
-class Evaluation(BaseModel):
+class RuntimeSelection(BaseModel):
+    provider: Literal["codex", "claude", "opencode"] | None = None
+    model: str | None = Field(None, min_length=1, max_length=160)
+
+
+class Evaluation(RuntimeSelection):
     release: str
     mode: Literal["geometry", "strict"] = "geometry"
     split: Literal["all", "train", "validation", "test"] = "all"
@@ -109,7 +118,7 @@ class Credit(BaseModel):
 def create_app(work):
     lib = Library(work)
     archive.install(lib)
-    app = FastAPI(title="零件档案 · STEP 制图工作台", version="1.0")
+    app = FastAPI(title="零件档案 STEP 制图工作台", version="1.0")
     app.state.library = lib
     app.add_middleware(
         TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "[::1]", "testserver"]
@@ -118,10 +127,14 @@ def create_app(work):
     app.include_router(sampling.routes(lib, lock))
     app.include_router(nx.routes(lib, lock))
     queue = ThreadPoolExecutor(max_workers=1, thread_name_prefix="workbench-queue")
+    app.state.repair_queue = queue
     from .submissions import routes
+    from . import repair, review_jobs
     from ..auto_review import interrupted, review_batch
 
     app.include_router(routes(lib, ThreadPoolExecutor(max_workers=2, thread_name_prefix="step-score")))
+    repair.recover(lib, queue)
+    review_jobs.recover(lib, queue)
     pending = interrupted(lib)
     if pending:
         queue.submit(review_batch, lib.work, pending, 2)
@@ -177,7 +190,21 @@ def create_app(work):
         return policy(lib)
 
     def runs():
-        return lib.records("evaluation") + fusion.historical()
+        records = lib.records("connection-probe") + lib.records("evaluation") + fusion.historical()
+        return sorted(trash.visible(lib, "evaluations", records), key=lambda row: datetime.fromisoformat(row["created"]).timestamp()
+                      if row.get("created") else 0, reverse=True)
+
+    @app.get("/v1/fusion/configuration")
+    def fusion_configuration():
+        return fusion.current_configuration()
+
+    @app.post("/v1/fusion/connection-probes", status_code=201)
+    def check_connection():
+        return fusion.connection_probe(lib)
+
+    @app.post("/v1/fusion/model-probes", status_code=201)
+    def check_model(req: RuntimeSelection):
+        return fusion.model_probe(lib, req.provider, req.model)
 
     @app.get("/v1/metrics/weekly")
     def operations(start: date | None = None):
@@ -264,25 +291,27 @@ def create_app(work):
     @app.get("/v1/jobs")
     def jobs():
         result = lib.records("job")
+        reports = {}
         for job in result:
-            log = lib.home / "jobs" / (job["id"] + ".log")
-            job["last_event"] = (
-                log.read_text(encoding="utf-8", errors="replace").splitlines()[-1:] if log.exists() else []
-            )
-        import_paths = {
-            Path(j["result"]["report"]).stem for j in result if j.get("result", {}).get("report")
-        }
+            if filename := job.get("result", {}).get("report"):
+                reports[Path(filename).stem] = job
+            else:
+                job.update(schedules.live_progress(lib.home / "jobs" / (job["id"] + ".log")))
         for path in sorted((lib.work / "runs").glob("*.json"), reverse=True):
-            if path.stem in import_paths:
-                continue
             batch = read(path)
+            if path.stem in reports:
+                schedules.job_results(reports[path.stem], batch)
+                continue
+            command = dict(fetch_count=batch["fetch_limit"], convert_count=batch["convert_limit"])
+            if source := batch.get("web_source"):
+                command["url"] = source["url"]
             result.append(
                 dict(
                     id=path.stem,
                     state="failed" if batch["errors"] else "completed",
                     created=batch["started"],
                     source="CLI",
-                    request=dict(fetch_count=batch["fetch_limit"], convert_count=batch["convert_limit"]),
+                    request=command,
                     result=dict(
                         new_models=batch["new_models"],
                         converted=batch["converted"],
@@ -293,21 +322,29 @@ def create_app(work):
                     ),
                 )
             )
-        return sorted(result, key=lambda j: j["created"], reverse=True)
+            schedules.job_results(result[-1], batch)
+        return sorted(trash.visible(lib, "jobs", result), key=lambda j: j["created"], reverse=True)
 
     @app.get("/v1/library")
-    def library():
+    def library(scope: Literal["approved", "processing"] = "approved"):
         revisions = lib.revisions()
         visual = {r["revision"]: r for r in lib.records("ai-review")}
+        review_tasks = {j["revision"]: j for j in lib.records("ai-review-job")}
         stock = lib.inventory()
-        releases = lib.records("pack") + lib.records("release")
+        releases = snapshots()
         versions = {}
         for rev in revisions.values():
+            review_state = status(lib, rev)
+            if (review_state == "approved") != (scope == "approved"):
+                continue
             entry = dict(
                 id=rev.id,
                 version=rev.version,
                 pages=len(rev.pages),
-                review=status(lib, rev),
+                numbers=[d["number"] for d in catalogue.documents(rev)],
+                review=review_state,
+                ai_task=review_tasks.get(rev.id),
+                can_review=bool(rev.pdf),
                 parent=rev.parent,
                 updated=visual.get(rev.id, {}).get("finished") or rev.updated,
                 frozen=rev.id in ("Q01-r02", "Q01-r03")
@@ -317,9 +354,9 @@ def create_app(work):
         sources = {s["sha"]: s for s in stock["sources"] if s["sha"]}
         parts = {}
         for rev in revisions.values():
-            if rev.sha in parts:
+            if rev.sha in parts or rev.sha not in versions:
                 continue
-            ordered = sorted(versions[rev.sha], key=lambda v: v["version"], reverse=True)
+            ordered = sorted(versions[rev.sha], key=lambda v: int(v["version"]), reverse=True)
             parts[rev.sha] = dict(
                 sha=rev.sha,
                 name=rev.name,
@@ -333,7 +370,7 @@ def create_app(work):
                 updated=max(v["updated"] for v in ordered),
             )
         for m in stock["models"]:
-            if m["sha"] not in parts:
+            if scope == "processing" and m["sha"] not in parts and m["status"] != "converted":
                 s = sources[m["sha"]]
                 parts[m["sha"]] = dict(
                     sha=m["sha"],
@@ -402,6 +439,8 @@ def create_app(work):
             **audit,
             documents=catalogue.documents(rev),
             ai_review=next((r for r in lib.records("ai-review") if r["revision"] == key), None),
+            ai_task=review_jobs.latest(lib, key),
+            repair_tasks=repair.tasks_for(lib, key),
             classification=catalogue.classify(lib, rev, audit["facts"]),
             id=key,
             name=rev.name,
@@ -433,6 +472,16 @@ def create_app(work):
                 for s in lib.records("release") + lib.records("pack")
             ),
         )
+
+    @app.get("/v1/drawings/{key}/print.pdf")
+    def print_drawing(key: str):
+        rev = lib.resolve(key)
+        docs = catalogue.documents(rev)
+        if not docs:
+            raise KeyError("此图版缺少 PDF")
+        if len(docs) == 1:
+            return FileResponse(rev.pdf, media_type="application/pdf")
+        return Response(packs.combine_pdf(rev, docs), media_type="application/pdf")
 
     @app.get("/v1/drawings/{key}/assets/{asset}")
     def asset(key: str, asset: str):
@@ -477,13 +526,24 @@ def create_app(work):
 
     @app.post("/v1/drawings/{key}/auto-review", status_code=202)
     def retry_review(key: str):
-        from ..auto_review import review_revision
+        return review_jobs.request(lib, lib.resolve(key), queue)
 
-        rev = lib.resolve(key)
-        if not rev.benchmark:
-            raise ValueError("此图版采用历史审查合同")
-        queue.submit(review_revision, lib, rev.dxf.parent, key, rev.sha, read(rev.facts).get("repair", 0))
-        return {"state": "queued"}
+    @app.get("/v1/drawings/{key}/auto-review")
+    def review_progress(key: str):
+        return review_jobs.latest(lib, lib.resolve(key).id)
+
+    @app.post("/v1/drawings/{key}/repair-tasks", status_code=202)
+    def repair_drawing(key: str, req: RepairRequest | None = None):
+        with lock:
+            return repair.request(lib, key, app.state.repair_queue, req.retry_of if req else None)
+
+    @app.get("/v1/repair-tasks/{key}")
+    def repair_task(key: str):
+        return lib.record("repair", key)
+
+    @app.get("/v1/repair-tasks/{key}/files/{name:path}")
+    def repair_file(key: str, name: str):
+        return FileResponse(repair.attempt_file(lib, key, name))
 
     @app.post("/v1/drawings/{key}/reviews", status_code=201)
     def decide(key: str, req: Decision):
@@ -496,13 +556,8 @@ def create_app(work):
                 req.feature and not any(r["id"] == req.feature for r in audit["rows"])
             ):
                 raise ValueError("页号或特征与当前图版不符")
-            if req.action == "approved" and (audit["issues"] or audit["covered"] != audit["total"]):
-                raise Conflict("尺寸或版面检查尚有未通过项")
-            if req.action == "approved" and not rev.benchmark:
-                from .contours import compare
-
-                if not compare(rev)["passed"]:
-                    raise Conflict("STEP 重新投影发现图纸轮廓冲突")
+            if req.action == "approved" and (issues := geometry_issues(rev, audit)):
+                raise Conflict("图纸核验未通过　" + "　".join(issues))
             if req.action != "approved" and not req.note.strip():
                 raise ValueError("请填写退回或撤回依据")
             with lib.db() as db:
@@ -510,6 +565,8 @@ def create_app(work):
                     "INSERT INTO reviews(rev,binding,action,page,feature,note,author,created) VALUES (?,?,?,?,?,?,?,?)",
                     (key, req.binding, req.action, req.page, req.feature, req.note, req.author, now()),
                 )
+            if req.action == "returned":
+                repair.request(lib, key, app.state.repair_queue)
         return lib.decisions(key)[0]
 
     @app.post("/v1/dataset-builds/preview")
@@ -545,10 +602,12 @@ def create_app(work):
     @app.post("/v1/datasets/{name}/releases", status_code=201)
     def publish(name: str, req: Release):
         with lock:
+            trash.require_visible(lib, "releases", name + "-" + req.version)
             return packs.freeze(lib, name, req)
 
     @app.get("/v1/releases/{key}")
     def release_detail(key: str):
+        trash.require_visible(lib, "releases", key)
         try:
             return lib.record("pack", key)
         except KeyError:
@@ -556,14 +615,46 @@ def create_app(work):
 
     @app.get("/v1/releases")
     def snapshots():
-        return lib.records("pack") + lib.records("release")
+        return trash.visible(lib, "releases", lib.records("pack") + lib.records("release"))
+
+    @app.delete("/v1/releases/{key}")
+    def delete_release(key: str):
+        with lock:
+            return trash.remove(lib, "releases", release_detail(key))
+
+    @app.delete("/v1/evaluations/{key}")
+    def delete_evaluation(key: str):
+        with lock:
+            row = next((r for r in runs() if r["id"] == key), None)
+            if row is None:
+                raise KeyError(key)
+            return trash.remove(lib, "evaluations", row)
+
+    @app.delete("/v1/jobs/{key}")
+    def delete_job(key: str):
+        with lock:
+            row = next((r for r in jobs() if r["id"] == key), None)
+            if row is None:
+                raise KeyError(key)
+            return trash.remove(lib, "jobs", row)
+
+    @app.get("/v1/trash/{section}")
+    def deleted_records(section: Literal["releases", "evaluations", "jobs"]):
+        return lib.records("trash-" + section)
+
+    @app.post("/v1/trash/{section}/{key}/restore")
+    def restore_record(section: Literal["releases", "evaluations", "jobs"], key: str):
+        with lock:
+            return trash.restore(lib, section, key)
 
     @app.get("/v1/releases/{key}/paired.zip")
     def paired_zip(key: str):
+        trash.require_visible(lib, "releases", key)
         return packs.download(lib, key, True)
 
     @app.get("/v1/releases/{key}/public.zip")
     def public_zip(key: str):
+        trash.require_visible(lib, "releases", key)
         if any(p["id"] == key for p in lib.records("pack")):
             return packs.download(lib, key, False)
         release = lib.record("release", key)
@@ -605,19 +696,26 @@ def create_app(work):
 
     @app.post("/v1/evaluations", status_code=202)
     def start_evaluation(req: Evaluation):
+        trash.require_visible(lib, "releases", req.release)
+        if any(s["id"] == req.release for s in lib.records("pack")):
+            raise Conflict("此题包使用 STEP 配对评分合同，请提交候选 STEP。Fusion 需要带私有探针标注的历史快照")
         release = lib.record("release", req.release)
         with lock:
             run = dict(
                 id="eval-" + uuid4().hex[:16],
                 created=now(),
                 state="preflight",
+                kind="formal" if req.formal else "same_account",
                 title="Fusion 复原评测",
                 release=req.release,
+                protocol=release["protocol"],
                 mode=req.mode,
                 formal=req.formal,
                 score=None,
                 revisions=[m["revision"] for m in release["members"] if req.split in ("all", m["split"])],
             )
+            if req.provider or req.model:
+                run.update(provider=req.provider, requested_model=req.model, config_source="本次运行选择")
             lib.save("evaluation", run["id"], run)
             try:
                 revisions = lib.revisions()
@@ -640,21 +738,31 @@ def create_app(work):
         run = next((r for r in runs() if r["id"] == key), None)
         if not run:
             raise KeyError(key)
+        old_state, old_score = run.get("state"), run.get("score")
+        old_artifacts = run.get("artifacts", {})
+        old_invocations = run.get("invocations", [])
+        fusion.describe_run(lib, run)
         if run.get("plugin_job_id"):
             config = lib.home / "evaluations" / key / "config.json"
-            state = fusion.tool(config, "status", {"run_id": run["plugin_job_id"]})
-            result = fusion.tool(config, "results", {"run_id": run["plugin_job_id"]})
+            try:
+                state = fusion.tool(config, "status", {"run_id": run["plugin_job_id"]})
+                result = fusion.tool(config, "results", {"run_id": run["plugin_job_id"]})
+            except (OSError, ValueError, subprocess.SubprocessError) as error:
+                return dict(run, refresh_error=str(error))
             fusion.capture_evidence(lib, run, state)
             run["job_status"] = state
             run.update(state=result.get("state", run["state"]), result=result)
             if result.get("batch_mean") is not None:
                 run["score"] = round(100 * result["batch_mean"], 3)
                 run["metrics"] = result.get("scored_metrics", [])
-            lib.save("evaluation", key, run, replace=True)
+            if (old_state != run["state"] or old_score != run.get("score")
+                    or old_artifacts != run.get("artifacts", {}) or old_invocations != run.get("invocations", [])):
+                lib.save("evaluation", key, run, replace=True)
         return run
 
     @app.post("/v1/evaluations/{key}/cancel")
     def cancel(key: str):
+        trash.require_visible(lib, "evaluations", key)
         run = lib.record("evaluation", key)
         if not run.get("plugin_job_id"):
             raise Conflict("该记录没有已派发的任务")
@@ -664,6 +772,14 @@ def create_app(work):
 
     @app.get("/v1/evaluations/{key}/files/{name}")
     def evidence(key: str, name: str):
+        trash.require_visible(lib, "evaluations", key)
+        if key.startswith("probe-"):
+            run = lib.record("connection-probe", key)
+            expected = run.get("artifacts", {})[name]
+            path = lib.home / "connection-probes" / key / name
+            if not path.is_file() or digest(path) != expected:
+                raise Conflict("连接回执摘要冲突")
+            return FileResponse(path, filename=name)
         if key.startswith("eval-"):
             sha = lib.record("evaluation", key).get("artifacts", {})[name]
             path = lib.home / "objects" / sha[:2] / sha
@@ -673,11 +789,14 @@ def create_app(work):
         base = ROOT / "cases/nema17-r02/evidence"
         paths = {
             "r02-reopened": {
+                "candidate.step": base.parent / "reconstruction/candidate.step",
                 "candidate.f3d": base / "fusion-roundtrip/candidate.f3d",
                 "reopened.step": base / "fusion-roundtrip/reopened.step",
                 "report.md": base / "fusion-roundtrip/evaluation/report.md",
             },
-            "r02-candidate": {"report.md": base / "offline-v4/report.md"},
+            "r02-candidate": {"candidate.step": base.parent / "reconstruction/candidate.step",
+                              "report.md": base / "offline-v4/report.md"},
+            "r02-probe": {"probe.json": base / "fusion-connect/probe.json"},
             "r03-probe": {"probe.json": ROOT / "cases/nema17-r03/evidence/fusion-connect/probe.json"},
         }
         return FileResponse(paths[key][name], filename=name)

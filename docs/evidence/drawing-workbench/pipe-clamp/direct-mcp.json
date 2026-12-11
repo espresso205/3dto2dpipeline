@@ -1,0 +1,89 @@
+{
+  "checked": "2026-12-11T15:38:39.570668+00:00",
+  "endpoint": "http://127.0.0.1:27182/mcp",
+  "source": "Codex mcp_servers.autodeskfusion",
+  "initialize": {
+    "capabilities": {
+      "resources": {
+        "listChanged": false,
+        "subscribe": false
+      },
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "protocolVersion": "2025-03-26",
+    "serverInfo": {
+      "name": "MCP Server Adapter",
+      "version": "1.0.0"
+    }
+  },
+  "tools": [
+    "fusion_mcp_electronics_read",
+    "fusion_mcp_execute",
+    "fusion_mcp_read",
+    "fusion_mcp_update"
+  ],
+  "model_called": false,
+  "read_queries": [
+    {
+      "arguments": {
+        "queryType": "document",
+        "operation": "open"
+      },
+      "time": "2026-12-11T15:40:00.920894+00:00",
+      "reply": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n    \"message\": \"0 open document(s)\",\n    \"results\": [],\n    \"success\": true\n}",
+              "type": "text"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "arguments": {
+        "queryType": "document",
+        "operation": "search",
+        "name": "910507"
+      },
+      "time": "2026-12-11T15:40:02.900407+00:00",
+      "reply": {
+        "id": 3,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n    \"message\": \"Found 0 document(s) matching '910507'\",\n    \"results\": [],\n    \"success\": true\n}",
+              "type": "text"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "arguments": {
+        "queryType": "document",
+        "operation": "search",
+        "name": "管箱"
+      },
+      "time": "2026-12-11T15:40:04.504034+00:00",
+      "reply": {
+        "id": 4,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n    \"message\": \"Found 0 document(s) matching '管箱'\",\n    \"results\": [],\n    \"success\": true\n}",
+              "type": "text"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

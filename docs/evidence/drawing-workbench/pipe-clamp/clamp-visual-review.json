@@ -1,0 +1,74 @@
+{
+  "engine": "codex-cli",
+  "review_protocol": "pdf-visual/2",
+  "started": "2026-12-11T16:08:13+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "A001 明细表列出 P001 共 2 件，与两组实例标注及已交付的 P001 零件图一致。实例 01、02 的原点分别为（0，0，26.069）和（0，60，26.039）mm。两者的局部 X 轴均指向 +X，局部 Y 轴分别指向 +Y、−Y，可按图示叉乘规则确定各自的 Z 轴。",
+      "page": 1,
+      "number": "A001",
+      "image": "sheet-1.png",
+      "image_sha256": "e6ccb2a2e3839cd44eb78f3e27d57b344ce61642ccf0c4b7ab700376ce54cf15"
+    },
+    {
+      "issues": [
+        "主视图左端的高度尺寸 26.039 与尺寸线、尺寸界线相交，末几位难以辨认。",
+        "右视图的宽度标注 60 夹在两条相距很近的尺寸界线之间，界线穿过数字。"
+      ],
+      "observed": "P001 的俯视图呈细长矩形，位于主视图上方，沿 +X 向 −X 看的右视图位于右侧，布局符合图示第三角法。主视图下方的总长 1720 mm 清晰可读，右端面的轮廓在 0.03:1 比例下很小。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "b0062bd5a1b40bc9d88450f486c24d536e3545e1683e6ed4f0f63862799fc88b"
+    }
+  ],
+  "documents": [
+    {
+      "number": "A001",
+      "pdf_sha256": "547a03b659948f1bf03aa8fd9a396e3b7ff530fabf32c82b40cfb27445d38971",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "A001 明细表列出 P001 共 2 件，与两组实例标注及已交付的 P001 零件图一致。实例 01、02 的原点分别为（0，0，26.069）和（0，60，26.039）mm。两者的局部 X 轴均指向 +X，局部 Y 轴分别指向 +Y、−Y，可按图示叉乘规则确定各自的 Z 轴。",
+          "page": 1,
+          "number": "A001",
+          "image": "sheet-1.png",
+          "image_sha256": "e6ccb2a2e3839cd44eb78f3e27d57b344ce61642ccf0c4b7ab700376ce54cf15"
+        }
+      ]
+    },
+    {
+      "number": "P001",
+      "pdf_sha256": "5beec0f68c192f6ae2962a9e3881444b7cd746e9c31954f3c0af9a2e6fc637b6",
+      "pages": [
+        {
+          "issues": [
+            "主视图左端的高度尺寸 26.039 与尺寸线、尺寸界线相交，末几位难以辨认。",
+            "右视图的宽度标注 60 夹在两条相距很近的尺寸界线之间，界线穿过数字。"
+          ],
+          "observed": "P001 的俯视图呈细长矩形，位于主视图上方，沿 +X 向 −X 看的右视图位于右侧，布局符合图示第三角法。主视图下方的总长 1720 mm 清晰可读，右端面的轮廓在 0.03:1 比例下很小。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "b0062bd5a1b40bc9d88450f486c24d536e3545e1683e6ed4f0f63862799fc88b"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    "源件存在尚缺少独立定形尺寸的曲面 · GeomAbs_BSplineSurface",
+    "退回修改 P001 的尺寸标注。建议放大右端面视图，在端面外侧分别标注宽 60 mm 和高 26.039 mm，使两组数字均避开尺寸线和尺寸界线。"
+  ],
+  "repair": "missing_geometry",
+  "state": "returned",
+  "reason": "几何、尺寸或图页核验未通过",
+  "finished": "2026-12-11T16:08:36+00:00",
+  "revision": "P-851e647fc4f8-4bf4909bcf3c",
+  "sha": "851e647fc4f888a5aba0f242a07c3a9f0366c590f53ff3f9819d84c671d29fe3",
+  "attempt": 0,
+  "manifest_sha256": "4bf4909bcf3c8e58c975384f403c70d93344c7738a2f1fd329ddd5fa7539dd7c",
+  "numeric_sha256": "4ab8daa40bfb676600443f6915b3c4a252a91a93e9e05fc0048f83ecda08c53e",
+  "binding": "97e78c7e8aa641d051442a3bf283c85f431e678919fd12c8cb61f47441b35c6c",
+  "job_id": "review-f95434ec904145c2"
+}

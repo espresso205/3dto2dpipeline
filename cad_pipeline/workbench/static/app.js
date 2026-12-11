@@ -1,6 +1,6 @@
 import { viewModel } from "./model.js";
 import { pickDrawing } from "./catalogue.js";
-import { editCredit } from "./review-actions.js";
+import { editCredit, repairPanel, reviewActive, reviewLabel, startReview } from "./review-actions.js";
 import { libraryPage, sourcePage, datasetPage, evaluationPage } from "./pages.js";
 
 export const $ = (s) => document.querySelector(s);
@@ -11,12 +11,17 @@ export const esc = (v) =>
   );
 export const fmt = (n) => (n == null ? "—" : Number(Number(n).toFixed(3)).toString());
 export const date = (s) => (s ? new Date(s).toLocaleString("zh-CN", { hour12: false }) : "—");
-export async function api(path, body) {
+const featureLabel = name => ({
+  "Envelope X":"外形长度", "Envelope Y":"外形宽度", "Envelope Z":"外形高度",
+  bore:"孔径与位置", "outer cylinder":"外圆", plane:"台阶", slot:"长圆槽", radius:"轮廓圆弧",
+  sphere:"球面", "Bore depth":"孔深",
+})[name] || name.replace(/^BOM /, "零件明细 ");
+export async function api(path, body, method = body === undefined ? "GET" : "POST") {
   const response = await fetch(
     "/v1/" + path,
     body === undefined
-      ? {}
-      : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) },
+      ? { method }
+      : { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) },
   );
   const data = await response.json();
   if (!response.ok)
@@ -24,6 +29,13 @@ export async function api(path, body) {
   return data;
 }
 export const states = {
+  no_step: "未发现 STEP",
+  no_valid_step: "未获得有效 STEP",
+  access_denied: "需要访问权限",
+  source_unavailable: "来源访问失败",
+  scan_incomplete: "仍有页面待扫描",
+  up_to_date: "该提交已处理",
+  fetch_disabled: "已跳过抓取",
   approved: "审图通过",
   pending: "待审图",
   returned: "待修图",
@@ -37,14 +49,20 @@ export const states = {
   blocked: "待处理",
   unknown: "连接待核",
   interrupted: "已中断",
+  repairing: "修图中", verifying: "核验中", preflight: "预检中", dispatching: "派发中",
+  starting: "启动中", cancelled: "已取消", canceled: "已取消", preparing: "准备中", ready: "就绪",
+  modeling: "建模中", scoring: "评分中", pending_review: "待审图", fetched: "已抓取",
+  reused: "已复用", duplicate: "几何重复", skipped: "已跳过", deferred: "待重试",
+  candidate_frozen: "候选已冻结", exported: "已导出", reconciliation_required: "待现场核对",
+
 };
-export const badge = (label, kind = "") => `<span class="badge dot ${kind}">${esc(label)}</span>`;
+export const badge = (label, kind = "") => `<span class="badge ${kind}">${esc(label)}</span>`;
 export const statusBadge = (state) =>
   badge(
     states[state] ?? state,
     ["approved", "completed", "converted"].includes(state)
       ? "good"
-      : ["failed", "withdrawn"].includes(state)
+      : ["failed", "blocked", "withdrawn", "rejected"].includes(state)
         ? "bad"
         : "wait",
   );
@@ -62,6 +80,18 @@ export const options = (rows, chosen) =>
     .join("");
 export const select = (name, rows, chosen) => `<select name="${name}">${options(rows, chosen)}</select>`;
 export const detail = (v) => `<pre class="detail">${esc(JSON.stringify(v, null, 2))}</pre>`;
+export function feedback(value, fallback = "处理未完成") {
+  const message = String(value || "").trim();
+  if (!message) return "";
+  const technical = /(?:[a-z]:[\\/]|Traceback|Command ['"]|quota exceeded|^\[(?:stage|fetch|review|convert)\]|#[A-F\d]{2,}\b)/im;
+  if (message.length <= 110 && !technical.test(message)) return `<p>${esc(message)}</p>`;
+  const issue = message.split(/[；\n]/).find(line =>
+    line.length < 78 && /[\u3400-\u9fff]/.test(line) && !technical.test(line));
+  const summary = /quota exceeded|用量不足/i.test(message)
+    ? "本机 AI 用量暂不可用，审图尚未完成"
+    : /timed out|TimeoutExpired|调用超时/i.test(message) ? "本机 Agent 响应超时" : issue || fallback;
+  return `<p>${esc(summary)}</p><details class="feedback-detail"><summary>查看详细原因</summary><pre class="detail">${esc(message)}</pre></details>`;
+}
 export const table = (headers, body) =>
   `<div class="tablewrap"><table><thead><tr>${headers.map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
 export function toast(text) {
@@ -113,14 +143,14 @@ export function takeToken() {
 export function current(t) {
   return t === routeToken;
 }
-export async function route() {
+export async function route(preferredTab) {
   const t = ++routeToken;
   model?.dispose();
   model = null;
   observer?.disconnect();
   if ($("#modal").open) $("#modal").close();
   $("#app").textContent = "正在载入…";
-  let [page, key] = (location.hash.slice(1) || "parts").split("/");
+  let [page, key, section] = (location.hash.slice(1) || "parts").split("/");
   activeRoute = page;
   const title = nav.find((n) => n[0] === page)?.[1] ?? "工作区";
   $("#nav").innerHTML = nav
@@ -131,7 +161,8 @@ export async function route() {
     .join("");
   $("#breadcrumb").innerHTML = `工作区 &nbsp; / &nbsp; <b>${title}</b>`;
   try {
-    if (page === "review") await reviewPage(key || "Q01-r03", t);
+    if (page === "review") await reviewPage(key || "Q01-r03", t,
+      typeof preferredTab === "string" ? preferredTab : ({ ai: "AI 审图", runs: "复原评测" }[section] || "图纸核验"));
     else
       await (
         { parts: libraryPage, sources: sourcePage, datasets: datasetPage, runs: evaluationPage }[page] ??
@@ -143,14 +174,14 @@ export async function route() {
         `<div class="empty error">${esc(e.message)}　<a href="#review/Q01-r03">返回工作台</a></div>`;
   }
 }
-async function reviewPage(key, t) {
+async function reviewPage(key, t, initialTab) {
   const r = await api(`drawings/${encodeURIComponent(key)}/review`);
   if (!current(t)) return;
   sessionStorage.lastDrawing = key;
   const base = `/v1/drawings/${encodeURIComponent(key)}/assets/`;
   let selected = r.rows.find((v) => v.id === "bore_d") || r.rows[0],
     page = 1,
-    tab = r.ai_review ? "AI 审图" : "尺寸核对",
+    tab = initialTab,
     expanded = false,
     zoom = 1,
     pan = [0, 0],
@@ -162,52 +193,30 @@ async function reviewPage(key, t) {
   )}</select>`;
   const facts = r.facts;
   const pages = r.documents.flatMap((d) =>
-    d.pages.map((_, i) => d.number + " · " + (i + 1) + " / " + d.pages.length),
+    d.pages.map((_, i) => d.number + "　" + (i + 1) + " / " + d.pages.length),
   );
-  const meta = `<span>${esc(r.source.split("/").pop())}</span><span>${esc(r.family)} · STEP</span><span>${r.pages} 张图页</span>${badge("模型有效", "good")}${statusBadge(r.status)} ${r.frozen ? badge("题包已冻结", "blue") : ""} ${r.runs.some((x) => x.score != null) ? badge("已有评测", "good") : badge("本版待评测")}`;
+  const pdfUrl = r.policy === "benchmark-a4" ? `/v1/drawings/${encodeURIComponent(key)}/print.pdf` : base + "drawing.pdf";
+  const meta = `<span>${esc(r.family)}</span><span>${r.pages} 页工程图</span>${statusBadge(r.status)}`;
   $("#app").innerHTML =
     hero(
       r.name,
       meta,
       revisionSelect +
-        (r.policy === "benchmark-a4" ? button("rerun-ai", "重新审核") : "") +
+        (r.files.includes("drawing.pdf") ? button("rerun-ai", reviewLabel(r.ai_task, !!r.ai_review), r.status === "pending" ? "primary" : "") : "") +
         button("new-rev", "新建修订") +
-        button("decision", "人工抽检", "primary"),
-      key.startsWith("Q01") ? "Q01  /  NEMA-17" : r.sha.slice(0, 12),
+        button("decision", "人工抽检"),
     ) +
-    `<div class="body"><div class="panels"><article class="panel"><div class="panel-head"><h2>三维模型</h2><small>STEP　/　mm</small></div>
-  <div class="stage model" id="mesh"><span class="stage-message">正在读取实体网格…</span><span class="axis-key">X · Y · Z</span><div class="overlay">${button("front", "正视")}${button("slice", "剖切")}${button("reset", "复位")}</div><input class="slice" id="plane" aria-label="剖切位置" type="range" min="0" max="100" value="50" hidden></div>
-  <div class="panel-foot"><span>${facts.solids ?? facts.solid_count} 个实体　·　${facts.faces ?? facts.face_count} 个面</span><b id="face-label"></b></div></article>
+    `<div class="body"><section id="review-progress" class="review-progress" aria-live="polite" hidden></section><div id="repair-panel"></div><div class="panels"><article class="panel"><div class="panel-head"><h2>三维模型</h2><small>毫米</small></div>
+  <div class="stage model" id="mesh"><span class="stage-message">正在读取实体网格…</span><span class="axis-key">X　Y　Z</span><div class="overlay">${button("front", "正视")}${button("slice", "剖切")}${button("reset", "复位")}</div><input class="slice" id="plane" aria-label="剖切位置" type="range" min="0" max="100" value="50" hidden></div>
+  <div class="panel-foot"><span>${facts.solids ?? facts.solid_count} 个实体　${facts.faces ?? facts.face_count} 个面</span><b id="face-label"></b></div></article>
   <article class="panel"><div class="panel-head"><h2>二维图纸</h2><div class="paper-actions"><button id="ref">参考投影</button><select id="page" aria-label="选择图页">${options(
     Array.from({ length: r.pages }, (_, i) => [i + 1, pages[i] || "第 " + (i + 1) + " 页"]),
     1,
   )}</select></div></div>
   <div class="stage paper-stage" id="paper-stage"><div class="paper" id="paper"><img id="sheet" draggable="false" alt="当前图版工程图"><div id="marks"></div></div></div>
-  <div class="panel-foot"><div class="paper-actions">${button("zoom-out", "−")}${button("fit", "整页")}${button("zoom-in", "＋")}</div><span><a href="${base}drawing.dxf" download>DXF ↓</a>　${r.files.includes("drawing.pdf") ? `<a href="${base}drawing.pdf" target="_blank">PDF ↗</a>` : ""}</span></div></article></div>
+  <div class="panel-foot"><div class="paper-actions">${button("zoom-out", "−")}${button("fit", "整页")}${button("zoom-in", "＋")}</div><span><a id="drawing-dxf" href="${base}drawing.dxf" download>下载 DXF</a>　${r.files.includes("drawing.pdf") ? `<a href="${pdfUrl}" target="_blank">${r.policy === "benchmark-a4" ? "打开完整 PDF" : "打开 PDF"} ↗</a>` : ""}</span></div></article></div>
   <article class="card"><div id="tabs" class="tabbar"></div><div id="tab-content"></div></article></div>`;
-  $(".hero .meta").insertAdjacentHTML(
-    "beforeend",
-    `<span>复原难度 ${r.classification.difficulty} / 100 · 准入线 ${r.classification.assessment.minimum}</span>`,
-  );
-  const weights = r.classification.assessment.points;
-  $(".hero .meta").insertAdjacentHTML(
-    "beforeend",
-    `<details><summary>评分依据</summary>拓扑 ${weights.topology}/27 · 曲面 ${weights.surfaces}/22 · 定形参数 ${weights.dimensions}/22 · 内环 ${weights.connectivity}/17 · 装配 ${weights.assembly}/12</details>`,
-  );
-  if (r.policy === "benchmark-a4") {
-    const stage = $(".paper-stage").parentElement;
-    stage.querySelector(".panel-foot > span").innerHTML = r.documents
-      .map(
-        (d) =>
-          '<a href="' +
-          base +
-          encodeURIComponent(d.pdf) +
-          '" target="_blank">' +
-          esc(d.number) +
-          " PDF ↗</a>",
-      )
-      .join("　");
-  }
+  repairPanel($("#repair-panel"), r, () => current(t));
   if (
     (r.policy !== "benchmark-a4" || r.ai_review?.state === "approved") &&
     r.classification.assessment.admitted &&
@@ -224,28 +233,88 @@ async function reviewPage(key, t) {
   };
   $("#decision").onclick = () =>
     dialog(
-      "审图处置",
+      "记录人工抽检",
       `<div class="form-grid">${field(
         "",
-        "决定",
+        "抽检结果",
         select("action", [
-          ["approved", "审图通过"],
-          ["returned", "退回修订"],
+          ["approved", "符合规范"],
+          ["returned", "发现问题，交给 Agent 修图"],
           ["withdrawn", "撤回分发"],
         ]),
       )}${field("", "审图人", input("author", localStorage.reviewer || "", "text", "required"))}${field("", "图页", input("page", page, "number", `min="1" max="${r.pages}" required`))}${field("", "特征", select("feature", [["", "整页"], ...r.rows.map((v) => [v.id, v.label])], selected?.id))}${field("", "审图依据", '<textarea name="note" rows="3"></textarea>', true)}</div>`,
-      "保存决定",
+      "保存抽检记录",
       async (v) => {
         localStorage.reviewer = v.author;
         await api(`drawings/${key}/reviews`, { ...v, page: +v.page, binding: r.binding });
         await route();
       },
     );
-  if ($("#rerun-ai"))
-    $("#rerun-ai").onclick = async () => {
-      await api("drawings/" + key + "/auto-review", {});
-      toast("已加入审核队列");
+  const reviewControl = $("#rerun-ai");
+  let progressError = "";
+  function showProgress() {
+    const job = r.ai_task;
+    const panel = $("#review-progress");
+    panel.hidden = !job || job.state === "idle";
+    if (!panel.hidden) {
+      const active = reviewActive(job);
+      const steps = ["等待处理", "核对模型", "逐页审图", "修图复核"];
+      const index = {queued: 0, geometry: 1, visual: 2, repair: 3}[job.phase] ?? 0;
+      const since = Date.parse(job.started || job.created);
+      const seconds = Number.isFinite(since) ? Math.max(0, Math.floor((Date.now() - since) / 1000)) : 0;
+      const label = active ? job.stage || reviewLabel(job) :
+        job.state === "failed" ? "审图中断，可重试" : job.state === "returned" ? "本版未通过复核" : "已完成审图";
+      const child = job.result_revision && job.result_revision !== key;
+      panel.innerHTML = `<div class="spread"><strong>${esc(label)}</strong><small>${active ? "已用 " + seconds + " 秒" : date(job.finished)}</small></div>
+        ${active ? '<ol class="review-steps">' + steps.map((v,i) => '<li class="' + (i === index ? 'now' : i < index ? 'done' : '') + '">' + v + '</li>').join("") + '</ol>' : ""}
+        ${job.pages_total ? `<span>已读 ${job.pages_done || 0} / ${job.pages_total} 页</span>` : ""}
+        ${active ? '<progress aria-label="正在处理"></progress>' : ""}
+        ${child ? `<a class="btn primary" href="#review/${encodeURIComponent(job.result_revision)}/ai">打开已修复图纸</a>` : ""}
+        ${feedback(progressError || job.reason, "图纸仍有待修项")}`;
+    }
+    if (reviewControl) {
+      reviewControl.textContent = reviewLabel(r.ai_task, !!r.ai_review);
+      reviewControl.disabled = reviewActive(r.ai_task);
+    }
+    if (tab === "AI 审图") drawTab();
+  }
+  function pollReview() {
+    if (!reviewActive(r.ai_task)) return;
+    setTimeout(async () => {
+      if (!current(t)) return;
+      try {
+        const job = await api("drawings/" + encodeURIComponent(key) + "/auto-review");
+        if (!current(t)) return;
+        r.ai_task = job;
+        progressError = "";
+        if (!reviewActive(job)) {
+          await route(tab);
+          return;
+        }
+      } catch (error) {
+        if (!current(t)) return;
+        progressError = "正在重新读取进度　" + error.message;
+      }
+      showProgress();
+      pollReview();
+    }, 1200);
+  }
+  if (reviewControl) {
+    showProgress();
+    reviewControl.onclick = async () => {
+      const previous = r.ai_task;
+      r.ai_task = {state: "queued", phase: "queued", stage: "正在提交审图任务", created: new Date().toISOString()};
+      tab = "AI 审图";
+      showProgress();
+      const job = await startReview(reviewControl, key);
+      if (!current(t)) return;
+      if (!job) { r.ai_task = previous; showProgress(); return; }
+      r.ai_task = job;
+      showProgress();
+      pollReview();
     };
+    pollReview();
+  }
   if ($("#new-rev"))
     $("#new-rev").onclick = () =>
       dialog(
@@ -291,12 +360,17 @@ async function reviewPage(key, t) {
       page = row.marks[0].page;
       $("#page").value = String(page);
     }
-    $("#face-label").textContent = row?.faces.length ? row.faces.map((id) => "F" + id).join(" · ") : "";
+    $("#face-label").textContent = row?.faces.length ? row.faces.map((id) => "F" + id).join("　") : "";
     drawSheet();
     drawTab();
   }
   function drawSheet() {
     const img = $("#sheet");
+    const doc = r.documents.find((d) => d.pages.includes(`sheet-${page}.png`));
+    if (doc?.dxf) {
+      $("#drawing-dxf").href = base + encodeURIComponent(doc.dxf);
+      $("#drawing-dxf").textContent = doc.number + " DXF ↓";
+    }
     img.src = base + (refMode ? `reference-${page}.png` : `sheet-${page}.png`);
     const paint = () => {
       const stage = $("#paper-stage"),
@@ -330,17 +404,17 @@ async function reviewPage(key, t) {
   }
   function drawTab() {
     const tabs = [
-      ...(r.ai_review ? ["AI 审图"] : []),
-      "尺寸核对",
+      ...(r.files.includes("drawing.pdf") || r.ai_review ? ["AI 审图"] : []),
+      "图纸核验",
       "图框与打印",
       "修订历史",
-      "评测记录",
+      "复原评测",
       "来源与许可",
     ];
     $("#tabs").innerHTML = tabs
       .map(
         (v) =>
-          `<button data-tab="${v}" class="${v === tab ? "active" : ""}">${v} ${v === "尺寸核对" ? `<span class="count">${r.covered}/${r.total}</span>` : ""}</button>`,
+          `<button data-tab="${v}" class="${v === tab ? "active" : ""}">${v} ${v === "图纸核验" ? `<span class="count">${r.covered}/${r.total}</span>` : ""}</button>`,
       )
       .join("");
     for (const b of document.querySelectorAll("[data-tab]"))
@@ -351,53 +425,55 @@ async function reviewPage(key, t) {
     const content = $("#tab-content");
     if (tab === "AI 审图") {
       const a = r.ai_review;
-      content.innerHTML =
+      const job = r.ai_task;
+      const progress = progressError || (reviewActive(job) ? reviewLabel(job) :
+        job?.state === "failed" ? "AI 审图未完成　" + job.reason : "");
+      content.innerHTML = progress ? '<div class="record" role="status">' + feedback(progress, "AI 审图未完成") + '</div>' : "";
+      if (!a) {
+        if (!progress) content.innerHTML = '<p class="record">此图版等待首次 AI 审图。</p>';
+        return;
+      }
+      if (reviewActive(job)) return;
+      content.innerHTML +=
         '<div class="record"><b>' +
         (a.engine === "openai-api" ? "OpenAI API" : "Codex CLI") +
-        " · 自动审图</b>　" +
+        "　自动审图</b>　" +
         statusBadge(a.state) +
         "<small>" +
         date(a.finished || a.started) +
-        " · 修图 " +
-        a.attempt +
-        " 轮</small><p>" +
-        esc([a.reason, ...a.issues].filter(Boolean).join(" · ")) +
-        "</p></div>" +
+        "　已审 " + a.pages.length + " 页</small>" +
+        feedback([a.reason, ...a.issues].filter(Boolean).join("；"), "图纸仍有待修项") +
+        "</div>" +
         a.pages
           .map(
             (p) =>
               '<div class="record"><b>' +
               esc(p.number) +
-              " · 第 " +
+              "　第 " +
               p.page +
               " 页</b><p>" +
               esc(p.observed) +
               "</p><small>" +
-              esc(p.issues.join(" · ")) +
+              esc(p.issues.join("　")) +
               "</small></div>",
           )
           .join("");
-    } else if (tab === "尺寸核对") {
+    } else if (tab === "图纸核验") {
       const rows = [...r.rows];
       rows.sort((a, b) => Number(b.id === "bore_d") - Number(a.id === "bore_d"));
       let show = expanded ? rows : rows.slice(0, 6);
       if (selected && !show.includes(selected)) show = [selected, ...show.slice(1)];
       content.innerHTML =
         table(
-          ["核对项", "模型实测 / mm", "图面读数", "DXF 实体", "审查状态"],
+          ["核对项", "模型实测 / mm", "图面读数", "审查状态"],
           show
             .map(
               (v) =>
-                `<tr data-row="${esc(v.id)}" class="${selected?.id === v.id ? "selected" : ""}"><td><b>${esc(v.label)}</b></td><td class="num">${fmt(v.expected)}</td><td>${esc(v.display || "—")}</td><td class="num">${esc(
-                  v.handles
-                    .slice(0, 2)
-                    .map((h) => "#" + h)
-                    .join(" · ") || "—",
-                )}</td><td>${v.issues.length ? badge("待处理", "wait") : badge("一致", "good")}</td></tr>`,
+                `<tr data-row="${esc(v.id)}" class="${selected?.id === v.id ? "selected" : ""}"><td><b>${esc(featureLabel(v.label))}</b></td><td class="num">${(v.values_mm?.length ? v.values_mm.map(fmt).join(" / ") : fmt(v.expected))}</td><td>${esc(v.display || "—")}</td><td>${v.issues.length ? badge("待处理", "wait") : badge("一致", "good")}</td></tr>`,
             )
             .join(""),
         ) +
-        `<div class="cardfoot spread"><span>${selected ? esc(selected.view) + "　" + esc(selected.issues.join(" · ")) : ""}</span>${rows.length > 6 ? button("expand", expanded ? "收起" : "显示全部 " + rows.length + " 项", "link") : ""}</div>`;
+        `<div class="cardfoot spread">${selected ? '<details><summary>所选项依据</summary><p>' + esc(selected.view) + '　' + esc(selected.handles.map(h => "#" + h).join("、")) + '</p>' + esc(selected.issues.join("　")) + '</details>' : ""}${rows.length > 6 ? button("expand", expanded ? "收起" : "显示全部 " + rows.length + " 项", "link") : ""}</div>`;
       for (const tr of content.querySelectorAll("tr[data-row]"))
         tr.onclick = () => highlight(r.rows.find((v) => v.id === tr.dataset.row));
       if ($("#expand"))
@@ -417,19 +493,19 @@ async function reviewPage(key, t) {
             )
             .join(""),
         ) +
-        `<div class="cardfoot">${esc(r.issues.join(" · ") || "摘要与当前图纸一致")}</div>`;
+        `<div class="cardfoot">${esc(r.issues.join("　") || "摘要与当前图纸一致")}</div>`;
     } else if (tab === "修订历史") {
       content.innerHTML =
         r.versions
           .map(
             (v) =>
-              `<a class="record ${v.id === key ? "active" : ""}" href="#review/${esc(v.id)}">图版 ${esc(v.version)}　<code>${esc(v.id)}</code><small>${esc(v.note || v.parent || "")}</small></a>`,
+              `<a class="record ${v.id === key ? "active" : ""}" href="#review/${esc(v.id)}">图版 ${esc(v.version)}<small>${esc((v.note || "").replace(/repair-[a-f0-9]+/gi, ""))}</small></a>`,
           )
           .join("") +
         r.decisions
           .map(
             (d) =>
-              `<div class="record">${statusBadge(d.action)}　${esc(d.author)}　${esc(d.note)}<small>${date(d.created)} · 第 ${d.page} 页</small></div>`,
+              `<div class="record">${statusBadge(d.action)}　${esc(d.author)}　${esc(d.note)}<small>${date(d.created)}　第 ${d.page} 页</small></div>`,
           )
           .join("");
     } else if (tab === "来源与许可") {
@@ -438,7 +514,7 @@ async function reviewPage(key, t) {
         esc(r.source_path) +
         "</b><small>" +
         esc(r.source) +
-        " · " +
+        "　" +
         esc(r.commit) +
         "</small><p>" +
         esc(r.credit?.author || "作者待核") +
@@ -457,7 +533,7 @@ async function reviewPage(key, t) {
         ? r.runs
             .map(
               (v) =>
-                `<a class="record" href="#runs/${esc(v.id)}">${esc(v.title)}　${statusBadge(v.state)}　${v.score == null ? "" : fmt(v.score) + " / 100"}</a>`,
+                `<a class="record" href="#runs/${esc(v.id)}">${esc(v.title)}　${statusBadge(v.state)}　${v.kind === "drawing_trial" ? esc(v.sampled_geometry.rays) + " 条采样射线" : v.score == null ? "" : fmt(v.score) + " / 100"}</a>`,
             )
             .join("")
         : '<div class="empty">本图版待评测。<a href="#runs">查看评测记录 →</a></div>';

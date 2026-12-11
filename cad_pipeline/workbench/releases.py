@@ -16,21 +16,33 @@ class Conflict(ValueError):
 
 def status(lib, rev, report=None):
     history = lib.decisions(rev.id)
-    if history:
-        decision = history[0]
+    decision = next((item for item in history if item["action"] in {"returned", "withdrawn"}), None)
+    if decision:
         if decision["action"] == "withdrawn":
             return "withdrawn"
-        if decision["binding"] == (report or inspect(rev))["binding"]:
-            return decision["action"]
-        return "pending"
+        if decision["binding"] != (report or inspect(rev))["binding"]:
+            return "pending"
+        if decision["action"] == "returned":
+            return "returned"
+    # A later spot check on unchanged bytes cannot clear a return. Repairs publish a child revision.
+    try:
+        review = lib.record("ai-review", rev.id)
+    except KeyError:
+        review = {}
+    if review.get("state") == "returned":
+        return "returned"
     if rev.id in ("Q01-r02", "Q01-r03") or rev.calibrated:
         return "approved"
     if rev.benchmark:
-        try:
-            return lib.record("ai-review",rev.id)["state"]
-        except KeyError:
-            return "pending"
-    return "returned" if rev.id == "Q01-r01" else "pending"
+        return review.get("state", "pending")
+    if rev.id == "Q01-r01":
+        return "returned"
+    docs = review.get("documents", [])
+    if (rev.pdf and review.get("revision") == rev.id and review.get("sha") == rev.sha
+            and review.get("binding") == (report or inspect(rev))["binding"]
+            and len(docs) == 1 and docs[0].get("pdf_sha256") == digest(rev.pdf)):
+        return review["state"]
+    return "pending"
 
 
 def public_manifest(rev, profile, case):

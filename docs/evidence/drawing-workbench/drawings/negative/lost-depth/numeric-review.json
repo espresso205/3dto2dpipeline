@@ -1,0 +1,418 @@
+{
+  "rows": [
+    {
+      "id": "P001-1",
+      "label": "Envelope X",
+      "document": "P001",
+      "page": 1,
+      "handles": [
+        "FB"
+      ],
+      "display": "40",
+      "expected": 40.0,
+      "faces": [],
+      "points": [
+        [
+          28.0,
+          98.0
+        ],
+        [
+          78.0,
+          98.0
+        ]
+      ],
+      "values_mm": [],
+      "kind": "",
+      "issues": [],
+      "marks": [
+        {
+          "page": 1,
+          "handle": "FB",
+          "kind": "DIMENSION",
+          "rect": [
+            0.09427609427609428,
+            0.5333333333333333,
+            0.16835016835016836,
+            0.027619047619047606
+          ]
+        }
+      ],
+      "view": "front",
+      "measured": 40.0,
+      "actual_points": [
+        [
+          28.0,
+          98.0
+        ],
+        [
+          78.0,
+          98.0
+        ]
+      ],
+      "source_values": [
+        40.0
+      ],
+      "tolerance_mm": 0.001
+    },
+    {
+      "id": "P001-2",
+      "label": "Envelope Z",
+      "document": "P001",
+      "page": 1,
+      "handles": [
+        "10A"
+      ],
+      "display": "8",
+      "expected": 8.0,
+      "faces": [],
+      "points": [
+        [
+          28.0,
+          98.0
+        ],
+        [
+          28.0,
+          108.0
+        ]
+      ],
+      "values_mm": [],
+      "kind": "",
+      "issues": [],
+      "marks": [
+        {
+          "page": 1,
+          "handle": "10A",
+          "kind": "DIMENSION",
+          "rect": [
+            0.06489014749587738,
+            0.48571428571428577,
+            0.029385946780216898,
+            0.047619047619047616
+          ]
+        }
+      ],
+      "view": "front",
+      "measured": 8.0,
+      "actual_points": [
+        [
+          28.0,
+          98.0
+        ],
+        [
+          28.0,
+          108.0
+        ]
+      ],
+      "source_values": [
+        8.0
+      ],
+      "tolerance_mm": 0.001
+    },
+    {
+      "id": "P001-3",
+      "label": "plane",
+      "document": "P001",
+      "page": 1,
+      "handles": [
+        "119",
+        "11A",
+        "11C"
+      ],
+      "display": "Z 向台阶 5",
+      "expected": null,
+      "faces": [
+        8
+      ],
+      "points": [
+        [
+          38.0,
+          104.25
+        ],
+        [
+          85,
+          119.2
+        ]
+      ],
+      "values_mm": [
+        5.0
+      ],
+      "kind": "plane",
+      "issues": [],
+      "marks": [
+        {
+          "page": 1,
+          "handle": "119",
+          "kind": "LINE",
+          "rect": [
+            0.12794612794612795,
+            0.4323809523809524,
+            0.15824915824915825,
+            0.0711904761904762
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "11A",
+          "kind": "LINE",
+          "rect": [
+            0.28619528619528617,
+            0.4323809523809524,
+            0.013468013468013467,
+            0.005
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "11C",
+          "kind": "TEXT",
+          "rect": [
+            0.30303030303030304,
+            0.4225,
+            0.05796216243341861,
+            0.01554699381526923
+          ]
+        }
+      ],
+      "view": "front",
+      "measured": null,
+      "actual_points": [
+        [
+          38.0,
+          104.25
+        ],
+        [
+          85.0,
+          119.2
+        ]
+      ],
+      "attachment_error_mm": 0.0,
+      "attachment_tolerance_mm": 0.08,
+      "source_values": [
+        5.0
+      ],
+      "tolerance_mm": 0.001
+    },
+    {
+      "id": "P001-4",
+      "label": "Envelope Y",
+      "document": "P001",
+      "page": 1,
+      "handles": [
+        "12E"
+      ],
+      "display": "24",
+      "expected": 24.0,
+      "faces": [],
+      "points": [
+        [
+          171.0,
+          98.0
+        ],
+        [
+          201.0,
+          98.0
+        ]
+      ],
+      "values_mm": [],
+      "kind": "",
+      "issues": [],
+      "marks": [
+        {
+          "page": 1,
+          "handle": "12E",
+          "kind": "DIMENSION",
+          "rect": [
+            0.5757575757575758,
+            0.5333333333333333,
+            0.10101010101010101,
+            0.027619047619047606
+          ]
+        }
+      ],
+      "view": "right",
+      "measured": 24.0,
+      "actual_points": [
+        [
+          171.0,
+          98.0
+        ],
+        [
+          201.0,
+          98.0
+        ]
+      ],
+      "source_values": [
+        24.0
+      ],
+      "tolerance_mm": 0.001
+    },
+    {
+      "id": "P001-5",
+      "label": "bore",
+      "document": "P001",
+      "page": 1,
+      "handles": [
+        "150",
+        "151",
+        "153",
+        "154",
+        "155"
+      ],
+      "display": "孔  Ø4 | 中心 X 8   Y 9 | Z 向范围 5 至 8",
+      "expected": null,
+      "faces": [
+        7
+      ],
+      "points": [
+        [
+          38.0,
+          155.75
+        ],
+        [
+          85,
+          173.2
+        ]
+      ],
+      "values_mm": [
+        8.0,
+        9.0,
+        4.0,
+        3.0
+      ],
+      "kind": "bore",
+      "issues": [
+        "图面直径、中心、范围或深度与 STEP 不符"
+      ],
+      "marks": [
+        {
+          "page": 1,
+          "handle": "150",
+          "kind": "LINE",
+          "rect": [
+            0.12794612794612795,
+            0.1752380952380953,
+            0.15824915824915825,
+            0.08309523809523804
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "151",
+          "kind": "LINE",
+          "rect": [
+            0.28619528619528617,
+            0.1752380952380953,
+            0.013468013468013467,
+            0.005
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "153",
+          "kind": "TEXT",
+          "rect": [
+            0.30303030303030304,
+            0.16535714285714287,
+            0.03534278197159673,
+            0.015546993815269161
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "154",
+          "kind": "TEXT",
+          "rect": [
+            0.30303030303030304,
+            0.18440476190476185,
+            0.07262941695163129,
+            0.015546993815269161
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "155",
+          "kind": "TEXT",
+          "rect": [
+            0.30303030303030304,
+            0.20345238095238094,
+            0.08385379701916253,
+            0.015546993815269161
+          ]
+        }
+      ],
+      "view": "top",
+      "measured": null,
+      "actual_points": [
+        [
+          38.0,
+          155.75
+        ],
+        [
+          85.0,
+          173.2
+        ]
+      ],
+      "readback": {
+        "center_uv_mm": [
+          8.0,
+          9.0
+        ],
+        "axis": "Z",
+        "diameter_mm": 4.0,
+        "depth_mm": null,
+        "termination": "blind",
+        "axial_interval_mm": [
+          5.0,
+          8.0
+        ]
+      },
+      "source_values": [
+        8.0,
+        9.0,
+        4.0,
+        5.0,
+        8.0
+      ],
+      "tolerance_mm": 0.001,
+      "attachment_error_mm": 0.0,
+      "attachment_tolerance_mm": 0.08
+    }
+  ],
+  "issues": [
+    "P001 F7 剖面孔深尺寸缺失或落点错误",
+    "P001 F7 孔的直径、定位或深度未覆盖"
+  ],
+  "pages": [
+    {
+      "layout": "P001-01",
+      "paper_mm": [
+        297,
+        210
+      ],
+      "subject": "总览与主要尺寸"
+    }
+  ],
+  "covered": 4,
+  "total": 5,
+  "source_sha256": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d",
+  "measurement_source": "original-step",
+  "files": {
+    "drawing.dxf": "97c373fb9a0885c1ee2b29572056458c4460c37631a089c8545cae4797a675ac",
+    "drawing.pdf": "622c91bd0b08de9634d69f2aaeaba0a5d4c08cd1b64f6c17e5259d9a12328bed"
+  },
+  "contours": {
+    "passed": true,
+    "pages": [
+      {
+        "passed": true,
+        "curves": 22,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P001",
+        "page": 1
+      }
+    ],
+    "issues": []
+  }
+}

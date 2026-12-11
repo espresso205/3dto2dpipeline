@@ -1,0 +1,269 @@
+{
+  "repair": "repair-f251d1dbd216450f",
+  "revision": "P-b6bcab46c8e0-f260b8233b74",
+  "source_sha256": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+  "exports": {
+    "pdf": {
+      "release": "handoff-assembly-pdf-r05",
+      "format": "pdf",
+      "plan_digest": "dbf8bd17374811edb01a88d5a07f6d0ca355cb6b1b6c0f72a841cb564829dc80",
+      "case": "Q001",
+      "revision": "P-b6bcab46c8e0-f260b8233b74",
+      "source_sha256": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+      "documents": [
+        {
+          "number": "A001",
+          "pages": 1,
+          "pdf_sha256": "295106f04f6a7193d99bda800f9df074d1bddfb1a100a56c0041f36498c97a66"
+        },
+        {
+          "number": "P001",
+          "pages": 1,
+          "pdf_sha256": "f2119314fafbff0b00067b5d9277729e4dd4b72751820a6c7a09b85139a6059a"
+        },
+        {
+          "number": "P002",
+          "pages": 1,
+          "pdf_sha256": "cae3df63600dc2682d31c97970c54140421ab46f033305786e938587e45314ca"
+        }
+      ],
+      "archives": {
+        "public": {
+          "zip": "handoff-assembly-pdf-r05-public.zip",
+          "sha256": "b18a640bed2df3f604dcbcc087096a0764ed8bb66e5faddaaa143cbb21221d65",
+          "files": {
+            "attribution.json": "6df5d5d284040f32f9afb180ab618599ce6938a84cd4b73db87b8b9b6ac0332b",
+            "public/Q001/TASK.md": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "public/Q001/DRAWINGS.pdf": "e884458a7868f36d434c531ff964cdea27ce8a77bde9ae6ec77a5419980cfd31",
+            "public/Q001/inputs.json": "171f8b2ef96fcc14d493c9fa5bdf59f98464598d42aae3595d6b87a931c3e790"
+          },
+          "checked_pages": [
+            "9431eb8b974e26749768b5d462b3849c005e89102f35912fe30243bc16bf3bd1",
+            "fc24e7f3c1b46c3194ec7da495e197c5ec28973a665ecbda6c1564d2f9e35913",
+            "f4f77a1af467154e26700960cef65341d70d498ab757e9076a7f093ecf99e03f"
+          ]
+        },
+        "paired": {
+          "zip": "handoff-assembly-pdf-r05-paired.zip",
+          "sha256": "e32da02302b2cc47cbef2e08eea4274dc3df4e162e2da423a7c56f1161b5ecf3",
+          "files": {
+            "attribution.json": "e9793407ed29b11f79c3f21869cbd9c57a3a5d43df0ae40f9dd45825434b7235",
+            "public/Q001/TASK.md": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "public/Q001/DRAWINGS.pdf": "e884458a7868f36d434c531ff964cdea27ce8a77bde9ae6ec77a5419980cfd31",
+            "public/Q001/inputs.json": "171f8b2ef96fcc14d493c9fa5bdf59f98464598d42aae3595d6b87a931c3e790",
+            "gt/Q001/gt.step": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952"
+          },
+          "checked_pages": [
+            "9431eb8b974e26749768b5d462b3849c005e89102f35912fe30243bc16bf3bd1",
+            "fc24e7f3c1b46c3194ec7da495e197c5ec28973a665ecbda6c1564d2f9e35913",
+            "f4f77a1af467154e26700960cef65341d70d498ab757e9076a7f093ecf99e03f"
+          ]
+        }
+      }
+    },
+    "png": {
+      "release": "handoff-assembly-png-r05",
+      "format": "png",
+      "plan_digest": "46930cc7d2bb20c250ddc16b9ec539e894b2a2b9690b166a166359efc0d020d3",
+      "case": "Q001",
+      "revision": "P-b6bcab46c8e0-f260b8233b74",
+      "source_sha256": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+      "documents": [
+        {
+          "number": "A001",
+          "pages": 1,
+          "pdf_sha256": "295106f04f6a7193d99bda800f9df074d1bddfb1a100a56c0041f36498c97a66"
+        },
+        {
+          "number": "P001",
+          "pages": 1,
+          "pdf_sha256": "f2119314fafbff0b00067b5d9277729e4dd4b72751820a6c7a09b85139a6059a"
+        },
+        {
+          "number": "P002",
+          "pages": 1,
+          "pdf_sha256": "cae3df63600dc2682d31c97970c54140421ab46f033305786e938587e45314ca"
+        }
+      ],
+      "archives": {
+        "public": {
+          "zip": "handoff-assembly-png-r05-public.zip",
+          "sha256": "4ff42effb13cdd762ae5a6b6950861fd1e74b6245eb0e0647e0bd1e1c242a196",
+          "files": {
+            "attribution.json": "6df5d5d284040f32f9afb180ab618599ce6938a84cd4b73db87b8b9b6ac0332b",
+            "public/Q001/TASK.md": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "public/Q001/A001-01.png": "9431eb8b974e26749768b5d462b3849c005e89102f35912fe30243bc16bf3bd1",
+            "public/Q001/P001-01.png": "fc24e7f3c1b46c3194ec7da495e197c5ec28973a665ecbda6c1564d2f9e35913",
+            "public/Q001/P002-01.png": "f4f77a1af467154e26700960cef65341d70d498ab757e9076a7f093ecf99e03f",
+            "public/Q001/inputs.json": "133574d4cab2e165a448af005a092f3c7aff12870ab832de8c97f31f2b223b7f"
+          },
+          "checked_pages": [
+            "9431eb8b974e26749768b5d462b3849c005e89102f35912fe30243bc16bf3bd1",
+            "fc24e7f3c1b46c3194ec7da495e197c5ec28973a665ecbda6c1564d2f9e35913",
+            "f4f77a1af467154e26700960cef65341d70d498ab757e9076a7f093ecf99e03f"
+          ]
+        },
+        "paired": {
+          "zip": "handoff-assembly-png-r05-paired.zip",
+          "sha256": "75680d4c3ced2e1b24bd573f1b03be701f1cef32021915f6f813a7e54ff3a9da",
+          "files": {
+            "attribution.json": "e9793407ed29b11f79c3f21869cbd9c57a3a5d43df0ae40f9dd45825434b7235",
+            "public/Q001/TASK.md": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "public/Q001/A001-01.png": "9431eb8b974e26749768b5d462b3849c005e89102f35912fe30243bc16bf3bd1",
+            "public/Q001/P001-01.png": "fc24e7f3c1b46c3194ec7da495e197c5ec28973a665ecbda6c1564d2f9e35913",
+            "public/Q001/P002-01.png": "f4f77a1af467154e26700960cef65341d70d498ab757e9076a7f093ecf99e03f",
+            "public/Q001/inputs.json": "133574d4cab2e165a448af005a092f3c7aff12870ab832de8c97f31f2b223b7f",
+            "gt/Q001/gt.step": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952"
+          },
+          "checked_pages": [
+            "9431eb8b974e26749768b5d462b3849c005e89102f35912fe30243bc16bf3bd1",
+            "fc24e7f3c1b46c3194ec7da495e197c5ec28973a665ecbda6c1564d2f9e35913",
+            "f4f77a1af467154e26700960cef65341d70d498ab757e9076a7f093ecf99e03f"
+          ]
+        }
+      }
+    }
+  },
+  "exclusion": "准入结果\n双销定位装配\n排除原因　复原难度 23 低于准入线 45\n\n移除排除项后可重新预览。",
+  "score": {
+    "id": "eval-6025b7b7c9de4577bf55",
+    "release": "handoff-assembly-pdf-r05",
+    "case": "Q001",
+    "kind": "step_submission",
+    "revision": "P-b6bcab46c8e0-f260b8233b74",
+    "candidate_name": "twin-pin-x31.step",
+    "artifacts": {
+      "candidate.step": "b5c8d450818cde58c55d465866c95126e3c0d4ce4a222750050b722f53140117",
+      "score.json": "6189dac51a194e372eae8a32472166e5001c3901714daa5526f6e9a50f1fa80a"
+    },
+    "score": 92.1602,
+    "result": {
+      "protocol": "step-reconstruction/1",
+      "score": 92.1602,
+      "geometry_iou": 1.0,
+      "quantity": 1.0,
+      "placement_iou": 0.8040044548912495,
+      "reference_count": 3,
+      "candidate_count": 3,
+      "matches": [
+        {
+          "reference": 1,
+          "candidate": 3,
+          "shape_iou": 1.0,
+          "placed_iou": 1.0
+        },
+        {
+          "reference": 2,
+          "candidate": 2,
+          "shape_iou": 1.0,
+          "placed_iou": 1.0
+        },
+        {
+          "reference": 3,
+          "candidate": 1,
+          "shape_iou": 1.0,
+          "placed_iou": 0.4120133646737486
+        }
+      ],
+      "candidate_to_gt": [
+        [
+          1.0,
+          1.8439268119050642e-17,
+          0.0,
+          0.0
+        ],
+        [
+          1.8439268119050642e-17,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "gt_sha256": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+      "candidate_sha256": "b5c8d450818cde58c55d465866c95126e3c0d4ce4a222750050b722f53140117"
+    },
+    "planned": {
+      "Q001": {
+        "files": [
+          {
+            "path": "DRAWINGS.pdf",
+            "sha256": "e884458a7868f36d434c531ff964cdea27ce8a77bde9ae6ec77a5419980cfd31",
+            "page": null
+          }
+        ],
+        "count": 1,
+        "pages": 3,
+        "document_pages": [
+          {
+            "number": "A001",
+            "first": 1,
+            "last": 1
+          },
+          {
+            "number": "P001",
+            "first": 2,
+            "last": 2
+          },
+          {
+            "number": "P002",
+            "first": 3,
+            "last": 3
+          }
+        ],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda"
+        },
+        "file_count": 2
+      }
+    }
+  },
+  "probe": {
+    "id": "probe-b2fa8b2477814fe1",
+    "kind": "connection_probe",
+    "title": "本机 Fusion 连接检测",
+    "created": "2026-12-11T12:41:53+00:00",
+    "state": "blocked",
+    "score": null,
+    "invocations": [],
+    "model_called": false,
+    "stage": "desktop_lease",
+    "last_completed_stage": "configuration",
+    "config_source": "已注册插件 mcp.json / pipeline-v4-rollback-20261125.json",
+    "provider": "claude",
+    "requested_model": "glm-5.1[1m]",
+    "execution_backend": "unified_gateway",
+    "connection_status": "not_tested",
+    "files": [
+      "probe.json"
+    ],
+    "artifacts": {
+      "probe.json": "4d2c698fc3e6d48aafaa00ac83851547d7e5c7be763675eb061cfee1dc719c71"
+    },
+    "receipt": {
+      "status": "failed",
+      "error_type": "FileExistsError",
+      "model_called": false,
+      "reconciliation_required": false,
+      "mcp_handshake": {
+        "executed": false,
+        "status": "not_tested"
+      },
+      "cad_connection": {
+        "executed": false,
+        "status": "not_tested"
+      },
+      "ended_at_utc": "2026-12-11T12:41:53.782603+00:00"
+    },
+    "detail": "[Errno 17] File exists: 'C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Temp\\\\fusion-benchmark-desktop.lock'",
+    "receipt_sha256": "4d2c698fc3e6d48aafaa00ac83851547d7e5c7be763675eb061cfee1dc719c71",
+    "finished": "2026-12-11T12:41:53+00:00"
+  },
+  "errors": []
+}

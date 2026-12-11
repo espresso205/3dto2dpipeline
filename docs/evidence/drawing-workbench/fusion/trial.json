@@ -1,0 +1,455 @@
+{
+  "checked_at": "2026-12-11T12:33:09+00:00",
+  "workbench_run_id": "eval-9689c02b895442cd",
+  "plugin_run_id": "a305f40b8c1e48caa0f4193383c22ddc",
+  "runtime_run_id": "fusion-20261211T104008-d6e81fcb",
+  "progress_sha256": "52bedb70d93d12b34abad2e6237ecfca5a097596154c4b977a3d7c5b4382087f",
+  "configuration": {
+    "config_source": "该次协调器配置副本 / config.json",
+    "provider": "claude",
+    "requested_model": "glm-5.1[1m]",
+    "execution_backend": "unified_gateway"
+  },
+  "completion": {
+    "completed": 0,
+    "total": 11,
+    "trusted_exports": 0,
+    "scored": 0,
+    "batch_complete": false
+  },
+  "state": "blocked",
+  "stage": "cad_connection",
+  "detail": "CadCallUnknown: MCP initialize did not return a confirmed result; reconciliation required",
+  "formal_blocks": [
+    [
+      "eval-04d6357960e447a1",
+      "正式盲测需要独立运行账户或虚拟机，本机适配器报告 strict_gt_isolation=false"
+    ],
+    [
+      "eval-b1fb6b9ea809405f",
+      "正式盲测需要独立运行账户或虚拟机，本机适配器报告 strict_gt_isolation=false"
+    ],
+    [
+      "eval-c4ec661554364e4e",
+      "正式盲测需要独立运行账户或虚拟机，本机适配器报告 strict_gt_isolation=false"
+    ]
+  ],
+  "cases": [
+    {
+      "case": "Q01",
+      "state": "queued",
+      "delivery_source": "candidate_workspace",
+      "workspace_receipt": {
+        "files": [
+          {
+            "path": "drawing.dxf",
+            "sha256": "d2c71a3a8e892dcc070ff1329b46a1e65686091ab8ed26502941817c148c0338",
+            "page": null
+          },
+          {
+            "path": "sheet-1.png",
+            "sha256": "d4f193b347c7565e780292625e5a14a4fefb60b51b7f3aeed142707192853d15",
+            "page": 1
+          },
+          {
+            "path": "sheet-2.png",
+            "sha256": "a79448c035897e389c61f9f9638075c4cad4ad6b3a6cf5fb0a711cc0b9f63c38",
+            "page": 2
+          }
+        ],
+        "count": 3,
+        "pages": 2,
+        "document_pages": [],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "aeccb55bcc9de5a2bc3746f3a449a993d7a1268e1a79c44756af2e858cb5012c"
+        },
+        "file_count": 4
+      },
+      "provider_session": null,
+      "candidate_f3d_sha256": null,
+      "reopened_step_sha256": null,
+      "score": null
+    },
+    {
+      "case": "Q02",
+      "state": "queued",
+      "delivery_source": "candidate_workspace",
+      "workspace_receipt": {
+        "files": [
+          {
+            "path": "drawing.dxf",
+            "sha256": "d4fe2127432c5c0deb4aabfca547c53e982de43bebf1c73914e691af4bf1c1fc",
+            "page": null
+          },
+          {
+            "path": "sheet-1.png",
+            "sha256": "8842cb3b919ff196a1be6633dd3098a248ba3f203a6f4f1670b6abeca7e97b97",
+            "page": 1
+          },
+          {
+            "path": "sheet-2.png",
+            "sha256": "1d9528517a1ea301d196e56db3f546af497fb9d4144bd9b3cae1a28c73dcd04e",
+            "page": 2
+          },
+          {
+            "path": "sheet-3.png",
+            "sha256": "a9a70a1d648221b8c34e2db62f5f1d30c842d0cfa64e2b923b3e65284a0c2b69",
+            "page": 3
+          }
+        ],
+        "count": 4,
+        "pages": 3,
+        "document_pages": [],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266"
+        },
+        "file_count": 5
+      },
+      "provider_session": null,
+      "candidate_f3d_sha256": null,
+      "reopened_step_sha256": null,
+      "score": null
+    },
+    {
+      "case": "Q03",
+      "state": "queued",
+      "delivery_source": "candidate_workspace",
+      "workspace_receipt": {
+        "files": [
+          {
+            "path": "drawing.dxf",
+            "sha256": "f88513702e2ab35136e046cf9e27375f8c6edc820d66d7fcf0552587c97d5578",
+            "page": null
+          },
+          {
+            "path": "sheet-1.png",
+            "sha256": "54b292b761e285264dc7211e05fcaecd767b85ff3d536de3736ec4859515b3aa",
+            "page": 1
+          },
+          {
+            "path": "sheet-2.png",
+            "sha256": "156c7b1a4cbfea97a7e190f971e77f0db32e512bd2f34b2f34a5a898f3ca5262",
+            "page": 2
+          }
+        ],
+        "count": 3,
+        "pages": 2,
+        "document_pages": [],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266"
+        },
+        "file_count": 4
+      },
+      "provider_session": null,
+      "candidate_f3d_sha256": null,
+      "reopened_step_sha256": null,
+      "score": null
+    },
+    {
+      "case": "Q04",
+      "state": "queued",
+      "delivery_source": "candidate_workspace",
+      "workspace_receipt": {
+        "files": [
+          {
+            "path": "drawing.dxf",
+            "sha256": "90630c12cb58b0fdd53d791059d67e7df9a367f1892df821eb62e7eac1435b21",
+            "page": null
+          },
+          {
+            "path": "sheet-1.png",
+            "sha256": "cfacfc858212f3ac701d6d1ec16611a89d017c013048f78b2a3bb0bc00a23381",
+            "page": 1
+          },
+          {
+            "path": "sheet-2.png",
+            "sha256": "4a3910ac9d245ca6ab573421e6c026fc69dff5899162bebe377543d51539b043",
+            "page": 2
+          }
+        ],
+        "count": 3,
+        "pages": 2,
+        "document_pages": [],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266"
+        },
+        "file_count": 4
+      },
+      "provider_session": null,
+      "candidate_f3d_sha256": null,
+      "reopened_step_sha256": null,
+      "score": null
+    },
+    {
+      "case": "Q05",
+      "state": "queued",
+      "delivery_source": "candidate_workspace",
+      "workspace_receipt": {
+        "files": [
+          {
+            "path": "drawing.dxf",
+            "sha256": "96880d23f9ae98117effe1f243e9f1a3fde9413f54e85292d99f8b9bbe4a9659",
+            "page": null
+          },
+          {
+            "path": "sheet-1.png",
+            "sha256": "0ae7fc93487af65b038b6875fe33da131849b63a1a8c574157e1ce87a4009947",
+            "page": 1
+          },
+          {
+            "path": "sheet-2.png",
+            "sha256": "8f3a0c31af100599691c219f03701a33bb5c4d2cfffd1196ea2c609fddfa4375",
+            "page": 2
+          },
+          {
+            "path": "sheet-3.png",
+            "sha256": "256854bec09fc7158fb0c9a6bedb4c2ddd119b74ae460a84ce5c92c220b32d19",
+            "page": 3
+          }
+        ],
+        "count": 4,
+        "pages": 3,
+        "document_pages": [],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266"
+        },
+        "file_count": 5
+      },
+      "provider_session": null,
+      "candidate_f3d_sha256": null,
+      "reopened_step_sha256": null,
+      "score": null
+    },
+    {
+      "case": "Q06",
+      "state": "queued",
+      "delivery_source": "candidate_workspace",
+      "workspace_receipt": {
+        "files": [
+          {
+            "path": "drawing.dxf",
+            "sha256": "8819815a3bc422256458d9cc713a3468630a330947666f2a9cecde18de383d66",
+            "page": null
+          },
+          {
+            "path": "sheet-1.png",
+            "sha256": "ce3d560e4ec360b26e8081986a90da4cd0fa211f9bcb464972e649a609269435",
+            "page": 1
+          },
+          {
+            "path": "sheet-2.png",
+            "sha256": "4d4df4acf42415f45be6b93a5857a9f15204a5d99e5aa72c2677b230a000b58b",
+            "page": 2
+          }
+        ],
+        "count": 3,
+        "pages": 2,
+        "document_pages": [],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266"
+        },
+        "file_count": 4
+      },
+      "provider_session": null,
+      "candidate_f3d_sha256": null,
+      "reopened_step_sha256": null,
+      "score": null
+    },
+    {
+      "case": "Q07",
+      "state": "queued",
+      "delivery_source": "candidate_workspace",
+      "workspace_receipt": {
+        "files": [
+          {
+            "path": "drawing.dxf",
+            "sha256": "51e4cab2ed6057b445a8a63f6e7d2e69800196219f5d04613aee4a773ab6de0c",
+            "page": null
+          },
+          {
+            "path": "sheet-1.png",
+            "sha256": "a600eb3a2580401e5653383ab7cd2af3243d3bd6eba1117775c12bd6264b4261",
+            "page": 1
+          },
+          {
+            "path": "sheet-2.png",
+            "sha256": "aa232d2920e3597343700c37e4040c9a7f31b4e522f4e519cf20ddcd81756d97",
+            "page": 2
+          }
+        ],
+        "count": 3,
+        "pages": 2,
+        "document_pages": [],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266"
+        },
+        "file_count": 4
+      },
+      "provider_session": null,
+      "candidate_f3d_sha256": null,
+      "reopened_step_sha256": null,
+      "score": null
+    },
+    {
+      "case": "Q08",
+      "state": "queued",
+      "delivery_source": "candidate_workspace",
+      "workspace_receipt": {
+        "files": [
+          {
+            "path": "drawing.dxf",
+            "sha256": "7724b89a9d40bbab62d9bb5c32e72c8018df52843072e35adc540538e94c1e44",
+            "page": null
+          },
+          {
+            "path": "sheet-1.png",
+            "sha256": "fe32c38f8df3e535db97bee4c1c28ba368081626a68eb36a6a0c73a3458ac350",
+            "page": 1
+          },
+          {
+            "path": "sheet-2.png",
+            "sha256": "bf0d203d4d496bed13f23521a9f79444395631328a47fe023c04c1d1e5d328bc",
+            "page": 2
+          }
+        ],
+        "count": 3,
+        "pages": 2,
+        "document_pages": [],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266"
+        },
+        "file_count": 4
+      },
+      "provider_session": null,
+      "candidate_f3d_sha256": null,
+      "reopened_step_sha256": null,
+      "score": null
+    },
+    {
+      "case": "Q09",
+      "state": "queued",
+      "delivery_source": "candidate_workspace",
+      "workspace_receipt": {
+        "files": [
+          {
+            "path": "drawing.dxf",
+            "sha256": "242feb7c7be978bc705973c992650fd949ceaf90ab441de21325b06e6106b18f",
+            "page": null
+          },
+          {
+            "path": "sheet-1.png",
+            "sha256": "55650f3bb3e92d6b113968d6283be2e5a9614a7d9594810b9522ab3365a37125",
+            "page": 1
+          },
+          {
+            "path": "sheet-2.png",
+            "sha256": "3f48337e76b42437dd006394369c62a21b3a7d3595fae2c1729560c947b10035",
+            "page": 2
+          },
+          {
+            "path": "sheet-3.png",
+            "sha256": "a9a70a1d648221b8c34e2db62f5f1d30c842d0cfa64e2b923b3e65284a0c2b69",
+            "page": 3
+          }
+        ],
+        "count": 4,
+        "pages": 3,
+        "document_pages": [],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266"
+        },
+        "file_count": 5
+      },
+      "provider_session": null,
+      "candidate_f3d_sha256": null,
+      "reopened_step_sha256": null,
+      "score": null
+    },
+    {
+      "case": "Q10",
+      "state": "queued",
+      "delivery_source": "candidate_workspace",
+      "workspace_receipt": {
+        "files": [
+          {
+            "path": "drawing.dxf",
+            "sha256": "0236ec42cfb9d6efa267de72974d4b679189100ae78009714fcf66baf476f3a0",
+            "page": null
+          },
+          {
+            "path": "sheet-1.png",
+            "sha256": "6f435f4a1a2df42b2c0a9c0ab4c28ccfdc26c71ef7d1bc26e91207d7d691d24e",
+            "page": 1
+          },
+          {
+            "path": "sheet-2.png",
+            "sha256": "56dfce820883b660b6e0b51c8e230dba41a70a15991b5e0063cee1637c3e0488",
+            "page": 2
+          },
+          {
+            "path": "sheet-3.png",
+            "sha256": "00ca66f1f80bb813e94a6aebb2362f8556cf3cf24fffc9c8f25e023a51702b08",
+            "page": 3
+          }
+        ],
+        "count": 4,
+        "pages": 3,
+        "document_pages": [],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266"
+        },
+        "file_count": 5
+      },
+      "provider_session": null,
+      "candidate_f3d_sha256": null,
+      "reopened_step_sha256": null,
+      "score": null
+    },
+    {
+      "case": "Q11",
+      "state": "queued",
+      "delivery_source": "candidate_workspace",
+      "workspace_receipt": {
+        "files": [
+          {
+            "path": "drawing.dxf",
+            "sha256": "997cf647bcdb2ab33f4bdcb8403712b704bde064f09d823f7ef6521f4dcc3baa",
+            "page": null
+          },
+          {
+            "path": "sheet-1.png",
+            "sha256": "22985129998f40740753aedcf150f3ada30f8feea241316dd2339dac2bb5a4aa",
+            "page": 1
+          },
+          {
+            "path": "sheet-2.png",
+            "sha256": "07b2840b88ac8477c796fd9f5578388f7fe25795180277c888914ba761ec11b3",
+            "page": 2
+          }
+        ],
+        "count": 3,
+        "pages": 2,
+        "document_pages": [],
+        "task": {
+          "path": "TASK.md",
+          "sha256": "b9633a0a00f68c11aa2ea44e8ceff75d96f95f04c355cb7312ccffd87f9d5266"
+        },
+        "file_count": 4
+      },
+      "provider_session": null,
+      "candidate_f3d_sha256": null,
+      "reopened_step_sha256": null,
+      "score": null
+    }
+  ]
+}

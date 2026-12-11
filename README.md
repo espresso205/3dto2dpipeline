@@ -1,5 +1,7 @@
 # STEP 批量制图与审图工作台
 
+本轮交付包含本机管夹的两套已审图、KP08 的 17 页合订图及 GitLab 下载样件。仓库内可直接查看 PDF，下载管夹 DXF、Fusion 重开件和测量结果。[验收入口与图纸下载](docs/drawing-workbench-delivery.md)
+
 从 GitHub、指定网站或本机 STEP 生成带标注的零件图和装配图，以二维题面评测 agent 的三维重建。当前难例包包含 8 齿链轮、NEMA‑17 安装支架和 LM10uu 直线轴承。链轮用五页公开图像完成同账号读图重建，体积 IoU 为 0.999224，得分 99.9224/100。[难例配对题包](data/benchmark-v1/challenge-v2.zip) · [模型读图记录](data/benchmark-v1/evidence/sprocket-z08/drawing-only.json) · [复原评分](data/benchmark-v1/evidence/sprocket-z08/score.json)
 
 ## 打开工作台
@@ -18,11 +20,11 @@ uv pip install --python .venv/Scripts/python.exe -r case_tools/requirements.txt
 
 - **采集与转换** 独立设置抓取数、转换数和工作进程数。浏览器模式在指定站点搜索，智能体从真实页面链接中选择下载和翻页路径。每个源保留游标、内容摘要和提交或 ETag。可以在表单填写适用于该来源的作者、分发许可及依据。
 - **定时采集** 在 Windows 任务计划程序中登记每日或按分钟间隔执行的作业。任务以登记用户身份从 Python 入口启动，工作台网页和服务均可关闭。每日时间使用北京时间。定时作业和手动批次的结果在同一页面查询。
-- **自动审图** 入库后的转换检查单位、封闭实体、规范 STEP 回读和图纸尺寸。Codex CLI 读取最终 PDF 实际渲染的每一页图像。通过的图版取得逐页证据和可追溯的摘要，排版问题最多自动修订两轮。人工抽检可登记问题页和特征、退回修图或撤回分发。
-- **勾选打包** 在零件库或审图页选择图版，进入「评测题包」生成版本。每个图号默认一份原生分页 PDF，可以改选逐页 PNG 或 JPEG，另可勾选 DXF。选择「仅题面」向 agent 发题，选择「题面与 GT」取得含标准件的评测包。新包按题号配对，历史快照可按原 ID 查询。
-- **提交评测** 在「评测记录 → 提交 STEP」选择冻结题目并上传候选件。零件使用刚体配准后的体积 IoU，装配对实体进行配对，再在同一整体变换下检查数量及相对位姿。记录保存候选件、实际评分输入、逐实体交并比和变换。历史 Fusion 运行可在同页查询。
+- **自动审图** 从原始 STEP 量取尺寸与位姿，回读 DXF，并用最终 PDF 渲染的逐页图像送审。待审图版可点击「开始 AI 审图」查看阶段和页数。首审或人工抽检退回后，工作台自动委托本机 Agent 修图，几何与逐页复核均通过后登记子图版。
+- **勾选打包** 在零件库勾选图版，进入「评测题包」预览图号、页数及准入结果，再确认冻结。默认每题一份 PDF，多图号按清单合订。也可选择逐页 PNG、JPEG 或附加 DXF。将「仅题面，发给建模 Agent」用于发题，将「题面与标准 STEP，供评分」留给评分端。
+- **提交评测** 在「评测记录」选择「提交 STEP 评分」，上传对应冻结题目的候选件。评分记录列出几何、数量、位姿和两份 STEP 的摘要。「检查本机连接」可单独查看本次 Fusion 握手进度。「用 Fusion 建模评测」适用于带私有探针标注的冻结快照，选择执行环境并提交后开始派发。
 
-自动视觉审核与浏览器智能发现默认使用本机已登录的 Codex CLI。在「采集与转换 → 处理设置」可切换到自定义 OpenAI API Key 和视觉模型。密钥保存在当前用户的 Windows 凭据管理器，以工作目录区分，切回本机模式会清除覆盖值。可通过 `CAD_CODEX_BIN` 指定可执行文件。浏览器优先使用 Playwright Chromium，其次使用已安装的 Chrome。缺少浏览器时执行 `.\.venv\Scripts\python.exe -m playwright install chromium`。如模型服务中断，成功出图仍可查看，恢复后运行 `pipeline.py review --work-dir .pipeline/platform-demo` 续审。
+自动视觉审核与浏览器智能发现默认使用本机已登录的 Codex CLI。在「采集与转换」展开「采集与审图凭据、题包准入设置」，可切换到自定义 OpenAI API Key 和视觉模型。密钥保存在当前用户的 Windows 凭据管理器，以工作目录区分，切回本机模式会清除覆盖值。可通过 `CAD_CODEX_BIN` 指定可执行文件。浏览器优先使用 Playwright Chromium，其次使用已安装的 Chrome。缺少浏览器时执行 `.\.venv\Scripts\python.exe -m playwright install chromium`。如模型服务中断，成功出图仍可查看，恢复后运行 `pipeline.py review --work-dir .pipeline/platform-demo` 续审。
 
 Q01 新修订依赖固定提交的上游审图规则。在首次生成此类修订前，可执行以下命令，或将 `CAD_DRAFTING_UPSTREAM` 指向已有的本地检出。
 
@@ -34,7 +36,7 @@ git clone --bare https://git.hitices.com/interx1/cad-drafting-3d-2-2d.git .pipel
 
 服务端采用自定义的 `brep-cost-1.1`，在源 STEP 上逐个实体测量拓扑（27 分）、面和边的几何类型（22 分）、定形参数（22 分）、面内环（17 分）及装配（12 分）。定形参数统计曲面半径、平面与圆柱轴方向，以及空间样条的累计转角。每个空间样条采样 65 点，通过奇异值区分平面与空间曲线。重复特征按对数增长并封顶，装配使用最难实体及实例数量、不同体积/面积签名。该指标估计结构复杂度，尚未按多个 agent 的实测通过率校准。
 
-默认准入线为 45。方块、普通圆柱等基础件固定排除。图版须同时满足准入、审图、尺寸和授权条件方可冻结。低分件仍可在零件库抽查。管理员可在「处理设置」调整准入线，计划记录算法版本、阈值和每题的测量结果。历史冻结快照保留原有内容。[算法实现](cad_pipeline/difficulty.py) · [当前难例清单](data/benchmark-v1/challenge-snapshot.json)
+默认准入线为 45。方块、普通圆柱等基础件固定排除。图版须同时满足准入、审图、尺寸和授权条件方可冻结。低分件仍可在零件库抽查。管理员可在「采集与审图凭据、题包准入设置」调整准入线，计划记录算法版本、阈值和每题的测量结果。历史冻结快照保留原有内容。[算法实现](cad_pipeline/difficulty.py) · [当前难例清单](data/benchmark-v1/challenge-snapshot.json)
 
 ## 从命令行采集
 
@@ -42,7 +44,7 @@ git clone --bare https://git.hitices.com/interx1/cad-drafting-3d-2-2d.git .pipel
 .\.venv\Scripts\python.exe pipeline.py run --fetch-count 20 --convert-count 8 --workers 2
 ```
 
-这条命令最多处理 20 个新来源文件，再从整个库存选最多 8 个待转换模型。默认源是 FreeCAD-library 的 `Mechanical Parts`，优先安装件。每次扫描固定到一个提交，后续运行跳过该提交下已经处理的路径。命令省略数量时默认抓取 10、转换 5。
+这条命令最多处理 20 个来源文件，从本批获得的 STEP 中选最多 8 个待转换模型。默认源是 FreeCAD-library 的 `Mechanical Parts`，优先安装件。每次扫描固定到一个提交，后续运行可以继续转换此前已从同一来源抓取的待处理模型。命令省略数量时默认抓取 10、转换 5。
 
 | 需求 | 参数或命令 |
 | --- | --- |
@@ -88,7 +90,7 @@ python pipeline.py export --out data/run-001
 python pipeline.py verify --dataset data/run-001
 ```
 
-默认导出当前可准入的已审核图版，用 `--sha` 限定模型。用于审计或修图的原始库存可单独执行 `archive --out 目录`，可用 `--credits` 传入署名表。[署名表示例](data/attribution.json)
+`export` 默认导出当前可准入的已审核图版，用 `--work-dir` 选择库存，用 `--sha` 限定模型。省略 `--format` 或指定 `--format pdf` 时，每题得到一份可打印的 PDF。指定 `--format png` 时，每个图页得到一张已送审的 PNG。两种格式均在 `public/` 写入题面，在 `gt/` 写入对应的标准 STEP。用于审计或修图的原始库存可单独执行 `archive --out 目录`，可用 `--credits` 传入署名表。[署名表示例](data/attribution.json)
 
 命令的标准输出为 JSON，进度写入标准错误。退出码 0 表示处理完成，候选耗尽和预期的几何退回见报告。1 表示批次中有运行错误、限流或摘要核验失败，2 表示参数或操作错误。
 
@@ -113,4 +115,4 @@ $env:CAD_DRAFTING_UPSTREAM = (Resolve-Path .pipeline/review-upstream.git).Path
 .\.venv\Scripts\python.exe pipeline.py restore --work-dir .pipeline/backup-01 --out .pipeline/restored-01
 ```
 
-[设计文档与版本记录](docs/pipeline-design.md)
+[中文制图与工作台交付报告、样图和题包](docs/drawing-workbench-delivery.md)　[设计文档与版本记录](docs/pipeline-design.md)

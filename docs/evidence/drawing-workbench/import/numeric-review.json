@@ -1,0 +1,448 @@
+{
+  "rows": [
+    {
+      "id": "P001-1",
+      "label": "Envelope X",
+      "document": "P001",
+      "page": 1,
+      "handles": [
+        "101"
+      ],
+      "display": "40",
+      "expected": 40.0,
+      "faces": [],
+      "points": [
+        [
+          28.0,
+          98.0
+        ],
+        [
+          78.0,
+          98.0
+        ]
+      ],
+      "values_mm": [],
+      "kind": "",
+      "issues": [],
+      "marks": [
+        {
+          "page": 1,
+          "handle": "101",
+          "kind": "DIMENSION",
+          "rect": [
+            0.09427609427609428,
+            0.5333333333333333,
+            0.16835016835016836,
+            0.027619047619047606
+          ]
+        }
+      ],
+      "view": "front",
+      "measured": 40.0,
+      "actual_points": [
+        [
+          28.0,
+          98.0
+        ],
+        [
+          78.0,
+          98.0
+        ]
+      ],
+      "source_values": [
+        40.0
+      ],
+      "tolerance_mm": 0.001
+    },
+    {
+      "id": "P001-2",
+      "label": "Envelope Z",
+      "document": "P001",
+      "page": 1,
+      "handles": [
+        "110"
+      ],
+      "display": "8",
+      "expected": 8.0,
+      "faces": [],
+      "points": [
+        [
+          28.0,
+          98.0
+        ],
+        [
+          28.0,
+          108.0
+        ]
+      ],
+      "values_mm": [],
+      "kind": "",
+      "issues": [],
+      "marks": [
+        {
+          "page": 1,
+          "handle": "110",
+          "kind": "DIMENSION",
+          "rect": [
+            0.06489014749587738,
+            0.48571428571428577,
+            0.029385946780216898,
+            0.047619047619047616
+          ]
+        }
+      ],
+      "view": "front",
+      "measured": 8.0,
+      "actual_points": [
+        [
+          28.0,
+          98.0
+        ],
+        [
+          28.0,
+          108.0
+        ]
+      ],
+      "source_values": [
+        8.0
+      ],
+      "tolerance_mm": 0.001
+    },
+    {
+      "id": "P001-3",
+      "label": "Envelope Y",
+      "document": "P001",
+      "page": 1,
+      "handles": [
+        "138"
+      ],
+      "display": "24",
+      "expected": 24.0,
+      "faces": [],
+      "points": [
+        [
+          171.0,
+          98.0
+        ],
+        [
+          201.0,
+          98.0
+        ]
+      ],
+      "values_mm": [],
+      "kind": "",
+      "issues": [],
+      "marks": [
+        {
+          "page": 1,
+          "handle": "138",
+          "kind": "DIMENSION",
+          "rect": [
+            0.5757575757575758,
+            0.5333333333333333,
+            0.10101010101010101,
+            0.027619047619047606
+          ]
+        }
+      ],
+      "view": "right",
+      "measured": 24.0,
+      "actual_points": [
+        [
+          171.0,
+          98.0
+        ],
+        [
+          201.0,
+          98.0
+        ]
+      ],
+      "source_values": [
+        24.0
+      ],
+      "tolerance_mm": 0.001
+    },
+    {
+      "id": "P001-4",
+      "label": "bore",
+      "document": "P001",
+      "page": 1,
+      "handles": [
+        "154",
+        "155",
+        "157",
+        "158",
+        "159"
+      ],
+      "display": "孔  Ø4 | 中心 X 31   Y 18 | 贯通",
+      "expected": null,
+      "faces": [
+        8
+      ],
+      "points": [
+        [
+          66.75,
+          167.0
+        ],
+        [
+          85,
+          173.2
+        ]
+      ],
+      "values_mm": [
+        31.0,
+        18.0,
+        4.0,
+        8.0
+      ],
+      "kind": "bore",
+      "issues": [],
+      "marks": [
+        {
+          "page": 1,
+          "handle": "154",
+          "kind": "LINE",
+          "rect": [
+            0.22474747474747475,
+            0.1752380952380953,
+            0.061447811447811446,
+            0.02952380952380947
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "155",
+          "kind": "LINE",
+          "rect": [
+            0.28619528619528617,
+            0.1752380952380953,
+            0.013468013468013467,
+            0.005
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "157",
+          "kind": "TEXT",
+          "rect": [
+            0.30303030303030304,
+            0.16535714285714287,
+            0.03534278197159673,
+            0.015546993815269161
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "158",
+          "kind": "TEXT",
+          "rect": [
+            0.30303030303030304,
+            0.18440476190476185,
+            0.08577936927830469,
+            0.015546993815269161
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "159",
+          "kind": "TEXT",
+          "rect": [
+            0.30303030303030304,
+            0.20345238095238094,
+            0.024959316371665558,
+            0.015546993815269161
+          ]
+        }
+      ],
+      "view": "top",
+      "measured": null,
+      "actual_points": [
+        [
+          66.75,
+          167.0
+        ],
+        [
+          85.0,
+          173.2
+        ]
+      ],
+      "readback": {
+        "center_uv_mm": [
+          31.0,
+          18.0
+        ],
+        "axis": "Z",
+        "diameter_mm": 4.0,
+        "termination": "through"
+      },
+      "source_values": [
+        31.0,
+        18.0,
+        4.0,
+        0.0,
+        8.0
+      ],
+      "tolerance_mm": 0.001,
+      "attachment_error_mm": 0.0,
+      "attachment_tolerance_mm": 0.08
+    },
+    {
+      "id": "P001-5",
+      "label": "bore",
+      "document": "P001",
+      "page": 1,
+      "handles": [
+        "15A",
+        "15B",
+        "15D",
+        "15E",
+        "15F"
+      ],
+      "display": "孔  Ø4 | 中心 X 8   Y 9 | 贯通",
+      "expected": null,
+      "faces": [
+        7
+      ],
+      "points": [
+        [
+          38.0,
+          155.75
+        ],
+        [
+          85,
+          144.2
+        ]
+      ],
+      "values_mm": [
+        8.0,
+        9.0,
+        4.0,
+        8.0
+      ],
+      "kind": "bore",
+      "issues": [],
+      "marks": [
+        {
+          "page": 1,
+          "handle": "15A",
+          "kind": "LINE",
+          "rect": [
+            0.12794612794612795,
+            0.2583333333333333,
+            0.15824915824915825,
+            0.055000000000000056
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "15B",
+          "kind": "LINE",
+          "rect": [
+            0.28619528619528617,
+            0.31333333333333335,
+            0.013468013468013467,
+            0.005
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "15D",
+          "kind": "TEXT",
+          "rect": [
+            0.30303030303030304,
+            0.3034523809523809,
+            0.03534278197159673,
+            0.015546993815269161
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "15E",
+          "kind": "TEXT",
+          "rect": [
+            0.30303030303030304,
+            0.3225,
+            0.07262941695163129,
+            0.015546993815269161
+          ]
+        },
+        {
+          "page": 1,
+          "handle": "15F",
+          "kind": "TEXT",
+          "rect": [
+            0.30303030303030304,
+            0.341547619047619,
+            0.024959316371665558,
+            0.015546993815269161
+          ]
+        }
+      ],
+      "view": "top",
+      "measured": null,
+      "actual_points": [
+        [
+          38.0,
+          155.75
+        ],
+        [
+          85.0,
+          144.2
+        ]
+      ],
+      "readback": {
+        "center_uv_mm": [
+          8.0,
+          9.0
+        ],
+        "axis": "Z",
+        "diameter_mm": 4.0,
+        "termination": "through"
+      },
+      "source_values": [
+        8.0,
+        9.0,
+        4.0,
+        0.0,
+        8.0
+      ],
+      "tolerance_mm": 0.001,
+      "attachment_error_mm": 0.0,
+      "attachment_tolerance_mm": 0.08
+    }
+  ],
+  "issues": [],
+  "pages": [
+    {
+      "layout": "P001-01",
+      "paper_mm": [
+        297,
+        210
+      ],
+      "subject": "总览与主要尺寸"
+    }
+  ],
+  "covered": 5,
+  "total": 5,
+  "source_sha256": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc",
+  "measurement_source": "original-step",
+  "files": {
+    "drawing.dxf": "7ee64009542190c6e1cd03215c8adf70f0f6c1e2505a66e1c48ee16baa94dcc1",
+    "drawing.pdf": "c8159333130f33abc60b33e9da766353177922275a7354bc7691af854e832e9b"
+  },
+  "contours": {
+    "passed": true,
+    "pages": [
+      {
+        "passed": true,
+        "curves": 29,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P001",
+        "page": 1
+      }
+    ],
+    "issues": []
+  }
+}

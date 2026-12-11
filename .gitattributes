@@ -7,4 +7,5 @@
 # The public-input manifests and review receipts bind the original bytes.
 cases/** -text
 docs/sample/** -text
+docs/evidence/** -text
 data/** -text whitespace=trailing-space,space-before-tab,cr-at-eol

@@ -1,0 +1,297 @@
+{
+  "name": "KP08",
+  "revision": "P-36db30999125-c7e4c1c5250e",
+  "version": "04",
+  "source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "drawing_binding": "fb5dc2971c326aa91417944685de0eee3a1302ad03259e04e149bbfaa1455cea",
+  "status": "approved",
+  "reviewed_by": "codex-cli",
+  "requested_review_model": "gpt-6.2-astra",
+  "verified": 223,
+  "total": 223,
+  "step_projection": {
+    "passed": true,
+    "pages": [
+      {
+        "passed": true,
+        "curves": 150,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "A001",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 66,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "A001",
+        "page": 2
+      },
+      {
+        "passed": true,
+        "curves": 6,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P001",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 50,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P002",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 52,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P003",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 27,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P004",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 39,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P005",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 48,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P006",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 46,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P007",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 34,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P008",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 235,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P009",
+        "page": 1
+      },
+      {
+        "passed": true,
+        "curves": 17,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P009",
+        "page": 2
+      },
+      {
+        "passed": true,
+        "curves": 54,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P009",
+        "page": 3
+      },
+      {
+        "passed": true,
+        "curves": 65,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P009",
+        "page": 4
+      },
+      {
+        "passed": true,
+        "curves": 56,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P009",
+        "page": 5
+      },
+      {
+        "passed": true,
+        "curves": 54,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P009",
+        "page": 6
+      },
+      {
+        "passed": true,
+        "curves": 17,
+        "p95_mm": 0,
+        "max_mm": 0,
+        "method": "reprojected-polylines",
+        "document": "P009",
+        "page": 7
+      }
+    ],
+    "issues": []
+  },
+  "sheets": [
+    {
+      "document": "A001",
+      "local_page": 1,
+      "page": 1,
+      "reviewed_png_sha256": "5c81d4d0d1f306e51be3132446bc7c805d05853b8b9837b0e068f85f1f11681f",
+      "observation": "A001 第1页的明细表列出 P001～P009，数量依次为 7、2、12、7、2、1、1、2、1，合计35件。实例01～19的零件引用、原点和局部 X/Y 轴与所给 STEP 读数在刊印精度内一致。表头明确 Z＝X×Y。"
+    },
+    {
+      "document": "A001",
+      "local_page": 2,
+      "page": 2,
+      "reviewed_png_sha256": "16eee1e0c942e8c113cc77a026a8894a2de545ef684febf6cd18d8f7fa3b8fd0",
+      "observation": "A001 第2页续列实例20～35，与上页连续，各图号的实例数与明细表相符。反向安装的 P005 实例30取 X＝−X、Y＝+Y，由此得到 Z＝−Z，保持右手坐标系。P009 实例35位于装配原点。右视图标明自 +X 向 −X，页次 2/2 与清单一致。"
+    },
+    {
+      "document": "P001",
+      "local_page": 1,
+      "page": 3,
+      "reviewed_png_sha256": "0c5b3bf5cf86ec872fc6d6afe848c78719f43bb2ca8360837a0d1bdb0a5d3d89",
+      "observation": "P001 的三个正投影视图均为圆形，三向外形尺寸均为4 mm。球面引线给出 Ø4、球心 (2,2,2)、完整经纬角范围及朝内的材料法向，可以确定实心球。"
+    },
+    {
+      "document": "P002",
+      "local_page": 1,
+      "page": 4,
+      "reviewed_png_sha256": "ec37e4efeff774c1fada01643676042c90ebf0f373318bca90473990c3e633e3",
+      "observation": "P002 右视图的 F5、F3 引线分别落在左右凹弧中段。下缘 R6.5 明确由这两个球冠裁切，X＝0.05 中截面的两端 YZ 坐标为 (0.001,1.114) 和 (2.312,0.001)，覆盖至右下接点。Ø0.5 孔标为贯通，孔心 Y＝1.646、Z＝1.573，板厚0.1 mm。"
+    },
+    {
+      "document": "P003",
+      "local_page": 1,
+      "page": 5,
+      "reviewed_png_sha256": "5da30780a7858efbfb98157af90cbcf55b299c77e35091fb7e1deadc78681c70",
+      "observation": "P003 在同一页标出上下两段 Ø4.02 球冠，引线各落在对应凹弧。左缘 R6.5 引用 F5、F3 两端裁切，X＝0.05 中截面从 YZ (0.001,2.719) 延至 (0.571,0.219)，可识别完整保留弧段。Ø0.5 通孔位于 Y＝1.385、Z＝1.719。"
+    },
+    {
+      "document": "P004",
+      "local_page": 1,
+      "page": 6,
+      "reviewed_png_sha256": "fa2fae41cfd3d372c81226c28ca59cb1f49974d11656f3d5af1109bfda5c2abd",
+      "observation": "P004 主视图中，球心 X＝0.461 的 F5 引线指向左球弧，球心 X＝−0.039 的 F1 引线指向右球弧，两者的材料内法向分别为 +X、−X。右视图内圆标为 Ø0.5 外圆，其轴向范围 X＝0.111～0.311 与主视图两处台阶一致。"
+    },
+    {
+      "document": "P005",
+      "local_page": 1,
+      "page": 7,
+      "reviewed_png_sha256": "79f870063b6d1838ca358d1c47e8372befb90f7d41bdc43a6a6aac4a93d3d0ea",
+      "observation": "P005 全剖图在同一侧轮廓分别标出 F2、F6。母线表给出两段 R0.2 唇弧的圆心 (0.4,6.2)、(0.4,8.8)，各弧两端均与相邻表行共点。按表序闭合后绕轴回转360°，所得轴向长度0.6 mm、最大外径19 mm 与剖图一致。"
+    },
+    {
+      "document": "P006",
+      "local_page": 1,
+      "page": 8,
+      "reviewed_png_sha256": "43649f9cc561047433a774863f9d0cbb45d1c5c4dc69d3210071e96f59632c89",
+      "observation": "P006 剖图将 F13 指向内滚道。其 R2 圆弧以 (3.5,7.5) 为圆心，在 r＝9 处与 Ø18 孔壁相接，表列交点 s＝2.1771243、4.8228757 与圆方程吻合。两端 F2、F6 的 R0.3 圆心分别为 (0.3,10.7)、(6.7,10.7)，表列切点与端面及 Ø22 外圆衔接。"
+    },
+    {
+      "document": "P007",
+      "local_page": 1,
+      "page": 9,
+      "reviewed_png_sha256": "dcbb910c706eff3aced17015fca25287206021a0501f83f863d3d594eb2ff340",
+      "observation": "P007 第 1 页。过回转轴的剖面显示两侧实体及贯通孔，母线表以 r=4 定义 Ø8 孔壁，并闭合至起点。F1 滚道、F2 过渡和 F6 台阶圆角均可在剖面上定位。F2 已关联源面 #14015，刊印的共用接点与 R0.2 替代弧相容，图面给出了整周回转、端点裁剪及 0.000162 mm 全域误差上界。原接点舍入问题已解决。"
+    },
+    {
+      "document": "P008",
+      "local_page": 1,
+      "page": 10,
+      "reviewed_png_sha256": "b6e2b741226ef40464804442d93cc1a105457cba768ad1fb993e9f0b0152d778",
+      "observation": "P008 第 1 页。俯视图显示 Ø3 外圆和同轴正六角盲孔。对边 1.5、深 1、顶点坐标及孔口和孔底 Z 坐标共同确定孔的大小、朝向和深度，与主视图及右视图的台阶位置一致。"
+    },
+    {
+      "document": "P009",
+      "local_page": 1,
+      "page": 11,
+      "reviewed_png_sha256": "6dbfa26aedf8953c5567b0195f5c88dad2142497eed250b4879ff26f0477dbae",
+      "observation": "P009 第 1 页。俯视图的两条引线分别落在两处 Ø5 安装孔上，孔心为 X=6.5、Y=48.7 和 6.3，圆柱段均从 Z=2.3 至 5。右视图列出 R12.2、两处 R0.65 和 R13.5 的圆心与端点，标注密集但可逐条辨认。"
+    },
+    {
+      "document": "P009",
+      "local_page": 2,
+      "page": 12,
+      "reviewed_png_sha256": "6778caf06c8b1a7b99faefa91b576d59b20eafb4efb92daad70e35e943b2625c",
+      "observation": "P009 第 2 页。从 −Y 向 +Y 的主视图中，X 坐标引线向下展开，Z 坐标引线向右展开。各引线均可追溯到对应特征，Z=1.3 与 Z=1.5 的近邻标注可区分。"
+    },
+    {
+      "document": "P009",
+      "local_page": 3,
+      "page": 13,
+      "reviewed_png_sha256": "4e552df66fe2855328e7784e3491d3201a3982aace637416eb34f699326ed0a7",
+      "observation": "P009 第 3 页。从 +X 向 −X 的右视图将八个 Y 向坐标分别引至左右两端槽边。Y=2.6 与 2.9、Y=52.1 与 52.4 均有独立落点，文字与引线清楚。"
+    },
+    {
+      "document": "P009",
+      "local_page": 4,
+      "page": 14,
+      "reviewed_png_sha256": "3345fe41742ed0ecac65aafebd16463d9b7d05cac58debcf89fe6a528c4a94be",
+      "observation": "P009 第 4 页。A—A 剖面明确位于 Y=48.7，剖面线区分实体与孔腔，2.7 尺寸落在安装孔圆柱段。右侧过座孔轴线的剖面给出 Ø22、Ø24.2 和 Ø24.4 的共同中心 Y=27.5、Z=15，以及各自的 X 向范围。"
+    },
+    {
+      "document": "P009",
+      "local_page": 5,
+      "page": 15,
+      "reviewed_png_sha256": "62860df44e3c6523313b23df8506232bb2e57b59b792674c3e65b3355797c3ad",
+      "observation": "P009 第 5 页。俯视图四条引线分别指向四个端角。原示例对应 S13/F71，现可由三点定平面、YZ 矩形裁边及内法向恢复实际边界和保留材料侧。其余三个端角采用相同表达。"
+    },
+    {
+      "document": "P009",
+      "local_page": 6,
+      "page": 16,
+      "reviewed_png_sha256": "38cb90cb547b0d366be96751854177f3e5f1a929e2f390142f9c2782a890e6a2",
+      "observation": "P009 第 6 页。F25 和 F50 各自列出四个 XZ 折点，可结合各自的裁边投影与平面定义恢复轮廓，无需按比例量取。F16、F18、F51 和 F57 也列出了折点，斜面表保留了内法向。表格较密，面号、坐标和小图标签仍可辨认。"
+    },
+    {
+      "document": "P009",
+      "local_page": 7,
+      "page": 17,
+      "reviewed_png_sha256": "5658cf94aee4374b8b12aa906b72b3256582cca1a53183d50a6b62856ff8f1bf",
+      "observation": "附件17为 P009 第7/7页，04版。主视图注明从 −Y 向 +Y 投影，S04、S05 引线分别落在左、右斜棱上。两斜面各有三个定面点和指向材料侧的内法向。四幅 YZ 裁边图均有对应面号，表中按 A 至 H 给出端点并规定闭合方式。例如 F59 的外侧长弧由 H 至 A，顺弧取 F38、R12.1；底部凹弧由 E 至 F，顺弧取 F58、R0.65。两段均列有圆心，端点与相邻边共用。图框完整，表中文字、引线和轮廓清晰可辨，未见互压或裁切。"
+    }
+  ],
+  "print_pdf_sha256": "bc14e06e26227e3e0f953f705859dc523f513b8d7cd3a110d1c4b7b0899b2aa3",
+  "printed_size_mm": [
+    297,
+    210
+  ]
+}
