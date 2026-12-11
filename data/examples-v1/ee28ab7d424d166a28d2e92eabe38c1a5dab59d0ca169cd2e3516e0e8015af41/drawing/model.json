@@ -1,0 +1,28 @@
+{
+  "solids": 1,
+  "shells_closed": true,
+  "faces": 43,
+  "volume_mm3": 13104.392481417784,
+  "solid_volumes_mm3": [
+    13104.392481417784
+  ],
+  "area_mm2": 10340.651357668887,
+  "bounds_mm": [
+    -47.0,
+    -4.440892098501e-16,
+    -4.440892098501e-16,
+    3.0000000000000004,
+    50.0,
+    50.0
+  ],
+  "centroid_mm": [
+    -10.79443897030753,
+    24.999999999999865,
+    12.531299895453992
+  ],
+  "source_sha256": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+  "source_mm_per_unit": 1.0,
+  "output_unit": "mm",
+  "template": "nema17-r03",
+  "review": "layout_verified"
+}

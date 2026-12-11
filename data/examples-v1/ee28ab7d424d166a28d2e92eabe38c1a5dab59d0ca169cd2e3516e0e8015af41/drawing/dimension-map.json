@@ -1,0 +1,147 @@
+[
+  {
+    "id": "width",
+    "value": 50.0,
+    "handle": "148"
+  },
+  {
+    "id": "height",
+    "value": 50.0,
+    "handle": "157"
+  },
+  {
+    "id": "bolt_y0",
+    "value": 9.5,
+    "handle": "166"
+  },
+  {
+    "id": "bolt_pitch_y",
+    "value": 31.0,
+    "handle": "175"
+  },
+  {
+    "id": "bolt_z0",
+    "value": 13.35,
+    "handle": "184"
+  },
+  {
+    "id": "bolt_pitch_z",
+    "value": 31.0,
+    "handle": "193"
+  },
+  {
+    "id": "bore_y",
+    "value": 25.0,
+    "handle": "1A2"
+  },
+  {
+    "id": "bore_z",
+    "value": 28.75,
+    "handle": "1B1"
+  },
+  {
+    "id": "bolt_d",
+    "value": 4.0,
+    "handle": "1C0"
+  },
+  {
+    "id": "bore_d",
+    "value": 22.5,
+    "handle": "1D1"
+  },
+  {
+    "id": "depth",
+    "value": 50.0,
+    "handle": "1E2"
+  },
+  {
+    "id": "slot_x0",
+    "value": 10.0,
+    "handle": "1F1"
+  },
+  {
+    "id": "slot_pitch_x",
+    "value": 30.0,
+    "handle": "200"
+  },
+  {
+    "id": "slot_y0",
+    "value": 10.0,
+    "handle": "20F"
+  },
+  {
+    "id": "slot_pitch_y",
+    "value": 30.0,
+    "handle": "21E"
+  },
+  {
+    "id": "slot_width",
+    "value": 4.0,
+    "handle": "22D"
+  },
+  {
+    "id": "slot_end_r",
+    "value": 2.0,
+    "handle": "23E"
+  },
+  {
+    "id": "web_lower_x",
+    "value": 34.0,
+    "handle": "29C"
+  },
+  {
+    "id": "web_upper_x_delta",
+    "value": 12.0,
+    "handle": "2AB"
+  },
+  {
+    "id": "web_lower_z",
+    "value": 4.0,
+    "handle": "2BA"
+  },
+  {
+    "id": "web_upper_z",
+    "value": 20.0,
+    "handle": "2CB"
+  },
+  {
+    "id": "web_blend_r",
+    "value": 1.0,
+    "handle": "2DA"
+  },
+  {
+    "id": "base_t",
+    "value": 3.0,
+    "handle": "2E9"
+  },
+  {
+    "id": "upright_t",
+    "value": 3.0,
+    "handle": "2FA"
+  },
+  {
+    "id": "inner_r",
+    "value": 0.5,
+    "handle": "30B"
+  },
+  {
+    "id": "outer_r",
+    "value": 3.0,
+    "handle": "31A"
+  },
+  {
+    "id": "web_t",
+    "value": 3.0,
+    "handle": "329"
+  },
+  {
+    "id": "chamfer_leg",
+    "value": 4.0,
+    "handle": "33A"
+  },
+  {
+    "id": "corner_r",
+    "value": 1.0,
+    "handle": "34B"
+  }
+]
