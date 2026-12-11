@@ -1,0 +1,38 @@
+{
+  "engine": "codex-cli",
+  "started": "2026-12-11T09:12:25+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "主视图标出板长 40 mm、厚 8 mm，右视图标出板宽 24 mm。俯视图中，两条引出线分别指向左下孔和右上孔，两孔均标为 Ø4 贯穿孔。以图示基准 O 为原点，两孔的（X，Y）中心坐标依次为（8，9）mm 和（31，18）mm。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "52cd79d47d835a8d7f6a4c61f2fe6bc743f28df9d005e1a4c70c5702c96734bf"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "59de797e1ab4aefb02f642a3329f18c00db27409a052978299036aa5713365eb",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "主视图标出板长 40 mm、厚 8 mm，右视图标出板宽 24 mm。俯视图中，两条引出线分别指向左下孔和右上孔，两孔均标为 Ø4 贯穿孔。以图示基准 O 为原点，两孔的（X，Y）中心坐标依次为（8，9）mm 和（31，18）mm。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "52cd79d47d835a8d7f6a4c61f2fe6bc743f28df9d005e1a4c70c5702c96734bf"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:12:38+00:00",
+  "revision": "P-e1ce00080be3-21156aabcac4",
+  "sha": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc",
+  "attempt": 0,
+  "manifest_sha256": "21156aabcac418bad6fc10b4542c15a8458055e5381029e920c281092937e41a",
+  "numeric_sha256": "b321be8bb10e823921afb43c1c45d5b4316adace856aa0e97937e31e8d97d781"
+}

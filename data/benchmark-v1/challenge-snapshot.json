@@ -1,0 +1,238 @@
+{
+  "id": "challenge-v2",
+  "name": "challenge",
+  "version": "v2",
+  "created": "2026-12-11T10:03:44+00:00",
+  "schema": "step-benchmark/1",
+  "plan_digest": "4ba8d25da540b9501e6354ff18fc75298995d17954849ca9956ec0f6a079612d",
+  "settings": {
+    "dataset": "challenge",
+    "format": "pdf",
+    "include_dxf": false,
+    "revisions": [
+      "P-e259780baefb-73934d1aa7a0",
+      "P-ee28ab7d424d-e5a292b70cf7",
+      "P-e37e54ea1d82-c77eaf68f828"
+    ]
+  },
+  "admission": {
+    "version": "brep-cost-1.1",
+    "minimum": 45
+  },
+  "members": [
+    {
+      "case": "Q001",
+      "revision": "P-e259780baefb-73934d1aa7a0",
+      "sha": "e259780baefb92c5914ea9f5ac45b6dc916c65d78c62e23f335ac37578b7be55",
+      "name": "Sprocket ANSI simplex 1¾x1¼ z08",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z08.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "assessment": {
+        "version": "brep-cost-1.1",
+        "score": 83,
+        "points": {
+          "topology": 27,
+          "surfaces": 22,
+          "dimensions": 22,
+          "connectivity": 12,
+          "assembly": 0
+        },
+        "solid_count": 1,
+        "distinct_signatures": 1,
+        "most_demanding": {
+          "spatial_curve_degrees": 0,
+          "faces": 94,
+          "inner_wires": 4,
+          "radii": 8,
+          "plane_directions": 10,
+          "cylinder_directions": 1,
+          "surface_types": {
+            "Cylinder": 58,
+            "Plane": 20,
+            "Torus": 16
+          },
+          "curve_types": {
+            "Line": 74,
+            "BSplineCurve": 128,
+            "Circle": 69
+          }
+        },
+        "minimum": 45,
+        "basic_primitive": false,
+        "admitted": true
+      },
+      "binding": "3f355108cfeba54e23fa516f378f072be9915e2c17cd0921f4aecb348f515882",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "bb5b157e283137951e0d5694470d1537fdc194f2eed182945bf137f202b02b95"
+        }
+      ],
+      "inputs": {
+        "case": "Q001",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "bb5b157e283137951e0d5694470d1537fdc194f2eed182945bf137f202b02b95",
+            "bytes": 659892
+          }
+        ]
+      },
+      "inputs_sha256": "0196a4af5794e622c8411984fe72acf3c9656280155f7a6d05d65f255f361710"
+    },
+    {
+      "case": "Q002",
+      "revision": "P-ee28ab7d424d-e5a292b70cf7",
+      "sha": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+      "name": "NEMA-17 电机安装支架",
+      "credit": {
+        "author": "Juan Jose Luna Espinosa",
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Motors/Stepper/NEMA/Nema-17_Mount_Bracket/Nema-17_Mount_Bracket.fcstd",
+        "changes": "Projected, sectioned, dimensioned and rendered two drawing sheets."
+      },
+      "assessment": {
+        "version": "brep-cost-1.1",
+        "score": 71,
+        "points": {
+          "topology": 23,
+          "surfaces": 9,
+          "dimensions": 22,
+          "connectivity": 17,
+          "assembly": 0
+        },
+        "solid_count": 1,
+        "distinct_signatures": 1,
+        "most_demanding": {
+          "spatial_curve_degrees": 0,
+          "faces": 43,
+          "inner_wires": 14,
+          "radii": 5,
+          "plane_directions": 8,
+          "cylinder_directions": 3,
+          "surface_types": {
+            "Plane": 20,
+            "Cylinder": 23
+          },
+          "curve_types": {
+            "Line": 77,
+            "Circle": 46
+          }
+        },
+        "minimum": 45,
+        "basic_primitive": false,
+        "admitted": true
+      },
+      "binding": "a648813604b77b6601bd9173458952d8072c0fa22a936d8d2ea607c43ca4acd2",
+      "pages": 2,
+      "documents": [
+        {
+          "number": "Q01",
+          "pages": 2,
+          "pdf_sha256": "2825393bfc3e62b5b1a682cb649d7fb7d950020953b06b0d3b62d3a16499f219"
+        }
+      ],
+      "inputs": {
+        "case": "Q002",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "Q01.pdf",
+            "sha256": "2825393bfc3e62b5b1a682cb649d7fb7d950020953b06b0d3b62d3a16499f219",
+            "bytes": 558444
+          }
+        ]
+      },
+      "inputs_sha256": "3941cda781445c911be384ec124f24fca7fced2c1c362e125879abe33fd4b069"
+    },
+    {
+      "case": "Q003",
+      "revision": "P-e37e54ea1d82-c77eaf68f828",
+      "sha": "e37e54ea1d82012caf60b181a140e8ae30be707473f438b937729d9edd2f536d",
+      "name": "LM10uu",
+      "credit": {
+        "author": "Juan Gonzalez-Gomez (Obijuan)",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Bearings/linear_bearings/LM10uu.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "assessment": {
+        "version": "brep-cost-1.1",
+        "score": 60,
+        "points": {
+          "topology": 14,
+          "surfaces": 9,
+          "dimensions": 20,
+          "connectivity": 17,
+          "assembly": 0
+        },
+        "solid_count": 1,
+        "distinct_signatures": 1,
+        "most_demanding": {
+          "spatial_curve_degrees": 0,
+          "faces": 20,
+          "inner_wires": 10,
+          "radii": 5,
+          "plane_directions": 1,
+          "cylinder_directions": 1,
+          "surface_types": {
+            "Cylinder": 10,
+            "Plane": 10
+          },
+          "curve_types": {
+            "Line": 10,
+            "Circle": 20
+          }
+        },
+        "minimum": 45,
+        "basic_primitive": false,
+        "admitted": true
+      },
+      "binding": "d8f37a9e57eef36b899ba3ea12dddba7042877628937f3c2a2f47204127718b0",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "fbeb23c895b4b32ae02ff4a415a7ffed5f1963d26581334eb5ee7996d1c7c2ad"
+        }
+      ],
+      "inputs": {
+        "case": "Q003",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "fbeb23c895b4b32ae02ff4a415a7ffed5f1963d26581334eb5ee7996d1c7c2ad",
+            "bytes": 924909
+          }
+        ]
+      },
+      "inputs_sha256": "4f84214ccb8fa445e798fb067fe8255f67b1406aa09cb8cceaebc7100fc02c39"
+    }
+  ]
+}

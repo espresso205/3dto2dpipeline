@@ -1,0 +1,229 @@
+{
+  "engine": "codex-cli",
+  "isolation": "same-account, public page images only",
+  "inputs": [
+    {
+      "name": "P001.pdf",
+      "sha256": "bb5b157e283137951e0d5694470d1537fdc194f2eed182945bf137f202b02b95"
+    },
+    {
+      "name": "TASK.md",
+      "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda"
+    }
+  ],
+  "image_hashes": [
+    "76bef23200394f1294b20c81f4c974b8d680017590b885d61a4c94584a3a3bc8",
+    "c96e0b6768a142b0d01f062a55f1a278ba70915eed8cec22fb18a5a1bb205304",
+    "2d8fd8e9693ca485dc45c98cc5e32e228096fed42f8ebf284ab3fa1bc7d65c46",
+    "a5c81653f2a19d87778d7ea1993ada5df264b5b5f6da8c55b422b034c63391c0",
+    "96273f05728229c7edceb1630b92190f599811f449d8a227498f9838601cf10f"
+  ],
+  "prompt": "Use the supplied engineering drawings to reconstruct the nominal geometry in millimetres. For an assembly include every instance in its indicated relative position. Submit one STEP file.\nRead the dimensions from these public page images only. No tools. Encode every sketch edge in the pitch sector T1,T2,... by its actual local XY From/To/Centre. Empty centre for lines. Rotation=0 for base edges. For exceptions give replaced label, rotation in degrees, and the printed replacement XY in its absolute orientation. Upper/lower crown centre,start,end are r/Z pairs. Hub Z is its lower and upper extent. Give actual radius of hub and bore, not diameter.",
+  "model_output": {
+    "bore_radius": 12.5,
+    "count": 8,
+    "edges": [
+      {
+        "centre": [
+          -41.066,
+          -41.066
+        ],
+        "end": [
+          -27.002,
+          -41.681
+        ],
+        "label": 1,
+        "rotation": 0,
+        "start": [
+          -31.112,
+          -31.112
+        ]
+      },
+      {
+        "centre": [
+          -63.397,
+          -40.091
+        ],
+        "end": [
+          -27.974,
+          -48.596
+        ],
+        "label": 2,
+        "rotation": 0,
+        "start": [
+          -27.002,
+          -41.681
+        ]
+      },
+      {
+        "centre": [],
+        "end": [
+          -27.974,
+          -48.596
+        ],
+        "label": 3,
+        "rotation": 0,
+        "start": [
+          -28.407,
+          -50.399
+        ]
+      },
+      {
+        "centre": [
+          -4.928,
+          -56.035
+        ],
+        "end": [
+          -28.407,
+          -50.399
+        ],
+        "label": 4,
+        "rotation": 0,
+        "start": [
+          -28.843,
+          -59.364
+        ]
+      },
+      {
+        "centre": [
+          0,
+          0
+        ],
+        "end": [
+          -21.581,
+          -62.372
+        ],
+        "label": 5,
+        "rotation": 0,
+        "start": [
+          -28.843,
+          -59.364
+        ]
+      },
+      {
+        "centre": [
+          -36.138,
+          -43.108
+        ],
+        "end": [
+          -21.581,
+          -62.372
+        ],
+        "label": 6,
+        "rotation": 0,
+        "start": [
+          -15.551,
+          -55.724
+        ]
+      },
+      {
+        "centre": [
+          -46.118,
+          -35.905
+        ],
+        "end": [
+          -15.551,
+          -55.724
+        ],
+        "label": 7,
+        "rotation": 0,
+        "start": [
+          -14.582,
+          -54.143
+        ]
+      },
+      {
+        "centre": [],
+        "end": [
+          -14.582,
+          -54.143
+        ],
+        "label": 8,
+        "rotation": 0,
+        "start": [
+          -10.379,
+          -48.566
+        ]
+      },
+      {
+        "centre": [
+          0,
+          -58.077
+        ],
+        "end": [
+          0,
+          -43.999
+        ],
+        "label": 9,
+        "rotation": 0,
+        "start": [
+          -10.379,
+          -48.566
+        ]
+      },
+      {
+        "centre": [],
+        "end": [
+          15.551,
+          55.724
+        ],
+        "label": 7,
+        "rotation": 180,
+        "start": [
+          14.582,
+          54.143
+        ]
+      },
+      {
+        "centre": [
+          -16.48,
+          73.178
+        ],
+        "end": [
+          10.379,
+          48.566
+        ],
+        "label": 8,
+        "rotation": 180,
+        "start": [
+          14.582,
+          54.143
+        ]
+      }
+    ],
+    "hub_radius": 37,
+    "hub_z": [
+      29.4,
+      70
+    ],
+    "lower": {
+      "centre": [
+        45.628,
+        44
+      ],
+      "end": [
+        66,
+        5
+      ],
+      "start": [
+        45.628,
+        0
+      ]
+    },
+    "observations": "All dimensions are in millimetres. The bore axis passes through datum XY (62.372, 62.372). Repeat the mid-thickness sector at Z = 14.7 about this axis at 45-degree intervals. The two replacement edges are already in their +180-degree orientation. Revolve both R44 crown arcs about the bore axis and continue their planar faces inward from r = 45.628. The bore extends through Z = 0 to 70. The geometry is transcribed here. No STEP file was generated under the no-tools constraint.",
+    "upper": {
+      "centre": [
+        45.628,
+        -14.6
+      ],
+      "end": [
+        45.628,
+        29.4
+      ],
+      "start": [
+        66,
+        24.4
+      ]
+    }
+  }
+}

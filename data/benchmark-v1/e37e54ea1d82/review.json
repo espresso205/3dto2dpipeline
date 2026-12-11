@@ -1,0 +1,103 @@
+{
+  "engine": "codex-cli",
+  "review_protocol": "pdf-visual/2",
+  "started": "2026-12-11T09:23:47+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "俯视图位于主视图上方，右视图位于其右侧，符合第三角投影。主视图标明外径 Ø19，右视图标明沿 Y 轴的总长为 29 mm。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "8f31a05092f5003dcc6c25c21890fa008b8f580648586b908c969c6975e9ef30"
+    },
+    {
+      "issues": [],
+      "observed": "放大端视图用 Y 坐标区分投影重合的特征。两道 Ø18.3 外圆槽分别位于 Y=3.5～4.8 和 24.2～25.5，两端 Ø16.4 沉孔各深 1.4 mm。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "6b6bb0a4537cf7c053465ec2ecc79f6ded0a7c1ef849db4a1e15e70437a0c75b"
+    },
+    {
+      "issues": [],
+      "observed": "Ø10 内孔的引线落在最内圈，孔心位于 X=9.5、Z=9.5，孔段从 Y=0.7 延伸至 28.3，长度为 27.6 mm。另一条引线标出 Y=27.6～28.3 处的 Ø11.2 环形凸台外圆。",
+      "page": 3,
+      "number": "P001",
+      "image": "sheet-3.png",
+      "image_sha256": "10b6cc1834bfa8bd3562856d008b3a7ef3492bbd8141fccf221fc8b78147d3b6"
+    },
+    {
+      "issues": [],
+      "observed": "右视图中的四条坐标引线分别指向两道外圆槽的侧壁，右端另外两条引线分别定位 Y=27.6 和 28.3 处的内轮廓台阶。",
+      "page": 4,
+      "number": "P001",
+      "image": "sheet-4.png",
+      "image_sha256": "0ede952a9590707e6301ba72b6b6cf319d2c679193a7a12ed936c95f122b2b51"
+    },
+    {
+      "issues": [],
+      "observed": "A-A 纵剖面通过轴线 X=9.5。剖面线清楚区分了筒壁、两端环形凸台与贯通孔腔，右端面至沉孔底的轴向尺寸为 1.4 mm。",
+      "page": 5,
+      "number": "P001",
+      "image": "sheet-5.png",
+      "image_sha256": "8b53dae22d75adc0ac944dbc9e1e87ff528e1cd954a1ef31ddca2ec33a98f1b8"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "fbeb23c895b4b32ae02ff4a415a7ffed5f1963d26581334eb5ee7996d1c7c2ad",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "俯视图位于主视图上方，右视图位于其右侧，符合第三角投影。主视图标明外径 Ø19，右视图标明沿 Y 轴的总长为 29 mm。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "8f31a05092f5003dcc6c25c21890fa008b8f580648586b908c969c6975e9ef30"
+        },
+        {
+          "issues": [],
+          "observed": "放大端视图用 Y 坐标区分投影重合的特征。两道 Ø18.3 外圆槽分别位于 Y=3.5～4.8 和 24.2～25.5，两端 Ø16.4 沉孔各深 1.4 mm。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "6b6bb0a4537cf7c053465ec2ecc79f6ded0a7c1ef849db4a1e15e70437a0c75b"
+        },
+        {
+          "issues": [],
+          "observed": "Ø10 内孔的引线落在最内圈，孔心位于 X=9.5、Z=9.5，孔段从 Y=0.7 延伸至 28.3，长度为 27.6 mm。另一条引线标出 Y=27.6～28.3 处的 Ø11.2 环形凸台外圆。",
+          "page": 3,
+          "number": "P001",
+          "image": "sheet-3.png",
+          "image_sha256": "10b6cc1834bfa8bd3562856d008b3a7ef3492bbd8141fccf221fc8b78147d3b6"
+        },
+        {
+          "issues": [],
+          "observed": "右视图中的四条坐标引线分别指向两道外圆槽的侧壁，右端另外两条引线分别定位 Y=27.6 和 28.3 处的内轮廓台阶。",
+          "page": 4,
+          "number": "P001",
+          "image": "sheet-4.png",
+          "image_sha256": "0ede952a9590707e6301ba72b6b6cf319d2c679193a7a12ed936c95f122b2b51"
+        },
+        {
+          "issues": [],
+          "observed": "A-A 纵剖面通过轴线 X=9.5。剖面线清楚区分了筒壁、两端环形凸台与贯通孔腔，右端面至沉孔底的轴向尺寸为 1.4 mm。",
+          "page": 5,
+          "number": "P001",
+          "image": "sheet-5.png",
+          "image_sha256": "8b53dae22d75adc0ac944dbc9e1e87ff528e1cd954a1ef31ddca2ec33a98f1b8"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:24:09+00:00",
+  "revision": "P-e37e54ea1d82-c77eaf68f828",
+  "sha": "e37e54ea1d82012caf60b181a140e8ae30be707473f438b937729d9edd2f536d",
+  "attempt": 0,
+  "manifest_sha256": "c77eaf68f82829a5c09739343735884875d81d2e12c863ed7a13c454fe1a5024",
+  "numeric_sha256": "73da92357715570b2e54a84b0063d4d3ddd4901c22c3ed5e41222f48fb6e3aaa"
+}

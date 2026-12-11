@@ -1,0 +1,54 @@
+{
+  "engine": "codex-cli",
+  "started": "2026-12-11T09:12:25+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "主视图标出长度 46 mm 和厚度 9 mm，右视图标出宽度 26 mm，视图排列符合第三角投影。俯视图引线指向圆孔边缘，标明孔径 Ø6 mm、孔心相对基准 O 的坐标 X=10、Y=10，以及孔从顶面 Z=9 向下延伸至 Z=5。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "7217a2999e9367da348783371e35326e156286d3af7af3f538a95924b4ec2c29"
+    },
+    {
+      "issues": [],
+      "observed": "A-A 纵剖面位于 Y=10，经过孔心。4 mm 深度尺寸的两端分别对应顶面和水平孔底，孔腔留白，孔底及两侧材料以剖面线表示，清楚显示平底盲孔。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "5c68f00330ecbf75d88712ba1a22535bc54d378086f02c33815b9b57b574ba6a"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "6a87228608d3932bfbed9b4ae36f0d7488ffe96675e0cae5406415bd23b3e97d",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "主视图标出长度 46 mm 和厚度 9 mm，右视图标出宽度 26 mm，视图排列符合第三角投影。俯视图引线指向圆孔边缘，标明孔径 Ø6 mm、孔心相对基准 O 的坐标 X=10、Y=10，以及孔从顶面 Z=9 向下延伸至 Z=5。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "7217a2999e9367da348783371e35326e156286d3af7af3f538a95924b4ec2c29"
+        },
+        {
+          "issues": [],
+          "observed": "A-A 纵剖面位于 Y=10，经过孔心。4 mm 深度尺寸的两端分别对应顶面和水平孔底，孔腔留白，孔底及两侧材料以剖面线表示，清楚显示平底盲孔。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "5c68f00330ecbf75d88712ba1a22535bc54d378086f02c33815b9b57b574ba6a"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:12:42+00:00",
+  "revision": "P-8b89a5b1a450-b271b1b61eef",
+  "sha": "8b89a5b1a450ceaf284e6e9abb7a6302e6899dd361adc8c551114276fad36577",
+  "attempt": 0,
+  "manifest_sha256": "b271b1b61eef91786f3eab0487d45c47ab293f332a7a0b71bb8197f4ae251eca",
+  "numeric_sha256": "846056f4683f75139f6c5176e21d92d09042091ef7f95e049bee831a92bbc7f7"
+}

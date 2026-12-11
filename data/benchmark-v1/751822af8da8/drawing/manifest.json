@@ -1,0 +1,44 @@
+{
+  "schema": "step-drawing/1",
+  "recipe": "reconstruction-v3",
+  "source_sha256": "751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d",
+  "template": "benchmark-a4",
+  "review": "pending",
+  "files": {
+    "drawing.dxf": {
+      "sha256": "d3e1be8f0ce900eed8aabdb570586e317b872582794d939a5d36bf549aef1a3d",
+      "bytes": 77710
+    },
+    "drawing.pdf": {
+      "sha256": "5c121d4c76b571d2c0fda9a193d2accb05f2e7e10bc970337856099933376fa0",
+      "bytes": 83275
+    },
+    "model-preview.png": {
+      "sha256": "e2456aa65e667465bebd3b824346c167b501094dae22988e8ceabd68e53d08b0",
+      "bytes": 5419
+    },
+    "model.json": {
+      "sha256": "fa6713a9394bb11f3dae882c90c09aa7d1ea8a357f7aa3ad2af96086ae46c1d7",
+      "bytes": 7532
+    },
+    "normalized.step": {
+      "sha256": "81f4211e40dafc61f4dfaf96f30221c427f3bd58fa8be828e1490c79b836efa9",
+      "bytes": 9524
+    },
+    "numeric-review.json": {
+      "sha256": "e210015fc085d1f9e652b3e0cbadc96f989175557973744ad44e36b086936678",
+      "bytes": 7362
+    },
+    "sheet-1.png": {
+      "sha256": "ca0a2911e080f1259d605c363198ea7c81c3c75fda8895494af30340ad4424df",
+      "bytes": 87514
+    }
+  },
+  "repository": "https://github.com/espresso205/3dto2dpipeline",
+  "code_commit": null,
+  "tools": {
+    "simplecadapi": "2.3.0.post1",
+    "ezdxf": "1.4.5",
+    "matplotlib": "3.10.7"
+  }
+}

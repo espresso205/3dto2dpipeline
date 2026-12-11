@@ -1,0 +1,38 @@
+{
+  "engine": "codex-cli",
+  "started": "2026-12-11T09:12:25+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "主视图标出板长 46 mm、厚 9 mm，右视图标出板宽 26 mm。俯视图的两条引线分别指向左下孔和右上孔，两孔均标为 Ø6 通孔。以基准 O 为原点，两孔的（X, Y）坐标分别为（10, 10）mm 和（37, 20）mm。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "277da6a29165f14a2550ff6af3e07a460854f9036ebee737783359bd998ef4b5"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "1f342346aeab9b9a00e03892d6050a686a1333705cae20e9f8d0eccecf53ee57",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "主视图标出板长 46 mm、厚 9 mm，右视图标出板宽 26 mm。俯视图的两条引线分别指向左下孔和右上孔，两孔均标为 Ø6 通孔。以基准 O 为原点，两孔的（X, Y）坐标分别为（10, 10）mm 和（37, 20）mm。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "277da6a29165f14a2550ff6af3e07a460854f9036ebee737783359bd998ef4b5"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:12:38+00:00",
+  "revision": "P-257b7f00ce56-c651eed24727",
+  "sha": "257b7f00ce56c112d138ad36c94f8ed6822789aa9178ef7027b5b84d47612c0e",
+  "attempt": 0,
+  "manifest_sha256": "c651eed24727a82479d5a2f936c50eced238fd22000ec9346d94867c0abe77d3",
+  "numeric_sha256": "5bba11ccb174e35cffddda4bda960b64de04a76f100d6cfdc22905dc775031ed"
+}

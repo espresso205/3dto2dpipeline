@@ -1,0 +1,139 @@
+[
+  {
+    "term": "弹簧",
+    "repo": "Smaaeesh9234/CyberWaster",
+    "ref": "e1e0724850fc028a14f1aa157e194ac32e26791b",
+    "path": "Brandan's Folder/Drive_System_Test/Hardware/Springs/9434K124_Music-Wire Steel Compression Springs.STEP",
+    "size": 645214,
+    "source_sha256": "bcee8ffe49395968a89af2cd249a3a465a200fec9722190654fd0ebb503971af",
+    "difficulty": {
+      "version": "brep-cost-1.1",
+      "score": 48,
+      "points": {
+        "topology": 6,
+        "surfaces": 20,
+        "dimensions": 22,
+        "connectivity": 0,
+        "assembly": 0
+      },
+      "solid_count": 1,
+      "distinct_signatures": 1,
+      "most_demanding": {
+        "spatial_curve_degrees": 2109,
+        "faces": 10,
+        "inner_wires": 0,
+        "radii": 0,
+        "plane_directions": 3,
+        "cylinder_directions": 0,
+        "surface_types": {
+          "BSplineSurface": 6,
+          "Plane": 4
+        },
+        "curve_types": {
+          "BSplineCurve": 14,
+          "Circle": 1,
+          "Line": 2
+        }
+      }
+    },
+    "import_method": "github",
+    "conversion": "converted",
+    "review": "returned",
+    "issues": [
+      "源件存在尚缺少独立定形尺寸的曲面 · GeomAbs_BSplineSurface"
+    ],
+    "admitted_to_pack": false
+  },
+  {
+    "term": "齿轮",
+    "repo": "lucaschi2026-code/Pickle-Ball-Launcher",
+    "ref": "13064d4a9345be1d62a0bf26e603d970e0fe262f",
+    "path": "CAD/spur_gear.step",
+    "size": 1103246,
+    "source_sha256": "311ea487bff861e9ffad7324a7774bac8a601e9b7cefb11a206e9b2f6eeb5414",
+    "difficulty": {
+      "version": "brep-cost-1.1",
+      "score": 79,
+      "points": {
+        "topology": 27,
+        "surfaces": 22,
+        "dimensions": 22,
+        "connectivity": 8,
+        "assembly": 0
+      },
+      "solid_count": 1,
+      "distinct_signatures": 1,
+      "most_demanding": {
+        "spatial_curve_degrees": 0,
+        "faces": 123,
+        "inner_wires": 2,
+        "radii": 4,
+        "plane_directions": 31,
+        "cylinder_directions": 1,
+        "surface_types": {
+          "Cylinder": 61,
+          "Plane": 32,
+          "BSplineSurface": 30
+        },
+        "curve_types": {
+          "Line": 181,
+          "Circle": 122,
+          "BSplineCurve": 60
+        }
+      }
+    },
+    "import_method": "github",
+    "conversion": "converted",
+    "review": "returned",
+    "issues": [
+      "源件存在尚缺少独立定形尺寸的曲面 · GeomAbs_BSplineSurface"
+    ],
+    "admitted_to_pack": false
+  },
+  {
+    "term": "法兰",
+    "repo": "FreeCAD/FreeCAD-library",
+    "ref": "abe9eaf5243196137c68b25dda740b30dae6a423",
+    "path": "Pipes and tubes/DN15_Stamped_Flange.step",
+    "size": 86548,
+    "source_sha256": "f19ee0e81d9dfac1e491cae243c698e7f74932d8a5521d83e4e62f8baf35f5e5",
+    "difficulty": {
+      "version": "brep-cost-1.1",
+      "score": 74,
+      "points": {
+        "topology": 13,
+        "surfaces": 22,
+        "dimensions": 22,
+        "connectivity": 17,
+        "assembly": 0
+      },
+      "solid_count": 1,
+      "distinct_signatures": 1,
+      "most_demanding": {
+        "spatial_curve_degrees": 0,
+        "faces": 19,
+        "inner_wires": 13,
+        "radii": 12,
+        "plane_directions": 1,
+        "cylinder_directions": 1,
+        "surface_types": {
+          "Plane": 5,
+          "Torus": 5,
+          "Cone": 1,
+          "Cylinder": 8
+        },
+        "curve_types": {
+          "Circle": 28,
+          "Line": 9
+        }
+      }
+    },
+    "import_method": "upload",
+    "conversion": "converted",
+    "review": "returned",
+    "issues": [
+      "源件存在尚缺少独立定形尺寸的曲面 · GeomAbs_Cone, GeomAbs_Torus"
+    ],
+    "admitted_to_pack": false
+  }
+]

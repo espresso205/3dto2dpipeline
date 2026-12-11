@@ -1,0 +1,152 @@
+{
+  "solids": 1,
+  "shells_closed": true,
+  "faces": 43,
+  "volume_mm3": 13104.392481417784,
+  "solid_volumes_mm3": [
+    13104.392481417784
+  ],
+  "area_mm2": 10340.651357668887,
+  "bounds_mm": [
+    -47.0,
+    -4.440892098501e-16,
+    -4.440892098501e-16,
+    3.0000000000000004,
+    50.0,
+    50.0
+  ],
+  "centroid_mm": [
+    -10.79443897030753,
+    24.999999999999865,
+    12.531299895453992
+  ],
+  "source_sha256": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+  "source_mm_per_unit": 1.0,
+  "output_unit": "mm",
+  "normalized": {
+    "sha256": "ce37c132b312028f80f946fe3629f5c22d8b3517678e756102932bc529a29742",
+    "bounds_mm": [
+      -47.0,
+      -4.440892098501e-16,
+      -4.440892098501e-16,
+      3.0000000000000004,
+      50.0,
+      50.0
+    ],
+    "volume_mm3": 13104.392481417397,
+    "source_mm_to_normalized_mm": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "master": "Q01-r03",
+  "template": "benchmark-a4",
+  "documents": [
+    {
+      "number": "Q01",
+      "pdf": "drawing.pdf",
+      "dxf": "drawing.dxf",
+      "sheets": [
+        {
+          "layout": "Q01-01",
+          "fields": {
+            "PART": "电机安装支架",
+            "NUMBER": "Q01-001",
+            "DESC_1": "立板有一个中心通孔和四个安装通孔。",
+            "DESC_2": "底板设两处等宽贯通长圆槽，槽端以圆心定位。",
+            "SUBJECT": "安装面与底板",
+            "MATERIAL": "未指定",
+            "SCALE": "1:1",
+            "UNITS": "mm",
+            "PROJECTION": "正投影",
+            "REVISION": "03",
+            "SHEET": "1 / 2",
+            "DRAWN_BY": "",
+            "CHECKED_BY": "",
+            "FORMAT": "A4",
+            "DATE": "2026-12-11"
+          },
+          "description_bounds_in_block_mm": [
+            [
+              27.0,
+              36.932,
+              92.481,
+              40.325
+            ],
+            [
+              27.0,
+              29.932,
+              107.888,
+              33.325
+            ]
+          ]
+        },
+        {
+          "layout": "Q01-02",
+          "fields": {
+            "PART": "电机安装支架",
+            "NUMBER": "Q01-001",
+            "DESC_1": "两侧加强筋与外侧面齐平，斜边与两端圆弧相切。",
+            "DESC_2": "立板上端与底板前端共四处 4 × 45° 倒角，两端均以 R1 圆弧相切连接。",
+            "SUBJECT": "加强筋与根部断面",
+            "MATERIAL": "未指定",
+            "SCALE": "1:1",
+            "UNITS": "mm",
+            "PROJECTION": "正投影",
+            "REVISION": "03",
+            "SHEET": "2 / 2",
+            "DRAWN_BY": "",
+            "CHECKED_BY": "",
+            "FORMAT": "A4",
+            "DATE": "2026-12-11"
+          },
+          "description_bounds_in_block_mm": [
+            [
+              27.0,
+              36.932,
+              111.74,
+              40.325
+            ],
+            [
+              27.0,
+              29.932,
+              147.854,
+              33.325
+            ]
+          ]
+        }
+      ],
+      "annotations": [],
+      "views": [],
+      "pages": [
+        "sheet-1.png",
+        "sheet-2.png"
+      ]
+    }
+  ],
+  "repair": 0,
+  "views": [],
+  "paper_scale": "1:1"
+}

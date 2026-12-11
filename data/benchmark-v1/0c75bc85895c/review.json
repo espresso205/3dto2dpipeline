@@ -1,0 +1,54 @@
+{
+  "engine": "codex-cli",
+  "started": "2026-12-11T09:12:25+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "第 1 页采用第三角投影。主视图标出板长 40 mm、厚 8 mm，右视图标出板宽 24 mm。俯视图的引线指向圆孔边缘，标明孔径 Ø4 mm，孔心相对基准 O 位于 X=8、Y=9 mm。主视图的 Z=5 引线指向孔底。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "81f0e92037d1a1e3e873966b010087bb83dd20f7a0143765d45b522059183dfd"
+    },
+    {
+      "issues": [],
+      "observed": "第 2 页的 A-A 纵剖面位于 Y=9 mm，经过孔轴。孔腔留白，两侧及平孔底下方均有剖面线。深度尺寸从板顶面量至孔底，为 3 mm，与第 1 页的顶面 Z=8、孔底 Z=5 一致。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "9ad0710910d904eff47e60192d8993abe7be1d8f8475d5b6fb85209a721c3318"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "84b0c6fe12a3ce95b5ef4617dd822da5a2bd0e69290e4b50648a4ba1179de02a",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "第 1 页采用第三角投影。主视图标出板长 40 mm、厚 8 mm，右视图标出板宽 24 mm。俯视图的引线指向圆孔边缘，标明孔径 Ø4 mm，孔心相对基准 O 位于 X=8、Y=9 mm。主视图的 Z=5 引线指向孔底。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "81f0e92037d1a1e3e873966b010087bb83dd20f7a0143765d45b522059183dfd"
+        },
+        {
+          "issues": [],
+          "observed": "第 2 页的 A-A 纵剖面位于 Y=9 mm，经过孔轴。孔腔留白，两侧及平孔底下方均有剖面线。深度尺寸从板顶面量至孔底，为 3 mm，与第 1 页的顶面 Z=8、孔底 Z=5 一致。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "9ad0710910d904eff47e60192d8993abe7be1d8f8475d5b6fb85209a721c3318"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:12:41+00:00",
+  "revision": "P-0c75bc85895c-97fc1d78c4a0",
+  "sha": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d",
+  "attempt": 0,
+  "manifest_sha256": "97fc1d78c4a08b3e5c2cd874859584fdd6e68e804b189e1fc7f6af5331dac51d",
+  "numeric_sha256": "5d126a2c0cb824c583f0e1fba37391c2d6a12681632a72a5d6a5ab6c4176b8f1"
+}

@@ -1,0 +1,103 @@
+{
+  "engine": "codex-cli",
+  "review_protocol": "pdf-visual/2",
+  "started": "2026-12-11T09:24:58+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "俯视图的两条引出线分别指向 Ø133 轮毂外圆和 Ø30 通孔，两者共用中心（105.933，105.933）。轮毂从 Z=29.4 延伸至 Z=80。主视图、右视图和俯视图的方向与第三角投影一致。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "88ded040308075d308af64c4438196e8d6367343456e4136273e1ef082505982"
+    },
+    {
+      "issues": [],
+      "observed": "详图 T 取自 Z=14.7，以孔轴为局部坐标原点。T1 至 T4 的引出线落在对应齿廓段上，端点坐标可依次衔接。图头注明共 12 齿，角节距为 30°。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "9ba7d7a9fd547ac0a8e2951683518b5b890a2acc9926fac1cc86ee52e9708b2f"
+    },
+    {
+      "issues": [],
+      "observed": "T5 齿顶圆弧以孔轴为圆心，半径为 108.4 mm。其端点（33.053，−103.238）与 T6 共用，随后由 T7 圆弧和 T8 直线接续。",
+      "page": 3,
+      "number": "P001",
+      "image": "sheet-3.png",
+      "image_sha256": "09e79dcd762ba62a4c590b20c85cb72be3b6b6cc0f99e1674d72285c84209f02"
+    },
+    {
+      "issues": [],
+      "observed": "T9 的 R14.716 圆弧从 T8 端点接至下一齿距的起点。图中另行标明 +150° 处的例外齿形，替换后的 T7 直线与 T8 圆弧共用端点（16.132，96.067）。",
+      "page": 4,
+      "number": "P001",
+      "image": "sheet-4.png",
+      "image_sha256": "11d5a97db7bda0d0c509734c04c8befed8cc9e5b00dc210183d1b9ee2f866915"
+    },
+    {
+      "issues": [],
+      "observed": "C-C 剖面给出上下两条 R51 圆弧的圆心和端点。在 r=108.4 处，下表面为 Z=6，上表面为 Z=23.4。剖面说明明确绕 Z 轴回转、保留两弧之间的材料，并将平面向内延伸。",
+      "page": 5,
+      "number": "P001",
+      "image": "sheet-5.png",
+      "image_sha256": "b389c94918933bbd2d5b8d481aa8b1951e2d186b14f098463f1a0cec3f20f6d7"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "875b8d3eccdf9dd276682e171e6dfb898a225ae2f8c8bdb27babcd3f333c6d0c",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "俯视图的两条引出线分别指向 Ø133 轮毂外圆和 Ø30 通孔，两者共用中心（105.933，105.933）。轮毂从 Z=29.4 延伸至 Z=80。主视图、右视图和俯视图的方向与第三角投影一致。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "88ded040308075d308af64c4438196e8d6367343456e4136273e1ef082505982"
+        },
+        {
+          "issues": [],
+          "observed": "详图 T 取自 Z=14.7，以孔轴为局部坐标原点。T1 至 T4 的引出线落在对应齿廓段上，端点坐标可依次衔接。图头注明共 12 齿，角节距为 30°。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "9ba7d7a9fd547ac0a8e2951683518b5b890a2acc9926fac1cc86ee52e9708b2f"
+        },
+        {
+          "issues": [],
+          "observed": "T5 齿顶圆弧以孔轴为圆心，半径为 108.4 mm。其端点（33.053，−103.238）与 T6 共用，随后由 T7 圆弧和 T8 直线接续。",
+          "page": 3,
+          "number": "P001",
+          "image": "sheet-3.png",
+          "image_sha256": "09e79dcd762ba62a4c590b20c85cb72be3b6b6cc0f99e1674d72285c84209f02"
+        },
+        {
+          "issues": [],
+          "observed": "T9 的 R14.716 圆弧从 T8 端点接至下一齿距的起点。图中另行标明 +150° 处的例外齿形，替换后的 T7 直线与 T8 圆弧共用端点（16.132，96.067）。",
+          "page": 4,
+          "number": "P001",
+          "image": "sheet-4.png",
+          "image_sha256": "11d5a97db7bda0d0c509734c04c8befed8cc9e5b00dc210183d1b9ee2f866915"
+        },
+        {
+          "issues": [],
+          "observed": "C-C 剖面给出上下两条 R51 圆弧的圆心和端点。在 r=108.4 处，下表面为 Z=6，上表面为 Z=23.4。剖面说明明确绕 Z 轴回转、保留两弧之间的材料，并将平面向内延伸。",
+          "page": 5,
+          "number": "P001",
+          "image": "sheet-5.png",
+          "image_sha256": "b389c94918933bbd2d5b8d481aa8b1951e2d186b14f098463f1a0cec3f20f6d7"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:25:22+00:00",
+  "revision": "P-ef5b50633a8b-fa65432316e2",
+  "sha": "ef5b50633a8b80eb51efc27eed3bddaed9c947e89766658a64ab671625c0ca17",
+  "attempt": 1,
+  "manifest_sha256": "fa65432316e24a7b955be8721967d416e81e35c65621a51b554dcd840c441804",
+  "numeric_sha256": "46da87c75c407ef6ccab22c5f3271d418d383dcf5c9ca38c466c28304c474921"
+}

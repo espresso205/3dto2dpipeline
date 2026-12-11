@@ -1,0 +1,92 @@
+{
+  "inputs": [
+    {
+      "name": "A001.pdf",
+      "sha256": "b150f95f1a0fc9764f7d36ebc287b25bf5799bab49e30d6c59f31bf78c7d1b29"
+    },
+    {
+      "name": "P001.pdf",
+      "sha256": "7918fd4e0c678029261db1d38e8be71c9fe2b3d7b68a9e8648db8c79e9f8e67c"
+    },
+    {
+      "name": "P002.pdf",
+      "sha256": "b1ceaca80d68f9f4928a5258e2192b99339569b1809301f044fafc089bd70f38"
+    },
+    {
+      "name": "TASK.md",
+      "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda"
+    }
+  ],
+  "engine": "codex-cli",
+  "tool_free_prompt": "Use the supplied engineering drawings to reconstruct the nominal geometry in millimetres. For an assembly include every instance in its indicated relative position. Submit one STEP file.\nInfer all nominal geometry solely from the attached public pages. Do not use tools. Describe the geometry with box/cylinder primitives in assembly coordinates. A box origin is its lower XYZ corner and size its positive XYZ lengths. Cylinder origin is the axis start (centre), unit axis and height define extrusion. Use new for each distinct solid. A cut/fuse alters the most recent solid. Emit one new for every assembly instance including repeats. Use zeroes for unused fields.",
+  "isolation": "same-account, public images provided",
+  "model_output": {
+    "observations": "A001 contains one P001 plate and two P002 cylinders. Each cylinder axis is offset by (3, 3, 0) mm from its component datum, placing the axes 25 mm apart on the plate centreline. Both cylinders extend from Z = 5 to Z = 17 mm. The three primitives below define the assembly for STEP export.",
+    "operations": [
+      {
+        "axis": [
+          0,
+          0,
+          0
+        ],
+        "height": 0,
+        "kind": "box",
+        "operation": "new",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0,
+        "size": [
+          42,
+          20,
+          5
+        ]
+      },
+      {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "height": 12,
+        "kind": "cylinder",
+        "operation": "new",
+        "origin": [
+          8,
+          10,
+          5
+        ],
+        "radius": 3,
+        "size": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "height": 12,
+        "kind": "cylinder",
+        "operation": "new",
+        "origin": [
+          33,
+          10,
+          5
+        ],
+        "radius": 3,
+        "size": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "candidate_sha256": "ed622e99920b86817c5b214c30e2b0e8e90fea56216367cfeebc24bd20ca919e"
+}

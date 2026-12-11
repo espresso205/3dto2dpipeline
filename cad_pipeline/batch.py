@@ -1,4 +1,5 @@
 """Acquisition budgets, durable per-item outcomes and isolated drawing jobs."""
+
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 from http.client import HTTPException
@@ -14,7 +15,17 @@ from urllib.parse import quote
 
 from . import PROJECT_URL, RECIPE
 from .sources import DEFAULT_PREFIX, DEFAULT_REPO, GitHub, RateLimited, local_bytes, local_files
-from .storage import atomic_bytes, atomic_json, catalog, check_drawing, digest, drawing_path, model_path, now, pending
+from .storage import (
+    atomic_bytes,
+    atomic_json,
+    catalog,
+    check_drawing,
+    digest,
+    drawing_path,
+    model_path,
+    now,
+    pending,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,8 +35,9 @@ def acquire(db, root, item, download, limit):
     if item.size < 1 or item.size > limit:
         return "skipped", None, f"File size {item.size} is outside 1..{limit} bytes"
     if item.blob:
-        cached = db.execute("SELECT sha FROM sources WHERE blob=? AND sha IS NOT NULL LIMIT 1",
-                            (item.blob,)).fetchone()
+        cached = db.execute(
+            "SELECT sha FROM sources WHERE blob=? AND sha IS NOT NULL LIMIT 1", (item.blob,)
+        ).fetchone()
         if cached:
             path = root / model_path(cached[0])
             if path.is_file() and path.stat().st_size == item.size and digest(path) == cached[0]:
@@ -43,43 +55,201 @@ def acquire(db, root, item, download, limit):
     path = root / model_path(sha)
     if path.is_file() and digest(path) == sha:
         return "reused", sha, None
+    from .identity import bundled
+
+    official = bundled()
+    if sha in official and digest(official[sha]) == sha:
+        atomic_bytes(path, data)
+        return "reused", sha, "与配套模型字节相同"
+    with TemporaryDirectory(dir=root) as tmp:
+        source = Path(tmp) / "candidate.step"
+        response = Path(tmp) / "identity.json"
+        source.write_bytes(data)
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-X",
+                "utf8",
+                "-m",
+                "cad_pipeline.identity",
+                str(root),
+                str(source),
+                str(response),
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            timeout=240,
+        )
+        if proc.returncode or not response.is_file():
+            raise ValueError("STEP 几何查重进程未完成")
+        result = json.loads(response.read_bytes())
+        if "error" in result:
+            return "skipped", None, "无有效闭合实体 · " + result["error"]
+        if result:
+            canonical = result["canonical"]
+            target = root / model_path(canonical)
+            if not target.is_file():
+                atomic_bytes(target, official[canonical].read_bytes())
+            if digest(target) != canonical:
+                raise ValueError("重复模型的真值摘要无效")
+            return "duplicate", canonical, json.dumps(result)
     atomic_bytes(path, data)
     return "fetched", sha, None
 
 
 def fetch(db, root, args, report):
-    if args.local_dir:
+    from .discovery import terms, by_keyword, rotate, matches
+    from .sources import Candidate, local_revision, SUFFIXES
+
+    acknowledge = None
+    browser = getattr(args, "browser_url", None)
+    query = terms(getattr(args, "keywords", ""))
+    single = getattr(args, "local_file", None)
+    history = {t: 0 for t in query}
+    if query:
+        for origin, path in db.execute("SELECT origin,path FROM sources WHERE sha IS NOT NULL"):
+            if origin in (browser, "https://github.com/" + (args.repo or DEFAULT_REPO)):
+                for t in query:
+                    history[t] += int(matches(t, path))
+    if browser:
+        from .browser_source import listing
+
+        def pages(keyword):
+            search = " ".join(s for s in [args.search, keyword] if s)
+            return listing(
+                browser, root / "browser-cursors", args.max_mib * 1024 * 1024, search, not args.links_only
+            )
+
+        def has_more(t):
+            from .browser_source import cursor_path
+
+            search = " ".join(s for s in [args.search, t] if s)
+            state = json.loads(
+                cursor_path(browser, root / "browser-cursors", search, not args.links_only).read_bytes()
+            )
+            return state["files"] or state["pages"]
+
+        def browse(t):
+            # One live Playwright sync context per thread. Commit its cursor before switching terms.
+            while True:
+                stream = pages(t)
+                try:
+                    row = next(stream, None)
+                    if row is None:
+                        return
+                    item, payload, ack = row
+                    ack_marker = []
+
+                    def advance():
+                        ack()
+                        ack_marker.append(True)
+                finally:
+                    stream.close()
+                yield item, payload, advance
+                if not ack_marker or not has_more(t):
+                    return
+
+        items = (
+            rotate((t, browse(t)) for t in sorted(query, key=lambda t: history[t]))
+            if len(query) > 1
+            else ((query[0] if query else "", r) for r in pages(query[0] if query else ""))
+        )
+    elif single:
+        path = single.resolve(strict=True)
+        if not path.is_file() or path.suffix.lower() not in SUFFIXES:
+            raise ValueError("请选择单个 STEP 或 STP 文件")
+        stat = path.stat()
+        items = [("", Candidate(path.parent.as_uri(), local_revision(stat), path.name, stat.st_size))]
+
+        def download(item, limit):
+            return local_bytes(path.parent, item, limit)
+    elif args.local_dir:
         items = local_files(args.local_dir, root)
+        items = by_keyword(items, query, history) if query else (("", row) for row in items)
+
         def download(item, limit):
             return local_bytes(args.local_dir, item, limit)
     else:
         repo = args.repo or DEFAULT_REPO
-        prefix = args.prefix if args.prefix is not None else (DEFAULT_PREFIX if repo == DEFAULT_REPO else "")
+        prefix = (
+            args.prefix if args.prefix is not None else (DEFAULT_PREFIX if repo == DEFAULT_REPO else "")
+        )
         source = GitHub(repo, args.network_timeout, args.retries)
         items = source.files(args.ref, prefix, root / "trees")
+        items = by_keyword(items, query, history) if query else (("", row) for row in items)
         download = source.download
     counted = 0
-    for item in items:
-        previous = db.execute("SELECT status FROM sources WHERE origin=? AND revision=? AND path=?",
-                              item.key).fetchone()
-        if previous and previous[0] != "deferred" and not (args.retry_failed and previous[0] in {"failed", "skipped"}):
+    for keyword, row in items:
+        if browser:
+            item, payload, acknowledge = row
+
+            def download(item, limit):
+                return payload
+        else:
+            item = row
+        previous = db.execute(
+            "SELECT status,sha FROM sources WHERE origin=? AND revision=? AND path=?", item.key
+        ).fetchone()
+        if (
+            previous
+            and previous[0] != "deferred"
+            and not (args.retry_failed and previous[0] in {"failed", "skipped"})
+        ):
+            if single:
+                args.target_sha = previous[1]
+            if acknowledge:
+                acknowledge()
             continue
         stop = False
         try:
             status, sha, detail = acquire(db, root, item, download, args.max_mib * 1024 * 1024)
-        except (OSError, ValueError, HTTPException, RateLimited) as error:
+        except (OSError, ValueError, HTTPException, RateLimited, subprocess.TimeoutExpired) as error:
             stop = isinstance(error, RateLimited)
             status, sha, detail = "deferred" if stop else "failed", None, str(error)
         stamp = now()
         new = False
         with db:
             if sha:
-                change = db.execute("INSERT OR IGNORE INTO models VALUES (?,?,?)", (sha, item.size, stamp))
-                new = change.rowcount == 1
-            db.execute("INSERT OR REPLACE INTO sources VALUES (?,?,?,?,?,?,?,?,?)",
-                       (*item.key, item.size, item.blob, sha, status, detail, stamp))
-        report.append(dict(origin=item.origin, revision=item.revision, path=item.path,
-                           status=status, sha=sha, new_model=new, detail=detail))
+                change = db.execute(
+                    "INSERT OR IGNORE INTO models VALUES (?,?,?)",
+                    (sha, (root / model_path(sha)).stat().st_size, stamp),
+                )
+                new = change.rowcount == 1 and status not in {"duplicate", "reused"}
+            db.execute(
+                "INSERT OR REPLACE INTO sources VALUES (?,?,?,?,?,?,?,?,?)",
+                (*item.key, item.size, item.blob, sha, status, detail, stamp),
+            )
+        if single:
+            args.target_sha = sha
+        report.append(
+            dict(
+                keyword=keyword,
+                origin=item.origin,
+                revision=item.revision,
+                path=item.path,
+                status=status,
+                sha=sha,
+                new_model=new,
+                detail=detail,
+            )
+        )
+        if acknowledge and not stop:
+            acknowledge()
+        if (
+            sha
+            and status == "fetched"
+            and getattr(args, "source_license", "")
+            and getattr(args, "source_author", "")
+        ):
+            from .workbench.library import Library
+
+            credit = dict(
+                author=args.source_author,
+                license=args.source_license,
+                evidence=args.license_url or item.origin,
+                distributable=True,
+            )
+            Library(root).save("credit", sha, dict(sha=sha, credit=credit, created=stamp), replace=True)
         counted += int(new) if args.fill else 1
         print(f"[fetch {counted}/{args.fetch_count}] {status}  {item.path}", file=sys.stderr)
         if stop or counted >= args.fetch_count:
@@ -87,8 +257,14 @@ def fetch(db, root, args, report):
 
 
 def worker(args, timeout):
-    return subprocess.run([sys.executable, "-X", "utf8", "-m", "cad_pipeline.worker", *map(str, args)],
-                          cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace", timeout=timeout)
+    return subprocess.run(
+        [sys.executable, "-X", "utf8", "-m", "cad_pipeline.worker", *map(str, args)],
+        cwd=ROOT,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=timeout,
+    )
 
 
 def convert_one(root, sha, timeout):
@@ -103,7 +279,9 @@ def convert_one(root, sha, timeout):
                 staging.mkdir()
                 result = worker([root / model_path(sha), staging], timeout)
                 if result.returncode:
-                    detail = result.stderr.strip() or result.stdout.strip() or f"worker exit {result.returncode}"
+                    detail = (
+                        result.stderr.strip() or result.stdout.strip() or f"worker exit {result.returncode}"
+                    )
                     return ("rejected" if result.returncode == 3 else "failed"), detail[-1600:]
                 check_drawing(staging, sha)
                 staging.rename(final)
@@ -114,34 +292,53 @@ def convert_one(root, sha, timeout):
 
 def convert(db, root, args, report):
     queue = pending(db, -1 if args.fill else args.convert_count, args.retry_failed)
+    if getattr(args, "local_file", None):
+        sha = args.target_sha
+        row = db.execute("SELECT status FROM drawings WHERE sha=? AND recipe=?", (sha, RECIPE)).fetchone()
+        from .identity import bundled
+
+        queue = (
+            [sha]
+            if sha and sha not in bundled() and (not row or (args.retry_failed and row[0] != "converted"))
+            else []
+        )
     if not queue:
         return
     ready = worker(["--check"], 90)
     if ready.returncode:
-        raise RuntimeError("Drawing dependencies unavailable. Install case_tools/requirements.txt.\n" +
-                           ready.stderr.strip()[-1000:])
+        raise RuntimeError(
+            "Drawing dependencies unavailable. Install case_tools/requirements.txt.\n"
+            + ready.stderr.strip()[-1000:]
+        )
     remaining = args.convert_count
     offset = 0
+
     def timed(sha):
-        started=time.monotonic()
-        status,detail=convert_one(root,sha,args.part_timeout)
-        return status,detail,round(time.monotonic()-started,3)
+        started = time.monotonic()
+        status, detail = convert_one(root, sha, args.part_timeout)
+        return status, detail, round(time.monotonic() - started, 3)
+
     with ThreadPoolExecutor(max_workers=min(args.workers, remaining, len(queue))) as pool:
         while remaining and offset < len(queue):
-            group = queue[offset:offset+remaining]
+            group = queue[offset : offset + remaining]
             offset += len(group)
-            jobs = {pool.submit(timed,sha): sha for sha in group}
+            jobs = {pool.submit(timed, sha): sha for sha in group}
             for job in as_completed(jobs):
                 sha = jobs[job]
                 status, detail, seconds = job.result()
                 with db:
-                    db.execute("INSERT OR REPLACE INTO drawings VALUES (?,?,?,?,?)",
-                               (sha, RECIPE, status, detail, now()))
-                report.append(dict(sha=sha, status=status, detail=detail,seconds=seconds))
+                    db.execute(
+                        "INSERT OR REPLACE INTO drawings VALUES (?,?,?,?,?)",
+                        (sha, RECIPE, status, detail, now()),
+                    )
+                report.append(dict(sha=sha, status=status, detail=detail, seconds=seconds))
                 if not args.fill or status == "converted":
                     remaining -= 1
-                print(f"[convert {args.convert_count-remaining}/{args.convert_count}] {status}  {sha[:12]}"
-                      + (f"  {detail.splitlines()[-1]}" if detail else ""), file=sys.stderr)
+                print(
+                    f"[convert {args.convert_count - remaining}/{args.convert_count}] {status}  {sha[:12]}"
+                    + (f"  {detail.splitlines()[-1]}" if detail else ""),
+                    file=sys.stderr,
+                )
 
 
 def verify(db, root):
@@ -163,12 +360,15 @@ def export_dataset(db, root, destination, selected, credits_path=None):
     if destination.exists():
         raise FileExistsError(f"Choose a new dataset directory: {destination}")
     inventory = catalog(db)
-    models = [m for m in inventory["models"] if m["status"] == "converted" and
-              (not selected or m["sha"] in selected)]
+    models = [
+        m
+        for m in inventory["models"]
+        if m["status"] == "converted" and (not selected or m["sha"] in selected)
+    ]
     if not models or set(selected) - {m["sha"] for m in models}:
         raise ValueError("Select hashes of converted models. Use status --details to see the catalog.")
     if credits_path is None:
-        bundled = ROOT/"data"/"attribution.json"
+        bundled = ROOT / "data" / "attribution.json"
         credits = json.loads(bundled.read_bytes()) if bundled.is_file() else {}
     else:
         credits = json.loads(credits_path.read_bytes())
@@ -192,7 +392,7 @@ def export_dataset(db, root, destination, selected, credits_path=None):
             original = root / drawing_path(sha)
             files = check_drawing(original, sha)["files"]
             for name in ("manifest.json", *files):
-                shutil.copyfile(original/name, folder/name)
+                shutil.copyfile(original / name, folder / name)
             manifest = check_drawing(folder, sha)
             refs = []
             for src in inventory["sources"]:
@@ -203,17 +403,35 @@ def export_dataset(db, root, destination, selected, credits_path=None):
                     else:
                         ref["url"] = f"{ref['origin']}/blob/{ref['revision']}/{quote(ref['path'])}"
                     refs.append(ref)
-            members.append(dict(sha256=sha, step=f"{sha}/source.step", sources=refs,
-                                drawing=f"{sha}/drawing/manifest.json", review=manifest["review"],
-                                code_commit=manifest.get("code_commit"), attribution=credits.get(sha),
-                                drawing_manifest_sha256=digest(folder/"manifest.json")))
-        atomic_json(stage/"dataset.json", dict(schema="step-drawing-dataset/1", recipe=RECIPE,
-                    repository=PROJECT_URL, members=members))
+            members.append(
+                dict(
+                    sha256=sha,
+                    step=f"{sha}/source.step",
+                    sources=refs,
+                    drawing=f"{sha}/drawing/manifest.json",
+                    review=manifest["review"],
+                    code_commit=manifest.get("code_commit"),
+                    attribution=credits.get(sha),
+                    drawing_manifest_sha256=digest(folder / "manifest.json"),
+                )
+            )
+        atomic_json(
+            stage / "dataset.json",
+            dict(schema="step-drawing-dataset/1", recipe=RECIPE, repository=PROJECT_URL, members=members),
+        )
         stage.rename(destination)
     return {"exported": len(members), "dataset": str(destination / "dataset.json")}
 
 
 def verify_dataset(root):
+    if (root / "snapshot.json").is_file():
+        from .workbench.packs import check_directory
+
+        snap = json.loads((root / "snapshot.json").read_bytes())
+        if snap["schema"] != "step-benchmark/1":
+            raise ValueError("未知的题包格式")
+        list(check_directory(root, snap, True))
+        return dict(models_checked=len(snap["members"]), issues=[])
     data = json.loads((root / "dataset.json").read_bytes())
     if data["schema"] != "step-drawing-dataset/1" or not data["members"]:
         raise ValueError("Unknown or empty dataset")
@@ -225,11 +443,13 @@ def verify_dataset(root):
                 raise ValueError("Invalid or duplicate model SHA-256")
             seen.add(sha)
             directory = root / sha
-            if member["step"] != f"{sha}/source.step" or digest(directory/"source.step") != sha:
+            if member["step"] != f"{sha}/source.step" or digest(directory / "source.step") != sha:
                 raise ValueError("Incorrect source STEP")
             drawing = directory / "drawing"
-            if (member["drawing"] != f"{sha}/drawing/manifest.json" or
-                    digest(drawing/"manifest.json") != member["drawing_manifest_sha256"]):
+            if (
+                member["drawing"] != f"{sha}/drawing/manifest.json"
+                or digest(drawing / "manifest.json") != member["drawing_manifest_sha256"]
+            ):
                 raise ValueError("Incorrect drawing manifest")
             check_drawing(drawing, sha, data["recipe"])
         except (OSError, ValueError, KeyError) as error:

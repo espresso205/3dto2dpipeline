@@ -1,0 +1,38 @@
+{
+  "engine": "codex-cli",
+  "started": "2026-12-11T09:12:25+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "第1页主视图标出板长40 mm、厚8 mm，右视图标出板宽24 mm。俯视图中的长圆槽沿X方向，两端圆弧的圆心分别为（8，9）和（23，9）mm。槽宽4 mm，端部半径2 mm，THRU标注明确槽贯穿板厚。右视图的Y=7和Y=11引线分别指向两侧槽壁，与槽宽及中心线位置吻合。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "5853d40aba7e16d52e41fedf426ccf3b7d11976fe5a39731ae9d6273298837e9"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "c3820d29c69aab77c2d8f9aa735deb97fb3c2324e54376781b25427bafbce978",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "第1页主视图标出板长40 mm、厚8 mm，右视图标出板宽24 mm。俯视图中的长圆槽沿X方向，两端圆弧的圆心分别为（8，9）和（23，9）mm。槽宽4 mm，端部半径2 mm，THRU标注明确槽贯穿板厚。右视图的Y=7和Y=11引线分别指向两侧槽壁，与槽宽及中心线位置吻合。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "5853d40aba7e16d52e41fedf426ccf3b7d11976fe5a39731ae9d6273298837e9"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:12:38+00:00",
+  "revision": "P-53fd65ce98f5-ba9906098d34",
+  "sha": "53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8",
+  "attempt": 0,
+  "manifest_sha256": "ba9906098d34ec3389b49b48bab2b77f68840dae87b6cc546cda261d252611e4",
+  "numeric_sha256": "e2b2a7ed182013031643650d81eed15e436117e39d6a4793502cded98b54c127"
+}

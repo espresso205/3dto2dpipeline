@@ -1,0 +1,677 @@
+{
+  "schema": "step-benchmark-collection/1",
+  "members": [
+    {
+      "name": "通孔板 01",
+      "family": "板件",
+      "sha": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc",
+      "folder": "e1ce00080be3",
+      "step": "data/calibration-v1/e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc/source.step",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "source": {
+        "origin": "https://github.com/espresso205/3dto2dpipeline",
+        "path": "calibration/through-01.step",
+        "revision": "analytic-v1",
+        "updated": "2026-12-11T07:46:09+00:00"
+      },
+      "revision": "P-e1ce00080be3-21156aabcac4",
+      "manifest_sha256": "21156aabcac418bad6fc10b4542c15a8458055e5381029e920c281092937e41a",
+      "review_sha256": "216aa6dbde75df346c79ccfa639b46b6e5484a0c47df95e02c48929088c88850"
+    },
+    {
+      "name": "通孔板 02",
+      "family": "板件",
+      "sha": "257b7f00ce56c112d138ad36c94f8ed6822789aa9178ef7027b5b84d47612c0e",
+      "folder": "257b7f00ce56",
+      "step": "data/calibration-v1/257b7f00ce56c112d138ad36c94f8ed6822789aa9178ef7027b5b84d47612c0e/source.step",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "source": {
+        "origin": "https://github.com/espresso205/3dto2dpipeline",
+        "path": "calibration/through-02.step",
+        "revision": "analytic-v1",
+        "updated": "2026-12-11T07:46:11+00:00"
+      },
+      "revision": "P-257b7f00ce56-c651eed24727",
+      "manifest_sha256": "c651eed24727a82479d5a2f936c50eced238fd22000ec9346d94867c0abe77d3",
+      "review_sha256": "738a57fc6be4027564d3c3b754218b54a53f9ebffb2470aeaa9132ca7021a129"
+    },
+    {
+      "name": "盲孔板 01",
+      "family": "板件",
+      "sha": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d",
+      "folder": "0c75bc85895c",
+      "step": "data/calibration-v1/0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d/source.step",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "source": {
+        "origin": "https://github.com/espresso205/3dto2dpipeline",
+        "path": "calibration/blind-01.step",
+        "revision": "analytic-v1",
+        "updated": "2026-12-11T07:46:13+00:00"
+      },
+      "revision": "P-0c75bc85895c-97fc1d78c4a0",
+      "manifest_sha256": "97fc1d78c4a08b3e5c2cd874859584fdd6e68e804b189e1fc7f6af5331dac51d",
+      "review_sha256": "a2f049cde622c20bd3f668d459e18cf4bdfad1af1517d1b95bbbf3e3dd497337"
+    },
+    {
+      "name": "盲孔板 02",
+      "family": "板件",
+      "sha": "8b89a5b1a450ceaf284e6e9abb7a6302e6899dd361adc8c551114276fad36577",
+      "folder": "8b89a5b1a450",
+      "step": "data/calibration-v1/8b89a5b1a450ceaf284e6e9abb7a6302e6899dd361adc8c551114276fad36577/source.step",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "source": {
+        "origin": "https://github.com/espresso205/3dto2dpipeline",
+        "path": "calibration/blind-02.step",
+        "revision": "analytic-v1",
+        "updated": "2026-12-11T07:46:16+00:00"
+      },
+      "revision": "P-8b89a5b1a450-b271b1b61eef",
+      "manifest_sha256": "b271b1b61eef91786f3eab0487d45c47ab293f332a7a0b71bb8197f4ae251eca",
+      "review_sha256": "964edfb9324095936ca4a7fa46fb6693136bec8a3e484fca90d04fdd4bc5be88"
+    },
+    {
+      "name": "长圆槽板 01",
+      "family": "板件",
+      "sha": "53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8",
+      "folder": "53fd65ce98f5",
+      "step": "data/calibration-v1/53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8/source.step",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "source": {
+        "origin": "https://github.com/espresso205/3dto2dpipeline",
+        "path": "calibration/slot-01.step",
+        "revision": "analytic-v1",
+        "updated": "2026-12-11T07:46:18+00:00"
+      },
+      "revision": "P-53fd65ce98f5-ba9906098d34",
+      "manifest_sha256": "ba9906098d34ec3389b49b48bab2b77f68840dae87b6cc546cda261d252611e4",
+      "review_sha256": "7ab9e7c3c13989b5b688c433827ef37d89b66ad351d3042c8c68792ee7baa43f"
+    },
+    {
+      "name": "长圆槽板 02",
+      "family": "板件",
+      "sha": "50419f1e432adb2e9e6c9e647a1aa13953d7fe19e7a4ad99f6dbca56c2b8cee6",
+      "folder": "50419f1e432a",
+      "step": "data/calibration-v1/50419f1e432adb2e9e6c9e647a1aa13953d7fe19e7a4ad99f6dbca56c2b8cee6/source.step",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "source": {
+        "origin": "https://github.com/espresso205/3dto2dpipeline",
+        "path": "calibration/slot-02.step",
+        "revision": "analytic-v1",
+        "updated": "2026-12-11T07:46:19+00:00"
+      },
+      "revision": "P-50419f1e432a-1ac23387d733",
+      "manifest_sha256": "1ac23387d733a741d8ae11f8626e3a969c77a9b7d61dff61706373bdf130354d",
+      "review_sha256": "b41857476cb5f082066f8fcc3e9e369a1bd0a0fbe3d3215039aada3ecab5c648"
+    },
+    {
+      "name": "台阶轴 01",
+      "family": "回转件",
+      "sha": "172becf1f1c70dca28aca063025f2fcdb70eb747cef9f41c97cc2da414cde732",
+      "folder": "172becf1f1c7",
+      "step": "data/calibration-v1/172becf1f1c70dca28aca063025f2fcdb70eb747cef9f41c97cc2da414cde732/source.step",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "source": {
+        "origin": "https://github.com/espresso205/3dto2dpipeline",
+        "path": "calibration/shaft-01.step",
+        "revision": "analytic-v1",
+        "updated": "2026-12-11T07:46:21+00:00"
+      },
+      "revision": "P-172becf1f1c7-8deff9debffe",
+      "manifest_sha256": "8deff9debffec8ade2cc5d72789de26b224a63f9377609637be9d6f13c948724",
+      "review_sha256": "0601a636839735ac50beefc637d333c1b1540aadb1afe2c5bbe1889b0cfa9993"
+    },
+    {
+      "name": "台阶轴 02",
+      "family": "回转件",
+      "sha": "751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d",
+      "folder": "751822af8da8",
+      "step": "data/calibration-v1/751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d/source.step",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "source": {
+        "origin": "https://github.com/espresso205/3dto2dpipeline",
+        "path": "calibration/shaft-02.step",
+        "revision": "analytic-v1",
+        "updated": "2026-12-11T07:46:23+00:00"
+      },
+      "revision": "P-751822af8da8-c366b41f6ae7",
+      "manifest_sha256": "c366b41f6ae7814d5fb760582ffe38d7b410025a3534f865f48b3ae4c1105282",
+      "review_sha256": "cc9b7fb9ebbdf05f0241cdcca81c7a11684d7013997b1b161f3d68cd9add43e5"
+    },
+    {
+      "name": "非对称支架 01",
+      "family": "支架",
+      "sha": "41b2315154506fd04cce7886b3c95a3935bbd80e7ba6cef827086133760360b5",
+      "folder": "41b231515450",
+      "step": "data/calibration-v1/41b2315154506fd04cce7886b3c95a3935bbd80e7ba6cef827086133760360b5/source.step",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "source": {
+        "origin": "https://github.com/espresso205/3dto2dpipeline",
+        "path": "calibration/bracket-01.step",
+        "revision": "analytic-v1",
+        "updated": "2026-12-11T07:46:26+00:00"
+      },
+      "revision": "P-41b231515450-d67979516885",
+      "manifest_sha256": "d679795168856f041686a4cf4ea63e9aa048ad787d6fd2c5e388d1cb659b7d6c",
+      "review_sha256": "b28c838f8bac316bb2d09d704684d458d7da83aada797c9c3b348678ffa1c6c0"
+    },
+    {
+      "name": "非对称支架 02",
+      "family": "支架",
+      "sha": "c7659c774c7fb8a747408b7ddf8a5503fa13500a602e6f76da4097c810c9f637",
+      "folder": "c7659c774c7f",
+      "step": "data/calibration-v1/c7659c774c7fb8a747408b7ddf8a5503fa13500a602e6f76da4097c810c9f637/source.step",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "source": {
+        "origin": "https://github.com/espresso205/3dto2dpipeline",
+        "path": "calibration/bracket-02.step",
+        "revision": "analytic-v1",
+        "updated": "2026-12-11T07:46:28+00:00"
+      },
+      "revision": "P-c7659c774c7f-b68ee76aab16",
+      "manifest_sha256": "b68ee76aab167b7adc7ad039243bcd8ed2443fc9dd771cfdea2144cf1f01ec2f",
+      "review_sha256": "69fee5ecba5eb27a6ec7b4e025bf3c6cc5578d44ca9e064ebd8be2518a100b0b"
+    },
+    {
+      "name": "NEMA-17 电机安装支架",
+      "family": "支架",
+      "sha": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+      "folder": "ee28ab7d424d",
+      "step": "docs/sample/nema17.step",
+      "credit": {
+        "author": "Juan Jose Luna Espinosa",
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Motors/Stepper/NEMA/Nema-17_Mount_Bracket/Nema-17_Mount_Bracket.fcstd",
+        "changes": "Projected, sectioned, dimensioned and rendered two drawing sheets."
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Electrical Parts/Motors/Stepper/NEMA/Nema-17_Mount_Bracket/Nema-17_MountBracket.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "blob": "0664e1b2b9f2ee6fc363135279639f86ab01b044",
+        "updated": "2026-12-11T06:56:24+00:00",
+        "url": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Motors/Stepper/NEMA/Nema-17_Mount_Bracket/Nema-17_MountBracket.step"
+      },
+      "revision": "P-ee28ab7d424d-e5a292b70cf7",
+      "manifest_sha256": "e5a292b70cf75d8695fb830364d1b6e4888235fc651bfd9edebc007226c75572",
+      "review_sha256": "d41a9cc50454038801c3f035eb37fa8aabdb0b5882ec1e85eb7bebbbe0368ca5"
+    },
+    {
+      "name": "双销定位装配",
+      "family": "装配体",
+      "sha": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+      "folder": "b6bcab46c8e0",
+      "step": "data/benchmark-v1/b6bcab46c8e0/source.step",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/twin_pin.py"
+      },
+      "source": {
+        "origin": "https://github.com/espresso205/3dto2dpipeline",
+        "path": "data/benchmark-v1/b6bcab46c8e0/source.step",
+        "revision": "twin-pin-v1",
+        "updated": "2026-12-11T09:13:35+00:00"
+      },
+      "revision": "P-b6bcab46c8e0-d5b9923bf06b",
+      "manifest_sha256": "d5b9923bf06bfe6e078432cf897cf19be620403d820794c4215c05fb62d57bc0",
+      "review_sha256": "db2e4b14258419cdcd021a8a900768ddff562330f5f779d2081da8633e63b27d"
+    },
+    {
+      "name": "LM10uu",
+      "family": "回转件",
+      "sha": "e37e54ea1d82012caf60b181a140e8ae30be707473f438b937729d9edd2f536d",
+      "folder": "e37e54ea1d82",
+      "step": "data/benchmark-v1/e37e54ea1d82/source.step",
+      "credit": {
+        "author": "Juan Gonzalez-Gomez (Obijuan)",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Bearings/linear_bearings/LM10uu.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Bearings/linear_bearings/LM10uu.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:15:12+00:00",
+        "blob": "afe443886d86c233b28663f3b20b496bfcff319d"
+      },
+      "revision": "P-e37e54ea1d82-c77eaf68f828",
+      "recipe_dir": "reconstruction-v3",
+      "manifest_sha256": "c77eaf68f82829a5c09739343735884875d81d2e12c863ed7a13c454fe1a5024",
+      "review_sha256": "810e8b80877113327e01bba2445dc165d2e0e8b9b7a48f8c005f7bfa479d7034"
+    },
+    {
+      "name": "LM12uu",
+      "family": "回转件",
+      "sha": "de44417190368b8f3a80bf10be2c407b90a9921311065d4709e724768cb4c703",
+      "folder": "de4441719036",
+      "step": "data/benchmark-v1/de4441719036/source.step",
+      "credit": {
+        "author": "Juan Gonzalez-Gomez (Obijuan)",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Bearings/linear_bearings/LM12uu.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Bearings/linear_bearings/LM12uu.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:15:13+00:00",
+        "blob": "8ead8a8c1d8486a97c2c23bfa5087e335785b49b"
+      },
+      "revision": "P-de4441719036-a4c371855eda",
+      "recipe_dir": "reconstruction-v3",
+      "manifest_sha256": "a4c371855eda14e41544e85564248c4034492c884ecf7deceebff96b9aac8102",
+      "review_sha256": "bfcbd7e76577f44ab04ff49c783f2386202dda898a4947ec61b8a9681b26bfe2"
+    },
+    {
+      "name": "LM8uu",
+      "family": "回转件",
+      "sha": "d06827a9321083e27ca848b6e5216be4231720e8d1d49547c8cb640868a13da5",
+      "folder": "d06827a93210",
+      "step": "data/benchmark-v1/d06827a93210/source.step",
+      "credit": {
+        "author": "Juan Gonzalez-Gomez (Obijuan)",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Bearings/linear_bearings/LM8uu.fcstd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Bearings/linear_bearings/LM8uu.stp",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:15:14+00:00",
+        "blob": "9465643fde92dd98143664f3560675845464dab0"
+      },
+      "revision": "P-d06827a93210-57fe2bef5cdf",
+      "recipe_dir": "reconstruction-v3",
+      "manifest_sha256": "57fe2bef5cdf6cdcf607911cf6e6e39b783304d9fc6f3466cb79f4c185c11041",
+      "review_sha256": "fc0020825e98ef68809df1c075ad75ea1dd8c80eaf5bfb6fc815271b7cecba49"
+    },
+    {
+      "name": "Sprocket ANSI simplex 1¾x1¼ z08",
+      "family": "回转件",
+      "sha": "e259780baefb92c5914ea9f5ac45b6dc916c65d78c62e23f335ac37578b7be55",
+      "folder": "e259780baefb",
+      "step": "data/benchmark-v1/e259780baefb/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z08.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 1¾x1¼/Sprocket ANSI simplex 1¾x1¼ z08.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:15:42+00:00",
+        "blob": "8ca01a31e9ae2d5c430fe4cf340ecc2ae66d6318"
+      },
+      "revision": "P-e259780baefb-73934d1aa7a0",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "73934d1aa7a0538073082468b42feeb03169fdef5b5ea06625ad3d5f3efee32a",
+      "review_sha256": "c5d676576f48e7ca334d024766faa4e1cac78c9165f90894bfcc854e35e28937"
+    },
+    {
+      "name": "Sprocket ANSI simplex 1¾x1¼ z12",
+      "family": "回转件",
+      "sha": "dfd9930a1f769b7ce1e51dd1011fb570e50fc16cd7a1a50756ec5f4569339fe9",
+      "folder": "dfd9930a1f76",
+      "step": "data/benchmark-v1/dfd9930a1f76/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z12.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 1¾x1¼/Sprocket ANSI simplex 1¾x1¼ z12.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:15:48+00:00",
+        "blob": "a3211dd4b6fef136370af5934a51a2892f4e239b"
+      },
+      "revision": "P-dfd9930a1f76-59926f7cbabc",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "59926f7cbabc451e2ef34c27622333c677b781f2c7a6a6d6bff55f0cceb09e0c",
+      "review_sha256": "e15cc4d4c0427ba924000e6290747f55f7dce07b7a0bc57bfba09f3304b6294c"
+    },
+    {
+      "name": "Sprocket ANSI simplex 1¾x1¼ z16",
+      "family": "回转件",
+      "sha": "84874ebace2bf86d05a2698b8d3c92fe3b6d4d5c483440f56f523ddb6b6a9e46",
+      "folder": "84874ebace2b",
+      "step": "data/benchmark-v1/84874ebace2b/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z16.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 1¾x1¼/Sprocket ANSI simplex 1¾x1¼ z16.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:15:59+00:00",
+        "blob": "e1a89d178a24ce6d6520bc06c848447775770b2a"
+      },
+      "revision": "P-84874ebace2b-27c98017f49e",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "27c98017f49efd1d8fdb093b2e31caf4c96ab9935bc2afb2305630614ff5f4ba",
+      "review_sha256": "c9749ffc2daae662e95c020dce280661456d72f172fcee4bf457654816ccf5c3"
+    },
+    {
+      "name": "Sprocket ANSI simplex 1¾x1¼ z20",
+      "family": "回转件",
+      "sha": "9e88f956d98727649052b1fe05fcf7350496119e0ecdcf7dece8844e6302c3ff",
+      "folder": "9e88f956d987",
+      "step": "data/benchmark-v1/9e88f956d987/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z20.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 1¾x1¼/Sprocket ANSI simplex 1¾x1¼ z20.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:16:06+00:00",
+        "blob": "5e7140308afb0c664d42e174014aed5db851dcfa"
+      },
+      "revision": "P-9e88f956d987-4e6b79564178",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "4e6b79564178aed2264c631fe828a09dc263351ff985412ee8139f2402bbf16b",
+      "review_sha256": "88a0179e649af6f33dadcf1c2b4d5199f4128ae3c6398be36cf87d996156222d"
+    },
+    {
+      "name": "Sprocket ANSI simplex 1¾x1¼ z24",
+      "family": "回转件",
+      "sha": "c96bfb6e23ec43415d09b04b823b7a03bc96a24ec55f1b55a9ad5997bf0e405b",
+      "folder": "c96bfb6e23ec",
+      "step": "data/benchmark-v1/c96bfb6e23ec/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z24.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 1¾x1¼/Sprocket ANSI simplex 1¾x1¼ z24.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:16:47+00:00",
+        "blob": "0ceed289c1c9b9e76b6496bcebe65893aa8296f8"
+      },
+      "revision": "P-c96bfb6e23ec-b5b9335a05e0",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "b5b9335a05e09d7059c3947f2d2999a11dae2d7d31d0385a713f644ff2568092",
+      "review_sha256": "f55dcb9d28eba2b00053785f6b73f4907d70955311f509a381dcc06e82e3f9c1"
+    },
+    {
+      "name": "Sprocket ANSI simplex 1¾x1¼ z28",
+      "family": "回转件",
+      "sha": "9640f811097d65a7fb9537363fc985f34d1c9b5c4a48edfac1ac7587bb068ab8",
+      "folder": "9640f811097d",
+      "step": "data/benchmark-v1/9640f811097d/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z28.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 1¾x1¼/Sprocket ANSI simplex 1¾x1¼ z28.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:16:57+00:00",
+        "blob": "60da2c7978ad46580ab18ca037f0de2e5af21c2b"
+      },
+      "revision": "P-9640f811097d-f14e9473fae2",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "f14e9473fae22e546362c32eea784cbc96e477ee55edc286dbb2c1a5691f4f0b",
+      "review_sha256": "b06a25595d8880d5852bdd493d4d5bc640c4373a32c3276adf4e76e1f3076ea1"
+    },
+    {
+      "name": "Sprocket ANSI simplex 1¾x1¼ z32",
+      "family": "回转件",
+      "sha": "a10a74e3558e84f2ba795fa3cd09b0eead6b6a1018b02db72c33f897b5e27982",
+      "folder": "a10a74e3558e",
+      "step": "data/benchmark-v1/a10a74e3558e/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z32.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 1¾x1¼/Sprocket ANSI simplex 1¾x1¼ z32.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:17:54+00:00",
+        "blob": "04a47fde69fdeb0f3a37b8e208edbf740a78372d"
+      },
+      "revision": "P-a10a74e3558e-e722b23b1504",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "e722b23b150444cdb084b731a4052869b382d9f68cc5ca17f2dcfb5454287b59",
+      "review_sha256": "5319c4f5985a55c77a23444668b3e5359988b86fd43039583722636295a5f427"
+    },
+    {
+      "name": "Sprocket ANSI simplex 2x1¼ z08",
+      "family": "回转件",
+      "sha": "8116f72aa0a5253efda6546813409eabf20122ee79d543eacdd80a2e6ac27e31",
+      "folder": "8116f72aa0a5",
+      "step": "data/benchmark-v1/8116f72aa0a5/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z08.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 2x1¼/Sprocket ANSI simplex 2x1¼ z08.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:18:46+00:00",
+        "blob": "bae346ce8af6fb12b604cbdf3156c35d3eb6a828"
+      },
+      "revision": "P-8116f72aa0a5-69e51d81388e",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "69e51d81388e70fcecb8538f284c2c664ebf9d6daa257cda65a7771501c485d8",
+      "review_sha256": "87538c9d5f69822fe54f566a4dae75319681f59aaa3bc472b5026d5f5344e740"
+    },
+    {
+      "name": "Sprocket ANSI simplex 2x1¼ z12",
+      "family": "回转件",
+      "sha": "ef5b50633a8b80eb51efc27eed3bddaed9c947e89766658a64ab671625c0ca17",
+      "folder": "ef5b50633a8b",
+      "step": "data/benchmark-v1/ef5b50633a8b/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z12.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 2x1¼/Sprocket ANSI simplex 2x1¼ z12.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:19:03+00:00",
+        "blob": "efdcc35db8115c4f7e05588ae17e7ef53017c0ca"
+      },
+      "revision": "P-ef5b50633a8b-fa65432316e2",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "fa65432316e24a7b955be8721967d416e81e35c65621a51b554dcd840c441804",
+      "review_sha256": "896582e586cd8963602ea8974fd037834aafde0ae8472d5d1f1e579778f56663"
+    },
+    {
+      "name": "Sprocket ANSI simplex 2x1¼ z16",
+      "family": "回转件",
+      "sha": "931a06959ce9ce8fe45d90d57511766bcbfebfa619e86180f950771e66ffdf72",
+      "folder": "931a06959ce9",
+      "step": "data/benchmark-v1/931a06959ce9/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z16.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 2x1¼/Sprocket ANSI simplex 2x1¼ z16.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:19:12+00:00",
+        "blob": "677a44155cd5fd9d1ec7fd1348b7b8ba3489f4f5"
+      },
+      "revision": "P-931a06959ce9-01a6f409c4ea",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "01a6f409c4ea2a1558085032dbfbebea4ef198b5f5dd621310ff062e0772d371",
+      "review_sha256": "c32c2032d90c002879d0c2177ba8b85b2be9b7ca16a21e0d813eb00779c3f7ea"
+    },
+    {
+      "name": "Sprocket ANSI simplex 2x1¼ z20",
+      "family": "回转件",
+      "sha": "732f32e5b70b729a7b25f1ec48ec5f1e3c768eb17c1de024ceb071c0d1b7a519",
+      "folder": "732f32e5b70b",
+      "step": "data/benchmark-v1/732f32e5b70b/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z20.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 2x1¼/Sprocket ANSI simplex 2x1¼ z20.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:19:22+00:00",
+        "blob": "d729369c931f2bc30f0639be8cf55b2022a39cae"
+      },
+      "revision": "P-732f32e5b70b-893a410b3873",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "893a410b3873065374247e3f493af4f6ca30c033432815f16d69ce1b263be3fb",
+      "review_sha256": "47b170642590fdd7c5526e4666ff5060fe549597d59c5082d474c3e6d7057684"
+    },
+    {
+      "name": "Sprocket ANSI simplex 2x1¼ z24",
+      "family": "回转件",
+      "sha": "2e2d61a2dabc4ee91d1a35293028675b9f3166755a16f78a059015d29e3ae2e1",
+      "folder": "2e2d61a2dabc",
+      "step": "data/benchmark-v1/2e2d61a2dabc/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z24.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 2x1¼/Sprocket ANSI simplex 2x1¼ z24.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:19:44+00:00",
+        "blob": "932bdc40ee7f3ec213e0c923fb906d60fe980ff2"
+      },
+      "revision": "P-2e2d61a2dabc-ed7ac4de235d",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "ed7ac4de235db0c125f912f6191ecaa2922ecbbc1b957e37bf0cf241242efed4",
+      "review_sha256": "ca1de09ff48a379b10953c2f172526fc1318b6248d51e751d008a7e59ed42ae1"
+    },
+    {
+      "name": "Sprocket ANSI simplex 2x1¼ z28",
+      "family": "回转件",
+      "sha": "8ef0ad60e441c3ebae433a40308e190f5e276335cdca1a794f02afa86a311150",
+      "folder": "8ef0ad60e441",
+      "step": "data/benchmark-v1/8ef0ad60e441/source.step",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z28.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "source": {
+        "origin": "https://github.com/FreeCAD/FreeCAD-library",
+        "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 2x1¼/Sprocket ANSI simplex 2x1¼ z28.step",
+        "revision": "abe9eaf5243196137c68b25dda740b30dae6a423",
+        "updated": "2026-12-11T07:19:52+00:00",
+        "blob": "7a8e7fd4fcba7749c0b9d2e386079299f1fe0b6b"
+      },
+      "revision": "P-8ef0ad60e441-9ccbb7564e86",
+      "recipe_dir": "reconstruction-v3-repair-1",
+      "manifest_sha256": "9ccbb7564e863d468a384a5b103cf5af74c19691cb256b54f92a143e3003f954",
+      "review_sha256": "061f29a3e39873d7b225041662d68e6c8d689a5f75599ebc44736a16b068e332"
+    }
+  ]
+}

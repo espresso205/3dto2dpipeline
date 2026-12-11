@@ -1,0 +1,103 @@
+{
+  "engine": "codex-cli",
+  "review_protocol": "pdf-visual/2",
+  "started": "2026-12-11T09:23:47+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "俯视图位于主视图上方，右视图位于主视图右侧，与第三角投影一致。主视图标出总长 24 mm，上端两个台阶分别由引线标至 Z=23.3 和 Z=22.6。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "55bfacee2eb18a0fade8a74908e1852fe134e75bfabeae87348d25ff2286779b"
+    },
+    {
+      "issues": [],
+      "observed": "放大俯视图标明各圆共用中心 X=7.5、Y=7.5。两处 Ø14.3 外槽分别位于 Z=3.3～4.4 和 Z=19.6～20.7，两端 Ø12.4 凹孔各深 1.4 mm。相同直径的引线虽落在同一投影圆上，轴向范围可区分两端特征。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "3dcbc19caac5f33103bf72a9fce5e657a1dd2437064dde933489a264aa56050a"
+    },
+    {
+      "issues": [],
+      "observed": "两条引线分别落在相邻的两个内圈上。下端环形凸台外径为 Ø9.2，范围为 Z=0.7～1.4。中心孔直径为 Ø8，范围为 Z=0.7～23.3，与标注孔段长度 22.6 mm 一致。",
+      "page": 3,
+      "number": "P001",
+      "image": "sheet-3.png",
+      "image_sha256": "aa8026d2b99307a20d0612494e8ae507a090211fdf8e1ccfd32500d17a7c114b"
+    },
+    {
+      "issues": [],
+      "observed": "放大主视图中，两处外槽的四条肩线分别标至 Z=3.3、4.4、19.6 和 20.7，可确定两槽各宽 1.1 mm。下端凹孔底面与内侧凸台端面分别标至 Z=1.4 和 Z=0.7。",
+      "page": 4,
+      "number": "P001",
+      "image": "sheet-4.png",
+      "image_sha256": "c31808c2138b9d8998558cc7bec864059480b1becf4d694ed3ab51684fb03cac"
+    },
+    {
+      "issues": [],
+      "observed": "A-A 纵剖面经过轴线 Y=7.5。剖面线清楚区分实体筒壁、两端环形凸台与贯通孔腔，右下方的 1.4 mm 尺寸对应下端面至环形凹槽底面的轴向深度。",
+      "page": 5,
+      "number": "P001",
+      "image": "sheet-5.png",
+      "image_sha256": "846fac685b66ebdd26447bf8fe98a0a8bfc845de2cbe97f88db8c66c84f7d611"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "354e961e679a27846cdc093109ed455a61932da32aed74cf2c7ff147fbae791d",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "俯视图位于主视图上方，右视图位于主视图右侧，与第三角投影一致。主视图标出总长 24 mm，上端两个台阶分别由引线标至 Z=23.3 和 Z=22.6。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "55bfacee2eb18a0fade8a74908e1852fe134e75bfabeae87348d25ff2286779b"
+        },
+        {
+          "issues": [],
+          "observed": "放大俯视图标明各圆共用中心 X=7.5、Y=7.5。两处 Ø14.3 外槽分别位于 Z=3.3～4.4 和 Z=19.6～20.7，两端 Ø12.4 凹孔各深 1.4 mm。相同直径的引线虽落在同一投影圆上，轴向范围可区分两端特征。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "3dcbc19caac5f33103bf72a9fce5e657a1dd2437064dde933489a264aa56050a"
+        },
+        {
+          "issues": [],
+          "observed": "两条引线分别落在相邻的两个内圈上。下端环形凸台外径为 Ø9.2，范围为 Z=0.7～1.4。中心孔直径为 Ø8，范围为 Z=0.7～23.3，与标注孔段长度 22.6 mm 一致。",
+          "page": 3,
+          "number": "P001",
+          "image": "sheet-3.png",
+          "image_sha256": "aa8026d2b99307a20d0612494e8ae507a090211fdf8e1ccfd32500d17a7c114b"
+        },
+        {
+          "issues": [],
+          "observed": "放大主视图中，两处外槽的四条肩线分别标至 Z=3.3、4.4、19.6 和 20.7，可确定两槽各宽 1.1 mm。下端凹孔底面与内侧凸台端面分别标至 Z=1.4 和 Z=0.7。",
+          "page": 4,
+          "number": "P001",
+          "image": "sheet-4.png",
+          "image_sha256": "c31808c2138b9d8998558cc7bec864059480b1becf4d694ed3ab51684fb03cac"
+        },
+        {
+          "issues": [],
+          "observed": "A-A 纵剖面经过轴线 Y=7.5。剖面线清楚区分实体筒壁、两端环形凸台与贯通孔腔，右下方的 1.4 mm 尺寸对应下端面至环形凹槽底面的轴向深度。",
+          "page": 5,
+          "number": "P001",
+          "image": "sheet-5.png",
+          "image_sha256": "846fac685b66ebdd26447bf8fe98a0a8bfc845de2cbe97f88db8c66c84f7d611"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:24:13+00:00",
+  "revision": "P-d06827a93210-57fe2bef5cdf",
+  "sha": "d06827a9321083e27ca848b6e5216be4231720e8d1d49547c8cb640868a13da5",
+  "attempt": 0,
+  "manifest_sha256": "57fe2bef5cdf6cdcf607911cf6e6e39b783304d9fc6f3466cb79f4c185c11041",
+  "numeric_sha256": "91d060addde3b862bf9d71cdc46bd5ff0810fd009f4926f0c058e97b4359d805"
+}

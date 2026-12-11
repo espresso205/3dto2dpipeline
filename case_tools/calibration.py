@@ -168,6 +168,7 @@ def build(destination):
                     path,
                     FAMILY[kind],
                     None,
+                    benchmark=True,
                 )
                 audit = inspect(rev)
                 if audit["issues"] or audit["covered"] != audit["total"]:

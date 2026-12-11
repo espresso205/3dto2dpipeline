@@ -1,0 +1,437 @@
+{
+  "solids": 1,
+  "shells_closed": true,
+  "faces": 10,
+  "volume_mm3": 7099.469035085128,
+  "solid_volumes_mm3": [
+    7099.469035085128
+  ],
+  "area_mm2": 3139.3982236861534,
+  "bounds_mm": [
+    0.0,
+    0.0,
+    0.0,
+    40.0,
+    24.0,
+    8.0
+  ],
+  "centroid_mm": [
+    20.367969679029414,
+    12.245313119352641,
+    4.000000000000001
+  ],
+  "source_sha256": "53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8",
+  "source_mm_per_unit": 1.0,
+  "output_unit": "mm",
+  "normalized": {
+    "sha256": "05fe2cd3a0c909832a3890e026f8fedb572a3d6bc8a2687a4b06873c1ee08b84",
+    "bounds_mm": [
+      0.0,
+      0.0,
+      0.0,
+      40.0,
+      24.0,
+      8.0
+    ],
+    "volume_mm3": 7099.469035085137,
+    "source_mm_to_normalized_mm": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "unbound_surfaces": [],
+  "bore_walls": [],
+  "feature_schedule": [
+    {
+      "kind": "plane",
+      "axis": "Y",
+      "faces": [
+        7
+      ],
+      "values": [
+        7.0
+      ]
+    },
+    {
+      "kind": "plane",
+      "axis": "Y",
+      "faces": [
+        9
+      ],
+      "values": [
+        11.0
+      ]
+    },
+    {
+      "kind": "slot",
+      "axis": "Z",
+      "faces": [
+        8,
+        10,
+        7,
+        9
+      ],
+      "values": [
+        23.0,
+        9.0,
+        8.0,
+        9.0,
+        4.0,
+        0.0,
+        8.0
+      ]
+    }
+  ],
+  "template": "benchmark-a4",
+  "documents": [
+    {
+      "number": "P001",
+      "pdf": "drawing.pdf",
+      "dxf": "drawing.dxf",
+      "sheets": [
+        {
+          "layout": "P001-01",
+          "paper_mm": [
+            297,
+            210
+          ]
+        }
+      ],
+      "views": [
+        {
+          "name": "front",
+          "page": 1,
+          "scale": 1.25,
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset_mm": [
+            28.0,
+            68.0
+          ]
+        },
+        {
+          "name": "right",
+          "page": 1,
+          "scale": 1.25,
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "right": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "offset_mm": [
+            171.0,
+            68.0
+          ]
+        },
+        {
+          "name": "top",
+          "page": 1,
+          "scale": 1.25,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset_mm": [
+            28.0,
+            137.0
+          ]
+        },
+        {
+          "name": "iso",
+          "page": 1,
+          "scale": 1.25,
+          "normal": [
+            0.5773502691896258,
+            -0.5773502691896258,
+            0.5773502691896258
+          ],
+          "right": [
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "offset_mm": [
+            173.7157287525381,
+            152.0
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "P001-1",
+          "label": "Envelope X",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "BE"
+          ],
+          "display": "40",
+          "expected": 40.0,
+          "faces": [],
+          "points": [
+            [
+              28.0,
+              68.0
+            ],
+            [
+              78.0,
+              68.0
+            ]
+          ]
+        },
+        {
+          "id": "P001-2",
+          "label": "Envelope Z",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "CD"
+          ],
+          "display": "8",
+          "expected": 8.0,
+          "faces": [],
+          "points": [
+            [
+              28.0,
+              68.0
+            ],
+            [
+              28.0,
+              78.0
+            ]
+          ]
+        },
+        {
+          "id": "P001-3",
+          "label": "Envelope Y",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "ED"
+          ],
+          "display": "24",
+          "expected": 24.0,
+          "faces": [],
+          "points": [
+            [
+              171.0,
+              68.0
+            ],
+            [
+              201.0,
+              68.0
+            ]
+          ]
+        },
+        {
+          "id": "P001-4",
+          "label": "plane",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "FC",
+            "FD",
+            "FF"
+          ],
+          "display": "Y 7",
+          "expected": null,
+          "faces": [
+            7
+          ],
+          "points": [
+            [
+              179.75,
+              73.0
+            ],
+            [
+              218,
+              89.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-5",
+          "label": "plane",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "100",
+            "101",
+            "103"
+          ],
+          "display": "Y 11",
+          "expected": null,
+          "faces": [
+            9
+          ],
+          "points": [
+            [
+              184.75,
+              73.0
+            ],
+            [
+              218,
+              60.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-6",
+          "label": "slot",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "115",
+            "116",
+            "118",
+            "119",
+            "11A",
+            "11B"
+          ],
+          "display": "SLOT  W 4   R 2 | Centre  X 23   Y 9 | End  X 8   Y 9 | THRU",
+          "expected": null,
+          "faces": [
+            8,
+            10,
+            7,
+            9
+          ],
+          "points": [
+            [
+              56.75,
+              150.75
+            ],
+            [
+              85,
+              168.2
+            ]
+          ]
+        }
+      ],
+      "pages": [
+        "sheet-1.png"
+      ]
+    }
+  ],
+  "repair": 0,
+  "views": [
+    {
+      "name": "front",
+      "page": 1,
+      "scale": 1.25,
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_mm": [
+        28.0,
+        68.0
+      ]
+    },
+    {
+      "name": "right",
+      "page": 1,
+      "scale": 1.25,
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "right": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "offset_mm": [
+        171.0,
+        68.0
+      ]
+    },
+    {
+      "name": "top",
+      "page": 1,
+      "scale": 1.25,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_mm": [
+        28.0,
+        137.0
+      ]
+    },
+    {
+      "name": "iso",
+      "page": 1,
+      "scale": 1.25,
+      "normal": [
+        0.5773502691896258,
+        -0.5773502691896258,
+        0.5773502691896258
+      ],
+      "right": [
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0
+      ],
+      "offset_mm": [
+        173.7157287525381,
+        152.0
+      ]
+    }
+  ],
+  "paper_scale": "1:1"
+}

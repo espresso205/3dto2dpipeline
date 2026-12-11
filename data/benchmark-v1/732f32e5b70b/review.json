@@ -1,0 +1,103 @@
+{
+  "engine": "codex-cli",
+  "review_protocol": "pdf-visual/2",
+  "started": "2026-12-11T09:25:18+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "俯视图的两条引线分别指向 Ø180 轮毂外圆和 Ø30 通孔，两者共用中心坐标（171.238，171.238）。轮毂从 Z=29.4 延伸至 Z=90。主视图与右视图均标出 342.476 的包络宽度，标题栏注明第三角投影。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "ba686ce1b252bfd3831d024d1d59476dcb0d45d8e1229a188a11470988a083c7"
+    },
+    {
+      "issues": [],
+      "observed": "齿形取自 Z=14.7 截面，局部 X/Y 坐标以孔轴为原点。T1 至 T4 的引线分别落在对应轮廓段上，三段圆弧标有半径、圆心和端点，直线 T3 标有两端点。图头给出 20 齿等分、齿距角 18°。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "de30f5c7bbfa65d7987e084166906d44ad05d3b3f792f6c1fd51fd6810b698a2"
+    },
+    {
+      "issues": [],
+      "observed": "T5 为以孔轴为圆心的 R172.6 齿顶圆弧，其端点与相邻的 T4、T6 衔接。另一侧齿廓依次由 R24.18 的 T6、R38.084 的 T7 和直线 T8 定义，各段端点坐标可读。",
+      "page": 3,
+      "number": "P001",
+      "image": "sheet-3.png",
+      "image_sha256": "6ad60e015e250d0e280e073227bc3a95e61d08ba913b1a7366e2a5e241bcb6f7"
+    },
+    {
+      "issues": [],
+      "observed": "T9 的 R14.716 圆弧补全基准齿段。图上另有两条引线，明确指定在 +252° 齿位将 T7 替换为直线、T8 替换为 R38.084 圆弧。两替换段共用端点（16.694，161.997），其余端点及圆弧圆心均已标出。",
+      "page": 4,
+      "number": "P001",
+      "image": "sheet-4.png",
+      "image_sha256": "bd40d6020697f51f14743cc995390f62949aa93ca4e398e2748bd284a9ca0792"
+    },
+    {
+      "issues": [],
+      "observed": "C-C 轴向剖面标明径向向右、Z 向上。上下两条 R51 圆弧在 r=148.6 处分别接 Z=29.4 和 Z=0 的平面，在 r=172.6 处分别到达 Z=23.4 和 Z=6。图注给出了绕 Z 轴回转、保留两弧之间齿体及向内延续平面的指示。",
+      "page": 5,
+      "number": "P001",
+      "image": "sheet-5.png",
+      "image_sha256": "33c314e0c3ece352a06c87551c55d10119f0bfa00244c39966212bcf51afbd67"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "e98700023c5bbf5faee2d009add3ef786cf529566ab58132a3b77b15c842205b",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "俯视图的两条引线分别指向 Ø180 轮毂外圆和 Ø30 通孔，两者共用中心坐标（171.238，171.238）。轮毂从 Z=29.4 延伸至 Z=90。主视图与右视图均标出 342.476 的包络宽度，标题栏注明第三角投影。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "ba686ce1b252bfd3831d024d1d59476dcb0d45d8e1229a188a11470988a083c7"
+        },
+        {
+          "issues": [],
+          "observed": "齿形取自 Z=14.7 截面，局部 X/Y 坐标以孔轴为原点。T1 至 T4 的引线分别落在对应轮廓段上，三段圆弧标有半径、圆心和端点，直线 T3 标有两端点。图头给出 20 齿等分、齿距角 18°。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "de30f5c7bbfa65d7987e084166906d44ad05d3b3f792f6c1fd51fd6810b698a2"
+        },
+        {
+          "issues": [],
+          "observed": "T5 为以孔轴为圆心的 R172.6 齿顶圆弧，其端点与相邻的 T4、T6 衔接。另一侧齿廓依次由 R24.18 的 T6、R38.084 的 T7 和直线 T8 定义，各段端点坐标可读。",
+          "page": 3,
+          "number": "P001",
+          "image": "sheet-3.png",
+          "image_sha256": "6ad60e015e250d0e280e073227bc3a95e61d08ba913b1a7366e2a5e241bcb6f7"
+        },
+        {
+          "issues": [],
+          "observed": "T9 的 R14.716 圆弧补全基准齿段。图上另有两条引线，明确指定在 +252° 齿位将 T7 替换为直线、T8 替换为 R38.084 圆弧。两替换段共用端点（16.694，161.997），其余端点及圆弧圆心均已标出。",
+          "page": 4,
+          "number": "P001",
+          "image": "sheet-4.png",
+          "image_sha256": "bd40d6020697f51f14743cc995390f62949aa93ca4e398e2748bd284a9ca0792"
+        },
+        {
+          "issues": [],
+          "observed": "C-C 轴向剖面标明径向向右、Z 向上。上下两条 R51 圆弧在 r=148.6 处分别接 Z=29.4 和 Z=0 的平面，在 r=172.6 处分别到达 Z=23.4 和 Z=6。图注给出了绕 Z 轴回转、保留两弧之间齿体及向内延续平面的指示。",
+          "page": 5,
+          "number": "P001",
+          "image": "sheet-5.png",
+          "image_sha256": "33c314e0c3ece352a06c87551c55d10119f0bfa00244c39966212bcf51afbd67"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:25:47+00:00",
+  "revision": "P-732f32e5b70b-893a410b3873",
+  "sha": "732f32e5b70b729a7b25f1ec48ec5f1e3c768eb17c1de024ceb071c0d1b7a519",
+  "attempt": 1,
+  "manifest_sha256": "893a410b3873065374247e3f493af4f6ca30c033432815f16d69ce1b263be3fb",
+  "numeric_sha256": "6fd37164a2938204e0ab0194900b8ce8bc7834e178024300e1e8349efda0c664"
+}

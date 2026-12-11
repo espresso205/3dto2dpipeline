@@ -1,4 +1,5 @@
 import { viewModel } from "./model.js";
+import { pickDrawing } from "./catalogue.js";
 import { editCredit } from "./review-actions.js";
 import { libraryPage, sourcePage, datasetPage, evaluationPage } from "./pages.js";
 
@@ -96,10 +97,10 @@ export function dialog(title, body, submit, callback) {
   d.showModal();
 }
 const nav = [
-  ["review", "审图工作台", "⌖"],
   ["parts", "零件库", "▤"],
+  ["review", "审图工作台", "⌖"],
   ["sources", "采集与转换", "⇄"],
-  ["datasets", "数据集", "▱"],
+  ["datasets", "评测题包", "▱"],
   ["runs", "评测记录", "▥"],
 ];
 let model,
@@ -119,7 +120,7 @@ export async function route() {
   observer?.disconnect();
   if ($("#modal").open) $("#modal").close();
   $("#app").textContent = "正在载入…";
-  let [page, key] = (location.hash.slice(1) || "review/Q01-r03").split("/");
+  let [page, key] = (location.hash.slice(1) || "parts").split("/");
   activeRoute = page;
   const title = nav.find((n) => n[0] === page)?.[1] ?? "工作区";
   $("#nav").innerHTML = nav
@@ -149,37 +150,75 @@ async function reviewPage(key, t) {
   const base = `/v1/drawings/${encodeURIComponent(key)}/assets/`;
   let selected = r.rows.find((v) => v.id === "bore_d") || r.rows[0],
     page = 1,
-    tab = "尺寸核对",
+    tab = r.ai_review ? "AI 审图" : "尺寸核对",
     expanded = false,
     zoom = 1,
     pan = [0, 0],
     cut = false,
     refMode = false;
   const revisionSelect = `<select id="revision" aria-label="切换图版">${options(
-    r.versions
-      .sort((a, b) => Number(b.version) - Number(a.version))
-      .map((v) => [v.id, "图版 " + v.version]),
+    r.versions.sort((a, b) => Number(b.version) - Number(a.version)).map((v) => [v.id, "图版 " + v.version]),
     key,
   )}</select>`;
   const facts = r.facts;
+  const pages = r.documents.flatMap((d) =>
+    d.pages.map((_, i) => d.number + " · " + (i + 1) + " / " + d.pages.length),
+  );
   const meta = `<span>${esc(r.source.split("/").pop())}</span><span>${esc(r.family)} · STEP</span><span>${r.pages} 张图页</span>${badge("模型有效", "good")}${statusBadge(r.status)} ${r.frozen ? badge("题包已冻结", "blue") : ""} ${r.runs.some((x) => x.score != null) ? badge("已有评测", "good") : badge("本版待评测")}`;
   $("#app").innerHTML =
     hero(
       r.name,
       meta,
-      revisionSelect + button("new-rev", "新建修订") + button("decision", "审图处置", "primary"),
+      revisionSelect +
+        (r.policy === "benchmark-a4" ? button("rerun-ai", "重新审核") : "") +
+        button("new-rev", "新建修订") +
+        button("decision", "人工抽检", "primary"),
       key.startsWith("Q01") ? "Q01  /  NEMA-17" : r.sha.slice(0, 12),
     ) +
     `<div class="body"><div class="panels"><article class="panel"><div class="panel-head"><h2>三维模型</h2><small>STEP　/　mm</small></div>
   <div class="stage model" id="mesh"><span class="stage-message">正在读取实体网格…</span><span class="axis-key">X · Y · Z</span><div class="overlay">${button("front", "正视")}${button("slice", "剖切")}${button("reset", "复位")}</div><input class="slice" id="plane" aria-label="剖切位置" type="range" min="0" max="100" value="50" hidden></div>
   <div class="panel-foot"><span>${facts.solids ?? facts.solid_count} 个实体　·　${facts.faces ?? facts.face_count} 个面</span><b id="face-label"></b></div></article>
   <article class="panel"><div class="panel-head"><h2>二维图纸</h2><div class="paper-actions"><button id="ref">参考投影</button><select id="page" aria-label="选择图页">${options(
-    Array.from({ length: r.pages }, (_, i) => [i + 1, "第 " + (i + 1) + " 页"]),
+    Array.from({ length: r.pages }, (_, i) => [i + 1, pages[i] || "第 " + (i + 1) + " 页"]),
     1,
   )}</select></div></div>
   <div class="stage paper-stage" id="paper-stage"><div class="paper" id="paper"><img id="sheet" draggable="false" alt="当前图版工程图"><div id="marks"></div></div></div>
   <div class="panel-foot"><div class="paper-actions">${button("zoom-out", "−")}${button("fit", "整页")}${button("zoom-in", "＋")}</div><span><a href="${base}drawing.dxf" download>DXF ↓</a>　${r.files.includes("drawing.pdf") ? `<a href="${base}drawing.pdf" target="_blank">PDF ↗</a>` : ""}</span></div></article></div>
   <article class="card"><div id="tabs" class="tabbar"></div><div id="tab-content"></div></article></div>`;
+  $(".hero .meta").insertAdjacentHTML(
+    "beforeend",
+    `<span>复原难度 ${r.classification.difficulty} / 100 · 准入线 ${r.classification.assessment.minimum}</span>`,
+  );
+  const weights = r.classification.assessment.points;
+  $(".hero .meta").insertAdjacentHTML(
+    "beforeend",
+    `<details><summary>评分依据</summary>拓扑 ${weights.topology}/27 · 曲面 ${weights.surfaces}/22 · 定形参数 ${weights.dimensions}/22 · 内环 ${weights.connectivity}/17 · 装配 ${weights.assembly}/12</details>`,
+  );
+  if (r.policy === "benchmark-a4") {
+    const stage = $(".paper-stage").parentElement;
+    stage.querySelector(".panel-foot > span").innerHTML = r.documents
+      .map(
+        (d) =>
+          '<a href="' +
+          base +
+          encodeURIComponent(d.pdf) +
+          '" target="_blank">' +
+          esc(d.number) +
+          " PDF ↗</a>",
+      )
+      .join("　");
+  }
+  if (
+    (r.policy !== "benchmark-a4" || r.ai_review?.state === "approved") &&
+    r.classification.assessment.admitted &&
+    r.status === "approved" &&
+    r.credit &&
+    r.credit.distributable !== false
+  ) {
+    $(".hero .actions").insertAdjacentHTML("beforeend", button("pick-revision", "选入题包"));
+    $("#pick-revision").onclick = () => pickDrawing(r.id);
+  }
+  $("#breadcrumb").innerHTML = '<a href="#parts">零件库</a>　/　<b>审图工作台</b>';
   $("#revision").onchange = (e) => {
     location.hash = "review/" + e.target.value;
   };
@@ -202,26 +241,49 @@ async function reviewPage(key, t) {
         await route();
       },
     );
-  $("#new-rev").onclick = () =>
-    dialog(
-      "新建图纸修订",
-      `<div class="form-grid">${field("", "替换 DXF（可选）", '<input type="file" name="drawing" accept=".dxf">', true)}${field("", "修订说明", '<textarea required name="note" rows="3"></textarea>', true)}</div><p class="muted">留空时从本图版重新出图。新修订将重新渲染并回读尺寸。</p>`,
-      "生成修订",
-      async (v, f) => {
-        const file = f.elements.drawing.files[0];
-        let dxf = null;
-        if (file) {
-          dxf = await new Promise((res, rej) => {
-            const rd = new FileReader();
-            rd.onload = () => res(rd.result.split(",")[1]);
-            rd.onerror = rej;
-            rd.readAsDataURL(file);
+  if ($("#rerun-ai"))
+    $("#rerun-ai").onclick = async () => {
+      await api("drawings/" + key + "/auto-review", {});
+      toast("已加入审核队列");
+    };
+  if ($("#new-rev"))
+    $("#new-rev").onclick = () =>
+      dialog(
+        "新建图纸修订",
+        `<div class="form-grid">${
+          r.policy === "benchmark-a4"
+            ? field(
+                "",
+                "目标图号",
+                select(
+                  "number",
+                  r.documents.map((d) => [d.number, d.number]),
+                ),
+                true,
+              )
+            : ""
+        }${field("", "替换 DXF（可选）", '<input type="file" name="drawing" accept=".dxf">', true)}${field("", "修订说明", '<textarea required name="note" rows="3"></textarea>', true)}</div><p class="muted">留空时从本图版重新出图。新修订将重新渲染并回读尺寸。</p>`,
+        "生成修订",
+        async (v, f) => {
+          const file = f.elements.drawing.files[0];
+          let dxf = null;
+          if (file) {
+            dxf = await new Promise((res, rej) => {
+              const rd = new FileReader();
+              rd.onload = () => res(rd.result.split(",")[1]);
+              rd.onerror = rej;
+              rd.readAsDataURL(file);
+            });
+          }
+          const out = await api(`drawings/${key}/revisions`, {
+            binding: r.binding,
+            note: v.note,
+            number: v.number,
+            dxf,
           });
-        }
-        const out = await api(`drawings/${key}/revisions`, { binding: r.binding, note: v.note, dxf });
-        location.hash = "review/" + out.id;
-      },
-    );
+          location.hash = "review/" + out.id;
+        },
+      );
   function highlight(row, changePage = true) {
     selected = row;
     model?.highlight(row?.faces || []);
@@ -267,7 +329,14 @@ async function reviewPage(key, t) {
         );
   }
   function drawTab() {
-    const tabs = ["尺寸核对", "图框与打印", "修订历史", "评测记录", "来源与许可"];
+    const tabs = [
+      ...(r.ai_review ? ["AI 审图"] : []),
+      "尺寸核对",
+      "图框与打印",
+      "修订历史",
+      "评测记录",
+      "来源与许可",
+    ];
     $("#tabs").innerHTML = tabs
       .map(
         (v) =>
@@ -280,7 +349,35 @@ async function reviewPage(key, t) {
         drawTab();
       };
     const content = $("#tab-content");
-    if (tab === "尺寸核对") {
+    if (tab === "AI 审图") {
+      const a = r.ai_review;
+      content.innerHTML =
+        '<div class="record"><b>' +
+        (a.engine === "openai-api" ? "OpenAI API" : "Codex CLI") +
+        " · 自动审图</b>　" +
+        statusBadge(a.state) +
+        "<small>" +
+        date(a.finished || a.started) +
+        " · 修图 " +
+        a.attempt +
+        " 轮</small><p>" +
+        esc([a.reason, ...a.issues].filter(Boolean).join(" · ")) +
+        "</p></div>" +
+        a.pages
+          .map(
+            (p) =>
+              '<div class="record"><b>' +
+              esc(p.number) +
+              " · 第 " +
+              p.page +
+              " 页</b><p>" +
+              esc(p.observed) +
+              "</p><small>" +
+              esc(p.issues.join(" · ")) +
+              "</small></div>",
+          )
+          .join("");
+    } else if (tab === "尺寸核对") {
       const rows = [...r.rows];
       rows.sort((a, b) => Number(b.id === "bore_d") - Number(a.id === "bore_d"));
       let show = expanded ? rows : rows.slice(0, 6);

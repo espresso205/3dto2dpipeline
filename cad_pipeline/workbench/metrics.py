@@ -30,7 +30,7 @@ def weekly(lib, runs, start=None):
         if rev.sha not in latest or int(rev.version) > int(latest[rev.sha].version):
             latest[rev.sha] = rev
     released = {}
-    for release in sorted(lib.records("release"), key=lambda s: s["created"]):
+    for release in sorted(lib.records("release")+lib.records("pack"), key=lambda s: s["created"]):
         for m in release["members"]:
             released.setdefault(m["revision"], release["created"])
     withdrawn = {

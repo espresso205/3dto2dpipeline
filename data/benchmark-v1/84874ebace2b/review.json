@@ -1,0 +1,103 @@
+{
+  "engine": "codex-cli",
+  "review_protocol": "pdf-visual/2",
+  "started": "2026-12-11T09:24:33+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "总图采用第三角投影，正视图和右视图的包络宽度均为 242.827 mm，正视图标出总高 75 mm。俯视图引线分别指向 Ø160 轮毂外圆和 Ø30 通孔，两者中心均为 X=121.413、Y=121.413，轮毂从 Z=29.4 延伸至 Z=75。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "b9ca9c76144af054e37e248cfff0e3d6d5879106aa1e86bb2e32757ee1891ab9"
+    },
+    {
+      "issues": [],
+      "observed": "齿形取自 Z=14.7 的中厚截面，以孔轴为局部 X/Y 坐标原点。T1 至 T4 的引线分别指向两段圆弧、一段直线和一段圆弧。各段给出端点，圆弧另给出圆心和半径。齿数为 16，角间距为 22.5°。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "db3b5c152e0882541e453e5e04d96c824b55353942a146b520b119237922938e"
+    },
+    {
+      "issues": [],
+      "observed": "T5 为以孔轴为圆心的 R123.15 齿顶圆弧，T6、T7、T8 依次为 R23.324 圆弧、R36.43 圆弧和直线。T5 与第 2 页 T4 共用端点（−104.285，−65.502），各段可按端点坐标衔接。",
+      "page": 3,
+      "number": "P001",
+      "image": "sheet-3.png",
+      "image_sha256": "61f137ba2c73e4b0d4b335cd816f6b3460e1708d5857c8865579f7bd06d672d9"
+    },
+    {
+      "issues": [],
+      "observed": "T9 的 R14.078 圆弧从 T8 的端点延伸至（−70.6，−70.6）。上方两条引线标明 +225° 齿位的局部替换：T7 改为直线，T8 改为 R36.43 圆弧，两段共用端点（15.783，112.95）。",
+      "page": 4,
+      "number": "P001",
+      "image": "sheet-4.png",
+      "image_sha256": "799736616ebd9f9d1c2f2e4f8dd1c9f0dcc198af06854f46324db67ddb142efd"
+    },
+    {
+      "issues": [],
+      "observed": "C-C 径向剖面给出上下两条 R44 圆弧的圆心和端点。在 r=102.778 处，下、上表面分别为 Z=0 和 Z=29.4；至齿顶 r=123.15 处，分别为 Z=5 和 Z=24.4。图注明确平面向内延伸，齿部保留在两条圆弧回转形成的曲面之间。",
+      "page": 5,
+      "number": "P001",
+      "image": "sheet-5.png",
+      "image_sha256": "6197a0a354d74924fb513b444baa239da9b0ffa3afd3da764d10a40f528ec1f7"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "8395b7854f5c5a133895904841a21c4dcb0998c81a0359024fd0a32a8a56479e",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "总图采用第三角投影，正视图和右视图的包络宽度均为 242.827 mm，正视图标出总高 75 mm。俯视图引线分别指向 Ø160 轮毂外圆和 Ø30 通孔，两者中心均为 X=121.413、Y=121.413，轮毂从 Z=29.4 延伸至 Z=75。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "b9ca9c76144af054e37e248cfff0e3d6d5879106aa1e86bb2e32757ee1891ab9"
+        },
+        {
+          "issues": [],
+          "observed": "齿形取自 Z=14.7 的中厚截面，以孔轴为局部 X/Y 坐标原点。T1 至 T4 的引线分别指向两段圆弧、一段直线和一段圆弧。各段给出端点，圆弧另给出圆心和半径。齿数为 16，角间距为 22.5°。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "db3b5c152e0882541e453e5e04d96c824b55353942a146b520b119237922938e"
+        },
+        {
+          "issues": [],
+          "observed": "T5 为以孔轴为圆心的 R123.15 齿顶圆弧，T6、T7、T8 依次为 R23.324 圆弧、R36.43 圆弧和直线。T5 与第 2 页 T4 共用端点（−104.285，−65.502），各段可按端点坐标衔接。",
+          "page": 3,
+          "number": "P001",
+          "image": "sheet-3.png",
+          "image_sha256": "61f137ba2c73e4b0d4b335cd816f6b3460e1708d5857c8865579f7bd06d672d9"
+        },
+        {
+          "issues": [],
+          "observed": "T9 的 R14.078 圆弧从 T8 的端点延伸至（−70.6，−70.6）。上方两条引线标明 +225° 齿位的局部替换：T7 改为直线，T8 改为 R36.43 圆弧，两段共用端点（15.783，112.95）。",
+          "page": 4,
+          "number": "P001",
+          "image": "sheet-4.png",
+          "image_sha256": "799736616ebd9f9d1c2f2e4f8dd1c9f0dcc198af06854f46324db67ddb142efd"
+        },
+        {
+          "issues": [],
+          "observed": "C-C 径向剖面给出上下两条 R44 圆弧的圆心和端点。在 r=102.778 处，下、上表面分别为 Z=0 和 Z=29.4；至齿顶 r=123.15 处，分别为 Z=5 和 Z=24.4。图注明确平面向内延伸，齿部保留在两条圆弧回转形成的曲面之间。",
+          "page": 5,
+          "number": "P001",
+          "image": "sheet-5.png",
+          "image_sha256": "6197a0a354d74924fb513b444baa239da9b0ffa3afd3da764d10a40f528ec1f7"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:25:03+00:00",
+  "revision": "P-84874ebace2b-27c98017f49e",
+  "sha": "84874ebace2bf86d05a2698b8d3c92fe3b6d4d5c483440f56f523ddb6b6a9e46",
+  "attempt": 1,
+  "manifest_sha256": "27c98017f49efd1d8fdb093b2e31caf4c96ab9935bc2afb2305630614ff5f4ba",
+  "numeric_sha256": "013fb5b7b10f1ee4ccf413caccd84f0c52e65c9e67cf64e389d946ed57c80997"
+}

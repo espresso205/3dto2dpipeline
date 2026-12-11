@@ -27,6 +27,9 @@ class BatchPipeline(unittest.TestCase):
         self.work = self.root / "work"
         self.inputs = self.root / "inputs"
         self.inputs.mkdir()
+        offline=patch("cad_pipeline.visual_review.codex_json",side_effect=ValueError("offline test"))
+        offline.start()
+        self.addCleanup(offline.stop)
 
     def cli(self, command, *args, expected=0):
         output, progress = StringIO(), StringIO()
@@ -35,9 +38,15 @@ class BatchPipeline(unittest.TestCase):
         self.assertEqual(code, expected, progress.getvalue() + output.getvalue())
         return json.loads(output.getvalue())
 
+    def box(self,name,length):
+        writer=occ.STEPControl_Writer()
+        writer.Transfer(occ.BRepPrimAPI_MakeBox(length,13,9).Shape(),occ.STEPControl_AsIs)
+        writer.Write(str(self.inputs/name))
+
     def test_exact_attempt_budgets_duplicates_and_resume(self):
-        for name, body in (("a.stp", b"x"), ("b.STEP", b"x"), ("c.step", b"y")):
-            (self.inputs/name).write_bytes(b"ISO-10303-21;\n" + body)
+        self.box("a.stp",19)
+        shutil.copyfile(self.inputs/"a.stp",self.inputs/"b.STEP")
+        self.box("c.step",23)
         first = self.cli("run", "--local-dir", self.inputs, "--fetch-count", 2, "--convert-count", 0)
         self.assertEqual(first["fetch"], {"fetched": 1, "reused": 1})
         self.assertEqual(first["new_models"], 1)
@@ -62,23 +71,24 @@ class BatchPipeline(unittest.TestCase):
         (self.inputs/"d.step").write_bytes(b"ISO-10303-21;\nother candidate")
         report = self.cli("run", "--local-dir", self.inputs, "--fetch-count", 3, "--convert-count", 1,
                           "--fill", "--workers", 3)
-        self.assertEqual(report["fetch"], {"fetched": 3, "reused": 1})
-        self.assertEqual(report["convert"], {"rejected": 1, "converted": 1})
-        self.assertEqual(self.cli("status")["models"], {"converted": 1, "rejected": 1, "pending": 1})
+        self.assertEqual(report["fetch"], {"fetched": 1, "reused": 1, "skipped":2})
+        self.assertEqual(report["convert"], {"converted": 1})
+        self.assertEqual(self.cli("status")["models"], {"converted": 1})
         dest = self.root/"snapshot"
-        self.cli("export", "--out", dest)
+        self.cli("archive", "--out", dest)
         member, = json.loads((dest/"dataset.json").read_bytes())["members"]
         drawing = (dest / member["drawing"]).parent
         facts = json.loads((drawing/"model.json").read_bytes())
-        self.assertEqual(len(facts["views"]), 4)
+        self.assertTrue({"front","right","top","iso"} <= {v["name"] for v in facts["views"]})
         wall, = facts["bore_walls"]
         self.assertEqual(wall["axis"], "Z")
         self.assertAlmostEqual(wall["diameter_mm"], 4)
         self.assertEqual(wall["center_uv_mm"], [10, 7])
         self.assertEqual(wall["axial_interval_mm"], [4, 8])
         doc = ezdxf.readfile(drawing/"drawing.dxf")
-        self.assertEqual(sorted(round(d.get_measurement(), 5) for d in doc.modelspace().query("DIMENSION")),
-                         [8, 18, 35])
+        self.assertEqual(sorted(round(d.get_measurement()*d.override().get("dimlfac",1), 5)
+                                for d in doc.modelspace().query("DIMENSION")), [4,8,18,35])
+        self.assertEqual(report["reviews"],{"pending":1})
         self.assertTrue((drawing/"sheet-2.png").is_file())
         self.assertEqual(self.cli("verify", "--dataset", dest)["issues"], [])
         (drawing/"sheet-1.png").write_bytes(b"corrupted")
@@ -86,7 +96,8 @@ class BatchPipeline(unittest.TestCase):
         self.assertFalse(self.cli("verify")["issues"])
 
     def test_retry_after_rate_limit_and_truncated_tree(self):
-        raw = b"ISO-10303-21;\nexample"
+        self.box("valid.step",23)
+        raw=(self.inputs/"valid.step").read_bytes()
         blob = hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
         item = Candidate("https://github.com/test/repo", "1"*40, "part.stp", len(raw), blob)
         with patch.object(GitHub, "files", return_value=[item]), patch.object(

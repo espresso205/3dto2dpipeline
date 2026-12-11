@@ -48,7 +48,13 @@ def verify(lib):
                     raise ValueError(case + " 审图报告摘要冲突")
         except (ValueError, OSError, KeyError) as error:
             issues.append(r["id"] + " " + str(error))
-    return dict(releases_checked=len(releases), issues=issues)
+    from .packs import checked_files
+    for snap in lib.records("pack"):
+        try:
+            list(checked_files(lib,snap,True))
+        except (OSError,ValueError,KeyError) as error:
+            issues.append(snap["id"]+" "+str(error))
+    return dict(releases_checked=len(releases)+len(lib.records("pack")), issues=issues)
 
 
 def checkpoint(source, destination, restore=False):
@@ -76,7 +82,7 @@ def checkpoint(source, destination, restore=False):
                 guard.execute("BEGIN IMMEDIATE")
                 if any(r["state"] in ("running", "queued") for r in lib.records("job")):
                     raise ValueError("请在当前批次完成后建立备份")
-                for relative in ("models", "drawings", "trees", "runs", "workbench"):
+                for relative in ("models", "drawings", "trees", "browser-cursors","runs", "workbench"):
                     directory = source / relative
                     if not directory.exists():
                         continue

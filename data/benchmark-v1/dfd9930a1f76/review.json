@@ -1,0 +1,103 @@
+{
+  "engine": "codex-cli",
+  "review_protocol": "pdf-visual/2",
+  "started": "2026-12-11T09:24:15+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "俯视、主视和右视图按第三角法排列。俯视图的两条引线分别指向 Ø125 轮毂外圆和 Ø25 通孔，两者中心均为（92.391，92.391）。主视图标出轮毂从 Z=29.4 延伸至 Z=70。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "506c0e101cce60995326c8680b417c090bc50dfa21cdbf7f24a6ecd481067e07"
+    },
+    {
+      "issues": [],
+      "observed": "齿形详图取自 Z=14.7 的截面，以孔轴为局部坐标原点。T1 至 T4 的引线分别指向对应轮廓段，三段圆弧均给出半径、圆心和端点，直线 T3 的两端分别接 T2 和 T4。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "a9094fc687c80a776419ceed85e58c2168d91792894e99052fd264c53fab6a9e"
+    },
+    {
+      "issues": [],
+      "observed": "齿顶圆弧 T5 以孔轴为圆心，半径为 94.75。沿轮廓可依次接到圆弧 T6、圆弧 T7 和直线 T8，各相邻段的标注端点一致。",
+      "page": 3,
+      "number": "P001",
+      "image": "sheet-3.png",
+      "image_sha256": "4cd3efcbbcc9b40f9995e0f52eaa41cc15590c007efb8f12d5f2d278820904df"
+    },
+    {
+      "issues": [],
+      "observed": "本页明确标出 +240° 处的局部替换。该处 T7 为直线，T8 为 R36.43 圆弧，两段共用端点（15.432，83.889）。下方独立引线标出了常规齿形的末段 T9 及其端点。",
+      "page": 4,
+      "number": "P001",
+      "image": "sheet-4.png",
+      "image_sha256": "5d7880802ef9e92b5971c65223bc25a41079cf34c944d647c16576ef5c997957"
+    },
+    {
+      "issues": [],
+      "observed": "C-C 剖面标明 r 向右、Z 向上。上下两条 R44 圆弧在 r=74.378 处分别接 Z=29.4 和 Z=0 的内侧平面，在 r=94.75 处分别到达 Z=24.4 和 Z=5。剖面说明确定了绕 Z 轴回转后保留在两弧之间的齿部材料。",
+      "page": 5,
+      "number": "P001",
+      "image": "sheet-5.png",
+      "image_sha256": "9b84ad68877ace57ec4ca637ca5783bd2f0e641c07371f513bae26bcc9a0f9e4"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "0732f74d037a9468a529b38b1d2d7f423b5a92d44842f2600c1392fb688c066b",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "俯视、主视和右视图按第三角法排列。俯视图的两条引线分别指向 Ø125 轮毂外圆和 Ø25 通孔，两者中心均为（92.391，92.391）。主视图标出轮毂从 Z=29.4 延伸至 Z=70。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "506c0e101cce60995326c8680b417c090bc50dfa21cdbf7f24a6ecd481067e07"
+        },
+        {
+          "issues": [],
+          "observed": "齿形详图取自 Z=14.7 的截面，以孔轴为局部坐标原点。T1 至 T4 的引线分别指向对应轮廓段，三段圆弧均给出半径、圆心和端点，直线 T3 的两端分别接 T2 和 T4。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "a9094fc687c80a776419ceed85e58c2168d91792894e99052fd264c53fab6a9e"
+        },
+        {
+          "issues": [],
+          "observed": "齿顶圆弧 T5 以孔轴为圆心，半径为 94.75。沿轮廓可依次接到圆弧 T6、圆弧 T7 和直线 T8，各相邻段的标注端点一致。",
+          "page": 3,
+          "number": "P001",
+          "image": "sheet-3.png",
+          "image_sha256": "4cd3efcbbcc9b40f9995e0f52eaa41cc15590c007efb8f12d5f2d278820904df"
+        },
+        {
+          "issues": [],
+          "observed": "本页明确标出 +240° 处的局部替换。该处 T7 为直线，T8 为 R36.43 圆弧，两段共用端点（15.432，83.889）。下方独立引线标出了常规齿形的末段 T9 及其端点。",
+          "page": 4,
+          "number": "P001",
+          "image": "sheet-4.png",
+          "image_sha256": "5d7880802ef9e92b5971c65223bc25a41079cf34c944d647c16576ef5c997957"
+        },
+        {
+          "issues": [],
+          "observed": "C-C 剖面标明 r 向右、Z 向上。上下两条 R44 圆弧在 r=74.378 处分别接 Z=29.4 和 Z=0 的内侧平面，在 r=94.75 处分别到达 Z=24.4 和 Z=5。剖面说明确定了绕 Z 轴回转后保留在两弧之间的齿部材料。",
+          "page": 5,
+          "number": "P001",
+          "image": "sheet-5.png",
+          "image_sha256": "9b84ad68877ace57ec4ca637ca5783bd2f0e641c07371f513bae26bcc9a0f9e4"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:24:36+00:00",
+  "revision": "P-dfd9930a1f76-59926f7cbabc",
+  "sha": "dfd9930a1f769b7ce1e51dd1011fb570e50fc16cd7a1a50756ec5f4569339fe9",
+  "attempt": 1,
+  "manifest_sha256": "59926f7cbabc451e2ef34c27622333c677b781f2c7a6a6d6bff55f0cceb09e0c",
+  "numeric_sha256": "4e2463940d53c2ec13d25d8b19cede9530cc33f85718f3c94f58a38a84e23f18"
+}

@@ -19,5 +19,133 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Motors/Stepper/NEMA/Nema-17_Mount_Bracket/Nema-17_Mount_Bracket.fcstd",
     "changes": "Projected, sectioned, dimensioned and rendered two drawing sheets."
+  },
+  "e37e54ea1d82012caf60b181a140e8ae30be707473f438b937729d9edd2f536d": {
+    "author": "Juan Gonzalez-Gomez (Obijuan)",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Bearings/linear_bearings/LM10uu.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "de44417190368b8f3a80bf10be2c407b90a9921311065d4709e724768cb4c703": {
+    "author": "Juan Gonzalez-Gomez (Obijuan)",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Bearings/linear_bearings/LM12uu.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "d06827a9321083e27ca848b6e5216be4231720e8d1d49547c8cb640868a13da5": {
+    "author": "Juan Gonzalez-Gomez (Obijuan)",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Bearings/linear_bearings/LM8uu.fcstd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "e259780baefb92c5914ea9f5ac45b6dc916c65d78c62e23f335ac37578b7be55": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z08.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "dfd9930a1f769b7ce1e51dd1011fb570e50fc16cd7a1a50756ec5f4569339fe9": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z12.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "84874ebace2bf86d05a2698b8d3c92fe3b6d4d5c483440f56f523ddb6b6a9e46": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z16.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "9e88f956d98727649052b1fe05fcf7350496119e0ecdcf7dece8844e6302c3ff": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z20.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "c96bfb6e23ec43415d09b04b823b7a03bc96a24ec55f1b55a9ad5997bf0e405b": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z24.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "9640f811097d65a7fb9537363fc985f34d1c9b5c4a48edfac1ac7587bb068ab8": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z28.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "a10a74e3558e84f2ba795fa3cd09b0eead6b6a1018b02db72c33f897b5e27982": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z32.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "8116f72aa0a5253efda6546813409eabf20122ee79d543eacdd80a2e6ac27e31": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z08.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "ef5b50633a8b80eb51efc27eed3bddaed9c947e89766658a64ab671625c0ca17": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z12.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "931a06959ce9ce8fe45d90d57511766bcbfebfa619e86180f950771e66ffdf72": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z16.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "732f32e5b70b729a7b25f1ec48ec5f1e3c768eb17c1de024ceb071c0d1b7a519": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z20.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "2e2d61a2dabc4ee91d1a35293028675b9f3166755a16f78a059015d29e3ae2e1": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z24.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
+  },
+  "8ef0ad60e441c3ebae433a40308e190f5e276335cdca1a794f02afa86a311150": {
+    "author": "Simone Bignetti",
+    "license": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z28.FCStd",
+    "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+    "distributable": true
   }
 }

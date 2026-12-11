@@ -1,0 +1,1228 @@
+{
+  "solids": 1,
+  "shells_closed": true,
+  "faces": 20,
+  "volume_mm3": 2824.6420831580986,
+  "solid_volumes_mm3": [
+    2824.6420831580986
+  ],
+  "area_mm2": 2161.0073386248105,
+  "bounds_mm": [
+    -7.5,
+    -7.500000000000008,
+    -12.000000000000005,
+    7.5,
+    7.500000000000008,
+    12.000000000000005
+  ],
+  "centroid_mm": [
+    -3.904078086476461e-15,
+    -1.4818737115046675e-15,
+    -8.049645539126724e-17
+  ],
+  "source_sha256": "d06827a9321083e27ca848b6e5216be4231720e8d1d49547c8cb640868a13da5",
+  "source_mm_per_unit": 1.0,
+  "output_unit": "mm",
+  "normalized": {
+    "sha256": "4b8ae28bfcd0574e20dd547fd46197aa7c29832122aceb5ca23c09ff0c3b9f01",
+    "bounds_mm": [
+      -7.5,
+      -7.500000000000008,
+      -12.000000000000005,
+      7.5,
+      7.500000000000008,
+      12.000000000000005
+    ],
+    "volume_mm3": 2824.642083158041,
+    "source_mm_to_normalized_mm": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "unbound_surfaces": [],
+  "bore_walls": [
+    {
+      "face": 19,
+      "axis": "Z",
+      "diameter_mm": 12.4,
+      "center_uv_mm": [
+        7.5,
+        7.5
+      ],
+      "axial_interval_mm": [
+        5.329070518200751e-15,
+        1.4000000000000057
+      ]
+    },
+    {
+      "face": 15,
+      "axis": "Z",
+      "diameter_mm": 8.0,
+      "center_uv_mm": [
+        7.5,
+        7.500000000000015
+      ],
+      "axial_interval_mm": [
+        0.7000000000000046,
+        23.300000000000004
+      ]
+    },
+    {
+      "face": 11,
+      "axis": "Z",
+      "diameter_mm": 12.4,
+      "center_uv_mm": [
+        7.5,
+        7.500000000000016
+      ],
+      "axial_interval_mm": [
+        22.600000000000005,
+        24.000000000000007
+      ]
+    }
+  ],
+  "feature_schedule": [
+    {
+      "kind": "plane",
+      "axis": "Z",
+      "faces": [
+        16
+      ],
+      "values": [
+        0.7
+      ]
+    },
+    {
+      "kind": "plane",
+      "axis": "Z",
+      "faces": [
+        18
+      ],
+      "values": [
+        1.4
+      ]
+    },
+    {
+      "kind": "plane",
+      "axis": "Z",
+      "faces": [
+        2
+      ],
+      "values": [
+        3.3
+      ]
+    },
+    {
+      "kind": "plane",
+      "axis": "Z",
+      "faces": [
+        4
+      ],
+      "values": [
+        4.4
+      ]
+    },
+    {
+      "kind": "plane",
+      "axis": "Z",
+      "faces": [
+        6
+      ],
+      "values": [
+        19.6
+      ]
+    },
+    {
+      "kind": "plane",
+      "axis": "Z",
+      "faces": [
+        8
+      ],
+      "values": [
+        20.7
+      ]
+    },
+    {
+      "kind": "plane",
+      "axis": "Z",
+      "faces": [
+        12
+      ],
+      "values": [
+        22.6
+      ]
+    },
+    {
+      "kind": "plane",
+      "axis": "Z",
+      "faces": [
+        14
+      ],
+      "values": [
+        23.3
+      ]
+    },
+    {
+      "kind": "outer cylinder",
+      "axis": "Z",
+      "faces": [
+        1
+      ],
+      "values": [
+        7.5,
+        7.5,
+        15.0,
+        0.0,
+        3.3
+      ]
+    },
+    {
+      "kind": "outer cylinder",
+      "axis": "Z",
+      "faces": [
+        3
+      ],
+      "values": [
+        7.5,
+        7.5,
+        14.3,
+        3.3,
+        4.4
+      ]
+    },
+    {
+      "kind": "outer cylinder",
+      "axis": "Z",
+      "faces": [
+        5
+      ],
+      "values": [
+        7.5,
+        7.5,
+        15.0,
+        4.4,
+        19.6
+      ]
+    },
+    {
+      "kind": "outer cylinder",
+      "axis": "Z",
+      "faces": [
+        7
+      ],
+      "values": [
+        7.5,
+        7.5,
+        14.3,
+        19.6,
+        20.7
+      ]
+    },
+    {
+      "kind": "outer cylinder",
+      "axis": "Z",
+      "faces": [
+        9
+      ],
+      "values": [
+        7.5,
+        7.5,
+        15.0,
+        20.7,
+        24.0
+      ]
+    },
+    {
+      "kind": "outer cylinder",
+      "axis": "Z",
+      "faces": [
+        13
+      ],
+      "values": [
+        7.5,
+        7.5,
+        9.2,
+        22.6,
+        23.3
+      ]
+    },
+    {
+      "kind": "outer cylinder",
+      "axis": "Z",
+      "faces": [
+        17
+      ],
+      "values": [
+        7.5,
+        7.5,
+        9.2,
+        0.7,
+        1.4
+      ]
+    }
+  ],
+  "template": "benchmark-a4",
+  "documents": [
+    {
+      "number": "P001",
+      "pdf": "drawing.pdf",
+      "dxf": "drawing.dxf",
+      "sheets": [
+        {
+          "layout": "P001-01",
+          "paper_mm": [
+            297,
+            210
+          ]
+        },
+        {
+          "layout": "P001-02",
+          "paper_mm": [
+            297,
+            210
+          ]
+        },
+        {
+          "layout": "P001-03",
+          "paper_mm": [
+            297,
+            210
+          ]
+        },
+        {
+          "layout": "P001-04",
+          "paper_mm": [
+            297,
+            210
+          ]
+        },
+        {
+          "layout": "P001-05",
+          "paper_mm": [
+            297,
+            210
+          ]
+        }
+      ],
+      "views": [
+        {
+          "name": "front",
+          "page": 1,
+          "scale": 1.5,
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset_mm": [
+            53.0,
+            73.0
+          ]
+        },
+        {
+          "name": "right",
+          "page": 1,
+          "scale": 1.5,
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "right": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "offset_mm": [
+            186.0,
+            73.0
+          ]
+        },
+        {
+          "name": "top",
+          "page": 1,
+          "scale": 1.5,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset_mm": [
+            52.97113994407941,
+            152.0
+          ]
+        },
+        {
+          "name": "iso",
+          "page": 1,
+          "scale": 1.5,
+          "normal": [
+            0.5773502691896258,
+            -0.5773502691896258,
+            0.5773502691896258
+          ],
+          "right": [
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "offset_mm": [
+            202.0,
+            151.99608812927642
+          ]
+        },
+        {
+          "name": "top",
+          "page": 2,
+          "scale": 6,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset_mm": [
+            404.88455977631764,
+            114.0
+          ]
+        },
+        {
+          "name": "top",
+          "page": 3,
+          "scale": 6,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset_mm": [
+            714.8845597763177,
+            114.0
+          ]
+        },
+        {
+          "name": "front",
+          "page": 4,
+          "scale": 4,
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset_mm": [
+            1025.0,
+            114.0
+          ]
+        },
+        {
+          "name": "front",
+          "page": 5,
+          "scale": 4,
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset_mm": [
+            1349.0,
+            115.0
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "P001-1",
+          "label": "Envelope X",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "E4"
+          ],
+          "display": "15",
+          "expected": 15.0,
+          "faces": [],
+          "points": [
+            [
+              41.75,
+              54.99999999999999
+            ],
+            [
+              64.25,
+              54.99999999999999
+            ]
+          ]
+        },
+        {
+          "id": "P001-2",
+          "label": "Envelope Z",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "F3"
+          ],
+          "display": "24",
+          "expected": 24.00000000000001,
+          "faces": [],
+          "points": [
+            [
+              41.75,
+              54.99999999999999
+            ],
+            [
+              41.75,
+              91.0
+            ]
+          ]
+        },
+        {
+          "id": "P001-3",
+          "label": "plane",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "102",
+            "103",
+            "105"
+          ],
+          "display": "Z 23.3",
+          "expected": null,
+          "faces": [
+            14
+          ],
+          "points": [
+            [
+              53.0,
+              89.95
+            ],
+            [
+              85,
+              89.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-4",
+          "label": "plane",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "106",
+            "107",
+            "109"
+          ],
+          "display": "Z 22.6",
+          "expected": null,
+          "faces": [
+            12
+          ],
+          "points": [
+            [
+              53.0,
+              88.9
+            ],
+            [
+              85,
+              60.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-5",
+          "label": "Envelope Y",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "15B"
+          ],
+          "display": "15",
+          "expected": 15.000000000000016,
+          "faces": [],
+          "points": [
+            [
+              174.75,
+              54.99999999999999
+            ],
+            [
+              197.25,
+              54.99999999999999
+            ]
+          ]
+        },
+        {
+          "id": "P001-6",
+          "label": "outer cylinder",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "17F",
+            "180",
+            "182",
+            "183",
+            "184"
+          ],
+          "display": "OD  Ø15 | Centre  X 7.5   Y 7.5 | Z 0 to 3.3",
+          "expected": null,
+          "faces": [
+            1
+          ],
+          "points": [
+            [
+              52.97113994407941,
+              163.25
+            ],
+            [
+              85,
+              168.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-7",
+          "label": "outer cylinder",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "185",
+            "186",
+            "188",
+            "189",
+            "18A"
+          ],
+          "display": "OD  Ø15 | Centre  X 7.5   Y 7.5 | Z 4.4 to 19.6",
+          "expected": null,
+          "faces": [
+            5
+          ],
+          "points": [
+            [
+              52.97113994407941,
+              163.25
+            ],
+            [
+              85,
+              139.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-8",
+          "label": "outer cylinder",
+          "document": "P001",
+          "page": 2,
+          "handles": [
+            "1DF",
+            "1E0",
+            "1E2",
+            "1E3",
+            "1E4"
+          ],
+          "display": "OD  Ø15 | Centre  X 7.5   Y 7.5 | Z 20.7 to 24",
+          "expected": null,
+          "faces": [
+            9
+          ],
+          "points": [
+            [
+              404.88455977631764,
+              158.99999999999994
+            ],
+            [
+              488,
+              172.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-9",
+          "label": "outer cylinder",
+          "document": "P001",
+          "page": 2,
+          "handles": [
+            "1E5",
+            "1E6",
+            "1E8",
+            "1E9",
+            "1EA"
+          ],
+          "display": "OD  Ø14.3 | Centre  X 7.5   Y 7.5 | Z 3.3 to 4.4",
+          "expected": null,
+          "faces": [
+            3
+          ],
+          "points": [
+            [
+              404.88455977631764,
+              156.89999999999995
+            ],
+            [
+              488,
+              145.79999999999998
+            ]
+          ]
+        },
+        {
+          "id": "P001-10",
+          "label": "outer cylinder",
+          "document": "P001",
+          "page": 2,
+          "handles": [
+            "1EB",
+            "1EC",
+            "1EE",
+            "1EF",
+            "1F0"
+          ],
+          "display": "OD  Ø14.3 | Centre  X 7.5   Y 7.5 | Z 19.6 to 20.7",
+          "expected": null,
+          "faces": [
+            7
+          ],
+          "points": [
+            [
+              404.88455977631764,
+              156.89999999999995
+            ],
+            [
+              488,
+              119.4
+            ]
+          ]
+        },
+        {
+          "id": "P001-11",
+          "label": "bore",
+          "document": "P001",
+          "page": 2,
+          "handles": [
+            "1F1",
+            "1F2",
+            "1F4",
+            "1F5",
+            "1F6"
+          ],
+          "display": "BORE  Ø12.4 | Centre  X 7.5   Y 7.5 | DEPTH 1.4   Z 22.6 to 24",
+          "expected": null,
+          "faces": [
+            11
+          ],
+          "points": [
+            [
+              404.88455977631764,
+              151.20000000000005
+            ],
+            [
+              488,
+              93.00000000000001
+            ]
+          ]
+        },
+        {
+          "id": "P001-12",
+          "label": "bore",
+          "document": "P001",
+          "page": 2,
+          "handles": [
+            "1F7",
+            "1F8",
+            "1FA",
+            "1FB",
+            "1FC"
+          ],
+          "display": "BORE  Ø12.4 | Centre  X 7.5   Y 7.5 | DEPTH 1.4   Z 0 to 1.4",
+          "expected": null,
+          "faces": [
+            19
+          ],
+          "points": [
+            [
+              404.88455977631764,
+              151.19999999999996
+            ],
+            [
+              488,
+              66.60000000000001
+            ]
+          ]
+        },
+        {
+          "id": "P001-13",
+          "label": "outer cylinder",
+          "document": "P001",
+          "page": 2,
+          "handles": [
+            "1FD",
+            "1FE",
+            "200",
+            "201",
+            "202"
+          ],
+          "display": "OD  Ø9.2 | Centre  X 7.5   Y 7.5 | Z 22.6 to 23.3",
+          "expected": null,
+          "faces": [
+            13
+          ],
+          "points": [
+            [
+              404.88455977631764,
+              141.59999999999997
+            ],
+            [
+              488,
+              40.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-14",
+          "label": "outer cylinder",
+          "document": "P001",
+          "page": 3,
+          "handles": [
+            "22C",
+            "22D",
+            "22F",
+            "230",
+            "231"
+          ],
+          "display": "OD  Ø9.2 | Centre  X 7.5   Y 7.5 | Z 0.7 to 1.4",
+          "expected": null,
+          "faces": [
+            17
+          ],
+          "points": [
+            [
+              714.8845597763177,
+              141.59999999999997
+            ],
+            [
+              798,
+              172.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-15",
+          "label": "bore",
+          "document": "P001",
+          "page": 3,
+          "handles": [
+            "232",
+            "233",
+            "235",
+            "236",
+            "237"
+          ],
+          "display": "BORE  Ø8 | Centre  X 7.5   Y 7.5 | DEPTH 22.6   Z 0.7 to 23.3",
+          "expected": null,
+          "faces": [
+            15
+          ],
+          "points": [
+            [
+              714.8845597763177,
+              138.00000000000006
+            ],
+            [
+              798,
+              40.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-16",
+          "label": "plane",
+          "document": "P001",
+          "page": 4,
+          "handles": [
+            "289",
+            "28A",
+            "28C"
+          ],
+          "display": "Z 20.7",
+          "expected": null,
+          "faces": [
+            8
+          ],
+          "points": [
+            [
+              1025.0,
+              148.8
+            ],
+            [
+              1108,
+              172.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-17",
+          "label": "plane",
+          "document": "P001",
+          "page": 4,
+          "handles": [
+            "28D",
+            "28E",
+            "290"
+          ],
+          "display": "Z 19.6",
+          "expected": null,
+          "faces": [
+            6
+          ],
+          "points": [
+            [
+              1025.0,
+              144.4
+            ],
+            [
+              1108,
+              145.79999999999998
+            ]
+          ]
+        },
+        {
+          "id": "P001-18",
+          "label": "plane",
+          "document": "P001",
+          "page": 4,
+          "handles": [
+            "291",
+            "292",
+            "294"
+          ],
+          "display": "Z 4.4",
+          "expected": null,
+          "faces": [
+            4
+          ],
+          "points": [
+            [
+              1025.0,
+              83.6
+            ],
+            [
+              1108,
+              119.4
+            ]
+          ]
+        },
+        {
+          "id": "P001-19",
+          "label": "plane",
+          "document": "P001",
+          "page": 4,
+          "handles": [
+            "295",
+            "296",
+            "298"
+          ],
+          "display": "Z 3.3",
+          "expected": null,
+          "faces": [
+            2
+          ],
+          "points": [
+            [
+              1025.0,
+              79.2
+            ],
+            [
+              1108,
+              93.00000000000001
+            ]
+          ]
+        },
+        {
+          "id": "P001-20",
+          "label": "plane",
+          "document": "P001",
+          "page": 4,
+          "handles": [
+            "299",
+            "29A",
+            "29C"
+          ],
+          "display": "Z 1.4",
+          "expected": null,
+          "faces": [
+            18
+          ],
+          "points": [
+            [
+              1025.0,
+              71.6
+            ],
+            [
+              1108,
+              66.60000000000001
+            ]
+          ]
+        },
+        {
+          "id": "P001-21",
+          "label": "plane",
+          "document": "P001",
+          "page": 4,
+          "handles": [
+            "29D",
+            "29E",
+            "2A0"
+          ],
+          "display": "Z 0.7",
+          "expected": null,
+          "faces": [
+            16
+          ],
+          "points": [
+            [
+              1025.0,
+              68.8
+            ],
+            [
+              1108,
+              40.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-22",
+          "label": "Bore depth",
+          "document": "P001",
+          "page": 5,
+          "handles": [
+            "2F0"
+          ],
+          "display": "1.4",
+          "expected": 1.4000000000000004,
+          "faces": [
+            19
+          ],
+          "points": [
+            [
+              1349.0,
+              67.0
+            ],
+            [
+              1349.0,
+              72.6
+            ]
+          ]
+        }
+      ],
+      "pages": [
+        "sheet-1.png",
+        "sheet-2.png",
+        "sheet-3.png",
+        "sheet-4.png",
+        "sheet-5.png"
+      ]
+    }
+  ],
+  "repair": 0,
+  "views": [
+    {
+      "name": "front",
+      "page": 1,
+      "scale": 1.5,
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_mm": [
+        53.0,
+        73.0
+      ]
+    },
+    {
+      "name": "right",
+      "page": 1,
+      "scale": 1.5,
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "right": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "offset_mm": [
+        186.0,
+        73.0
+      ]
+    },
+    {
+      "name": "top",
+      "page": 1,
+      "scale": 1.5,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_mm": [
+        52.97113994407941,
+        152.0
+      ]
+    },
+    {
+      "name": "iso",
+      "page": 1,
+      "scale": 1.5,
+      "normal": [
+        0.5773502691896258,
+        -0.5773502691896258,
+        0.5773502691896258
+      ],
+      "right": [
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0
+      ],
+      "offset_mm": [
+        202.0,
+        151.99608812927642
+      ]
+    },
+    {
+      "name": "top",
+      "page": 2,
+      "scale": 6,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_mm": [
+        404.88455977631764,
+        114.0
+      ]
+    },
+    {
+      "name": "top",
+      "page": 3,
+      "scale": 6,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_mm": [
+        714.8845597763177,
+        114.0
+      ]
+    },
+    {
+      "name": "front",
+      "page": 4,
+      "scale": 4,
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_mm": [
+        1025.0,
+        114.0
+      ]
+    },
+    {
+      "name": "front",
+      "page": 5,
+      "scale": 4,
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_mm": [
+        1349.0,
+        115.0
+      ]
+    }
+  ],
+  "paper_scale": "1:1"
+}

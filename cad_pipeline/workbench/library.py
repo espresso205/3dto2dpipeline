@@ -44,12 +44,18 @@ class Revision:
     parent: str = ""
     calibrated: bool = False
     updated: str = ""
+    benchmark: bool = False
 
     def assets(self):
         files = {"drawing.dxf": self.dxf}
         files.update({f"sheet-{i}.png": p for i, p in enumerate(self.pages, 1)})
         if self.pdf:
             files["drawing.pdf"] = self.pdf
+        if self.benchmark:
+            for doc in read(self.facts)["documents"]:
+                for name in (doc["dxf"],doc["pdf"]):
+                    files[name] = self.dxf.parent/name
+            files["model-preview.png"] = self.dxf.parent/"model-preview.png"
         return files
 
     def expected(self):
@@ -63,6 +69,10 @@ class Revision:
 
 def family(path):
     name = path.lower()
+    from ..discovery import FAMILIES,matches
+    for label in FAMILIES:
+        if matches(label,name):
+            return label
     if "plate" in name:
         return "板件"
     if any(v in name for v in ("shaft", "cylinder", "bearing", "pulley", "sprocket")):
@@ -75,6 +85,7 @@ def family(path):
 class Library:
     def __init__(self, work):
         self.work = Path(work).resolve()
+        self._resolved = {}
         self.home = self.work / "workbench"
         self.home.mkdir(parents=True, exist_ok=True)
         with self.db() as db:
@@ -87,6 +98,16 @@ class Library:
                 CREATE TABLE IF NOT EXISTS splits (
                     dataset TEXT, grp TEXT, split TEXT, PRIMARY KEY(dataset,grp));
             """)
+            bundle = ROOT/"data/benchmark-v1"
+            if (bundle/"collection.json").is_file():
+                for entry in read(bundle/"collection.json")["members"]:
+                    receipt = bundle/entry["folder"]/"review.json"
+                    if db.execute("SELECT 1 FROM records WHERE kind='ai-review' AND id=?", (entry["revision"],)).fetchone():
+                        continue
+                    if digest(receipt)!=entry["review_sha256"]:
+                        raise ValueError("样例 AI 审查回执摘要冲突")
+                    db.execute("INSERT OR IGNORE INTO records VALUES ('ai-review',?,?)",
+                               (entry["revision"],receipt.read_text(encoding="utf-8")))
 
     @contextmanager
     def db(self):
@@ -178,6 +199,9 @@ class Library:
             path = src["path"]
             token = data["files"]["drawing.dxf"]["sha256"]
             key = f"P-{sha[:12]}-{token[:12]}"
+            benchmark = data.get("template")=="benchmark-a4"
+            if benchmark:
+                key = f"P-{sha[:12]}-{digest(manifest)[:12]}"
             if sha == NEMA and data["template"] == "nema17-r03":
                 return
             name = Path(path).stem.replace("_", " ")
@@ -206,9 +230,17 @@ class Library:
                 family(path),
                 credits.get(sha),
                 src["revision"],
-                prior[-1].id if prior else "",
+                max(prior,key=lambda r:int(r.version)).id if prior else "",
             )
             output[key].updated = src["updated"]
+            if benchmark:
+                entry=output[key]
+                entry.benchmark=True
+                entry.updated=src.get("drawn") or entry.updated
+                if prior:
+                    entry.name,entry.family=prior[0].name,prior[0].family
+                if read(entry.facts).get("assembly"):
+                    entry.family="装配体"
 
         for m in members:
             append(
@@ -229,12 +261,26 @@ class Library:
                 rev = output[f"P-{sha[:12]}-{token[:12]}"]
                 rev.name, rev.family = m["name"], m["family"]
                 rev.calibrated = m["checks"]["passed"]
+        bundle=ROOT/"data/benchmark-v1"
+        collection=read(bundle/"collection.json")["members"] if (bundle/"collection.json").is_file() else []
+        folders={}
+        for entry in collection:
+            sha=entry["sha"]
+            credits.setdefault(sha,entry["credit"])
+            folders.setdefault(sha,[]).append((entry.get("recipe_dir","reconstruction-v3"),0,
+                bundle/entry["folder"]/"drawing",ROOT/entry["step"],entry["source"],entry["manifest_sha256"]))
         stock = self.inventory()
         sources = {s["sha"]: s for s in stock["sources"] if s["sha"]}
         for m in stock["models"]:
-            # Older recipes remain addressable after a conversion recipe upgrade.
-            for folder in sorted((self.work / "drawings").glob("*/" + m["sha"])):
-                append(m["sha"], folder, self.work / m["step"], sources[m["sha"]])
+            for folder in (self.work/"drawings").glob("*/"+m["sha"]):
+                folders.setdefault(m["sha"],[]).append((folder.parent.name,1,folder,self.work/m["step"],sources[m["sha"]],None))
+        for sha, choices in folders.items():
+            for _,_,folder,step,src,manifest_hash in sorted(choices,key=lambda row:row[:2]):
+                append(sha,folder,step,src,manifest_hash)
+        for entry in collection:
+            rev=output[entry["revision"]]
+            rev.name=entry["name"]
+            rev.family=family(rev.source_path) if entry["family"]=="回转件" else entry["family"]
         for row in reversed(self.records("revision")):
             parent = output[row["parent"]]
             folder = self.home / "revisions" / row["id"]
@@ -259,4 +305,8 @@ class Library:
                 )
             )
             output[rev.id] = rev
+        self._resolved = output
         return output
+
+    def resolve(self, key):
+        return self._resolved.get(key) or self.revisions()[key]

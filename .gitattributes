@@ -1,10 +1,10 @@
 * text=auto
-*.step -text
-*.stp -text
-*.dxf -text
+*.step binary
+*.stp binary
+*.dxf binary
 *.png binary
 *.pdf binary
 # The public-input manifests and review receipts bind the original bytes.
 cases/** -text
 docs/sample/** -text
-data/** -text
+data/** -text whitespace=trailing-space,space-before-tab,cr-at-eol

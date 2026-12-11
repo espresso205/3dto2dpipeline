@@ -27,12 +27,13 @@ def main():
         from importlib import import_module
         import_module("matplotlib.backends.backend_pdf")  # check the renderer before claiming work
         return 0
-    source, output = map(Path, sys.argv[1:])
+    source, output = map(Path, sys.argv[1:3])
+    repair = int(sys.argv[3]) if len(sys.argv)>3 else 0
     sha = source.stem
     if digest(source) != sha:
         raise ValueError("Cached STEP differs from its recorded SHA-256")
     try:
-        template, review = generate(source, output, sha)
+        template, review = generate(source, output, sha, repair)
     except RejectedModel as exc:
         print(str(exc), file=sys.stderr)
         return 3
@@ -41,7 +42,7 @@ def main():
     atomic_json(output / "manifest.json", dict(schema="step-drawing/1", recipe=RECIPE,
                 source_sha256=sha, template=template, review=review, files=files,
                 repository=PROJECT_URL, code_commit=code_commit(),
-                tools={name: version(name) for name in ("simplecadapi", "ezdxf", "matplotlib")}))
+                tools={name: version(name) for name in ("simplecadapi", "ezdxf", "matplotlib", "pymupdf")}))
     return 0
 
 

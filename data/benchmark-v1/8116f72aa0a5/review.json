@@ -1,0 +1,103 @@
+{
+  "engine": "codex-cli",
+  "review_protocol": "pdf-visual/2",
+  "started": "2026-12-11T09:24:57+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "俯视图、主视图和右视图按第三角法布置，主视图和右视图的外廓尺寸均为 144.742 mm，主视图标出总厚 29.4 mm。俯视图引线落在中心孔轮廓上，注明 Ø25 通孔，孔心相对包络基准为 X=72.371、Y=72.371 mm。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "d22bb4e643aade73d500a6d0ca9669541ef3f0dff90be35004df8bdd0be7f24b"
+    },
+    {
+      "issues": [],
+      "observed": "齿形详图取自 Z=14.7 mm 的中截面，以孔轴为局部坐标原点。T1 至 T4 的引线分别指向对应轮廓段，直线给出两端坐标，圆弧另给出半径和圆心。图头注明八齿等分、节距角 45°。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "65b7d66eb694714f8b78761b6c6e3cc12277fb47a2fefd10f39fcf07f04212cd"
+    },
+    {
+      "issues": [],
+      "observed": "T5 齿顶圆弧以孔轴为圆心，半径为 76.5 mm。沿相邻齿侧可按共有端点依次接入 T6、T7 两段圆弧和 T8 直线，各段引线落点可辨。",
+      "page": 3,
+      "number": "P001",
+      "image": "sheet-3.png",
+      "image_sha256": "fa091fc78cf889d9774eb2d818e60036d7ef50dd69b6fc9dda819455003ed705"
+    },
+    {
+      "issues": [],
+      "observed": "T9 圆弧给出半径 14.716 mm、圆心和两端坐标，补全单齿扇区。图上方单独标出 +180° 齿位的两项替换：T7 取直线，T8 取 R38.084 圆弧，两段共用端点（15.243，62.262）mm。",
+      "page": 4,
+      "number": "P001",
+      "image": "sheet-4.png",
+      "image_sha256": "435864834816878bd26138a9ff7011bd754529875bc7154b129e528cb5146966"
+    },
+    {
+      "issues": [],
+      "observed": "C-C 径向剖面给出上下两条 R51 齿冠圆弧的圆心和端点。在 r=76.5 mm 处，实体从 Z=6 延伸至 Z=23.4 mm。在 r=52.5 mm 处，两弧分别接入向内延伸的 Z=0 和 Z=29.4 mm 平面。图注明确保留两弧之间的齿体。",
+      "page": 5,
+      "number": "P001",
+      "image": "sheet-5.png",
+      "image_sha256": "b382ccfd82927a8c7c8635f732eb0b6728b8890d833aa4019b53b8b4558fec38"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "fe8baf60cf47baa1b5c695986ea4acc27f1feb9946dd68e96f2a0c9b57bb6ba5",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "俯视图、主视图和右视图按第三角法布置，主视图和右视图的外廓尺寸均为 144.742 mm，主视图标出总厚 29.4 mm。俯视图引线落在中心孔轮廓上，注明 Ø25 通孔，孔心相对包络基准为 X=72.371、Y=72.371 mm。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "d22bb4e643aade73d500a6d0ca9669541ef3f0dff90be35004df8bdd0be7f24b"
+        },
+        {
+          "issues": [],
+          "observed": "齿形详图取自 Z=14.7 mm 的中截面，以孔轴为局部坐标原点。T1 至 T4 的引线分别指向对应轮廓段，直线给出两端坐标，圆弧另给出半径和圆心。图头注明八齿等分、节距角 45°。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "65b7d66eb694714f8b78761b6c6e3cc12277fb47a2fefd10f39fcf07f04212cd"
+        },
+        {
+          "issues": [],
+          "observed": "T5 齿顶圆弧以孔轴为圆心，半径为 76.5 mm。沿相邻齿侧可按共有端点依次接入 T6、T7 两段圆弧和 T8 直线，各段引线落点可辨。",
+          "page": 3,
+          "number": "P001",
+          "image": "sheet-3.png",
+          "image_sha256": "fa091fc78cf889d9774eb2d818e60036d7ef50dd69b6fc9dda819455003ed705"
+        },
+        {
+          "issues": [],
+          "observed": "T9 圆弧给出半径 14.716 mm、圆心和两端坐标，补全单齿扇区。图上方单独标出 +180° 齿位的两项替换：T7 取直线，T8 取 R38.084 圆弧，两段共用端点（15.243，62.262）mm。",
+          "page": 4,
+          "number": "P001",
+          "image": "sheet-4.png",
+          "image_sha256": "435864834816878bd26138a9ff7011bd754529875bc7154b129e528cb5146966"
+        },
+        {
+          "issues": [],
+          "observed": "C-C 径向剖面给出上下两条 R51 齿冠圆弧的圆心和端点。在 r=76.5 mm 处，实体从 Z=6 延伸至 Z=23.4 mm。在 r=52.5 mm 处，两弧分别接入向内延伸的 Z=0 和 Z=29.4 mm 平面。图注明确保留两弧之间的齿体。",
+          "page": 5,
+          "number": "P001",
+          "image": "sheet-5.png",
+          "image_sha256": "b382ccfd82927a8c7c8635f732eb0b6728b8890d833aa4019b53b8b4558fec38"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:25:25+00:00",
+  "revision": "P-8116f72aa0a5-69e51d81388e",
+  "sha": "8116f72aa0a5253efda6546813409eabf20122ee79d543eacdd80a2e6ac27e31",
+  "attempt": 1,
+  "manifest_sha256": "69e51d81388e70fcecb8538f284c2c664ebf9d6daa257cda65a7771501c485d8",
+  "numeric_sha256": "bcf4e1712bfe7d165b6db0a26e9595cfe5cd79f48f41da3810082109524de259"
+}

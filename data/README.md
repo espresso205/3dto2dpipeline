@@ -1,4 +1,14 @@
-# 三维与二维配对样例
+# 三维与二维配对数据
+
+## 当前评测题包
+
+当前挑战包的三题分别为 83 分链轮、71 分支架和 60 分直线轴承。冻结准入线为 45/100。五页链轮图经读图生成的候选 STEP 取得 99.9224/100。[挑战包](benchmark-v1/challenge-v2.zip) · [逐题难度](benchmark-v1/challenge-snapshot.json) · [评分文件](benchmark-v1/evidence/sprocket-z08/score.json)
+
+## 校准与库存历史快照
+
+12 道基准样例包含十个解析件、NEMA‑17 和双销装配。另有 16 道从 FreeCAD-library 固定提交回填的机械件。两包各自保存题面、对应 GT 和逐件署名。直接下载 ZIP 可用于评测，仓库中的图版清单和逐页审查回执可在工作台中打开。[解析件与装配题包](benchmark-v1/reconstruction-v1.zip) · [采集库存题包](benchmark-v1/inventory-v1.zip) · [逐件清单](benchmark-v1/collection.json) · [回填验收](benchmark-v1/evidence/acceptance.json)
+
+## 历史配对样例
 
 三件模型均从 FreeCAD-library 的提交 `abe9eaf5243196137c68b25dda740b30dae6a423` 下载。每个目录含原始 STEP、可编辑 DXF、两页 A4 PDF、两张 PNG、几何测量及文件摘要。[数据集清单](examples-v1/dataset.json)
 

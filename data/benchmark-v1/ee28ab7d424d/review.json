@@ -1,0 +1,54 @@
+{
+  "engine": "codex-cli",
+  "started": "2026-12-11T09:12:51+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "B 向视图给出 50 × 50 mm 安装面。Ø22.5 通孔中心距左边 25 mm、距底边 28.75 mm。四个 Ø4 通孔横纵中心距均为 31 mm，左下孔由 9.5 mm 和 13.35 mm 定位。C 向视图中，两条贯通长圆槽宽 4 mm，槽端为 R2。10 mm 和 30 mm 的定位尺寸均落在槽端圆心线上。",
+      "page": 1,
+      "number": "Q01",
+      "image": "sheet-1.png",
+      "image_sha256": "0185e447b05d77088067f506de0ca63030a24e60a8a9ea312a00b2b417b1df57"
+    },
+    {
+      "issues": [],
+      "observed": "主视图以 B、C 箭头对应第 1 页的视向。34、12、4、20 mm 尺寸定位加强筋两端圆弧的圆心，4×R1 标注及相切说明确定斜边。说明还明确两侧筋与外侧面齐平，并给出四处 4 × 45° 倒角及其两端的 R1 过渡。Y = 25 mm 的 A—A 断面以剖面线示出实体侧，底板和立板均厚 3 mm，根部内圆角为 R0.5、外圆角为 R3，立板中断处与中心通孔相符。",
+      "page": 2,
+      "number": "Q01",
+      "image": "sheet-2.png",
+      "image_sha256": "c2494053c6128ef12251d5f435e330cba835785c36064c3b8a02d52c3ecd177d"
+    }
+  ],
+  "documents": [
+    {
+      "number": "Q01",
+      "pdf_sha256": "2825393bfc3e62b5b1a682cb649d7fb7d950020953b06b0d3b62d3a16499f219",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "B 向视图给出 50 × 50 mm 安装面。Ø22.5 通孔中心距左边 25 mm、距底边 28.75 mm。四个 Ø4 通孔横纵中心距均为 31 mm，左下孔由 9.5 mm 和 13.35 mm 定位。C 向视图中，两条贯通长圆槽宽 4 mm，槽端为 R2。10 mm 和 30 mm 的定位尺寸均落在槽端圆心线上。",
+          "page": 1,
+          "number": "Q01",
+          "image": "sheet-1.png",
+          "image_sha256": "0185e447b05d77088067f506de0ca63030a24e60a8a9ea312a00b2b417b1df57"
+        },
+        {
+          "issues": [],
+          "observed": "主视图以 B、C 箭头对应第 1 页的视向。34、12、4、20 mm 尺寸定位加强筋两端圆弧的圆心，4×R1 标注及相切说明确定斜边。说明还明确两侧筋与外侧面齐平，并给出四处 4 × 45° 倒角及其两端的 R1 过渡。Y = 25 mm 的 A—A 断面以剖面线示出实体侧，底板和立板均厚 3 mm，根部内圆角为 R0.5、外圆角为 R3，立板中断处与中心通孔相符。",
+          "page": 2,
+          "number": "Q01",
+          "image": "sheet-2.png",
+          "image_sha256": "c2494053c6128ef12251d5f435e330cba835785c36064c3b8a02d52c3ecd177d"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:13:09+00:00",
+  "revision": "P-ee28ab7d424d-e5a292b70cf7",
+  "sha": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+  "attempt": 0,
+  "manifest_sha256": "e5a292b70cf75d8695fb830364d1b6e4888235fc651bfd9edebc007226c75572",
+  "numeric_sha256": "5e1758859dfce932cdddffb2da50d80cba7db74ce2e8df609275d05a0c42f000"
+}

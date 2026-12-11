@@ -1,0 +1,38 @@
+{
+  "engine": "codex-cli",
+  "started": "2026-12-11T09:12:38+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "俯视图的两条引线分别指向两个同心圆，均标为外径，中心均为 X=8、Y=8。Ø10 段从 Z=0 至 12，Ø16 段从 Z=12 至 19，单位为毫米。主视图的 Z=12 引线落在台肩处，总高标为 19 mm。右视图和轴测图均显示大径段位于上方。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "6470fcdc908edb223489732cb829a07a2ceff95a164c870bcf6b8fa073cd0038"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "0774b76f65da0403050758f18345b83902aee4b61cb4f23fff3f59dd0ce0f6ea",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "俯视图的两条引线分别指向两个同心圆，均标为外径，中心均为 X=8、Y=8。Ø10 段从 Z=0 至 12，Ø16 段从 Z=12 至 19，单位为毫米。主视图的 Z=12 引线落在台肩处，总高标为 19 mm。右视图和轴测图均显示大径段位于上方。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "6470fcdc908edb223489732cb829a07a2ceff95a164c870bcf6b8fa073cd0038"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:12:59+00:00",
+  "revision": "P-172becf1f1c7-8deff9debffe",
+  "sha": "172becf1f1c70dca28aca063025f2fcdb70eb747cef9f41c97cc2da414cde732",
+  "attempt": 0,
+  "manifest_sha256": "8deff9debffec8ade2cc5d72789de26b224a63f9377609637be9d6f13c948724",
+  "numeric_sha256": "ed9455d03b3ab18bb53ad0a323f64ef0a054a6d2ed4243b47d3040f9765a1288"
+}

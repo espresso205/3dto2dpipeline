@@ -25,6 +25,11 @@ def status(lib, rev, report=None):
         return "pending"
     if rev.id in ("Q01-r02", "Q01-r03") or rev.calibrated:
         return "approved"
+    if rev.benchmark:
+        try:
+            return lib.record("ai-review",rev.id)["state"]
+        except KeyError:
+            return "pending"
     return "returned" if rev.id == "Q01-r01" else "pending"
 
 

@@ -1,0 +1,657 @@
+{
+  "id": "inventory-v1",
+  "name": "inventory",
+  "version": "v1",
+  "created": "2026-12-11T09:34:40+00:00",
+  "schema": "step-benchmark/1",
+  "plan_digest": "84579949a2fe671dc18d99448514308dbdd993709b518f067531a92ff8a4a1d0",
+  "settings": {
+    "dataset": "inventory",
+    "revisions": [
+      "P-e37e54ea1d82-c77eaf68f828",
+      "P-de4441719036-a4c371855eda",
+      "P-d06827a93210-57fe2bef5cdf",
+      "P-e259780baefb-73934d1aa7a0",
+      "P-dfd9930a1f76-59926f7cbabc",
+      "P-84874ebace2b-27c98017f49e",
+      "P-9e88f956d987-4e6b79564178",
+      "P-c96bfb6e23ec-b5b9335a05e0",
+      "P-9640f811097d-f14e9473fae2",
+      "P-a10a74e3558e-e722b23b1504",
+      "P-8116f72aa0a5-69e51d81388e",
+      "P-ef5b50633a8b-fa65432316e2",
+      "P-931a06959ce9-01a6f409c4ea",
+      "P-732f32e5b70b-893a410b3873",
+      "P-2e2d61a2dabc-ed7ac4de235d",
+      "P-8ef0ad60e441-9ccbb7564e86"
+    ],
+    "format": "pdf",
+    "include_dxf": false
+  },
+  "members": [
+    {
+      "case": "Q001",
+      "revision": "P-e37e54ea1d82-c77eaf68f828",
+      "sha": "e37e54ea1d82012caf60b181a140e8ae30be707473f438b937729d9edd2f536d",
+      "name": "LM10uu",
+      "credit": {
+        "author": "Juan Gonzalez-Gomez (Obijuan)",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Bearings/linear_bearings/LM10uu.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "d8f37a9e57eef36b899ba3ea12dddba7042877628937f3c2a2f47204127718b0",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "fbeb23c895b4b32ae02ff4a415a7ffed5f1963d26581334eb5ee7996d1c7c2ad"
+        }
+      ],
+      "inputs": {
+        "case": "Q001",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "fbeb23c895b4b32ae02ff4a415a7ffed5f1963d26581334eb5ee7996d1c7c2ad",
+            "bytes": 924909
+          }
+        ]
+      },
+      "inputs_sha256": "de07b70e294ff29da0eac246742e70c499786f9660773b3acc7fdabadbe2a451"
+    },
+    {
+      "case": "Q002",
+      "revision": "P-de4441719036-a4c371855eda",
+      "sha": "de44417190368b8f3a80bf10be2c407b90a9921311065d4709e724768cb4c703",
+      "name": "LM12uu",
+      "credit": {
+        "author": "Juan Gonzalez-Gomez (Obijuan)",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Bearings/linear_bearings/LM12uu.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "37bb713121b7c9f8741b6a41c26a2d235a4f17dddc0e525ec0640f8fdea9c745",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "9533cca69c46680a5b7c5e6217738c83e6bcc22b1fbe7e09b6c4019ef0973424"
+        }
+      ],
+      "inputs": {
+        "case": "Q002",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "9533cca69c46680a5b7c5e6217738c83e6bcc22b1fbe7e09b6c4019ef0973424",
+            "bytes": 982288
+          }
+        ]
+      },
+      "inputs_sha256": "238651b10e590ffb38649a2c450c719e6093f1b012681c5fc601e8c5c820fb2d"
+    },
+    {
+      "case": "Q003",
+      "revision": "P-d06827a93210-57fe2bef5cdf",
+      "sha": "d06827a9321083e27ca848b6e5216be4231720e8d1d49547c8cb640868a13da5",
+      "name": "LM8uu",
+      "credit": {
+        "author": "Juan Gonzalez-Gomez (Obijuan)",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Bearings/linear_bearings/LM8uu.fcstd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "626b2cb92a951b9fb9b68cfa68b5d915e3057adab2429488cbad17e53d04bb06",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "354e961e679a27846cdc093109ed455a61932da32aed74cf2c7ff147fbae791d"
+        }
+      ],
+      "inputs": {
+        "case": "Q003",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "354e961e679a27846cdc093109ed455a61932da32aed74cf2c7ff147fbae791d",
+            "bytes": 859843
+          }
+        ]
+      },
+      "inputs_sha256": "e8704cb1ffd73ef59b60e107a29b23f338d9682103b517062ea8baa44a0b2283"
+    },
+    {
+      "case": "Q004",
+      "revision": "P-e259780baefb-73934d1aa7a0",
+      "sha": "e259780baefb92c5914ea9f5ac45b6dc916c65d78c62e23f335ac37578b7be55",
+      "name": "Sprocket ANSI simplex 1¾x1¼ z08",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z08.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "3f355108cfeba54e23fa516f378f072be9915e2c17cd0921f4aecb348f515882",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "bb5b157e283137951e0d5694470d1537fdc194f2eed182945bf137f202b02b95"
+        }
+      ],
+      "inputs": {
+        "case": "Q004",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "bb5b157e283137951e0d5694470d1537fdc194f2eed182945bf137f202b02b95",
+            "bytes": 659892
+          }
+        ]
+      },
+      "inputs_sha256": "6ae721bd334b4e6c119c596f9be8e5980e78b248aaabb2e54e832889365afc9c"
+    },
+    {
+      "case": "Q005",
+      "revision": "P-dfd9930a1f76-59926f7cbabc",
+      "sha": "dfd9930a1f769b7ce1e51dd1011fb570e50fc16cd7a1a50756ec5f4569339fe9",
+      "name": "Sprocket ANSI simplex 1¾x1¼ z12",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z12.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "5ed25e1f0a4db7b53f47eb7c16a1208dd69efec19337679c080da11ff03553fe",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "0732f74d037a9468a529b38b1d2d7f423b5a92d44842f2600c1392fb688c066b"
+        }
+      ],
+      "inputs": {
+        "case": "Q005",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "0732f74d037a9468a529b38b1d2d7f423b5a92d44842f2600c1392fb688c066b",
+            "bytes": 688381
+          }
+        ]
+      },
+      "inputs_sha256": "8d0149d3470efa838584a20dd6e3fa902ff3bf2b8930d8f531c34a00bb67533d"
+    },
+    {
+      "case": "Q006",
+      "revision": "P-84874ebace2b-27c98017f49e",
+      "sha": "84874ebace2bf86d05a2698b8d3c92fe3b6d4d5c483440f56f523ddb6b6a9e46",
+      "name": "Sprocket ANSI simplex 1¾x1¼ z16",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z16.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "73cc8ff400f059c85631366b4878240fba2482122a8f148362a7aeff2900c6e8",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "8395b7854f5c5a133895904841a21c4dcb0998c81a0359024fd0a32a8a56479e"
+        }
+      ],
+      "inputs": {
+        "case": "Q006",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "8395b7854f5c5a133895904841a21c4dcb0998c81a0359024fd0a32a8a56479e",
+            "bytes": 695095
+          }
+        ]
+      },
+      "inputs_sha256": "a8e963dd1e815bd1575f8aed09a2f8c400105602a7632858fb6e3966ea09cb1b"
+    },
+    {
+      "case": "Q007",
+      "revision": "P-9e88f956d987-4e6b79564178",
+      "sha": "9e88f956d98727649052b1fe05fcf7350496119e0ecdcf7dece8844e6302c3ff",
+      "name": "Sprocket ANSI simplex 1¾x1¼ z20",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z20.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "2113791d53a9b57ee5be27ac8f8203b5d02f0f3a5b649bb6f78719543e8c1d5e",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "7ed904411a900d6022b9fd56060df3a0af5fec48022890233112a9e002f74bff"
+        }
+      ],
+      "inputs": {
+        "case": "Q007",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "7ed904411a900d6022b9fd56060df3a0af5fec48022890233112a9e002f74bff",
+            "bytes": 701516
+          }
+        ]
+      },
+      "inputs_sha256": "0ac3f043231f38184eb765d1fed621e307611fa55b5e5c96803b1328bf3a9b61"
+    },
+    {
+      "case": "Q008",
+      "revision": "P-c96bfb6e23ec-b5b9335a05e0",
+      "sha": "c96bfb6e23ec43415d09b04b823b7a03bc96a24ec55f1b55a9ad5997bf0e405b",
+      "name": "Sprocket ANSI simplex 1¾x1¼ z24",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z24.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "7e9e4ebc0e0d07b7279fd30df1031c614abeca2c4344ef42b65613d7f3f8741d",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "96c62f041cbe784932f1acbfb1b46c5a39a4a2bf0b3a88a966908ce461f24a14"
+        }
+      ],
+      "inputs": {
+        "case": "Q008",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "96c62f041cbe784932f1acbfb1b46c5a39a4a2bf0b3a88a966908ce461f24a14",
+            "bytes": 711997
+          }
+        ]
+      },
+      "inputs_sha256": "756e69c8437d0fe6bb53b7e45c8a693288f45766a1df048ae373965fb16503c1"
+    },
+    {
+      "case": "Q009",
+      "revision": "P-9640f811097d-f14e9473fae2",
+      "sha": "9640f811097d65a7fb9537363fc985f34d1c9b5c4a48edfac1ac7587bb068ab8",
+      "name": "Sprocket ANSI simplex 1¾x1¼ z28",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z28.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "c2605bdb213de7702cd27029ad5d22b3193799a24ba337750569f9e3eaeabccb",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "25eee3731454b69f4676c5e56aec60e77dc5d400f88cb0ea972615bb42fba080"
+        }
+      ],
+      "inputs": {
+        "case": "Q009",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "25eee3731454b69f4676c5e56aec60e77dc5d400f88cb0ea972615bb42fba080",
+            "bytes": 724502
+          }
+        ]
+      },
+      "inputs_sha256": "9d2f4dcf7c734bb672ed71222064a31679e9d7d24884ea46343b5cada39691df"
+    },
+    {
+      "case": "Q010",
+      "revision": "P-a10a74e3558e-e722b23b1504",
+      "sha": "a10a74e3558e84f2ba795fa3cd09b0eead6b6a1018b02db72c33f897b5e27982",
+      "name": "Sprocket ANSI simplex 1¾x1¼ z32",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%201%C2%BEx1%C2%BC/Sprocket%20ANSI%20simplex%201%C2%BEx1%C2%BC%20z32.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "dfa7307e3dc45246ab0c9d9d71c38d2a450b178da5a19006cce000d1b415d89d",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "c8f816c8cea611fb8012b1195aaeb47011050845217f2be8cefcad060f7c5180"
+        }
+      ],
+      "inputs": {
+        "case": "Q010",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "c8f816c8cea611fb8012b1195aaeb47011050845217f2be8cefcad060f7c5180",
+            "bytes": 747039
+          }
+        ]
+      },
+      "inputs_sha256": "44fc0c8dc242acc3fc82300a8d79afcec807efe1e7d469ec3ba5bef23630c032"
+    },
+    {
+      "case": "Q011",
+      "revision": "P-8116f72aa0a5-69e51d81388e",
+      "sha": "8116f72aa0a5253efda6546813409eabf20122ee79d543eacdd80a2e6ac27e31",
+      "name": "Sprocket ANSI simplex 2x1¼ z08",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z08.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "b16d7792d21f5ba8f538145b4b2f1cd05320cde70f6730fbf128ac5f66faa017",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "fe8baf60cf47baa1b5c695986ea4acc27f1feb9946dd68e96f2a0c9b57bb6ba5"
+        }
+      ],
+      "inputs": {
+        "case": "Q011",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "fe8baf60cf47baa1b5c695986ea4acc27f1feb9946dd68e96f2a0c9b57bb6ba5",
+            "bytes": 639558
+          }
+        ]
+      },
+      "inputs_sha256": "a7af6bb5c32ea1dbfe6bc16edc9c902f6dbe778431f339fb40ba6579fba74e8f"
+    },
+    {
+      "case": "Q012",
+      "revision": "P-ef5b50633a8b-fa65432316e2",
+      "sha": "ef5b50633a8b80eb51efc27eed3bddaed9c947e89766658a64ab671625c0ca17",
+      "name": "Sprocket ANSI simplex 2x1¼ z12",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z12.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "c9047a8a069b4024c8eea539b0051ddd52c2d2211f3a826491aa2335c8188ec4",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "875b8d3eccdf9dd276682e171e6dfb898a225ae2f8c8bdb27babcd3f333c6d0c"
+        }
+      ],
+      "inputs": {
+        "case": "Q012",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "875b8d3eccdf9dd276682e171e6dfb898a225ae2f8c8bdb27babcd3f333c6d0c",
+            "bytes": 691767
+          }
+        ]
+      },
+      "inputs_sha256": "aa15144b833875fcb33b9ab35c6a11f7707fc95bf8a45f86a38550bd72ad241b"
+    },
+    {
+      "case": "Q013",
+      "revision": "P-931a06959ce9-01a6f409c4ea",
+      "sha": "931a06959ce9ce8fe45d90d57511766bcbfebfa619e86180f950771e66ffdf72",
+      "name": "Sprocket ANSI simplex 2x1¼ z16",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z16.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "bb9ccfd669e25121133e60d47d2c8b97825e2edb870e43856c53f464e7e052fd",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "2b48357d65b1184521d47d90a2b818d207ed6afefa4ac17e1a815737f71a467c"
+        }
+      ],
+      "inputs": {
+        "case": "Q013",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "2b48357d65b1184521d47d90a2b818d207ed6afefa4ac17e1a815737f71a467c",
+            "bytes": 705388
+          }
+        ]
+      },
+      "inputs_sha256": "876e81138c505708257028788ce4d21cfe9d129b55036558175a93a77226ea87"
+    },
+    {
+      "case": "Q014",
+      "revision": "P-732f32e5b70b-893a410b3873",
+      "sha": "732f32e5b70b729a7b25f1ec48ec5f1e3c768eb17c1de024ceb071c0d1b7a519",
+      "name": "Sprocket ANSI simplex 2x1¼ z20",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z20.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "f1bc23ed4cc447b91f141dd115e043013a98c7926586300d3b6223757b8020d6",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "e98700023c5bbf5faee2d009add3ef786cf529566ab58132a3b77b15c842205b"
+        }
+      ],
+      "inputs": {
+        "case": "Q014",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "e98700023c5bbf5faee2d009add3ef786cf529566ab58132a3b77b15c842205b",
+            "bytes": 709931
+          }
+        ]
+      },
+      "inputs_sha256": "3c95b7eff5d95ee500cb7a8a68f81bd7c44946067349979daeb3520683e3e68c"
+    },
+    {
+      "case": "Q015",
+      "revision": "P-2e2d61a2dabc-ed7ac4de235d",
+      "sha": "2e2d61a2dabc4ee91d1a35293028675b9f3166755a16f78a059015d29e3ae2e1",
+      "name": "Sprocket ANSI simplex 2x1¼ z24",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z24.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "99fc8ace9f9bb86609185abec39fc14abf2fedbc7b2192caae8f810da5b15be4",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "f3044f19afbe00d2e4717e12e262919f452e53008054693ab49067c0ba0ebb75"
+        }
+      ],
+      "inputs": {
+        "case": "Q015",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "f3044f19afbe00d2e4717e12e262919f452e53008054693ab49067c0ba0ebb75",
+            "bytes": 733987
+          }
+        ]
+      },
+      "inputs_sha256": "665a115c3ebf29f2f84bc08d8b3f5adc676857ca0b01b8a49dd422364ecdfe34"
+    },
+    {
+      "case": "Q016",
+      "revision": "P-8ef0ad60e441-9ccbb7564e86",
+      "sha": "8ef0ad60e441c3ebae433a40308e190f5e276335cdca1a794f02afa86a311150",
+      "name": "Sprocket ANSI simplex 2x1¼ z28",
+      "credit": {
+        "author": "Simone Bignetti",
+        "license": "CC-BY-3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Chains/Sprocket/ISO%20606/Simplex%202x1%C2%BC/Sprocket%20ANSI%20simplex%202x1%C2%BC%20z28.FCStd",
+        "changes": "Projection, dimensioning, detail views and PDF layout for nominal STEP reconstruction.",
+        "distributable": true
+      },
+      "binding": "f7a2e22d17cfd0b9656e6a6d73fa41aa5f5fb47da6ea9537630aa4326d47e929",
+      "pages": 5,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 5,
+          "pdf_sha256": "12d55a3a7c29d3edbfd031bdba4746ee0ab79f94ee2a1788ce5d6e5ef1b72cf1"
+        }
+      ],
+      "inputs": {
+        "case": "Q016",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "12d55a3a7c29d3edbfd031bdba4746ee0ab79f94ee2a1788ce5d6e5ef1b72cf1",
+            "bytes": 745889
+          }
+        ]
+      },
+      "inputs_sha256": "e12fa6eba88cc36f4f18a55b37f72ba99468afff95539df3c82b3bb986e2204a"
+    }
+  ]
+}

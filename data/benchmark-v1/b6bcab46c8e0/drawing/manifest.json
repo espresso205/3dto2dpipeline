@@ -1,0 +1,72 @@
+{
+  "schema": "step-drawing/1",
+  "recipe": "reconstruction-v3",
+  "source_sha256": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+  "template": "benchmark-a4",
+  "review": "pending",
+  "files": {
+    "drawing.dxf": {
+      "sha256": "bf73d39388d5e7c1723dd4957179e2a26f2b1e1839eeb23b5adeaab26c6c6e0e",
+      "bytes": 75323
+    },
+    "drawing.pdf": {
+      "sha256": "b150f95f1a0fc9764f7d36ebc287b25bf5799bab49e30d6c59f31bf78c7d1b29",
+      "bytes": 156866
+    },
+    "model-preview.png": {
+      "sha256": "143feef99528b194858a5c64f79a8c87b77ffc629a7f9df652c24708828c34ab",
+      "bytes": 6556
+    },
+    "model.json": {
+      "sha256": "02c113995b2663f4560d4e5605f4793c808f42c5666658bad3841626fc43c24f",
+      "bytes": 15416
+    },
+    "normalized.step": {
+      "sha256": "ff5f2e4300b675924543b98243054f79635cd9ec77a486300885fd0bb66307fb",
+      "bytes": 28461
+    },
+    "numeric-review.json": {
+      "sha256": "05ac8786fd9f8543645104ea103c2f154aa93538f6f33f9e9ea757a96c7cba27",
+      "bytes": 15032
+    },
+    "P001.dxf": {
+      "sha256": "9e9f63c61b39cf51d1793723f141ece7c3053802fd2f2f4db92cc8c518d91d01",
+      "bytes": 61111
+    },
+    "P001.pdf": {
+      "sha256": "7918fd4e0c678029261db1d38e8be71c9fe2b3d7b68a9e8648db8c79e9f8e67c",
+      "bytes": 61368
+    },
+    "P002.dxf": {
+      "sha256": "117cfb9e438977454d29b5ce5d3fb72eaaaaf8748b8bc9092b2280d22ee4f445",
+      "bytes": 66486
+    },
+    "P002.pdf": {
+      "sha256": "b1ceaca80d68f9f4928a5258e2192b99339569b1809301f044fafc089bd70f38",
+      "bytes": 67780
+    },
+    "sheet-1.png": {
+      "sha256": "044331ece0eec3396896d0686c3ffa3f643020e80fbf00065748da6a596b2c59",
+      "bytes": 85298
+    },
+    "sheet-2.png": {
+      "sha256": "ec949a6b54ba565fae672bf136ee546f1f4d280e5bb8aa93f8c029ca3499d53f",
+      "bytes": 111223
+    },
+    "sheet-3.png": {
+      "sha256": "1267857f0234728b2d45d64c6cb09ed348c960f7cd2b746e8388d20178ed0db1",
+      "bytes": 62942
+    },
+    "sheet-4.png": {
+      "sha256": "9fd825a046de551783e21f38779604fb089fd079e5f8a053e36ea690d6c8370a",
+      "bytes": 69726
+    }
+  },
+  "repository": "https://github.com/espresso205/3dto2dpipeline",
+  "code_commit": null,
+  "tools": {
+    "simplecadapi": "2.3.0.post1",
+    "ezdxf": "1.4.5",
+    "matplotlib": "3.10.7"
+  }
+}

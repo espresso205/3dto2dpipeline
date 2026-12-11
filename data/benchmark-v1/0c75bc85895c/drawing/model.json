@@ -1,0 +1,462 @@
+{
+  "solids": 1,
+  "shells_closed": true,
+  "faces": 8,
+  "volume_mm3": 7642.300888156921,
+  "solid_volumes_mm3": [
+    7642.300888156921
+  ],
+  "area_mm2": 2981.6991118430774,
+  "bounds_mm": [
+    0.0,
+    0.0,
+    0.0,
+    40.0,
+    24.0,
+    8.0
+  ],
+  "centroid_mm": [
+    20.059195437177564,
+    12.014798859294391,
+    3.987667617254675
+  ],
+  "source_sha256": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d",
+  "source_mm_per_unit": 1.0,
+  "output_unit": "mm",
+  "normalized": {
+    "sha256": "4c6604a96decbb4cfdd6c4d4014170535038a6988c12ac8f68a096f37cc05f12",
+    "bounds_mm": [
+      0.0,
+      0.0,
+      0.0,
+      40.0,
+      24.0,
+      8.0
+    ],
+    "volume_mm3": 7642.300888156921,
+    "source_mm_to_normalized_mm": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "unbound_surfaces": [],
+  "bore_walls": [
+    {
+      "face": 7,
+      "axis": "Z",
+      "diameter_mm": 4.0,
+      "center_uv_mm": [
+        8.0,
+        9.0
+      ],
+      "axial_interval_mm": [
+        5.0,
+        8.0
+      ]
+    }
+  ],
+  "feature_schedule": [
+    {
+      "kind": "plane",
+      "axis": "Z",
+      "faces": [
+        8
+      ],
+      "values": [
+        5.0
+      ]
+    }
+  ],
+  "template": "benchmark-a4",
+  "documents": [
+    {
+      "number": "P001",
+      "pdf": "drawing.pdf",
+      "dxf": "drawing.dxf",
+      "sheets": [
+        {
+          "layout": "P001-01",
+          "paper_mm": [
+            297,
+            210
+          ]
+        },
+        {
+          "layout": "P001-02",
+          "paper_mm": [
+            297,
+            210
+          ]
+        }
+      ],
+      "views": [
+        {
+          "name": "front",
+          "page": 1,
+          "scale": 1.25,
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset_mm": [
+            28.0,
+            68.0
+          ]
+        },
+        {
+          "name": "right",
+          "page": 1,
+          "scale": 1.25,
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "right": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "offset_mm": [
+            171.0,
+            68.0
+          ]
+        },
+        {
+          "name": "top",
+          "page": 1,
+          "scale": 1.25,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset_mm": [
+            28.0,
+            137.0
+          ]
+        },
+        {
+          "name": "iso",
+          "page": 1,
+          "scale": 1.25,
+          "normal": [
+            0.5773502691896258,
+            -0.5773502691896258,
+            0.5773502691896258
+          ],
+          "right": [
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "offset_mm": [
+            173.7157287525381,
+            152.0
+          ]
+        },
+        {
+          "name": "front",
+          "page": 2,
+          "scale": 3,
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset_mm": [
+            359.0,
+            103.0
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "P001-1",
+          "label": "Envelope X",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "B6"
+          ],
+          "display": "40",
+          "expected": 40.0,
+          "faces": [],
+          "points": [
+            [
+              28.0,
+              68.0
+            ],
+            [
+              78.0,
+              68.0
+            ]
+          ]
+        },
+        {
+          "id": "P001-2",
+          "label": "Envelope Z",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "C5"
+          ],
+          "display": "8",
+          "expected": 8.0,
+          "faces": [],
+          "points": [
+            [
+              28.0,
+              68.0
+            ],
+            [
+              28.0,
+              78.0
+            ]
+          ]
+        },
+        {
+          "id": "P001-3",
+          "label": "plane",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "D4",
+            "D5",
+            "D7"
+          ],
+          "display": "Z 5",
+          "expected": null,
+          "faces": [
+            8
+          ],
+          "points": [
+            [
+              38.0,
+              74.25
+            ],
+            [
+              85,
+              89.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-4",
+          "label": "Envelope Y",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "E9"
+          ],
+          "display": "24",
+          "expected": 24.0,
+          "faces": [],
+          "points": [
+            [
+              171.0,
+              68.0
+            ],
+            [
+              201.0,
+              68.0
+            ]
+          ]
+        },
+        {
+          "id": "P001-5",
+          "label": "bore",
+          "document": "P001",
+          "page": 1,
+          "handles": [
+            "103",
+            "104",
+            "106",
+            "107",
+            "108"
+          ],
+          "display": "BORE  Ø4 | Centre  X 8   Y 9 | DEPTH 3   Z 5 to 8",
+          "expected": null,
+          "faces": [
+            7
+          ],
+          "points": [
+            [
+              38.0,
+              150.75
+            ],
+            [
+              85,
+              168.2
+            ]
+          ]
+        },
+        {
+          "id": "P001-6",
+          "label": "Bore depth",
+          "document": "P001",
+          "page": 2,
+          "handles": [
+            "136"
+          ],
+          "display": "3",
+          "expected": 3.0,
+          "faces": [
+            7
+          ],
+          "points": [
+            [
+              383.0,
+              118.0
+            ],
+            [
+              383.0,
+              127.0
+            ]
+          ]
+        }
+      ],
+      "pages": [
+        "sheet-1.png",
+        "sheet-2.png"
+      ]
+    }
+  ],
+  "repair": 0,
+  "views": [
+    {
+      "name": "front",
+      "page": 1,
+      "scale": 1.25,
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_mm": [
+        28.0,
+        68.0
+      ]
+    },
+    {
+      "name": "right",
+      "page": 1,
+      "scale": 1.25,
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "right": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "offset_mm": [
+        171.0,
+        68.0
+      ]
+    },
+    {
+      "name": "top",
+      "page": 1,
+      "scale": 1.25,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_mm": [
+        28.0,
+        137.0
+      ]
+    },
+    {
+      "name": "iso",
+      "page": 1,
+      "scale": 1.25,
+      "normal": [
+        0.5773502691896258,
+        -0.5773502691896258,
+        0.5773502691896258
+      ],
+      "right": [
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0
+      ],
+      "offset_mm": [
+        173.7157287525381,
+        152.0
+      ]
+    },
+    {
+      "name": "front",
+      "page": 2,
+      "scale": 3,
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_mm": [
+        359.0,
+        103.0
+      ]
+    }
+  ],
+  "paper_scale": "1:1"
+}

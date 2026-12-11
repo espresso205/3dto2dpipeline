@@ -107,6 +107,17 @@ def marks(doc, handles, boxes):
 
 
 def inspect(rev):
+    if rev.benchmark:
+        from ..storage import check_drawing
+        folder = rev.dxf.parent
+        manifest = check_drawing(folder,rev.sha)
+        numeric = read(folder/"numeric-review.json")
+        signature = fingerprint(manifest)
+        return dict(dxf_sha256=manifest["files"]["drawing.dxf"]["sha256"],binding=signature,
+                    dimension_digest=fingerprint(numeric["rows"]),format_digest=fingerprint(numeric["pages"]),
+                    geometry_report=numeric,format_report={"pages":numeric["pages"]},rows=numeric["rows"],
+                    issues=numeric["issues"],covered=numeric["covered"],total=numeric["total"],
+                    policy=manifest["template"],facts=read(rev.facts))
     files = list(rev.assets().values()) + [rev.facts]
     if rev.manifest:
         files.append(rev.manifest)

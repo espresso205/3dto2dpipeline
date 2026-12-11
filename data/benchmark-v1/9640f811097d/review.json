@@ -1,0 +1,103 @@
+{
+  "engine": "codex-cli",
+  "review_protocol": "pdf-visual/2",
+  "started": "2026-12-11T09:24:35+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "第三角投影的俯视、主视和右视方向明确。俯视图引线分别指向 Ø160 轮毂外缘和 Ø30 通孔孔缘，两者共用中心（207.039，207.039）。轮毂从 Z=29.4 延伸至 Z=75，主视图标出总高 75 和包络宽度 414.077。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "35652c7442f586008d4ed934a9f6c8baab00f97c4ae52e5f6d33fd671bea58f6"
+    },
+    {
+      "issues": [],
+      "observed": "齿形取自 Z=14.7 截面，局部 X、Y 坐标以孔轴为原点。T1 至 T4 的引线可分别追踪到对应轮廓段，直线有两端坐标，圆弧另有半径和圆心。页首注明周向均布 28 齿。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "9c404a015a7703dc92cc11229412b89d80854d8e4b3ec63b94a7d9dd4449f78e"
+    },
+    {
+      "issues": [],
+      "observed": "T5 齿顶圆弧标为 R208，圆心位于局部原点（0，0）。其两端坐标分别与 T4、T6 衔接。另一侧齿廓的 T6、T7 圆弧和 T8 直线均有独立引线。",
+      "page": 3,
+      "number": "P001",
+      "image": "sheet-3.png",
+      "image_sha256": "82f350ff82708dc0eccee6d1d79ffa0129af02f213ccead2646d5a2c5a8a0259"
+    },
+    {
+      "issues": [],
+      "observed": "T9 标为 R14.078，并给出两端和圆心坐标。+308.571° 齿位的替换标注明确指定 T7 为直线、T8 为 R36.43 圆弧，两段共用端点（16.16，198.857）。",
+      "page": 4,
+      "number": "P001",
+      "image": "sheet-4.png",
+      "image_sha256": "e87fe5b79e519314d56dc37bfc82482c3b5b6038d74d5ded5188bc39454f6460"
+    },
+    {
+      "issues": [],
+      "observed": "C-C 径向剖面给出上下两条 R44 圆弧的圆心和端点。在 r=208 处，保留的齿体位于 Z=5 至 Z=24.4 之间。在 r=187.628 处，上下圆弧分别接入 Z=29.4 和 Z=0 的平面，图注指明平面向内延伸。",
+      "page": 5,
+      "number": "P001",
+      "image": "sheet-5.png",
+      "image_sha256": "e332350336fdd10c28e9f14b7c37d51e5393d48fa0552b6ec7f3956da96a6f90"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "25eee3731454b69f4676c5e56aec60e77dc5d400f88cb0ea972615bb42fba080",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "第三角投影的俯视、主视和右视方向明确。俯视图引线分别指向 Ø160 轮毂外缘和 Ø30 通孔孔缘，两者共用中心（207.039，207.039）。轮毂从 Z=29.4 延伸至 Z=75，主视图标出总高 75 和包络宽度 414.077。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "35652c7442f586008d4ed934a9f6c8baab00f97c4ae52e5f6d33fd671bea58f6"
+        },
+        {
+          "issues": [],
+          "observed": "齿形取自 Z=14.7 截面，局部 X、Y 坐标以孔轴为原点。T1 至 T4 的引线可分别追踪到对应轮廓段，直线有两端坐标，圆弧另有半径和圆心。页首注明周向均布 28 齿。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "9c404a015a7703dc92cc11229412b89d80854d8e4b3ec63b94a7d9dd4449f78e"
+        },
+        {
+          "issues": [],
+          "observed": "T5 齿顶圆弧标为 R208，圆心位于局部原点（0，0）。其两端坐标分别与 T4、T6 衔接。另一侧齿廓的 T6、T7 圆弧和 T8 直线均有独立引线。",
+          "page": 3,
+          "number": "P001",
+          "image": "sheet-3.png",
+          "image_sha256": "82f350ff82708dc0eccee6d1d79ffa0129af02f213ccead2646d5a2c5a8a0259"
+        },
+        {
+          "issues": [],
+          "observed": "T9 标为 R14.078，并给出两端和圆心坐标。+308.571° 齿位的替换标注明确指定 T7 为直线、T8 为 R36.43 圆弧，两段共用端点（16.16，198.857）。",
+          "page": 4,
+          "number": "P001",
+          "image": "sheet-4.png",
+          "image_sha256": "e87fe5b79e519314d56dc37bfc82482c3b5b6038d74d5ded5188bc39454f6460"
+        },
+        {
+          "issues": [],
+          "observed": "C-C 径向剖面给出上下两条 R44 圆弧的圆心和端点。在 r=208 处，保留的齿体位于 Z=5 至 Z=24.4 之间。在 r=187.628 处，上下圆弧分别接入 Z=29.4 和 Z=0 的平面，图注指明平面向内延伸。",
+          "page": 5,
+          "number": "P001",
+          "image": "sheet-5.png",
+          "image_sha256": "e332350336fdd10c28e9f14b7c37d51e5393d48fa0552b6ec7f3956da96a6f90"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:25:18+00:00",
+  "revision": "P-9640f811097d-f14e9473fae2",
+  "sha": "9640f811097d65a7fb9537363fc985f34d1c9b5c4a48edfac1ac7587bb068ab8",
+  "attempt": 1,
+  "manifest_sha256": "f14e9473fae22e546362c32eea784cbc96e477ee55edc286dbb2c1a5691f4f0b",
+  "numeric_sha256": "1c96f998a48369ed6c09b832b9d144ad3520af86c41f2a17fb0666457946000f"
+}

@@ -58,6 +58,9 @@ def source_projection(rev):
 def reference_image(lib, rev, page):
     if not 1 <= page <= len(rev.pages):
         raise KeyError(page)
+    if rev.benchmark:
+        from .reference import image
+        return image(lib,rev,page)
     # Schedule pages refer to the same four principal/isometric views.
     index = page if rev.sha == NEMA else 1
     target = lib.home / "projections" / rev.id

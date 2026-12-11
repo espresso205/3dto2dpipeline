@@ -1,0 +1,483 @@
+{
+  "id": "reconstruction-v1",
+  "name": "reconstruction",
+  "version": "v1",
+  "created": "2026-12-11T09:29:07+00:00",
+  "schema": "step-benchmark/1",
+  "plan_digest": "e24d30825733ab17824495041c9296011d030d03d8f0ed7555c9485c4505eb62",
+  "settings": {
+    "dataset": "reconstruction",
+    "revisions": [
+      "P-e1ce00080be3-21156aabcac4",
+      "P-257b7f00ce56-c651eed24727",
+      "P-0c75bc85895c-97fc1d78c4a0",
+      "P-8b89a5b1a450-b271b1b61eef",
+      "P-53fd65ce98f5-ba9906098d34",
+      "P-50419f1e432a-1ac23387d733",
+      "P-172becf1f1c7-8deff9debffe",
+      "P-751822af8da8-c366b41f6ae7",
+      "P-41b231515450-d67979516885",
+      "P-c7659c774c7f-b68ee76aab16",
+      "P-ee28ab7d424d-e5a292b70cf7",
+      "P-b6bcab46c8e0-d5b9923bf06b"
+    ],
+    "format": "pdf",
+    "include_dxf": false
+  },
+  "members": [
+    {
+      "case": "Q001",
+      "revision": "P-e1ce00080be3-21156aabcac4",
+      "sha": "e1ce00080be3846dbac8fb20d4a61614a2bfa0f44052128ee70878c0feb544cc",
+      "name": "通孔板 01",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "binding": "35cc9c6712aa001177ae17e7e2aecc95f2d81ec7bcf565b502cef93cd8431392",
+      "pages": 1,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 1,
+          "pdf_sha256": "59de797e1ab4aefb02f642a3329f18c00db27409a052978299036aa5713365eb"
+        }
+      ],
+      "inputs": {
+        "case": "Q001",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "59de797e1ab4aefb02f642a3329f18c00db27409a052978299036aa5713365eb",
+            "bytes": 84280
+          }
+        ]
+      },
+      "inputs_sha256": "87541168e8a150af41e99b6649b65340356930783f2e18f368270a13b4b6b981"
+    },
+    {
+      "case": "Q002",
+      "revision": "P-257b7f00ce56-c651eed24727",
+      "sha": "257b7f00ce56c112d138ad36c94f8ed6822789aa9178ef7027b5b84d47612c0e",
+      "name": "通孔板 02",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "binding": "2314c6a387070ffe1edd13e422a4e78d743a68ea55a6d766c5855ccffa54d8bd",
+      "pages": 1,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 1,
+          "pdf_sha256": "1f342346aeab9b9a00e03892d6050a686a1333705cae20e9f8d0eccecf53ee57"
+        }
+      ],
+      "inputs": {
+        "case": "Q002",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "1f342346aeab9b9a00e03892d6050a686a1333705cae20e9f8d0eccecf53ee57",
+            "bytes": 81174
+          }
+        ]
+      },
+      "inputs_sha256": "a5d0570007051299c73016040a2bc258bdd30c33f205b2cec2c2e13125ce7f10"
+    },
+    {
+      "case": "Q003",
+      "revision": "P-0c75bc85895c-97fc1d78c4a0",
+      "sha": "0c75bc85895c4e6724d8d79e3f87ba97908174b404918941cdf569214920fd6d",
+      "name": "盲孔板 01",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "binding": "2e5c13cd8e84805ceb7bb87efc87b3c663e17ae5776128df12c08033909e1d30",
+      "pages": 2,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 2,
+          "pdf_sha256": "84b0c6fe12a3ce95b5ef4617dd822da5a2bd0e69290e4b50648a4ba1179de02a"
+        }
+      ],
+      "inputs": {
+        "case": "Q003",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "84b0c6fe12a3ce95b5ef4617dd822da5a2bd0e69290e4b50648a4ba1179de02a",
+            "bytes": 124809
+          }
+        ]
+      },
+      "inputs_sha256": "934b5e454cbe2741bbfbc5164d475672b12114b838086c369cf60642ac3aea73"
+    },
+    {
+      "case": "Q004",
+      "revision": "P-8b89a5b1a450-b271b1b61eef",
+      "sha": "8b89a5b1a450ceaf284e6e9abb7a6302e6899dd361adc8c551114276fad36577",
+      "name": "盲孔板 02",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "binding": "bfeaae4e2b2ecf27bc4bb706739ac7da65b4c83c262ec3987fa4b3bc65ff095c",
+      "pages": 2,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 2,
+          "pdf_sha256": "6a87228608d3932bfbed9b4ae36f0d7488ffe96675e0cae5406415bd23b3e97d"
+        }
+      ],
+      "inputs": {
+        "case": "Q004",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "6a87228608d3932bfbed9b4ae36f0d7488ffe96675e0cae5406415bd23b3e97d",
+            "bytes": 120169
+          }
+        ]
+      },
+      "inputs_sha256": "2daad4673f6c29f87f9a301e68ce524018d49aedf8c3f9efad66f15d72c4d7ae"
+    },
+    {
+      "case": "Q005",
+      "revision": "P-53fd65ce98f5-ba9906098d34",
+      "sha": "53fd65ce98f5bc87dc35fe2a8653eea6b7af0d182a4267fe4d16e884e0e55cf8",
+      "name": "长圆槽板 01",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "binding": "c18ba314cbce45d02e48a47719c0717d9e74f11ee0a922f3bd17b561387a0033",
+      "pages": 1,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 1,
+          "pdf_sha256": "c3820d29c69aab77c2d8f9aa735deb97fb3c2324e54376781b25427bafbce978"
+        }
+      ],
+      "inputs": {
+        "case": "Q005",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "c3820d29c69aab77c2d8f9aa735deb97fb3c2324e54376781b25427bafbce978",
+            "bytes": 81347
+          }
+        ]
+      },
+      "inputs_sha256": "cceda41a947f5e4aa2d3d351ed3802553ea5d42dc69bf5b7f8747f27cc8a2ada"
+    },
+    {
+      "case": "Q006",
+      "revision": "P-50419f1e432a-1ac23387d733",
+      "sha": "50419f1e432adb2e9e6c9e647a1aa13953d7fe19e7a4ad99f6dbca56c2b8cee6",
+      "name": "长圆槽板 02",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "binding": "b77def22519f8cabfe58a4ac0c3281c81fc2f78b9f0ecb2f3129d0147efe2679",
+      "pages": 1,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 1,
+          "pdf_sha256": "95a2bddd78897be42dd7c5f60bfc5b7d81f75125de508eefff41bd354d5a86b4"
+        }
+      ],
+      "inputs": {
+        "case": "Q006",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "95a2bddd78897be42dd7c5f60bfc5b7d81f75125de508eefff41bd354d5a86b4",
+            "bytes": 78062
+          }
+        ]
+      },
+      "inputs_sha256": "d94cf713b47264706b66cf084b99ad54cff70c698c3c71c5ef48de1fb85e6000"
+    },
+    {
+      "case": "Q007",
+      "revision": "P-172becf1f1c7-8deff9debffe",
+      "sha": "172becf1f1c70dca28aca063025f2fcdb70eb747cef9f41c97cc2da414cde732",
+      "name": "台阶轴 01",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "binding": "8767e55137f7502d157a69c1e76cd197433405e545da41f70247e7c1db212562",
+      "pages": 1,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 1,
+          "pdf_sha256": "0774b76f65da0403050758f18345b83902aee4b61cb4f23fff3f59dd0ce0f6ea"
+        }
+      ],
+      "inputs": {
+        "case": "Q007",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "0774b76f65da0403050758f18345b83902aee4b61cb4f23fff3f59dd0ce0f6ea",
+            "bytes": 82143
+          }
+        ]
+      },
+      "inputs_sha256": "5217e807faa957530790f7b3006a6845e5443a059ea9b0f47c456faae4c5d04f"
+    },
+    {
+      "case": "Q008",
+      "revision": "P-751822af8da8-c366b41f6ae7",
+      "sha": "751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d",
+      "name": "台阶轴 02",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "binding": "c54d22c3ccd249d534c08bd8dcaff645c8a3758f8ef063eb13feb69273389672",
+      "pages": 1,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 1,
+          "pdf_sha256": "5c121d4c76b571d2c0fda9a193d2accb05f2e7e10bc970337856099933376fa0"
+        }
+      ],
+      "inputs": {
+        "case": "Q008",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "5c121d4c76b571d2c0fda9a193d2accb05f2e7e10bc970337856099933376fa0",
+            "bytes": 83275
+          }
+        ]
+      },
+      "inputs_sha256": "7b1c19853d7105fddcf8f14de44fb8f1fdeb7a7662c3271cb62f991dd7eb2e15"
+    },
+    {
+      "case": "Q009",
+      "revision": "P-41b231515450-d67979516885",
+      "sha": "41b2315154506fd04cce7886b3c95a3935bbd80e7ba6cef827086133760360b5",
+      "name": "非对称支架 01",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "binding": "8e7335f175a30d4fa0cb79d71466d8d8548907701585d2c9a85af1c009b0fa31",
+      "pages": 2,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 2,
+          "pdf_sha256": "a458bee047864775b74a346e2a6a4190cef338289beea206eddb06d40a716a9d"
+        }
+      ],
+      "inputs": {
+        "case": "Q009",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "a458bee047864775b74a346e2a6a4190cef338289beea206eddb06d40a716a9d",
+            "bytes": 131894
+          }
+        ]
+      },
+      "inputs_sha256": "6d0e0e3f70624648d789029837fe740e4f62d010246881b89bf4f49fa8e5a8f6"
+    },
+    {
+      "case": "Q010",
+      "revision": "P-c7659c774c7f-b68ee76aab16",
+      "sha": "c7659c774c7fb8a747408b7ddf8a5503fa13500a602e6f76da4097c810c9f637",
+      "name": "非对称支架 02",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/calibration.py"
+      },
+      "binding": "db43529074abe18314ebc1666ba34ea511c3add02bd574fbd4b441706904a09a",
+      "pages": 2,
+      "documents": [
+        {
+          "number": "P001",
+          "pages": 2,
+          "pdf_sha256": "00ca75557b23cbb3827cc498a942f3017ee4f8069c2fad910007581d29b91f95"
+        }
+      ],
+      "inputs": {
+        "case": "Q010",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "00ca75557b23cbb3827cc498a942f3017ee4f8069c2fad910007581d29b91f95",
+            "bytes": 127938
+          }
+        ]
+      },
+      "inputs_sha256": "c47e47d147bd4717c481dd8e509a9443d968ff830e0965d166feff6f5e375cda"
+    },
+    {
+      "case": "Q011",
+      "revision": "P-ee28ab7d424d-e5a292b70cf7",
+      "sha": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+      "name": "NEMA-17 电机安装支架",
+      "credit": {
+        "author": "Juan Jose Luna Espinosa",
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Motors/Stepper/NEMA/Nema-17_Mount_Bracket/Nema-17_Mount_Bracket.fcstd",
+        "changes": "Projected, sectioned, dimensioned and rendered two drawing sheets."
+      },
+      "binding": "a648813604b77b6601bd9173458952d8072c0fa22a936d8d2ea607c43ca4acd2",
+      "pages": 2,
+      "documents": [
+        {
+          "number": "Q01",
+          "pages": 2,
+          "pdf_sha256": "2825393bfc3e62b5b1a682cb649d7fb7d950020953b06b0d3b62d3a16499f219"
+        }
+      ],
+      "inputs": {
+        "case": "Q011",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "Q01.pdf",
+            "sha256": "2825393bfc3e62b5b1a682cb649d7fb7d950020953b06b0d3b62d3a16499f219",
+            "bytes": 558444
+          }
+        ]
+      },
+      "inputs_sha256": "7e4f29c0a94f5e5a421783068b1a5ccce50ceddb776374d43ef4f1140c846026"
+    },
+    {
+      "case": "Q012",
+      "revision": "P-b6bcab46c8e0-d5b9923bf06b",
+      "sha": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+      "name": "双销定位装配",
+      "credit": {
+        "author": "3dto2dpipeline",
+        "license": "项目生成样件",
+        "evidence": "https://github.com/espresso205/3dto2dpipeline/blob/main/case_tools/twin_pin.py"
+      },
+      "binding": "bb8e0b62dd6079f62149b1e3e9a4336717a68b63a7145be06b34794b784287cf",
+      "pages": 4,
+      "documents": [
+        {
+          "number": "A001",
+          "pages": 2,
+          "pdf_sha256": "b150f95f1a0fc9764f7d36ebc287b25bf5799bab49e30d6c59f31bf78c7d1b29"
+        },
+        {
+          "number": "P001",
+          "pages": 1,
+          "pdf_sha256": "7918fd4e0c678029261db1d38e8be71c9fe2b3d7b68a9e8648db8c79e9f8e67c"
+        },
+        {
+          "number": "P002",
+          "pages": 1,
+          "pdf_sha256": "b1ceaca80d68f9f4928a5258e2192b99339569b1809301f044fafc089bd70f38"
+        }
+      ],
+      "inputs": {
+        "case": "Q012",
+        "files": [
+          {
+            "path": "TASK.md",
+            "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda",
+            "bytes": 186
+          },
+          {
+            "path": "A001.pdf",
+            "sha256": "b150f95f1a0fc9764f7d36ebc287b25bf5799bab49e30d6c59f31bf78c7d1b29",
+            "bytes": 156866
+          },
+          {
+            "path": "P001.pdf",
+            "sha256": "7918fd4e0c678029261db1d38e8be71c9fe2b3d7b68a9e8648db8c79e9f8e67c",
+            "bytes": 61368
+          },
+          {
+            "path": "P002.pdf",
+            "sha256": "b1ceaca80d68f9f4928a5258e2192b99339569b1809301f044fafc089bd70f38",
+            "bytes": 67780
+          }
+        ]
+      },
+      "inputs_sha256": "653a835fbb08787fb195567dedd040c7004cc67360b2df675ecfdf76d83db2c7"
+    }
+  ]
+}

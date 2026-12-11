@@ -2,7 +2,6 @@
 
 import sqlite3
 import subprocess
-import sys
 import zipfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -13,31 +12,54 @@ from typing import Literal
 from urllib.parse import urlsplit
 from uuid import uuid4
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Form, File, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, SecretStr
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ..storage import digest, now
-from . import archive, fusion, nx, sampling
+from . import archive, fusion, nx, sampling, schedules, packs, catalogue
 from .inspection import inspect, triangulation
 from .library import ROOT, Library, read
 from .metrics import weekly
-from .releases import Conflict, freeze, preview, status
+from .releases import Conflict, status
 from .revisions import derive, reference_image
+
+
+class AgentConfig(BaseModel):
+    mode: Literal["custom", "local"]
+    model: str = Field("", pattern=r"^[A-Za-z0-9._:-]{0,100}$")
+    api_key: SecretStr = SecretStr("")
+
+
+class Admission(BaseModel):
+    minimum: int = Field(ge=1, le=100)
 
 
 class Sync(BaseModel):
     request_id: str = Field(min_length=1, max_length=96)
     repo: str = "FreeCAD/FreeCAD-library"
-    prefix: str = "Mechanical Parts/Mountings"
+    prefix: str = "/"
     ref: str = "HEAD"
     fetch_count: int = Field(10, ge=0)
     convert_count: int = Field(5, ge=0)
     workers: int = Field(2, gt=0)
     fill: bool = False
     retry_failed: bool = False
+    url: str = ""
+    keywords: str = Field("", max_length=512)
+    search: str = ""
+    agent: bool = True
+    source_license: str = ""
+    source_author: str = ""
+    license_url: str = ""
+
+
+class Schedule(Sync):
+    source: Literal["github", "browser", "examples"]
+    daily_at: str = Field("09:00", pattern=r"^(?:[01][0-9]|2[0-3]):[0-5][0-9]$")
+    every_minutes: int = Field(0, ge=0, le=1439)
 
 
 class Decision(BaseModel):
@@ -51,19 +73,14 @@ class Decision(BaseModel):
 
 class Build(BaseModel):
     dataset: str = Field("mechanical", pattern=r"^[A-Za-z0-9_-]{1,64}$")
-    seed: int = 42
-    ratios: list[int] = [80, 10, 10]
-    family: str = ""
-    source: str = ""
-    license: str = ""
-    max_pages: int = 0
-    max_faces: int = Field(0, ge=0)
-    revisions: list[str] = []
-    input_profile: Literal["mixed", "png", "dxf"] = "mixed"
+    revisions: list[str] = Field(min_length=1, max_length=1000)
+    format: Literal["pdf", "png", "jpeg"] = "pdf"
+    include_dxf: bool = False
 
 
 class RevisionRequest(BaseModel):
     binding: str
+    number: str = ""
     note: str = Field(min_length=1, max_length=2000)
     dxf: str | None = Field(None, max_length=24 * 1024 * 1024)
 
@@ -94,13 +111,22 @@ def create_app(work):
     archive.install(lib)
     app = FastAPI(title="零件档案 · STEP 制图工作台", version="1.0")
     app.state.library = lib
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "[::1]", "testserver"])
+    app.add_middleware(
+        TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "[::1]", "testserver"]
+    )
     lock = RLock()
     app.include_router(sampling.routes(lib, lock))
     app.include_router(nx.routes(lib, lock))
     queue = ThreadPoolExecutor(max_workers=1, thread_name_prefix="workbench-queue")
+    from .submissions import routes
+    from ..auto_review import interrupted, review_batch
+
+    app.include_router(routes(lib, ThreadPoolExecutor(max_workers=2, thread_name_prefix="step-score")))
+    pending = interrupted(lib)
+    if pending:
+        queue.submit(review_batch, lib.work, pending, 2)
     for job in lib.records("job"):
-        if job["state"] in ("queued", "running"):
+        if job["state"] in ("queued", "running") and not job.get("schedule"):
             job.update(state="interrupted", detail="服务重新启动；下次采集将复用已入库的资产")
             lib.save("job", job["id"], job, replace=True)
 
@@ -127,6 +153,29 @@ def create_app(work):
     async def duplicate(request, error):
         return JSONResponse({"detail": "该记录已存在，请刷新"}, 409)
 
+    from ..difficulty import policy
+
+    from .. import agent_settings
+
+    @app.get("/v1/settings/agent")
+    def agent():
+        return agent_settings.public(lib.work)
+
+    @app.post("/v1/settings/agent")
+    def configure_agent(req: AgentConfig):
+        with lock:
+            return agent_settings.configure(lib.work, req.mode, req.model, req.api_key.get_secret_value())
+
+    @app.get("/v1/settings/admission")
+    def admission():
+        return policy(lib)
+
+    @app.post("/v1/settings/admission")
+    def change_admission(req: Admission):
+        with lock:
+            lib.save("settings", "admission", req.model_dump(), replace=True)
+        return policy(lib)
+
     def runs():
         return lib.records("evaluation") + fusion.historical()
 
@@ -134,50 +183,8 @@ def create_app(work):
     def operations(start: date | None = None):
         return weekly(lib, runs(), start)
 
-    def run_batch(source, req, job):
-        log = lib.home / "jobs" / (job["id"] + ".log")
-        log.parent.mkdir(exist_ok=True)
-        try:
-            job.update(state="running")
-            lib.save("job", job["id"], job, replace=True)
-            args = [
-                sys.executable,
-                "-X",
-                "utf8",
-                str(ROOT / "pipeline.py"),
-                "run",
-                "--work-dir",
-                str(lib.work),
-                "--fetch-count",
-                str(req.fetch_count),
-                "--convert-count",
-                str(req.convert_count),
-                "--workers",
-                str(req.workers),
-            ]
-            if source == "examples":
-                args += ["--local-dir", str(ROOT / "data/examples-v1")]
-            else:
-                args += ["--repo", req.repo, "--prefix", req.prefix, "--ref", req.ref]
-            if req.fill:
-                args.append("--fill")
-            if req.retry_failed:
-                args.append("--retry-failed")
-            with log.open("w", encoding="utf-8") as out:
-                proc = subprocess.run(args, cwd=ROOT, stderr=out, stdout=subprocess.PIPE)
-            import json
-
-            if proc.stdout:
-                job["result"] = json.loads(proc.stdout)
-            job["state"] = "completed" if proc.returncode == 0 else "failed"
-        except Exception as error:
-            job.update(state="failed", detail=str(error))
-        finally:
-            job["finished"] = now()
-            lib.save("job", job["id"], job, replace=True)
-
     @app.post("/v1/sources/{source}/sync", status_code=202)
-    def sync(source: Literal["github", "examples"], req: Sync):
+    def sync(source: Literal["github", "examples", "browser"], req: Sync):
         from .library import fingerprint
 
         key = "job-" + fingerprint([source, req.request_id])[:24]
@@ -189,8 +196,70 @@ def create_app(work):
                 return old
             job = dict(id=key, state="queued", source=source, request=req.model_dump(), created=now())
             lib.save("job", key, job)
-            queue.submit(run_batch, source, req, job.copy())
+            queue.submit(schedules.run_job, lib, job.copy())
         return job
+
+    @app.post("/v1/imports", status_code=202)
+    def import_step(
+        file: UploadFile = File(), author: str = Form(""), license: str = Form(""), evidence: str = Form("")
+    ):
+        from ..storage import atomic_bytes
+        from ..sources import SUFFIXES
+        from pathlib import PureWindowsPath
+
+        name = PureWindowsPath(file.filename or "").name
+        if (
+            Path(name).suffix.lower() not in SUFFIXES
+            or PureWindowsPath(name).is_reserved()
+            or any(c in name for c in '<>:"|?*')
+            or len(name) > 180
+        ):
+            raise ValueError("请选择文件名有效的 STEP/STP")
+        data = file.file.read(32 * 1024**2 + 1)
+        if len(data) > 32 * 1024**2 or not data[:4096].lstrip(b"\xef\xbb\xbf \r\n\t").upper().startswith(
+            b"ISO-10303-21;"
+        ):
+            raise ValueError("请上传有效的 STEP/STP，最大 32 MiB")
+        key = "upload-" + uuid4().hex
+        path = lib.work / "uploads" / key / name
+        atomic_bytes(path, data)
+        req = dict(
+            upload_id=key,
+            filename=name,
+            workers=1,
+            fetch_count=1,
+            convert_count=1,
+            source_author=author,
+            source_license=license,
+            license_url=evidence,
+            retry_failed=True,
+        )
+        job = dict(id=key, state="queued", source="upload", request=req, created=now())
+        lib.save("job", key, job)
+        queue.submit(schedules.run_job, lib, job.copy())
+        return job
+
+    @app.post("/v1/schedules", status_code=201)
+    def schedule(req: Schedule):
+        with lock:
+            return schedules.install(lib, req.model_dump())
+
+    @app.get("/v1/schedules")
+    def schedule_list():
+        return lib.records("schedule")
+
+    @app.post("/v1/schedules/{key}/{action}")
+    def control_schedule(key: str, action: Literal["run", "remove"]):
+        with lock:
+            row = lib.record("schedule", key)
+            if row["active"]:
+                if action == "run":
+                    schedules.scheduler(["/Run", "/TN", row["task"]])
+                else:
+                    schedules.scheduler(["/Delete", "/TN", row["task"], "/F"])
+                    row["active"] = False
+                    lib.save("schedule", key, row, replace=True)
+            return row
 
     @app.get("/v1/jobs")
     def jobs():
@@ -200,7 +269,9 @@ def create_app(work):
             job["last_event"] = (
                 log.read_text(encoding="utf-8", errors="replace").splitlines()[-1:] if log.exists() else []
             )
-        import_paths = {Path(j["result"]["report"]).stem for j in result if j.get("result", {}).get("report")}
+        import_paths = {
+            Path(j["result"]["report"]).stem for j in result if j.get("result", {}).get("report")
+        }
         for path in sorted((lib.work / "runs").glob("*.json"), reverse=True):
             if path.stem in import_paths:
                 continue
@@ -227,8 +298,9 @@ def create_app(work):
     @app.get("/v1/library")
     def library():
         revisions = lib.revisions()
+        visual = {r["revision"]: r for r in lib.records("ai-review")}
         stock = lib.inventory()
-        releases = lib.records("release")
+        releases = lib.records("pack") + lib.records("release")
         versions = {}
         for rev in revisions.values():
             entry = dict(
@@ -237,6 +309,7 @@ def create_app(work):
                 pages=len(rev.pages),
                 review=status(lib, rev),
                 parent=rev.parent,
+                updated=visual.get(rev.id, {}).get("finished") or rev.updated,
                 frozen=rev.id in ("Q01-r02", "Q01-r03")
                 or any(any(m["revision"] == rev.id for m in snap["members"]) for snap in releases),
             )
@@ -257,7 +330,7 @@ def create_app(work):
                 versions=ordered,
                 status="converted",
                 current=ordered[0],
-                updated=max(revisions[v["id"]].updated for v in ordered),
+                updated=max(v["updated"] for v in ordered),
             )
         for m in stock["models"]:
             if m["sha"] not in parts:
@@ -278,11 +351,29 @@ def create_app(work):
         scored = {r.get("revision") for r in runs() if r.get("score") is not None}
         for part in parts.values():
             ids = {v["id"] for v in part["versions"]}
+            cur = part["current"]
+            if cur:
+                r = revisions[cur["id"]]
+                classification = catalogue.classify(lib, r, read(r.facts))
+                part.update(
+                    classification,
+                    family=r.family,
+                    eligible=classification["assessment"]["admitted"]
+                    and cur["review"] == "approved"
+                    and (not r.benchmark or visual.get(r.id, {}).get("state") == "approved")
+                    and bool(r.credit)
+                    and r.credit.get("distributable") is not False,
+                )
+            else:
+                part.update(
+                    features=[], kind="unknown", difficulty=None, difficulty_reasons=[], eligible=False
+                )
             part.update(
                 evaluated=bool(scored & ids),
                 snapshots=[s["id"] for s in releases if any(m["revision"] in ids for m in s["members"])],
             )
         return dict(
+            admission=policy(lib),
             parts=list(parts.values()),
             evaluations=len(runs()),
             releases=len(releases),
@@ -303,8 +394,15 @@ def create_app(work):
         revisions = lib.revisions()
         rev = revisions[key]
         audit = inspect(rev)
+        if rev.benchmark and audit["facts"].get("assembly"):
+            from .assembly_faces import map_faces
+
+            audit = dict(audit, rows=map_faces(lib, rev, audit["facts"], audit["rows"]))
         return dict(
             **audit,
+            documents=catalogue.documents(rev),
+            ai_review=next((r for r in lib.records("ai-review") if r["revision"] == key), None),
+            classification=catalogue.classify(lib, rev, audit["facts"]),
             id=key,
             name=rev.name,
             sha=rev.sha,
@@ -330,13 +428,25 @@ def create_app(work):
             decisions=lib.decisions(key),
             runs=[r for r in runs() if r.get("revision") == key or key in r.get("revisions", [])],
             frozen=key in ("Q01-r02", "Q01-r03")
-            or any(key in [m["revision"] for m in s["members"]] for s in lib.records("release")),
+            or any(
+                key in [m["revision"] for m in s["members"]]
+                for s in lib.records("release") + lib.records("pack")
+            ),
         )
 
     @app.get("/v1/drawings/{key}/assets/{asset}")
     def asset(key: str, asset: str):
-        rev = lib.revisions()[key]
-        if asset == "mesh.json":
+        rev = lib.resolve(key)
+        if asset == "model-preview.png" and not rev.benchmark:
+            path = lib.home / "thumbnails" / (rev.sha + ".png")
+            with lock:
+                if not path.is_file():
+                    from ..thumbnail import thumbnail
+                    from case_tools.compare_step import read_step
+
+                    path.parent.mkdir(exist_ok=True)
+                    thumbnail(read_step(rev.step), path)
+        elif asset == "mesh.json":
             with lock:
                 path = triangulation(lib, rev)
         elif asset.startswith("reference-") and asset.endswith(".png") and asset[10:-4].isdigit():
@@ -358,7 +468,22 @@ def create_app(work):
     @app.post("/v1/drawings/{key}/revisions", status_code=201)
     def new_revision(key: str, req: RevisionRequest):
         with lock:
-            return derive(lib, lib.revisions()[key], req)
+            parent = lib.revisions()[key]
+            if parent.benchmark:
+                from .edited import derive as edit
+
+                return edit(lib, parent, req, queue)
+            return derive(lib, parent, req)
+
+    @app.post("/v1/drawings/{key}/auto-review", status_code=202)
+    def retry_review(key: str):
+        from ..auto_review import review_revision
+
+        rev = lib.resolve(key)
+        if not rev.benchmark:
+            raise ValueError("此图版采用历史审查合同")
+        queue.submit(review_revision, lib, rev.dxf.parent, key, rev.sha, read(rev.facts).get("repair", 0))
+        return {"state": "queued"}
 
     @app.post("/v1/drawings/{key}/reviews", status_code=201)
     def decide(key: str, req: Decision):
@@ -373,7 +498,7 @@ def create_app(work):
                 raise ValueError("页号或特征与当前图版不符")
             if req.action == "approved" and (audit["issues"] or audit["covered"] != audit["total"]):
                 raise Conflict("尺寸或版面检查尚有未通过项")
-            if req.action == "approved":
+            if req.action == "approved" and not rev.benchmark:
                 from .contours import compare
 
                 if not compare(rev)["passed"]:
@@ -389,12 +514,23 @@ def create_app(work):
 
     @app.post("/v1/dataset-builds/preview")
     def plan(req: Build):
-        return preview(lib, req.model_dump())
+        return packs.preview(lib, req.model_dump())
 
     @app.get("/v1/dataset-builds/{key}/{case}/task")
     def task_preview(key: str, case: str):
         from .releases import public_manifest
 
+        if key.startswith("selection-"):
+            plan = lib.record("selection", key)
+            member = next((m for m in plan["members"] if m["case"] == case), None)
+            if not member:
+                raise KeyError(case)
+            return dict(
+                text=packs.TASK,
+                documents=member["documents"],
+                format=plan["settings"]["format"],
+                include_dxf=plan["settings"]["include_dxf"],
+            )
         plan = lib.record("plan", key)
         member = next((m for m in plan["members"] if m["case"] == case), None)
         if not member:
@@ -409,18 +545,27 @@ def create_app(work):
     @app.post("/v1/datasets/{name}/releases", status_code=201)
     def publish(name: str, req: Release):
         with lock:
-            return freeze(lib, name, req.plan_id, req.plan_digest, req.version, fusion.make_annotations)
+            return packs.freeze(lib, name, req)
 
     @app.get("/v1/releases/{key}")
     def release_detail(key: str):
-        return lib.record("release", key)
+        try:
+            return lib.record("pack", key)
+        except KeyError:
+            return lib.record("release", key)
 
     @app.get("/v1/releases")
     def snapshots():
-        return lib.records("release")
+        return lib.records("pack") + lib.records("release")
+
+    @app.get("/v1/releases/{key}/paired.zip")
+    def paired_zip(key: str):
+        return packs.download(lib, key, True)
 
     @app.get("/v1/releases/{key}/public.zip")
     def public_zip(key: str):
+        if any(p["id"] == key for p in lib.records("pack")):
+            return packs.download(lib, key, False)
         release = lib.record("release", key)
         revisions = lib.revisions()
         for m in release["members"]:
@@ -484,7 +629,9 @@ def create_app(work):
                     raise Conflict("选中的图版或分发许可已撤回")
                 fusion.start(lib, release, req.model_dump(), run)
             except (ValueError, OSError, subprocess.SubprocessError) as error:
-                run.update(state="unknown" if run["state"] == "dispatching" else "blocked", detail=str(error))
+                run.update(
+                    state="unknown" if run["state"] == "dispatching" else "blocked", detail=str(error)
+                )
             lib.save("evaluation", run["id"], run, replace=True)
             return run
 

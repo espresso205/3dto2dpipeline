@@ -1,0 +1,38 @@
+{
+  "engine": "codex-cli",
+  "started": "2026-12-11T09:12:38+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "俯视图的两条引线分别指向同心圆，均标为外径，中心均为 X=9、Y=9。Ø12 下段从 Z=0 延伸至 14 mm，Ø18 上段从 Z=14 延伸至 22 mm。主视图的 Z=14 引线落在台肩上，总高标为 22 mm。右视图和轴测图均显示上粗下细的阶梯轮廓。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "ca0a2911e080f1259d605c363198ea7c81c3c75fda8895494af30340ad4424df"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "5c121d4c76b571d2c0fda9a193d2accb05f2e7e10bc970337856099933376fa0",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "俯视图的两条引线分别指向同心圆，均标为外径，中心均为 X=9、Y=9。Ø12 下段从 Z=0 延伸至 14 mm，Ø18 上段从 Z=14 延伸至 22 mm。主视图的 Z=14 引线落在台肩上，总高标为 22 mm。右视图和轴测图均显示上粗下细的阶梯轮廓。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "ca0a2911e080f1259d605c363198ea7c81c3c75fda8895494af30340ad4424df"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:12:51+00:00",
+  "revision": "P-751822af8da8-c366b41f6ae7",
+  "sha": "751822af8da834951c897acb6e99ee09c0f4361f8aa607597aacd5c37db5b41d",
+  "attempt": 0,
+  "manifest_sha256": "c366b41f6ae7814d5fb760582ffe38d7b410025a3534f865f48b3ae4c1105282",
+  "numeric_sha256": "e210015fc085d1f9e652b3e0cbadc96f989175557973744ad44e36b086936678"
+}

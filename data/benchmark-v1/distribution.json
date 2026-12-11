@@ -1,0 +1,22 @@
+{
+  "packs": [
+    {
+      "zip": "reconstruction-v1.zip",
+      "zip_sha256": "c76022e71381e99f4da3ee02eded7ea3df9b0b0605e244739d40422f8aaa7d4a",
+      "snapshot_sha256": "5681be4228700bc08a944fc0060265182bb4abfbbb46a06d881d0f2443239d6d",
+      "snapshot": "snapshot.json"
+    },
+    {
+      "zip": "inventory-v1.zip",
+      "zip_sha256": "331d232a5954d25b28247a70b7d72aa9474a18ca5842e12857f97ae5acd5c68c",
+      "snapshot": "inventory-snapshot.json",
+      "snapshot_sha256": "554db87dc58267ba645fb769e31fde49e35fd5b8697175f4194b5c8a21e637b5"
+    },
+    {
+      "zip": "challenge-v2.zip",
+      "zip_sha256": "84b622dc54414b9aae07d119dcaa6252625cf02e898aed90bb4eea2063a778ff",
+      "snapshot": "challenge-snapshot.json",
+      "snapshot_sha256": "7f59bc610acb838e9040c85798bcfe4feba98a70a2ff0191fe7562cc6efd87d3"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "protocol": "step-reconstruction/1",
+  "score": 100.0,
+  "geometry_iou": 1.0,
+  "quantity": 1.0,
+  "placement_iou": 1.0,
+  "reference_count": 3,
+  "candidate_count": 3,
+  "matches": [
+    {
+      "reference": 1,
+      "candidate": 1,
+      "shape_iou": 1.0,
+      "placed_iou": 1.0
+    },
+    {
+      "reference": 2,
+      "candidate": 2,
+      "shape_iou": 1.0,
+      "placed_iou": 1.0
+    },
+    {
+      "reference": 3,
+      "candidate": 3,
+      "shape_iou": 1.0,
+      "placed_iou": 1.0
+    }
+  ],
+  "candidate_to_gt": [
+    [
+      1.0,
+      1.8439268119050642e-17,
+      0.0,
+      0.0
+    ],
+    [
+      1.8439268119050642e-17,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "gt_sha256": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+  "candidate_sha256": "ed622e99920b86817c5b214c30e2b0e8e90fea56216367cfeebc24bd20ca919e"
+}

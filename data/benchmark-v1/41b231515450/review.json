@@ -1,0 +1,54 @@
+{
+  "engine": "codex-cli",
+  "started": "2026-12-11T09:12:41+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "第三角投影的三视图与轴测图一致。底板长 40 mm、宽 24 mm，顶面位于 Z=8。引线指明右端凸台占据 X=35～40、Y=0～17，顶面位于 Z=21。俯视图标明孔径 Ø4、孔心 X=8、Y=9，孔沿 Z=0～8 贯穿底板。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "6abbfc4ec4d3ea354f5247a380d0ae1f9c5c92f2790ab9ac34d679e2120a7d72"
+    },
+    {
+      "issues": [],
+      "observed": "A-A 纵剖面位于 Y=9，经过孔心。两侧孔壁之间的空白贯穿 8 mm 厚的底板，孔壁外侧及右端凸台内的剖面线清楚标出实体范围。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "a005aa84a0e9e2e69bdcfacbc295bcd6946c4c228d8990ac1f666ad6ff688791"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "a458bee047864775b74a346e2a6a4190cef338289beea206eddb06d40a716a9d",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "第三角投影的三视图与轴测图一致。底板长 40 mm、宽 24 mm，顶面位于 Z=8。引线指明右端凸台占据 X=35～40、Y=0～17，顶面位于 Z=21。俯视图标明孔径 Ø4、孔心 X=8、Y=9，孔沿 Z=0～8 贯穿底板。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "6abbfc4ec4d3ea354f5247a380d0ae1f9c5c92f2790ab9ac34d679e2120a7d72"
+        },
+        {
+          "issues": [],
+          "observed": "A-A 纵剖面位于 Y=9，经过孔心。两侧孔壁之间的空白贯穿 8 mm 厚的底板，孔壁外侧及右端凸台内的剖面线清楚标出实体范围。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "a005aa84a0e9e2e69bdcfacbc295bcd6946c4c228d8990ac1f666ad6ff688791"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:12:56+00:00",
+  "revision": "P-41b231515450-d67979516885",
+  "sha": "41b2315154506fd04cce7886b3c95a3935bbd80e7ba6cef827086133760360b5",
+  "attempt": 0,
+  "manifest_sha256": "d679795168856f041686a4cf4ea63e9aa048ad787d6fd2c5e388d1cb659b7d6c",
+  "numeric_sha256": "64b86687b514a0715dc2c05fa3ca7da5a1c0d3005f4016df534713e6ca82a775"
+}

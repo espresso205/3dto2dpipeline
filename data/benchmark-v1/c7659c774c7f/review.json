@@ -1,0 +1,54 @@
+{
+  "engine": "codex-cli",
+  "started": "2026-12-11T09:12:42+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "第 1 页按第三角法布置三视图，外形长、宽、高分别为 46、26、22 mm。X=40、Y=19 的引线分别指向凸台的两个侧面，Z=9 指向底板上表面。俯视图的引线指向圆孔边缘，标明孔径 Ø6 mm、孔心 X=10、Y=10，孔沿 Z 从 0 延伸至 9 mm。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-1.png",
+      "image_sha256": "5d8196c440fc09792d4be280062a9e4fb03035e11729b37c375fa5cb8646ac08"
+    },
+    {
+      "issues": [],
+      "observed": "第 2 页的 A-A 纵剖面位于 Y=10，经过孔心。孔两侧的材料均有剖面线，孔内留白贯穿 9 mm 厚的底板。右端凸台的剖面线延伸至顶面，与第 1 页的台阶轮廓一致。",
+      "page": 2,
+      "number": "P001",
+      "image": "sheet-2.png",
+      "image_sha256": "2fb367a1c3d0f19a14a2f20c7c22d4af213327e073077e3c8d07db54f9d1821a"
+    }
+  ],
+  "documents": [
+    {
+      "number": "P001",
+      "pdf_sha256": "00ca75557b23cbb3827cc498a942f3017ee4f8069c2fad910007581d29b91f95",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "第 1 页按第三角法布置三视图，外形长、宽、高分别为 46、26、22 mm。X=40、Y=19 的引线分别指向凸台的两个侧面，Z=9 指向底板上表面。俯视图的引线指向圆孔边缘，标明孔径 Ø6 mm、孔心 X=10、Y=10，孔沿 Z 从 0 延伸至 9 mm。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-1.png",
+          "image_sha256": "5d8196c440fc09792d4be280062a9e4fb03035e11729b37c375fa5cb8646ac08"
+        },
+        {
+          "issues": [],
+          "observed": "第 2 页的 A-A 纵剖面位于 Y=10，经过孔心。孔两侧的材料均有剖面线，孔内留白贯穿 9 mm 厚的底板。右端凸台的剖面线延伸至顶面，与第 1 页的台阶轮廓一致。",
+          "page": 2,
+          "number": "P001",
+          "image": "sheet-2.png",
+          "image_sha256": "2fb367a1c3d0f19a14a2f20c7c22d4af213327e073077e3c8d07db54f9d1821a"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:12:57+00:00",
+  "revision": "P-c7659c774c7f-b68ee76aab16",
+  "sha": "c7659c774c7fb8a747408b7ddf8a5503fa13500a602e6f76da4097c810c9f637",
+  "attempt": 0,
+  "manifest_sha256": "b68ee76aab167b7adc7ad039243bcd8ed2443fc9dd771cfdea2144cf1f01ec2f",
+  "numeric_sha256": "794c9c37dc52ed707b397ed9b554cae0dfb375bb09e1e4e3a440bb2226eef363"
+}

@@ -16,12 +16,13 @@ import ezdxf
 from fastapi.testclient import TestClient
 
 from cad_pipeline.storage import atomic_json, digest
-from cad_pipeline.workbench import fusion, maintenance
+from cad_pipeline.workbench import fusion, maintenance, packs
+from types import SimpleNamespace
 from cad_pipeline.workbench.api import Build, create_app
 from cad_pipeline.workbench.contours import compare
 from cad_pipeline.workbench.inspection import inspect
 from cad_pipeline.workbench.library import ROOT, read
-from cad_pipeline.workbench.releases import Conflict, freeze, preview
+from cad_pipeline.workbench.releases import Conflict
 from case_tools.calibration import check
 
 
@@ -86,16 +87,15 @@ class Workbench(unittest.TestCase):
             evidence=evi,
         )
         with patch.object(self.lib, "revisions", return_value={r.id: rev}):
-            plan = preview(self.lib, Build(dataset="tamper", revisions=[r.id]).model_dump())
+            plan = packs.preview(self.lib, Build(dataset="tamper", revisions=[r.id]).model_dump())
             for name in ("sheet-1.png", "drawing-review.json"):
                 damaged = (evi if name.endswith("json") else drawing) / name
                 clean = damaged.read_bytes()
                 other = self.revs["Q01-r02"]
                 shutil.copyfile(other.evidence / name if name.endswith("json") else other.pages[0], damaged)
                 with self.assertRaises(Conflict):
-                    freeze(
-                        self.lib, "tamper", plan["plan_id"], plan["plan_digest"], "v1", fusion.make_annotations
-                    )
+                    packs.freeze(self.lib,"tamper",SimpleNamespace(plan_id=plan["plan_id"],
+                                 plan_digest=plan["plan_digest"],version="v1"))
                 damaged.write_bytes(clean)
 
     def test_freeze_download_withdrawal_and_restore(self):
@@ -103,7 +103,7 @@ class Workbench(unittest.TestCase):
             p = self.client.post(
                 "/v1/dataset-builds/preview", json={"revisions": ["Q01-r03", "Q01-r02"]}
             ).json()
-            self.assertEqual(len({m["split"] for m in p["members"]}), 1)
+            self.assertTrue(all("split" not in m for m in p["members"]))
             body = dict(plan_id=p["plan_id"], plan_digest=p["plan_digest"], version="one")
             response = self.client.post("/v1/datasets/mechanical/releases", json=body)
             self.assertEqual(response.status_code, 201, response.text)
@@ -112,7 +112,9 @@ class Workbench(unittest.TestCase):
         url = "/v1/releases/" + snap["id"] + "/public.zip"
         names = ZipFile(BytesIO(self.client.get(url).content)).namelist()
         self.assertNotIn("gt.step", str(names))
-        self.assertEqual(names.count("Q02/inputs.json"), 1)
+        self.assertEqual(names.count("public/Q002/inputs.json"), 1)
+        paired=ZipFile(BytesIO(self.client.get(url.replace("public.zip","paired.zip")).content))
+        self.assertIn("gt/Q002/gt.step",paired.namelist())
         self.assertEqual(maintenance.verify(self.lib)["issues"], [])
         backup = self.root / "backup"
         maintenance.checkpoint(self.lib.work, backup)
@@ -129,7 +131,7 @@ class Workbench(unittest.TestCase):
             ),
         ).raise_for_status()
         self.assertEqual(self.client.get(url).status_code, 409)
-        private = self.lib.home / "releases" / snap["id"] / "private/Q01/format-review.json"
+        private = self.lib.home / "packs" / snap["id"] / "gt/Q001/gt.step"
         private.write_text("{}", encoding="utf-8")
         self.assertTrue(maintenance.verify(self.lib)["issues"])
 
@@ -238,6 +240,7 @@ class Workbench(unittest.TestCase):
         ).json()
         self.assertEqual(data["parent"], rev.id)
         child = self.client.get("/v1/drawings/" + data["id"] + "/review").json()
-        self.assertEqual((child["status"], child["covered"], child["version"]), ("pending", 29, "04"))
-        self.assertEqual(child["format_report"]["pages"][0]["fields"]["REVISION"], "04")
+        version=f"{1+max(int(r.version) for r in self.revs.values() if r.sha==rev.sha):02}"
+        self.assertEqual((child["status"], child["covered"], child["version"]), ("pending", 29, version))
+        self.assertEqual(child["format_report"]["pages"][0]["fields"]["REVISION"], version)
         self.assertNotEqual(child["dxf_sha256"], digest(rev.dxf))

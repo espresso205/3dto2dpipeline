@@ -1,0 +1,63 @@
+{
+  "inputs": [
+    {
+      "name": "P001.pdf",
+      "sha256": "84b0c6fe12a3ce95b5ef4617dd822da5a2bd0e69290e4b50648a4ba1179de02a"
+    },
+    {
+      "name": "TASK.md",
+      "sha256": "cc5c4ee30266d5f729ed9b51813bc6a696f31ae366a220718ad36c1214773dda"
+    }
+  ],
+  "engine": "codex-cli",
+  "tool_free_prompt": "Use the supplied engineering drawings to reconstruct the nominal geometry in millimetres. For an assembly include every instance in its indicated relative position. Submit one STEP file.\nInfer all nominal geometry solely from the attached public pages. Do not use tools. Describe the geometry with box/cylinder primitives in assembly coordinates. A box origin is its lower XYZ corner and size its positive XYZ lengths. Cylinder origin is the axis start (centre), unit axis and height define extrusion. Use new for each distinct solid. A cut/fuse alters the most recent solid. Emit one new for every assembly instance including repeats. Use zeroes for unused fields.",
+  "isolation": "same-account, public images provided",
+  "model_output": {
+    "observations": "P001 is a single solid. Section A–A confirms a flat-bottomed blind bore with 5 mm of material beneath it. All dimensions are in millimetres. STEP export remains pending.",
+    "operations": [
+      {
+        "axis": [
+          0,
+          0,
+          0
+        ],
+        "height": 0,
+        "kind": "box",
+        "operation": "new",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0,
+        "size": [
+          40,
+          24,
+          8
+        ]
+      },
+      {
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "height": 3,
+        "kind": "cylinder",
+        "operation": "cut",
+        "origin": [
+          8,
+          9,
+          8
+        ],
+        "radius": 2,
+        "size": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "candidate_sha256": "e32b97be728cb41c2d3adb0407a9015e035253c2764f68f3389d3fb03799e1b4"
+}

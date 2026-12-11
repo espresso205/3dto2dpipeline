@@ -11,6 +11,7 @@ from .library import ROOT, fingerprint, read
 
 
 def install(lib):
+    install_benchmark(lib)
     archive = ROOT / "data/acceptance-2026-12-11"
     snap = read(archive / "mechanical-v1.json")
     key = snap["id"]
@@ -94,3 +95,47 @@ def install(lib):
                 "INSERT OR IGNORE INTO records VALUES ('release',?,?)",
                 (key, json.dumps(snap, ensure_ascii=False)),
             )
+
+
+def install_benchmark(lib):
+    bundle=ROOT/"data/benchmark-v1"
+    index=bundle/"distribution.json"
+    if not index.exists():
+        return
+    for checks in read(index)["packs"]:
+        install_paired_pack(lib,bundle,checks)
+
+
+def install_paired_pack(lib,bundle,checks):
+    snap=read(bundle/checks["snapshot"])
+    key=snap["id"]
+    if any(r["id"]==key for r in lib.records("pack")):
+        return
+    archive=bundle/checks["zip"]
+    if digest(archive)!=checks["zip_sha256"] or digest(bundle/checks["snapshot"])!=checks["snapshot_sha256"]:
+        raise ValueError("配对样例题包摘要冲突")
+    target=lib.home/"packs"/key
+    target.parent.mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=target.parent) as tmp:
+        stage=Path(tmp)/key
+        with ZipFile(archive) as z:
+            for member in snap["members"]:
+                case=member["case"]
+                for file in [*member["inputs"]["files"],dict(path="inputs.json",sha256=member["inputs_sha256"]),
+                             dict(path="gt.step",sha256=member["sha"])]:
+                    relative=("gt/" if file["path"]=="gt.step" else "public/")+case+"/"+file["path"]
+                    path=stage/relative
+                    path.parent.mkdir(parents=True,exist_ok=True)
+                    path.write_bytes(z.read(relative))
+                    if digest(path)!=file["sha256"]:
+                        raise ValueError("冻结样例成员摘要冲突 "+relative)
+            (stage/"attribution.json").write_bytes(z.read("attribution.json"))
+        if read(stage/"attribution.json")!={m["case"]:m["credit"] for m in snap["members"]}:
+            raise ValueError("样例题包署名冲突")
+        atomic_json(stage/"snapshot.json",snap)
+        if target.exists():
+            if read(target/"snapshot.json")!=snap:
+                raise ValueError("配对样例版本号冲突")
+        else:
+            stage.rename(target)
+        lib.save("pack",key,snap,replace=True)

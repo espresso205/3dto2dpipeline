@@ -1,0 +1,98 @@
+{
+  "engine": "codex-cli",
+  "started": "2026-12-11T09:12:52+00:00",
+  "pages": [
+    {
+      "issues": [],
+      "observed": "等轴测图清楚显示一块矩形底板和两根直立圆柱。明细表列出 P001 共 1 件、P002 共 2 件，与图示数量一致。页下注明装配原点 O 取世界坐标 X、Y、Z 各自的最小值。",
+      "page": 1,
+      "number": "A001",
+      "image": "sheet-1.png",
+      "image_sha256": "044331ece0eec3396896d0686c3ffa3f643020e80fbf00065748da6a596b2c59"
+    },
+    {
+      "issues": [],
+      "observed": "三条引线分别标识底板和两根圆柱。实例 01（P001）、02（P002）、03（P002）的原点依次为 (0, 0, 0)、(5, 7, 5)、(30, 7, 5) mm。三者的局部 X、Y 轴均为 (1, 0, 0)、(0, 1, 0)，图注明确 Z = X × Y。各组标注清晰可辨。",
+      "page": 2,
+      "number": "A001",
+      "image": "sheet-2.png",
+      "image_sha256": "ec949a6b54ba565fae672bf136ee546f1f4d280e5bb8aa93f8c029ca3499d53f"
+    },
+    {
+      "issues": [],
+      "observed": "第 1 页主视图标出长度 42 mm 和厚度 5 mm，右视图标出宽度 20 mm。三处尺寸界线均对应各自的轮廓边，数字清晰。俯视图呈矩形，轴测图显示等厚平板，视图布置符合第三角投影。",
+      "page": 1,
+      "number": "P001",
+      "image": "sheet-3.png",
+      "image_sha256": "1267857f0234728b2d45d64c6cb09ed348c960f7cd2b746e8388d20178ed0db1"
+    },
+    {
+      "issues": [],
+      "observed": "俯视图的引线接在圆周上，标明外径 Ø6 mm、圆心 X=3 mm、Y=3 mm，两端面分别位于 Z=0 mm 和 Z=12 mm。主视图标高 12 mm，主视图与右视图均标宽 6 mm，与轴测图所示的实心圆柱一致。",
+      "page": 1,
+      "number": "P002",
+      "image": "sheet-4.png",
+      "image_sha256": "9fd825a046de551783e21f38779604fb089fd079e5f8a053e36ea690d6c8370a"
+    }
+  ],
+  "documents": [
+    {
+      "number": "A001",
+      "pdf_sha256": "b150f95f1a0fc9764f7d36ebc287b25bf5799bab49e30d6c59f31bf78c7d1b29",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "等轴测图清楚显示一块矩形底板和两根直立圆柱。明细表列出 P001 共 1 件、P002 共 2 件，与图示数量一致。页下注明装配原点 O 取世界坐标 X、Y、Z 各自的最小值。",
+          "page": 1,
+          "number": "A001",
+          "image": "sheet-1.png",
+          "image_sha256": "044331ece0eec3396896d0686c3ffa3f643020e80fbf00065748da6a596b2c59"
+        },
+        {
+          "issues": [],
+          "observed": "三条引线分别标识底板和两根圆柱。实例 01（P001）、02（P002）、03（P002）的原点依次为 (0, 0, 0)、(5, 7, 5)、(30, 7, 5) mm。三者的局部 X、Y 轴均为 (1, 0, 0)、(0, 1, 0)，图注明确 Z = X × Y。各组标注清晰可辨。",
+          "page": 2,
+          "number": "A001",
+          "image": "sheet-2.png",
+          "image_sha256": "ec949a6b54ba565fae672bf136ee546f1f4d280e5bb8aa93f8c029ca3499d53f"
+        }
+      ]
+    },
+    {
+      "number": "P001",
+      "pdf_sha256": "7918fd4e0c678029261db1d38e8be71c9fe2b3d7b68a9e8648db8c79e9f8e67c",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "第 1 页主视图标出长度 42 mm 和厚度 5 mm，右视图标出宽度 20 mm。三处尺寸界线均对应各自的轮廓边，数字清晰。俯视图呈矩形，轴测图显示等厚平板，视图布置符合第三角投影。",
+          "page": 1,
+          "number": "P001",
+          "image": "sheet-3.png",
+          "image_sha256": "1267857f0234728b2d45d64c6cb09ed348c960f7cd2b746e8388d20178ed0db1"
+        }
+      ]
+    },
+    {
+      "number": "P002",
+      "pdf_sha256": "b1ceaca80d68f9f4928a5258e2192b99339569b1809301f044fafc089bd70f38",
+      "pages": [
+        {
+          "issues": [],
+          "observed": "俯视图的引线接在圆周上，标明外径 Ø6 mm、圆心 X=3 mm、Y=3 mm，两端面分别位于 Z=0 mm 和 Z=12 mm。主视图标高 12 mm，主视图与右视图均标宽 6 mm，与轴测图所示的实心圆柱一致。",
+          "page": 1,
+          "number": "P002",
+          "image": "sheet-4.png",
+          "image_sha256": "9fd825a046de551783e21f38779604fb089fd079e5f8a053e36ea690d6c8370a"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "state": "approved",
+  "finished": "2026-12-11T09:13:35+00:00",
+  "revision": "P-b6bcab46c8e0-d5b9923bf06b",
+  "sha": "b6bcab46c8e0a2610c631aa94c6485941f55e0f32dea2993ff5568a383b2f952",
+  "attempt": 0,
+  "manifest_sha256": "d5b9923bf06bfe6e078432cf897cf19be620403d820794c4215c05fb62d57bc0",
+  "numeric_sha256": "05ac8786fd9f8543645104ea103c2f154aa93538f6f33f9e9ea757a96c7cba27"
+}

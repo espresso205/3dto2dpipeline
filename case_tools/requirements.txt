@@ -3,3 +3,8 @@ ezdxf==1.4.5
 matplotlib==3.10.7
 fastapi==0.167.0
 uvicorn==0.56.0
+pymupdf==2.2
+scipy==1.18.1
+playwright==1.66.0
+pywin32>=308; sys_platform == "win32"
+python-multipart>=0.0.20,<1
