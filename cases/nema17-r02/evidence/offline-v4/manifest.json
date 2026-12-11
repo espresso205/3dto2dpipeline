@@ -1,0 +1,117 @@
+{
+  "schema_version": "4.0",
+  "protocol_id": "fusion-step-adapted-v4.0",
+  "started_at": "2026-12-11T01:01:49.936864+00:00",
+  "cases": [
+    {
+      "case": "Q01",
+      "gt": "E:\\3dto2dpipeline\\cases\\nema17-r02\\evidence\\fusion-case\\private\\gt.step",
+      "annotations": "E:\\3dto2dpipeline\\cases\\nema17-r02\\evidence\\fusion-case\\private\\annotations.json",
+      "expected_hashes": {
+        "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+        "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8",
+        "candidate": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797"
+      },
+      "candidate": "E:\\3dto2dpipeline\\cases\\nema17-r02\\reconstruction\\candidate.step"
+    }
+  ],
+  "cases_sha256": "c2663c6ef6df521ea8e49fc8e256e47f5357488835e62b9bf3f249446384e8a2",
+  "weights": {
+    "protocol_id": "fusion-step-adapted-v4.0",
+    "weights": {
+      "shape": 0.46153846153846156,
+      "dimension": 0.38461538461538464,
+      "distance": 0.0,
+      "mass": 0.15384615384615385,
+      "face_match": 0.0,
+      "section": 0.0
+    },
+    "scored_metrics": [
+      "shape",
+      "dimension",
+      "mass"
+    ],
+    "diagnostic_metrics": [
+      "distance",
+      "face_match",
+      "section"
+    ],
+    "notes": "Preserve the previous 30:25:10 relative weights; no fitting on the 18-case experiment. CADGenBench IoU, Surface F1 and topology retain equal weights within shape. Geometry is rigid aligned by default; pose diagnostics are separate. Only unavailable scored modules reduce credited coverage; diagnostics never contribute to total. Uncalibrated, ranking_eligible=false."
+  },
+  "weights_sha256": "385eeeda9e5da91ef92af28d69ba9f14edc899b30aa8ffbd8f78fee82dce9ed5",
+  "code_hashes": {
+    "analyze_ablation.py": "48f1d8ac434597b6fe35a901c54b51ab99b98fa186390cbb337fb4d65c18253e",
+    "evaluate.py": "d9e37972c5a505b046753ee31720769d54e0db2fa73a746d6959cd9176b7cb65",
+    "evaluate_v4.py": "a1b23c14dcc97a03fe82f276f7cf636cbf77d2ecfbf18efbae78c43cf02569c8",
+    "fusion-benchmark-bootstrap.py": "b57420d5619428add95414e5abc92ea79071235235e950690b3176f0bb00a31d",
+    "render_report.py": "8d25c663c5314b499016b673dd00b7e4f9677f38baa36c81f271f78bf8f30c59",
+    "scheduler.py": "9bd19ddf6c1cf8888273d45afc66958343123d4e24039efaa44fe09c32ed3f07",
+    "serve_report.py": "812dbfc646e1151de57dacdfae798a033dc20d50c692b84975a62abba3143314",
+    "worker.py": "21cc6ddbb484570bb3541063bdf00092e6b4ff595de8aeef71c5dbf9e2b14e7e",
+    "worker_v4.py": "0133a4e067d2ac53c7ad1d41b02a46a055e038fbfb7a16f9460ec31289375b1d",
+    "src/__init__.py": "a8637669d09fdc11093a04d9521a4109810a767952eb23a513a6a7d583355b6c",
+    "src/contract.py": "13c58a1d53fbcd4353a9f20a4ee2276e0e630bf08621beed6f726a465f1ab798",
+    "src/contract_v3.py": "40eafdcb5fd98900256d57398eb3a905ed3bb5c46194c7f8939c85b100c53e82",
+    "src/contract_v4.py": "6779934e8ddfa5800145c649572f697e5a57976fbc4b88849495b4e08d576b86",
+    "src/dimension_probes.py": "8203100790cd11de786fd0b6963c8f4963dbb4a19397d7a3fa8f3027c0fc39fe",
+    "src/display_assets.py": "ab5f0e1a1e60a818aa6dbfc49fd79d7732a11883db253fc5a294672e0a771919",
+    "src/display_comparison.py": "740e926c9bb2384531ed2f71bf6325a26b459297ce72203b9452780563eb907b",
+    "src/display_mesh.py": "700a57eb746dae18ab9e2951e202e41092fb042127e26cfedf7d04b2a8cb6724",
+    "src/display_worker.py": "5763a5f66257d37a89ba03c72ac65ffcd701bcb454703fa9ada4bc7ad663a594",
+    "src/face_match.py": "2317588ee8f83d1cbdd5d30b946e27f59a9d86feeb640d5b5aa870bd8624d30e",
+    "src/geometry_v4.py": "6b9e6bf4467f00c0987023dfbe3060f251d8f654dc1e4de898cf9d5e0f9cbc6a",
+    "src/html_reporting.py": "c9d629e966a54ca1c3a93983af2c0c8a9c060dab2c43df036dfe501caa9e5857",
+    "src/io_utils.py": "a3409418fdafb04f3f49fa79bb2d4e845af9b12097893064c695fa173de4330a",
+    "src/metrics.py": "eb357aabf8009e174e95a98ba608ec220903b7abec39ef5f42919a48cf523cdf",
+    "src/report_data.py": "7e7c5bada81e4fb29e034195d0f5860356e4dd7ab9916b1bd2e17d910820250a",
+    "src/report_downloads.py": "50effaeb94acd06607df1054590d3758dfe437eb31a9d00cc7ef02297ae33f07",
+    "src/report_inputs.py": "751706a91d517fe53f172f3930d0701a71239403e6a0c45b53b17801fdcbec3f",
+    "src/report_interfaces.py": "a55a82fead7b6604e4696abfab2a290b35649e8abd6287c96f8a5114ca05b05a",
+    "src/reporting.py": "a5d8c78f52eaa2365365fcc17feaf5fc5b254d6358c01866b75ad2ee6e77e8a5",
+    "src/reporting_v4.py": "6e7a6d45da040a6958e8ed13ede2f23f2779e63c10827d8a478d68050ff4b7a5",
+    "src/robust_metrics.py": "60c82b0f5a89c672416547e48eaaf427aa9fb4193b8445cd0e267d905b00d497",
+    "src/section.py": "65cd8983287b70c0a3c99581693c0c60b58489d22de7cb7f84bed20fcc121552",
+    "vendor/cadgenbench/__init__.py": "2773effbf4149809cdeac785b702eb00b219b5a3a1629a5b34ac474d5be0958a",
+    "vendor/cadgenbench/common/__init__.py": "adee9ebdfdd099157957a7df8fe29f740c09ab083299e1f13dba4b5f29acc9fc",
+    "vendor/cadgenbench/common/artifacts.py": "0d6dedde5a1038734165b167b3f537a127d2319bdaf55da197b6a8cd61313cba",
+    "vendor/cadgenbench/common/measurements.py": "af1caca06bfcc03eb3beed8499f74e8b4e9e15f98be9a85e876d04d76b71234a",
+    "vendor/cadgenbench/common/mesh.py": "50b4312cf55bd4d6aaa3475f35f08879fc40f850b6b594f464814508c1df3a28",
+    "vendor/cadgenbench/common/profiling.py": "d6624a63e2cd149d7df4272b2d27878b748e471ec54627610d9f231dd14b7137",
+    "vendor/cadgenbench/common/validity.py": "981fc7efe8180088c7417ac3bf63854778b69f9b134cccb712e61281279f6bf3",
+    "vendor/cadgenbench/eval/__init__.py": "d0d37eebc885dbb7f54dfd39e5060c9ddb4f8a54aa804d15c547bbafddceedb8",
+    "vendor/cadgenbench/eval/alignment.py": "b128ebb92bf126b9418bc1661a5fc1e89f51e79bd1ef90c195263ff3036ebe7c",
+    "vendor/cadgenbench/eval/booleans.py": "1713637c56808130685375eb9f322c849cff428b1f8363c5c47b17bad2ee6000",
+    "vendor/cadgenbench/eval/sampling.py": "a765e65ab4fd02597bc6b6bdd4b50895e3aac3fb45493814d0d39bd650ea0251",
+    "vendor/cadgenbench/eval/shape_similarity.py": "71b737e36be53a64356535a79ffa55cc6aecfbc254e84809d1c595ae403179c8",
+    "vendor/cadgenbench/eval/topo_match.py": "e701330406696d9d55b96463e79510ac26b842173e3577ada04775955a07a043",
+    "vendor/cadgenbench_pyproject.toml": "d29d9cde48548b9236c2740d1dc7d7e8923bd89881692ceb37b5cf77c044f06e"
+  },
+  "dependencies": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "D:\\评测器插件\\fusion-benchmark-v4-multicad-20261028\\runtime\\python\\python.exe",
+    "platform": "win32",
+    "cadquery-ocp": "7.8.1.1.post1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "build123d": "0.10.0",
+    "trimesh": "5.1.1",
+    "manifold3d": "3.5.4"
+  },
+  "annotation_kind": "gt_derived_probe",
+  "coordinate_mode": "geometry",
+  "coordinate_frame": "rigid_aligned_mm",
+  "scored_metrics": [
+    "shape",
+    "dimension",
+    "mass"
+  ],
+  "diagnostic_metrics": [
+    "distance",
+    "face_match",
+    "section"
+  ],
+  "timeout_per_case_s": 600.0,
+  "workers": 1,
+  "ranking_eligible": false,
+  "ranking_reason": "adapted probes and uncalibrated weights; coordinate diagnostics are not engineering datum certification"
+}

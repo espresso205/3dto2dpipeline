@@ -1,0 +1,623 @@
+{
+  "status": "ok",
+  "score": 0.9986603888483069,
+  "quality": {
+    "measurement_valid": true,
+    "reference_valid": true,
+    "scored_approximate": true
+  },
+  "raw": {
+    "plan": {
+      "definition": "two_sided_fixed_offset_score_mean_v1",
+      "offset_mm": 0.001,
+      "reference_sha256": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+      "sections": [
+        {
+          "id": "upright",
+          "axis": "x",
+          "original_offset_mm": 1.5,
+          "positions_mm": [
+            1.499,
+            1.501
+          ]
+        },
+        {
+          "id": "base",
+          "axis": "z",
+          "original_offset_mm": 1.5,
+          "positions_mm": [
+            1.499,
+            1.501
+          ]
+        },
+        {
+          "id": "bolt_row",
+          "axis": "y",
+          "original_offset_mm": 9.5,
+          "positions_mm": [
+            9.499,
+            9.501
+          ]
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "upright",
+        "axis": "x",
+        "original_offset_mm": 1.5,
+        "positions_mm": [
+          1.499,
+          1.501
+        ],
+        "sides": [
+          {
+            "position_mm": 1.499,
+            "gt": {
+              "area_mm2": 2015.9733046539575,
+              "perimeter_mm": 315.2902164269586,
+              "contours": 6,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 15,
+                "vertex_count": 30,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 6
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "candidate": {
+              "area_mm2": 2016.1003144210342,
+              "perimeter_mm": 315.2952971250817,
+              "contours": 6,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 15,
+                "vertex_count": 30,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 6
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "score": 0.9984189299171002
+          },
+          {
+            "position_mm": 1.501,
+            "gt": {
+              "area_mm2": 2015.9155696213359,
+              "perimeter_mm": 315.28790702565374,
+              "contours": 6,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 15,
+                "vertex_count": 30,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 6
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "candidate": {
+              "area_mm2": 2016.0428019326546,
+              "perimeter_mm": 315.29299662520236,
+              "contours": 6,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 15,
+                "vertex_count": 30,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 6
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "score": 0.9984161233914055
+          }
+        ],
+        "score": 0.9984175266542529
+      },
+      {
+        "id": "base",
+        "axis": "z",
+        "original_offset_mm": 1.5,
+        "positions_mm": [
+          1.499,
+          1.501
+        ],
+        "sides": [
+          {
+            "position_mm": 1.499,
+            "gt": {
+              "area_mm2": 2198.6561310699662,
+              "perimeter_mm": 339.4693310911192,
+              "contours": 3,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 18,
+                "vertex_count": 36,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 3
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "candidate": {
+              "area_mm2": 2198.576468156133,
+              "perimeter_mm": 339.4661453701275,
+              "contours": 3,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 18,
+                "vertex_count": 36,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 3
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "score": 0.9990880768000222
+          },
+          {
+            "position_mm": 1.501,
+            "gt": {
+              "area_mm2": 2198.713866102587,
+              "perimeter_mm": 339.47164049242406,
+              "contours": 3,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 18,
+                "vertex_count": 36,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 3
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "candidate": {
+              "area_mm2": 2198.6343410794125,
+              "perimeter_mm": 339.4684602871614,
+              "contours": 3,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 18,
+                "vertex_count": 36,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 3
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "score": 0.9990896748920886
+          }
+        ],
+        "score": 0.9990888758460554
+      },
+      {
+        "id": "bolt_row",
+        "axis": "y",
+        "original_offset_mm": 9.5,
+        "positions_mm": [
+          9.499,
+          9.501
+        ],
+        "sides": [
+          {
+            "position_mm": 9.499,
+            "gt": {
+              "area_mm2": 163.50483773717343,
+              "perimeter_mm": 132.75285634874712,
+              "contours": 4,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 20,
+                "vertex_count": 40,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 4
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "candidate": {
+              "area_mm2": 163.51173249763974,
+              "perimeter_mm": 132.75745280964497,
+              "contours": 4,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 20,
+                "vertex_count": 40,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 4
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "score": 0.9984653240827855
+          },
+          {
+            "position_mm": 9.501,
+            "gt": {
+              "area_mm2": 163.50173935005583,
+              "perimeter_mm": 132.75079075733538,
+              "contours": 4,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 20,
+                "vertex_count": 40,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 4
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "candidate": {
+              "area_mm2": 163.50854910700048,
+              "perimeter_mm": 132.75533054926163,
+              "contours": 4,
+              "open_chains": 0,
+              "quality": {
+                "measurement_valid": true,
+                "boolean_done": true,
+                "coplanar_faces": 0,
+                "edge_count": 20,
+                "vertex_count": 40,
+                "duplicate_edges": 0,
+                "branch_nodes": 0,
+                "open_nodes": 0,
+                "node_degrees": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "endpoint_tolerance_mm": 1e-05,
+                "issues": [],
+                "empty": false,
+                "closed_loops": 4
+              },
+              "backend": "OCCT exact section curves"
+            },
+            "score": 0.9984842040064384
+          }
+        ],
+        "score": 0.998474764044612
+      }
+    ],
+    "definition": "mean of paired side scores, then mean across annotated sections",
+    "scales": {
+      "area_perimeter_relative": 0.05
+    }
+  },
+  "backend": "fixed double-sided section; OCCT exact curves with same-plane mesh fallback",
+  "uncertainty": {
+    "kind": "mesh refinement differences retained per side",
+    "rigorous_bound": false
+  },
+  "timing": {
+    "compute_s": 0.07866079999985232
+  },
+  "schema_version": "4.0",
+  "protocol_id": "fusion-step-adapted-v4.0",
+  "case": "Q01",
+  "angle": "section",
+  "coordinate_mode": "geometry",
+  "input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  },
+  "run_manifest_sha256": "8ae36a6b69bea874f752434958d30428a510828b6c8cafa0556335675347acf1",
+  "evaluation_input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "0f5652e194e66ca287d1bf328fd57280f8f49629ba6eb0b11b22a472a1f1c8c0",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  }
+}

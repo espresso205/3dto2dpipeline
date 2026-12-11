@@ -1,0 +1,34 @@
+{
+  "definition": "two_sided_fixed_offset_score_mean_v1",
+  "offset_mm": 0.001,
+  "reference_sha256": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+  "sections": [
+    {
+      "id": "upright",
+      "axis": "x",
+      "original_offset_mm": 1.5,
+      "positions_mm": [
+        1.499,
+        1.501
+      ]
+    },
+    {
+      "id": "base",
+      "axis": "z",
+      "original_offset_mm": 1.5,
+      "positions_mm": [
+        1.499,
+        1.501
+      ]
+    },
+    {
+      "id": "bolt_row",
+      "axis": "y",
+      "original_offset_mm": 9.5,
+      "positions_mm": [
+        9.499,
+        9.501
+      ]
+    }
+  ]
+}

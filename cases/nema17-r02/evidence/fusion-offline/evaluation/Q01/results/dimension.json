@@ -1,0 +1,292 @@
+{
+  "status": "ok",
+  "score": 1.0,
+  "quality": {
+    "measurement_valid": true,
+    "reference_valid": true
+  },
+  "raw": {
+    "gt_items": [
+      {
+        "id": "depth",
+        "pass": true,
+        "expected": 50.0,
+        "measured": 50.0,
+        "measured_from_planes": [
+          -47.0,
+          3.0
+        ],
+        "matched_planes": 3
+      },
+      {
+        "id": "width",
+        "pass": true,
+        "expected": 50.0,
+        "measured": 50.0,
+        "measured_from_planes": [
+          -0.0,
+          50.0
+        ],
+        "matched_planes": 8
+      },
+      {
+        "id": "height",
+        "pass": true,
+        "expected": 50.0,
+        "measured": 50.0,
+        "measured_from_planes": [
+          0.0,
+          50.0
+        ],
+        "matched_planes": 3
+      },
+      {
+        "id": "plate_t",
+        "pass": true,
+        "expected": 3.0,
+        "measured": 3.0,
+        "measured_from_planes": [
+          -0.0,
+          3.0
+        ],
+        "matched_planes": 3
+      },
+      {
+        "id": "web_t",
+        "pass": true,
+        "expected": 3.0,
+        "measured": 3.0,
+        "measured_from_planes": [
+          47.0,
+          50.0
+        ],
+        "matched_planes": 8
+      },
+      {
+        "id": "base_t",
+        "pass": true,
+        "expected": 3.0,
+        "measured": 3.0,
+        "measured_from_planes": [
+          0.0,
+          3.0
+        ],
+        "matched_planes": 3
+      },
+      {
+        "id": "bore",
+        "pass": true,
+        "expected": 22.5,
+        "measured": 22.5,
+        "count": 1,
+        "expected_count": 1,
+        "fallback_association": false
+      },
+      {
+        "id": "bolt_and_slot_ends",
+        "pass": true,
+        "expected": 4.0,
+        "measured": 4.0,
+        "count": 8,
+        "expected_count": 8,
+        "fallback_association": false
+      },
+      {
+        "id": "inner_root",
+        "pass": true,
+        "expected": 1.0,
+        "measured": 1.0,
+        "count": 1,
+        "expected_count": 1,
+        "fallback_association": false
+      },
+      {
+        "id": "outer_root",
+        "pass": true,
+        "expected": 6.0,
+        "measured": 6.0,
+        "count": 1,
+        "expected_count": 1,
+        "fallback_association": false
+      },
+      {
+        "id": "web_and_corner_blends",
+        "pass": true,
+        "expected": 2.0,
+        "measured": 2.0,
+        "count": 12,
+        "expected_count": 12,
+        "fallback_association": false
+      }
+    ],
+    "gt_self_check_passed": 11,
+    "gt_self_check_total": 11,
+    "annotation_kind": "gt_derived_probe",
+    "limitations": [
+      "diameter counts are face counts, not semantic hole counts",
+      "no independent drawing-based position/depth/GD&T certification"
+    ],
+    "items": [
+      {
+        "id": "depth",
+        "pass": true,
+        "expected": 50.0,
+        "measured": 49.9974,
+        "measured_from_planes": [
+          -46.9957,
+          3.0017
+        ],
+        "matched_planes": 3,
+        "difference_mm": -0.002600000000001046,
+        "failure_type": null
+      },
+      {
+        "id": "width",
+        "pass": true,
+        "expected": 50.0,
+        "measured": 50.0,
+        "measured_from_planes": [
+          0.0047,
+          50.0047
+        ],
+        "matched_planes": 8,
+        "difference_mm": 0.0,
+        "failure_type": null
+      },
+      {
+        "id": "height",
+        "pass": true,
+        "expected": 50.0,
+        "measured": 50.0027,
+        "measured_from_planes": [
+          -0.0,
+          50.0026
+        ],
+        "matched_planes": 3,
+        "difference_mm": 0.00269999999999726,
+        "failure_type": null
+      },
+      {
+        "id": "plate_t",
+        "pass": true,
+        "expected": 3.0,
+        "measured": 3.0001,
+        "measured_from_planes": [
+          0.0016,
+          3.0017
+        ],
+        "matched_planes": 3,
+        "difference_mm": 0.00010000000000021103,
+        "failure_type": null
+      },
+      {
+        "id": "web_t",
+        "pass": true,
+        "expected": 3.0,
+        "measured": 3.0001,
+        "measured_from_planes": [
+          0.0047,
+          3.0048
+        ],
+        "matched_planes": 8,
+        "difference_mm": 0.00010000000000021103,
+        "failure_type": null
+      },
+      {
+        "id": "base_t",
+        "pass": true,
+        "expected": 3.0,
+        "measured": 2.9999,
+        "measured_from_planes": [
+          -0.0,
+          2.9999
+        ],
+        "matched_planes": 3,
+        "difference_mm": -0.00010000000000021103,
+        "failure_type": null
+      },
+      {
+        "id": "bore",
+        "pass": true,
+        "expected": 22.5,
+        "measured": 22.5,
+        "count": 1,
+        "expected_count": 1,
+        "fallback_association": false,
+        "difference_mm": 0.0,
+        "diameter_difference_mm": 0.0,
+        "failure_type": null
+      },
+      {
+        "id": "bolt_and_slot_ends",
+        "pass": true,
+        "expected": 4.0,
+        "measured": 4.0,
+        "count": 8,
+        "expected_count": 8,
+        "fallback_association": false,
+        "difference_mm": 0.0,
+        "diameter_difference_mm": 0.0,
+        "failure_type": null
+      },
+      {
+        "id": "inner_root",
+        "pass": true,
+        "expected": 1.0,
+        "measured": 1.0,
+        "count": 1,
+        "expected_count": 1,
+        "fallback_association": false,
+        "difference_mm": 0.0,
+        "diameter_difference_mm": 0.0,
+        "failure_type": null
+      },
+      {
+        "id": "outer_root",
+        "pass": true,
+        "expected": 6.0,
+        "measured": 6.0,
+        "count": 1,
+        "expected_count": 1,
+        "fallback_association": false,
+        "difference_mm": 0.0,
+        "diameter_difference_mm": 0.0,
+        "failure_type": null
+      },
+      {
+        "id": "web_and_corner_blends",
+        "pass": true,
+        "expected": 2.0,
+        "measured": 2.0,
+        "count": 12,
+        "expected_count": 12,
+        "fallback_association": false,
+        "difference_mm": 0.0,
+        "diameter_difference_mm": 0.0,
+        "failure_type": null
+      }
+    ],
+    "passed": 11,
+    "total": 11,
+    "interpretation": "GT-derived BRep probes; not complete drawing-based position, depth, or GD&T certification"
+  },
+  "timing": {
+    "compute_s": 0.04631280000012339
+  },
+  "schema_version": "4.0",
+  "protocol_id": "fusion-step-adapted-v4.0",
+  "case": "Q01",
+  "angle": "dimension",
+  "coordinate_mode": "geometry",
+  "input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  },
+  "run_manifest_sha256": "8ae36a6b69bea874f752434958d30428a510828b6c8cafa0556335675347acf1",
+  "evaluation_input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "0f5652e194e66ca287d1bf328fd57280f8f49629ba6eb0b11b22a472a1f1c8c0",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  }
+}

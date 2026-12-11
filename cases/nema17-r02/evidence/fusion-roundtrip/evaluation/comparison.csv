@@ -1,0 +1,7 @@
+﻿case,module,metric_role,coordinate_mode,measured_score,awarded_score,new_score,status,score_source,backend,final_score,score_kind,validation_passed,participates_in_scoring,measurement_weight_coverage
+Q01,shape,scored,geometry,0.9954812097825471,0.9954812097825471,0.9954812097825471,ok,measurement,,0.9979144044844783,measured,True,True,1.0
+Q01,dimension,scored,geometry,1.0,1.0,1.0,ok,measurement,,0.9979144044844783,measured,True,True,1.0
+Q01,distance,diagnostic,geometry,0.9986793826634468,,0.9986793826634468,ok,measurement,,0.9979144044844783,measured,True,True,1.0
+Q01,mass,scored,geometry,0.9999999998014675,0.9999999998014675,0.9999999998014675,ok,approximate_measurement,"{'gt': 'OCCT adaptive Gauss', 'candidate': 'OCCT Gauss-Kronrod'}",0.9979144044844783,measured,True,True,1.0
+Q01,face_match,diagnostic,geometry,0.9998874984372891,,0.9998874984372891,ok,approximate_measurement,OCCT tessellation + Open3D closest-point surface coverage,0.9979144044844783,measured,True,True,1.0
+Q01,section,diagnostic,geometry,0.776504998269631,,0.776504998269631,ok,approximate_measurement,fixed double-sided section; OCCT exact curves with same-plane mesh fallback,0.9979144044844783,measured,True,True,1.0

@@ -1,0 +1,166 @@
+{
+  "method": "solid intersect bounded plane face; integrate filled OCCT faces including holes",
+  "cutter_half_width_mm": 101.00436546507936,
+  "occt_version": "7.9.3",
+  "candidate_translation_mm": [
+    -47.0,
+    0.0,
+    0.0
+  ],
+  "input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  },
+  "evaluator_aligned_step_sha256": "df96175b65a1e5d730b99a6e8e49716803649f6aed06b92173ca452321c56018",
+  "area_tolerance_mm2": 1e-05,
+  "perimeter_tolerance_mm": 1e-05,
+  "plugin_section_score": 0.776504998269631,
+  "sections": [
+    {
+      "id": "upright",
+      "axis": "x",
+      "position_mm": 1.499,
+      "reference": {
+        "area_mm2": 2015.9733046539566,
+        "perimeter_mm": 315.2902164269586,
+        "loops": 6
+      },
+      "native_at_drawing_datum": {
+        "area_mm2": 2015.9733046539495,
+        "perimeter_mm": 315.2902164269579,
+        "loops": 6
+      },
+      "reference_only_mm2": 0.0,
+      "native_only_mm2": 0.0,
+      "fixed_datum_match": true,
+      "evaluator_aligned_step": {
+        "area_mm2": 2016.0225599903083,
+        "perimeter_mm": 315.2921868391299,
+        "loops": 6
+      },
+      "evaluator_reported_aligned_area_mm2": 2016.0225322426616
+    },
+    {
+      "id": "upright",
+      "axis": "x",
+      "position_mm": 1.501,
+      "reference": {
+        "area_mm2": 2015.9155696213375,
+        "perimeter_mm": 315.28790702565374,
+        "loops": 6
+      },
+      "native_at_drawing_datum": {
+        "area_mm2": 2015.9155696213288,
+        "perimeter_mm": 315.28790702565306,
+        "loops": 6
+      },
+      "reference_only_mm2": 0.0,
+      "native_only_mm2": 0.0,
+      "fixed_datum_match": true,
+      "evaluator_aligned_step": {
+        "area_mm2": 2015.9649101171062,
+        "perimeter_mm": 315.2898808441775,
+        "loops": 6
+      },
+      "evaluator_reported_aligned_area_mm2": 2015.9648761768788
+    },
+    {
+      "id": "base",
+      "axis": "z",
+      "position_mm": 1.499,
+      "reference": {
+        "area_mm2": 2198.656131069984,
+        "perimeter_mm": 339.46933109111916,
+        "loops": 3
+      },
+      "native_at_drawing_datum": {
+        "area_mm2": 2198.6561310699317,
+        "perimeter_mm": 339.46933109116424,
+        "loops": 3
+      },
+      "reference_only_mm2": 0.0,
+      "native_only_mm2": 0.0,
+      "fixed_datum_match": true,
+      "evaluator_aligned_step": {
+        "area_mm2": 2198.597428151793,
+        "perimeter_mm": 339.46698336362994,
+        "loops": 3
+      },
+      "evaluator_reported_aligned_area_mm2": 2077.192209499984
+    },
+    {
+      "id": "base",
+      "axis": "z",
+      "position_mm": 1.501,
+      "reference": {
+        "area_mm2": 2198.7138661026042,
+        "perimeter_mm": 339.471640492424,
+        "loops": 3
+      },
+      "native_at_drawing_datum": {
+        "area_mm2": 2198.713866102552,
+        "perimeter_mm": 339.4716404924691,
+        "loops": 3
+      },
+      "reference_only_mm2": 0.0,
+      "native_only_mm2": 0.0,
+      "fixed_datum_match": true,
+      "evaluator_aligned_step": {
+        "area_mm2": 2198.6552649386053,
+        "perimeter_mm": 339.4692968351115,
+        "loops": 3
+      },
+      "evaluator_reported_aligned_area_mm2": 2077.2472149248383
+    },
+    {
+      "id": "bolt_row",
+      "axis": "y",
+      "position_mm": 9.499,
+      "reference": {
+        "area_mm2": 163.50483773717346,
+        "perimeter_mm": 132.75285634874712,
+        "loops": 4
+      },
+      "native_at_drawing_datum": {
+        "area_mm2": 163.50483773713745,
+        "perimeter_mm": 132.752856348722,
+        "loops": 4
+      },
+      "reference_only_mm2": 0.0,
+      "native_only_mm2": 0.0,
+      "fixed_datum_match": true,
+      "evaluator_aligned_step": {
+        "area_mm2": 163.50553186579032,
+        "perimeter_mm": 132.75331909812766,
+        "loops": 4
+      },
+      "evaluator_reported_aligned_area_mm2": 163.5095277690525
+    },
+    {
+      "id": "bolt_row",
+      "axis": "y",
+      "position_mm": 9.501,
+      "reference": {
+        "area_mm2": 163.50173935005583,
+        "perimeter_mm": 132.75079075733538,
+        "loops": 4
+      },
+      "native_at_drawing_datum": {
+        "area_mm2": 163.50173935001988,
+        "perimeter_mm": 132.75079075731023,
+        "loops": 4
+      },
+      "reference_only_mm2": 0.0,
+      "native_only_mm2": 0.0,
+      "fixed_datum_match": true,
+      "evaluator_aligned_step": {
+        "area_mm2": 163.50242987470202,
+        "perimeter_mm": 132.75125110406873,
+        "loops": 4
+      },
+      "evaluator_reported_aligned_area_mm2": 163.5059739322794
+    }
+  ],
+  "fixed_datum_match": true
+}

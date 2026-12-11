@@ -1,0 +1,89 @@
+{
+  "source_dxf_sha256": "d2c71a3a8e892dcc070ff1329b46a1e65686091ab8ed26502941817c148c0338",
+  "model_sha256": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+  "canonical_catalog_sha256": "0032787b73e96e9f1dec3cf139487578e6375014da9f18a22f487f1e5eff93b2",
+  "upstream_commit": "ecefef624e5a334ba2a4296f49c05bb906a7c4d4",
+  "all_detected": true,
+  "checks": [
+    {
+      "mutation": "delete_dimension",
+      "id": "slot_pitch_x",
+      "expected_issue": "missing_id",
+      "issues": [
+        "missing_id"
+      ],
+      "dxf_sha256": "972b9db37aaf641ab3ce4c7dac69fc6d84419a9aeeb82228c9537ca270b78f04",
+      "covered": 28,
+      "detected": true
+    },
+    {
+      "mutation": "wrong_count",
+      "id": "bolt_d",
+      "expected_issue": "display_template_mismatch",
+      "issues": [
+        "dimension_override_differs_from_picture",
+        "display_template_mismatch"
+      ],
+      "dxf_sha256": "53fde262bf6ab6bc7a03f3097d41f615c2c9ecd815f33678292b2550cdd3d001",
+      "covered": 28,
+      "detected": true
+    },
+    {
+      "mutation": "wrong_visible_value",
+      "id": "bore_d",
+      "expected_issue": "display_value_mismatch",
+      "issues": [
+        "display_value_mismatch"
+      ],
+      "dxf_sha256": "f685034428616479f6c171461c80508f089cfb5ca793d790c78486a71b468121",
+      "covered": 28,
+      "detected": true
+    },
+    {
+      "mutation": "wrong_measured_span",
+      "id": "width",
+      "expected_issue": "dimension_geometry_mismatch",
+      "issues": [
+        "dimension_geometry_mismatch",
+        "dimension_range_mismatch"
+      ],
+      "dxf_sha256": "f3084a08f50aba9f319f5e40fc6b89fd56b53c31364658b358831afff699c175",
+      "covered": 28,
+      "detected": true
+    },
+    {
+      "mutation": "translated_datum",
+      "id": "bolt_pitch_y",
+      "expected_issue": "dimension_range_mismatch",
+      "issues": [
+        "dimension_range_mismatch",
+        "extension_anchor_mismatch"
+      ],
+      "dxf_sha256": "069efbb4d4e65fa0e20116cd01f224e8341bd098fdffbcbfe00b7b754b5eb7ce",
+      "covered": 28,
+      "detected": true
+    },
+    {
+      "mutation": "wrong_slot_outline",
+      "id": "slot_end_r",
+      "expected_issue": "projected_arc_missing",
+      "issues": [
+        "projected_arc_missing"
+      ],
+      "dxf_sha256": "c614073385341056b4d1c75428e8326ab3e0ebd9bb734d481f9ec59936fc7480",
+      "covered": 28,
+      "detected": true
+    },
+    {
+      "mutation": "remove_through",
+      "id": "slot_width",
+      "expected_issue": "required_note_missing",
+      "issues": [
+        "required_note_missing"
+      ],
+      "dxf_sha256": "389596b0bf018b8e552c38e101759d916f80f43ea013d5475e1d047e5c2fd57a",
+      "covered": 28,
+      "detected": true
+    }
+  ]
+}

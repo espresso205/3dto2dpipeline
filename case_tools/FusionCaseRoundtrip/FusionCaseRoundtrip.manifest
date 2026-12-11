@@ -1,0 +1,9 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "id": "d3a3cee2-7ba9-45ed-bef3-c7a84eff1676",
+  "author": "3dto2dpipeline",
+  "description": { "": "Verify a frozen drawing-only candidate by writing and reopening a local F3D archive." },
+  "version": "1.0.0",
+  "supportedOS": "windows"
+}

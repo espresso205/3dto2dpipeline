@@ -1,0 +1,99 @@
+{
+  "reference_path": "E:\\3dto2dpipeline\\docs\\sample\\nema17.step",
+  "candidate_path": "E:\\3dto2dpipeline\\cases\\nema17-r02\\reconstruction\\candidate.step",
+  "candidate_translation_mm": [
+    -47.0,
+    0.0,
+    0.0
+  ],
+  "simplecadapi": "2.3.0.post1",
+  "occt": "7.9.3",
+  "reference": {
+    "solids": 1,
+    "shells_closed": true,
+    "faces": 43,
+    "volume_mm3": 13104.392481417784,
+    "solid_volumes_mm3": [
+      13104.392481417784
+    ],
+    "area_mm2": 10340.651357668887,
+    "bounds_mm": [
+      -47.0,
+      -4.440892098501e-16,
+      -4.440892098501e-16,
+      3.0000000000000004,
+      50.0,
+      50.0
+    ],
+    "centroid_mm": [
+      -10.79443897030753,
+      24.999999999999865,
+      12.531299895453992
+    ]
+  },
+  "candidate": {
+    "solids": 1,
+    "shells_closed": true,
+    "faces": 43,
+    "volume_mm3": 13104.392481418028,
+    "solid_volumes_mm3": [
+      13104.392481418028
+    ],
+    "area_mm2": 10340.65135766906,
+    "bounds_mm": [
+      -47.0,
+      -1.110223024625e-15,
+      0.0,
+      3.0000000000000004,
+      50.0,
+      50.00000000000001
+    ],
+    "centroid_mm": [
+      -10.794438970308748,
+      25.00000000000026,
+      12.531299895453943
+    ]
+  },
+  "tolerances": {
+    "length_mm": 0.0001,
+    "volume_mm3": 0.00013104392481417786
+  },
+  "boolean": {
+    "reference_only_mm3": 0,
+    "candidate_only_mm3": 0,
+    "intersection_mm3": 13104.392481417788,
+    "union_mm3": 13104.392481417788,
+    "iou": 1.0,
+    "reference_partition_error_mm3": 3.637978807091713e-12,
+    "candidate_partition_error_mm3": -2.4010660126805305e-10
+  },
+  "surface": {
+    "reference_to_candidate": {
+      "samples": 560,
+      "max_mm": 9.99733629214461e-12,
+      "worst_source_point_mm": [
+        -36.99999999999,
+        38.0,
+        0.0
+      ]
+    },
+    "candidate_to_reference": {
+      "samples": 560,
+      "max_mm": 9.99733629214461e-12,
+      "worst_source_point_mm": [
+        -37.0,
+        38.0,
+        0.0
+      ]
+    }
+  },
+  "checks": {
+    "solid_count": true,
+    "volume": true,
+    "reference_only": true,
+    "candidate_only": true,
+    "six_bounds": true,
+    "sampled_surface": true
+  },
+  "status": "match"
+}

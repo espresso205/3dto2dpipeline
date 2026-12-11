@@ -1,0 +1,520 @@
+{
+  "schema_version": "4.0",
+  "protocol_id": "fusion-step-adapted-v4.0",
+  "case": "Q01",
+  "coordinate_mode": "geometry",
+  "status": "ok",
+  "final_score": 0.9979144044844783,
+  "weights": {
+    "shape": 0.46153846153846156,
+    "dimension": 0.38461538461538464,
+    "distance": 0.0,
+    "mass": 0.15384615384615385,
+    "face_match": 0.0,
+    "section": 0.0
+  },
+  "scored_metrics": [
+    "shape",
+    "dimension",
+    "mass"
+  ],
+  "diagnostic_metrics": [
+    "distance",
+    "face_match",
+    "section"
+  ],
+  "module_scores": {
+    "validity": 1.0,
+    "shape": 0.9954812097825471,
+    "dimension": 1.0,
+    "distance": 0.9986793826634468,
+    "mass": 0.9999999998014675,
+    "face_match": 0.9998874984372891,
+    "section": 0.776504998269631
+  },
+  "awarded_module_scores": {
+    "shape": 0.9954812097825471,
+    "dimension": 1.0,
+    "distance": null,
+    "mass": 0.9999999998014675,
+    "face_match": null,
+    "section": null
+  },
+  "metrics": {
+    "validity": {
+      "status": "ok",
+      "value": 1.0,
+      "score": 1.0,
+      "measured_score": 1.0,
+      "awarded_score": null,
+      "metric_role": "validation",
+      "diagnostic_value": null,
+      "score_source": "measurement",
+      "quality": "ok",
+      "backend": null,
+      "parameters": null,
+      "uncertainty": null,
+      "timing": {
+        "compute_s": 0.1148548999999548
+      },
+      "unit": "normalized_score_0_to_1",
+      "reason_codes": [],
+      "evidence": {
+        "result_file": "results/validity.json",
+        "input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "evaluation_input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b"
+      }
+    },
+    "shape": {
+      "status": "ok",
+      "value": 0.9954812097825471,
+      "score": 0.9954812097825471,
+      "measured_score": 0.9954812097825471,
+      "awarded_score": 0.9954812097825471,
+      "metric_role": "scored",
+      "diagnostic_value": null,
+      "score_source": "measurement",
+      "quality": "ok",
+      "backend": null,
+      "parameters": null,
+      "uncertainty": null,
+      "timing": {
+        "compute_s": 2.043343299999833
+      },
+      "unit": "normalized_score_0_to_1",
+      "reason_codes": [],
+      "evidence": {
+        "result_file": "results/shape.json",
+        "input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "evaluation_input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "df96175b65a1e5d730b99a6e8e49716803649f6aed06b92173ca452321c56018",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b"
+      }
+    },
+    "dimension": {
+      "status": "ok",
+      "value": 1.0,
+      "score": 1.0,
+      "measured_score": 1.0,
+      "awarded_score": 1.0,
+      "metric_role": "scored",
+      "diagnostic_value": null,
+      "score_source": "measurement",
+      "quality": "ok",
+      "backend": null,
+      "parameters": null,
+      "uncertainty": null,
+      "timing": {
+        "compute_s": 0.05034140000043408
+      },
+      "unit": "normalized_score_0_to_1",
+      "reason_codes": [],
+      "evidence": {
+        "result_file": "results/dimension.json",
+        "input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "evaluation_input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "df96175b65a1e5d730b99a6e8e49716803649f6aed06b92173ca452321c56018",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b"
+      }
+    },
+    "distance": {
+      "status": "ok",
+      "value": 0.9986793826634468,
+      "score": 0.9986793826634468,
+      "measured_score": 0.9986793826634468,
+      "awarded_score": null,
+      "metric_role": "diagnostic",
+      "diagnostic_value": null,
+      "score_source": "measurement",
+      "quality": "ok",
+      "backend": null,
+      "parameters": null,
+      "uncertainty": null,
+      "timing": {
+        "compute_s": 0.30498509999961243
+      },
+      "unit": "normalized_score_0_to_1",
+      "reason_codes": [],
+      "evidence": {
+        "result_file": "results/distance.json",
+        "input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "evaluation_input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "df96175b65a1e5d730b99a6e8e49716803649f6aed06b92173ca452321c56018",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b"
+      }
+    },
+    "mass": {
+      "status": "ok",
+      "value": 0.9999999998014675,
+      "score": 0.9999999998014675,
+      "measured_score": 0.9999999998014675,
+      "awarded_score": 0.9999999998014675,
+      "metric_role": "scored",
+      "diagnostic_value": null,
+      "score_source": "approximate_measurement",
+      "quality": "approximate",
+      "backend": {
+        "gt": "OCCT adaptive Gauss",
+        "candidate": "OCCT Gauss-Kronrod"
+      },
+      "parameters": null,
+      "uncertainty": {
+        "kind": "empirical_refinement_difference",
+        "gt": {
+          "volume_relative": 2.9110732012382533e-12,
+          "inertia_relative": 1.641932701403117e-09,
+          "centroid_mm": 9.14549199370067e-09
+        },
+        "candidate": {
+          "volume_relative": 4.1642283061771443e-16,
+          "inertia_relative": 1.231887616061359e-15,
+          "centroid_mm": 1.3873790429220374e-14
+        },
+        "rigorous_bound": false,
+        "converged": true
+      },
+      "timing": {
+        "compute_s": 0.06093979999968724
+      },
+      "unit": "normalized_score_0_to_1",
+      "reason_codes": [],
+      "evidence": {
+        "result_file": "results/mass.json",
+        "input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "evaluation_input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b"
+      }
+    },
+    "face_match": {
+      "status": "ok",
+      "value": 0.9998874984372891,
+      "score": 0.9998874984372891,
+      "measured_score": 0.9998874984372891,
+      "awarded_score": null,
+      "metric_role": "diagnostic",
+      "diagnostic_value": null,
+      "score_source": "approximate_measurement",
+      "quality": "approximate",
+      "backend": "OCCT tessellation + Open3D closest-point surface coverage",
+      "parameters": null,
+      "uncertainty": {
+        "kind": "two_seed_empirical_range",
+        "score_min": 0.999849997499625,
+        "score_max": 0.9999249993749532,
+        "rigorous_bound": false
+      },
+      "timing": {
+        "compute_s": 0.28736600000047474
+      },
+      "unit": "normalized_score_0_to_1",
+      "reason_codes": [],
+      "evidence": {
+        "result_file": "results/face_match.json",
+        "input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "evaluation_input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "df96175b65a1e5d730b99a6e8e49716803649f6aed06b92173ca452321c56018",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b"
+      }
+    },
+    "section": {
+      "status": "ok",
+      "value": 0.776504998269631,
+      "score": 0.776504998269631,
+      "measured_score": 0.776504998269631,
+      "awarded_score": null,
+      "metric_role": "diagnostic",
+      "diagnostic_value": null,
+      "score_source": "approximate_measurement",
+      "quality": "approximate",
+      "backend": "fixed double-sided section; OCCT exact curves with same-plane mesh fallback",
+      "parameters": null,
+      "uncertainty": {
+        "kind": "mesh refinement differences retained per side",
+        "rigorous_bound": false
+      },
+      "timing": {
+        "compute_s": 0.49587309999969875
+      },
+      "unit": "normalized_score_0_to_1",
+      "reason_codes": [],
+      "evidence": {
+        "result_file": "results/section.json",
+        "input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "evaluation_input_hashes": {
+          "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+          "candidate": "df96175b65a1e5d730b99a6e8e49716803649f6aed06b92173ca452321c56018",
+          "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+        },
+        "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b"
+      }
+    }
+  },
+  "reasons": [],
+  "failure": [],
+  "participates_in_scoring": true,
+  "validation_passed": true,
+  "measurement_weight_coverage": 1.0,
+  "unavailable_metrics": [],
+  "diagnostic_unavailable_metrics": [],
+  "score_kind": "measured",
+  "score_interval": [
+    0.9979144044844783,
+    0.9979144044844783
+  ],
+  "score_interval_kind": "missing_credit_range_not_numerical_confidence",
+  "ranking_eligible": false,
+  "quality_status": "ok",
+  "quality_flags": [],
+  "geometry": {
+    "candidate_status": "valid",
+    "reference_status": "valid",
+    "reference_preflight": {
+      "validated": null,
+      "status": "unknown"
+    }
+  },
+  "pose": {
+    "status": "ok",
+    "score": null,
+    "quality": {
+      "measurement_valid": true,
+      "reference_valid": true
+    },
+    "raw": {
+      "coordinate_mode": "geometry",
+      "gt_sha256": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+      "candidate_sha256": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+      "seed": 0,
+      "gt_bbox_center_mm": [
+        -22.0,
+        25.0,
+        25.0
+      ],
+      "candidate_bbox_center_mm": [
+        25.0,
+        25.0,
+        25.000000000000004
+      ],
+      "bbox_center_delta_mm": [
+        47.0,
+        0.0,
+        3.552713678800501e-15
+      ],
+      "identity_shortcut": false,
+      "export": {
+        "strategy": "source_brep_rigid_transform_greatest_precision",
+        "precision_mode": "GREATEST",
+        "settings_before": {
+          "write.precision.mode": 0,
+          "write.precision.val": 0.001,
+          "write.surfacecurve.mode": 1
+        },
+        "settings_after": {
+          "write.precision.mode": 0,
+          "write.precision.val": 0.001,
+          "write.surfacecurve.mode": 1
+        }
+      },
+      "R": [
+        [
+          0.9999999971509816,
+          9.766643804321448e-06,
+          -7.485084883128762e-05
+        ],
+        [
+          -9.76708938342933e-06,
+          0.9999999999345857,
+          -5.952529959264415e-06
+        ],
+        [
+          7.485079069015147e-05,
+          5.953261017164758e-06,
+          0.9999999971809589
+        ]
+      ],
+      "t": [
+        -46.99850518071964,
+        0.000699730286084487,
+        -0.0018310501453917699
+      ],
+      "rmse": 0.5738470462678902,
+      "rotation_matrix": [
+        [
+          0.9999999971509816,
+          9.766643804321448e-06,
+          -7.485084883128762e-05
+        ],
+        [
+          -9.76708938342933e-06,
+          0.9999999999345857,
+          -5.952529959264415e-06
+        ],
+        [
+          7.485079069015147e-05,
+          5.953261017164758e-06,
+          0.9999999971809589
+        ]
+      ],
+      "translation_mm": [
+        -46.99850518071964,
+        0.000699730286084487,
+        -0.0018310501453917699
+      ],
+      "rotation_determinant": 1.0,
+      "rotation_orthogonality_error": 2.441313378609127e-16,
+      "rotation_angle_deg": 0.004338419512360657,
+      "translation_norm_mm": 46.998505221597185,
+      "rmse_mm": 0.5738470462678902,
+      "aligned_candidate_sha256": "df96175b65a1e5d730b99a6e8e49716803649f6aed06b92173ca452321c56018",
+      "volume_evidence": {
+        "original_mm3": 13104.392481418,
+        "aligned_mm3": 13104.392481416271,
+        "relative_change": 1.3200603730581526e-13,
+        "relative_budget": 1e-05
+      },
+      "evaluation_candidate_sha256": "df96175b65a1e5d730b99a6e8e49716803649f6aed06b92173ca452321c56018"
+    },
+    "timing": {
+      "compute_s": 6.539308399999754
+    },
+    "schema_version": "4.0",
+    "protocol_id": "fusion-step-adapted-v4.0",
+    "case": "Q01",
+    "angle": "pose",
+    "coordinate_mode": "geometry",
+    "input_hashes": {
+      "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+      "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+      "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+    },
+    "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b",
+    "evaluation_input_hashes": {
+      "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+      "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+      "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+    }
+  },
+  "coordinate_diagnostics": {
+    "status": "ok",
+    "score": 0.3378980136899497,
+    "quality": {
+      "measurement_valid": true
+    },
+    "raw": {
+      "volumetric_iou": 0.012044041069849184,
+      "surface_f1": 0.00165,
+      "topology": 1.0,
+      "official_diagnostics": {
+        "part_diagonal": 86.60254037844386,
+        "surface_distance_f1": 0.00165,
+        "surface_distance_precision": 0.00132,
+        "surface_distance_recall": 0.0022,
+        "surface_distance_threshold": 0.4330127018922193,
+        "surface_distance_mean_chamfer": 27.81528925956396,
+        "surface_distance_mean_normal_dot": 0.2794405921429952,
+        "volume_intersection": 312.0256990781774,
+        "volume_union": 25907.060368574832,
+        "volume_symmetric_difference": 25595.034669496654
+      },
+      "topology_per_axis": {
+        "b0": 1.0,
+        "b1": 1.0,
+        "b2": 1.0
+      },
+      "part_diagonal_mm": 86.60254037844386,
+      "mesh_deflection_mm": 0.08660254037844387,
+      "scale_method": "AddOptimal(useTriangulation=False)",
+      "coordinate_policy": "selected STEP pose; upstream align=False"
+    },
+    "timing": {
+      "compute_s": 0.3597223999995549
+    },
+    "schema_version": "4.0",
+    "protocol_id": "fusion-step-adapted-v4.0",
+    "case": "Q01",
+    "angle": "world_shape",
+    "coordinate_mode": "geometry",
+    "input_hashes": {
+      "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+      "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+      "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+    },
+    "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b",
+    "evaluation_input_hashes": {
+      "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+      "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+      "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+    }
+  },
+  "scores": {
+    "fusion-step-adapted-v4.0": {
+      "value": 0.9979144044844783,
+      "aggregation_status": "scored",
+      "score_kind": "measured",
+      "blocked_reasons": [],
+      "coverage": {
+        "scored_modules": 3,
+        "required_modules": 3,
+        "weight": 1.0
+      },
+      "rank_eligible": false
+    }
+  },
+  "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b",
+  "annotation_kind": "gt_derived_probe",
+  "execution": {
+    "returncode": 0,
+    "timed_out": false,
+    "wall_s": 11.545952399999805,
+    "status": "completed"
+  }
+}

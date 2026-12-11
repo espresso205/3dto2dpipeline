@@ -1,0 +1,3 @@
+simplecadapi==2.3.0.post1
+ezdxf==1.4.5
+matplotlib==3.10.7

@@ -1,0 +1,10 @@
+* text=auto
+*.step -text
+*.stp -text
+*.dxf -text
+*.png binary
+*.pdf binary
+# The public-input manifests and review receipts bind the original bytes.
+cases/** -text
+docs/sample/** -text
+data/** -text

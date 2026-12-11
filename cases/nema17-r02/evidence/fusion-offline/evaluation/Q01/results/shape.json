@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "score": 0.9970810627694209,
+  "quality": {
+    "measurement_valid": true
+  },
+  "raw": {
+    "volumetric_iou": 0.9982431947533785,
+    "surface_f1": 0.9929999935548842,
+    "topology": 1.0,
+    "official_diagnostics": {
+      "part_diagonal": 86.60254037844386,
+      "surface_distance_f1": 0.9929999935548842,
+      "surface_distance_precision": 0.99292,
+      "surface_distance_recall": 0.99308,
+      "surface_distance_threshold": 0.4330127018922193,
+      "surface_distance_mean_chamfer": 0.002232432896943817,
+      "surface_distance_mean_normal_dot": 0.9955806433957992,
+      "volume_intersection": 13098.017485969958,
+      "volume_union": 13121.068648212418,
+      "volume_symmetric_difference": 23.051162242460123
+    },
+    "topology_per_axis": {
+      "b0": 1.0,
+      "b1": 1.0,
+      "b2": 1.0
+    },
+    "part_diagonal_mm": 86.60254037844386,
+    "mesh_deflection_mm": 0.08660254037844387,
+    "scale_method": "AddOptimal(useTriangulation=False)",
+    "coordinate_policy": "selected STEP pose; upstream align=False"
+  },
+  "timing": {
+    "compute_s": 2.4082826999992903
+  },
+  "schema_version": "4.0",
+  "protocol_id": "fusion-step-adapted-v4.0",
+  "case": "Q01",
+  "angle": "shape",
+  "coordinate_mode": "geometry",
+  "input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  },
+  "run_manifest_sha256": "8ae36a6b69bea874f752434958d30428a510828b6c8cafa0556335675347acf1",
+  "evaluation_input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "0f5652e194e66ca287d1bf328fd57280f8f49629ba6eb0b11b22a472a1f1c8c0",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  }
+}

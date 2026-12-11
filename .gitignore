@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+/.pipeline/
+.pytest_cache/
+# Per-job working files and private scoring inputs. Reports and geometry are versioned.
+cases/*/evidence/fusion-case/private/
+cases/*/evidence/**/Q*/inputs/
+cases/*/evidence/**/Q*/derived/
+cases/*/evidence/**/Q*/events/
+cases/*/evidence/**/Q*/worker.log
+cases/*/evidence/**/html-report/
+cases/*/evidence/fusion-connect/events.jsonl

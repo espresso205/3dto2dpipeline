@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "score": null,
+  "quality": {
+    "measurement_valid": true,
+    "reference_valid": true
+  },
+  "raw": {
+    "coordinate_mode": "geometry",
+    "gt_sha256": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate_sha256": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797",
+    "seed": 0,
+    "gt_bbox_center_mm": [
+      -22.0,
+      25.0,
+      25.0
+    ],
+    "candidate_bbox_center_mm": [
+      25.0,
+      25.0,
+      25.000000000000004
+    ],
+    "bbox_center_delta_mm": [
+      47.0,
+      0.0,
+      3.552713678800501e-15
+    ],
+    "identity_shortcut": false,
+    "export": {
+      "strategy": "source_brep_rigid_transform_greatest_precision",
+      "precision_mode": "GREATEST",
+      "settings_before": {
+        "write.precision.mode": 0,
+        "write.precision.val": 0.001,
+        "write.surfacecurve.mode": 1
+      },
+      "settings_after": {
+        "write.precision.mode": 0,
+        "write.precision.val": 0.001,
+        "write.surfacecurve.mode": 1
+      }
+    },
+    "R": [
+      [
+        0.9999999935898469,
+        -3.675609268172086e-05,
+        -0.00010709479714293737
+      ],
+      [
+        3.6753965029516244e-05,
+        0.9999999991271866,
+        -1.986889913160774e-05
+      ],
+      [
+        0.00010709552735256153,
+        1.986496284553277e-05,
+        0.9999999940679656
+      ]
+    ],
+    "t": [
+      -46.99462601414542,
+      0.0034706837204671434,
+      -0.003053973202934357
+    ],
+    "rmse": 0.5739433748048869,
+    "rotation_matrix": [
+      [
+        0.9999999935898469,
+        -3.675609268172086e-05,
+        -0.00010709479714293737
+      ],
+      [
+        3.6753965029516244e-05,
+        0.9999999991271866,
+        -1.986889913160774e-05
+      ],
+      [
+        0.00010709552735256153,
+        1.986496284553277e-05,
+        0.9999999940679656
+      ]
+    ],
+    "translation_mm": [
+      -46.99462601414542,
+      0.0034706837204671434,
+      -0.003053973202934357
+    ],
+    "rotation_determinant": 1.0000000000000002,
+    "rotation_orthogonality_error": 5.20963784354825e-16,
+    "rotation_angle_deg": 0.006586523217509181,
+    "translation_norm_mm": 46.994626241537354,
+    "rmse_mm": 0.5739433748048869,
+    "aligned_candidate_sha256": "55bab8313b32856f1432889e03fbfbc9d65a2a92bdc80db03cf8800c18df036b",
+    "volume_evidence": {
+      "original_mm3": 13104.392481417966,
+      "aligned_mm3": 13104.39248141591,
+      "relative_change": 1.5685259953267258e-13,
+      "relative_budget": 1e-05
+    },
+    "evaluation_candidate_sha256": "55bab8313b32856f1432889e03fbfbc9d65a2a92bdc80db03cf8800c18df036b"
+  },
+  "timing": {
+    "compute_s": 6.239869799999724
+  },
+  "schema_version": "4.0",
+  "protocol_id": "fusion-step-adapted-v4.0",
+  "case": "Q01",
+  "angle": "pose",
+  "coordinate_mode": "geometry",
+  "input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  },
+  "run_manifest_sha256": "c91370e408e3c8387962a8c71eb5a4f94178675cde6af07f0da6d4da947eef8e",
+  "evaluation_input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  }
+}

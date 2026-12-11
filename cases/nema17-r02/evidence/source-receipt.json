@@ -1,0 +1,12 @@
+{
+  "source": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Motors/Stepper/NEMA/Nema-17_Mount_Bracket/Nema-17_MountBracket.step",
+  "transport": "https://api.github.com/repos/FreeCAD/FreeCAD-library/git/blobs/0664e1b2b9f2ee6fc363135279639f86ab01b044",
+  "commit": "abe9eaf5243196137c68b25dda740b30dae6a423",
+  "git_blob": "0664e1b2b9f2ee6fc363135279639f86ab01b044",
+  "bytes": 164716,
+  "sha256": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+  "retrieved_utc": "2026-12-11T01:06:08.346672+00:00",
+  "model_author": "Juan Jose Luna Espinosa",
+  "part_license": "CC BY-SA 4.0",
+  "license_evidence": "CreatedBy, License and LicenseURL in the companion FCStd properties"
+}

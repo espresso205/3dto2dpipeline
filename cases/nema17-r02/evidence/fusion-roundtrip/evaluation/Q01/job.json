@@ -1,0 +1,11 @@
+{
+  "case": "Q01",
+  "input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8",
+    "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d"
+  },
+  "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b",
+  "protocol_id": "fusion-step-adapted-v4.0",
+  "coordinate_mode": "geometry"
+}

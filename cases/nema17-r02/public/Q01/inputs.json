@@ -1,0 +1,42 @@
+{
+  "schema": "fusion-public-inputs/1",
+  "case_id": "Q01",
+  "task": {
+    "id": "task",
+    "role": "task",
+    "path": "TASK.md",
+    "mime": "text/markdown",
+    "display_name": "TASK.md",
+    "bytes": 686,
+    "sha256": "aeccb55bcc9de5a2bc3746f3a449a993d7a1268e1a79c44756af2e858cb5012c"
+  },
+  "attachments": [
+    {
+      "id": "drawing",
+      "role": "drawing",
+      "path": "drawing.dxf",
+      "mime": "application/dxf",
+      "display_name": "drawing.dxf",
+      "bytes": 142676,
+      "sha256": "f2675bdc353dd38e696b7d104a3c45c329521708c1f5c4beecc3a606c58fc8f4"
+    },
+    {
+      "id": "sheet-1",
+      "role": "view",
+      "path": "sheet-1.png",
+      "mime": "image/png",
+      "display_name": "sheet-1.png",
+      "bytes": 147775,
+      "sha256": "41855898c9277abbbe90288b46ea37c26cc3ba1327be25db145b7aa129358485"
+    },
+    {
+      "id": "sheet-2",
+      "role": "view",
+      "path": "sheet-2.png",
+      "mime": "image/png",
+      "display_name": "sheet-2.png",
+      "bytes": 144396,
+      "sha256": "24e5e353c9c19deb1b9775238035cf23b9a856af40b74f7fbc33d6f4cd6a7ab3"
+    }
+  ]
+}

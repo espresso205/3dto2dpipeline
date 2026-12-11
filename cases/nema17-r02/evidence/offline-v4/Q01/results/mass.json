@@ -1,0 +1,131 @@
+{
+  "status": "ok",
+  "score": 0.999999999220448,
+  "quality": {
+    "measurement_valid": true,
+    "reference_valid": true,
+    "scored_approximate": true,
+    "convergence_validated": true
+  },
+  "raw": {
+    "gt": {
+      "volume_mm3": 13104.392481417899,
+      "centroid_mm": [
+        -10.794438970370871,
+        24.999999999999186,
+        12.531299895456923
+      ],
+      "principal_moments": [
+        4536075.673402693,
+        6166063.73740823,
+        8014364.633951671
+      ],
+      "diagonal_mm": 86.60254072485402,
+      "integration_eps": 1e-08,
+      "integration_error_estimate": 7.009155048268443e-16,
+      "backend": "OCCT adaptive Gauss",
+      "converged": true,
+      "spread": {
+        "volume_relative": 2.9110732012382533e-12,
+        "inertia_relative": 1.641932701403117e-09,
+        "centroid_mm": 9.14549199370067e-09
+      },
+      "attempts": [
+        {
+          "backend": "OCCT adaptive Gauss",
+          "eps": [
+            1e-06,
+            1e-08
+          ],
+          "spread": {
+            "volume_relative": 2.9110732012382533e-12,
+            "inertia_relative": 1.641932701403117e-09,
+            "centroid_mm": 9.14549199370067e-09
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "volume_mm3": 13104.392481418221,
+      "centroid_mm": [
+        36.20556102966792,
+        24.99999999996709,
+        12.531299895460698
+      ],
+      "principal_moments": [
+        4536075.67362045,
+        6166063.736927705,
+        8014364.634188785
+      ],
+      "diagonal_mm": 86.60254072485404,
+      "integration_eps": 1e-08,
+      "integration_error_estimate": 6.955457906410333e-16,
+      "backend": "OCCT adaptive Gauss",
+      "converged": true,
+      "spread": {
+        "volume_relative": 4.780950518321891e-12,
+        "inertia_relative": 3.1260475175977783e-09,
+        "centroid_mm": 6.1680212079486675e-09
+      },
+      "attempts": [
+        {
+          "backend": "OCCT adaptive Gauss",
+          "eps": [
+            1e-06,
+            1e-08
+          ],
+          "spread": {
+            "volume_relative": 4.780950518321891e-12,
+            "inertia_relative": 3.1260475175977783e-09,
+            "centroid_mm": 6.1680212079486675e-09
+          }
+        }
+      ]
+    },
+    "volume_relative_error": 2.45689470064453e-14,
+    "principal_moment_relative_error": 7.793062414897783e-11,
+    "scales": {
+      "volume": 0.05,
+      "inertia": 0.05
+    },
+    "relative_convergence_budget": 1e-06
+  },
+  "backend": {
+    "gt": "OCCT adaptive Gauss",
+    "candidate": "OCCT adaptive Gauss"
+  },
+  "uncertainty": {
+    "kind": "empirical_refinement_difference",
+    "gt": {
+      "volume_relative": 2.9110732012382533e-12,
+      "inertia_relative": 1.641932701403117e-09,
+      "centroid_mm": 9.14549199370067e-09
+    },
+    "candidate": {
+      "volume_relative": 4.780950518321891e-12,
+      "inertia_relative": 3.1260475175977783e-09,
+      "centroid_mm": 6.1680212079486675e-09
+    },
+    "rigorous_bound": false,
+    "converged": true
+  },
+  "timing": {
+    "compute_s": 0.04413190000013856
+  },
+  "schema_version": "4.0",
+  "protocol_id": "fusion-step-adapted-v4.0",
+  "case": "Q01",
+  "angle": "mass",
+  "coordinate_mode": "geometry",
+  "input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  },
+  "run_manifest_sha256": "c91370e408e3c8387962a8c71eb5a4f94178675cde6af07f0da6d4da947eef8e",
+  "evaluation_input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  }
+}

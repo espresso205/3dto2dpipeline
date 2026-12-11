@@ -1,0 +1,65 @@
+{
+  "status": "ok",
+  "score": 0.9994874996873359,
+  "quality": {
+    "measurement_valid": true,
+    "scored_approximate": true,
+    "reference_valid": true
+  },
+  "raw": {
+    "definition": "bidirectional area-weighted trimmed-surface coverage",
+    "seed_results": [
+      {
+        "seed": 0,
+        "precision": 0.9995,
+        "recall": 0.99945,
+        "f1": 0.9994749993746717
+      },
+      {
+        "seed": 1,
+        "precision": 0.9995,
+        "recall": 0.9995,
+        "f1": 0.9995
+      }
+    ],
+    "unassessed_area_fraction": 0.0,
+    "deflection_mm": 0.0017320508075688774,
+    "distance_tolerance_mm": 0.05,
+    "normal_tolerance_degrees": 5.0,
+    "samples_per_side_per_seed": 20000,
+    "triangle_counts": [
+      5668,
+      5668
+    ],
+    "limitations": [
+      "sampled coverage, not exact patch equality",
+      "facet-normal error bounded only empirically by tessellation refinement"
+    ]
+  },
+  "backend": "OCCT tessellation + Open3D closest-point surface coverage",
+  "uncertainty": {
+    "kind": "two_seed_empirical_range",
+    "score_min": 0.9994749993746717,
+    "score_max": 0.9995,
+    "rigorous_bound": false
+  },
+  "timing": {
+    "compute_s": 0.27459839999937685
+  },
+  "schema_version": "4.0",
+  "protocol_id": "fusion-step-adapted-v4.0",
+  "case": "Q01",
+  "angle": "face_match",
+  "coordinate_mode": "geometry",
+  "input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  },
+  "run_manifest_sha256": "c91370e408e3c8387962a8c71eb5a4f94178675cde6af07f0da6d4da947eef8e",
+  "evaluation_input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "55bab8313b32856f1432889e03fbfbc9d65a2a92bdc80db03cf8800c18df036b",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  }
+}

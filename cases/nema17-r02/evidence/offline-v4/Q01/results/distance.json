@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "score": 0.9985755318398698,
+  "quality": {
+    "measurement_valid": true
+  },
+  "raw": {
+    "gt_to_candidate": {
+      "max": 0.03383457372699148,
+      "p99": 0.006172525395192322,
+      "p95": 0.004943847670285415,
+      "mean": 0.002314896698095152
+    },
+    "candidate_to_gt": {
+      "max": 0.04090332590927926,
+      "p99": 0.0060061456400789005,
+      "p95": 0.004935484201931582,
+      "mean": 0.002257084592593572
+    },
+    "symmetric_p99_mm": 0.006172525395192322,
+    "symmetric_mean_cd1_mm": 0.002285990645344362,
+    "part_diagonal_mm": 86.60254037844386,
+    "tau_mm": 0.4330127018922193,
+    "samples_per_side": 20000,
+    "seed": 0,
+    "distance_backend": "point_to_mesh_surface",
+    "scale_method": "AddOptimal(useTriangulation=False)",
+    "limitation": "sampled query points and tessellated target surface approximate BRep geometry"
+  },
+  "timing": {
+    "compute_s": 0.29887310000049183
+  },
+  "schema_version": "4.0",
+  "protocol_id": "fusion-step-adapted-v4.0",
+  "case": "Q01",
+  "angle": "distance",
+  "coordinate_mode": "geometry",
+  "input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  },
+  "run_manifest_sha256": "c91370e408e3c8387962a8c71eb5a4f94178675cde6af07f0da6d4da947eef8e",
+  "evaluation_input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "55bab8313b32856f1432889e03fbfbc9d65a2a92bdc80db03cf8800c18df036b",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  }
+}

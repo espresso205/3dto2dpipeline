@@ -1,0 +1,23 @@
+{
+  "c38dd6fc5132cee0d660daad78eda3a7928cc4ea2c5b04bbd97443312de6a90b": {
+    "author": "@hasecilu",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Mountings/Joining_plate/L_shaped_5_holes.FCStd",
+    "changes": "Projected and dimensioned orthographic drawing, bore schedule and page renders."
+  },
+  "2af625067f0dfa31d1b251fdf9546af8e92db33947dd4a911f231ff0bcc7fae1": {
+    "author": "@hasecilu",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Mechanical%20Parts/Mountings/Joining_plate/T_shaped_5_holes.FCStd",
+    "changes": "Projected and dimensioned orthographic drawing, bore schedule and page renders."
+  },
+  "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41": {
+    "author": "Juan Jose Luna Espinosa",
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "evidence": "https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Motors/Stepper/NEMA/Nema-17_Mount_Bracket/Nema-17_Mount_Bracket.fcstd",
+    "changes": "Projected, sectioned, dimensioned and rendered two drawing sheets."
+  }
+}

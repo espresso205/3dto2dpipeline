@@ -1,0 +1,25 @@
+{
+  "operation": "local_candidate_archive_roundtrip",
+  "fusion_version": "2705.1.11",
+  "candidate_source": "independent_drawing_only_step",
+  "stages": [
+    "candidate_step_imported",
+    "local_f3d_written",
+    "local_f3d_reopened",
+    "reopened_step_exported"
+  ],
+  "submitted_sha256": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797",
+  "imported": {
+    "solids": 1,
+    "faces": 43,
+    "volume_mm3": 13104.392481418063
+  },
+  "f3d_sha256": "3b8fc47ddfae462ea310c1c0f37a8f9a5d854e289848f20ed1a3e89a6e712129",
+  "reopened": {
+    "solids": 1,
+    "faces": 43,
+    "volume_mm3": 13104.392481418063
+  },
+  "exported_step_sha256": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+  "status": "completed"
+}

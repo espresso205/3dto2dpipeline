@@ -1,0 +1,30 @@
+{
+  "input_profile": "task_and_two_png",
+  "execution": "independent_agent_session",
+  "os_isolation": "same operating-system account, separate input directory and session instructions",
+  "cad": "CadQuery 2.6.1",
+  "received": [
+    {
+      "path": "public/Q01/TASK.md",
+      "sha256": "aeccb55bcc9de5a2bc3746f3a449a993d7a1268e1a79c44756af2e858cb5012c"
+    },
+    {
+      "path": "public/Q01/sheet-1.png",
+      "sha256": "41855898c9277abbbe90288b46ea37c26cc3ba1327be25db145b7aa129358485"
+    },
+    {
+      "path": "public/Q01/sheet-2.png",
+      "sha256": "24e5e353c9c19deb1b9775238035cf23b9a856af40b74f7fbc33d6f4cd6a7ab3"
+    }
+  ],
+  "submitted": [
+    {
+      "path": "reconstruction/candidate.step",
+      "sha256": "96e352e0f050d93d8f1f28e33ca138f99fd5352470ba56f466ee236f0f4d8797"
+    },
+    {
+      "path": "reconstruction/generate.py",
+      "sha256": "09854134e87441537190dc7c7fabec4178bd63d862eb52bc7d456ba428c58808"
+    }
+  ]
+}

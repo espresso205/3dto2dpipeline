@@ -1,0 +1,142 @@
+{
+  "status": "ok",
+  "score": 0.9999999998014675,
+  "quality": {
+    "measurement_valid": true,
+    "reference_valid": true,
+    "scored_approximate": true,
+    "convergence_validated": true
+  },
+  "raw": {
+    "gt": {
+      "volume_mm3": 13104.392481417899,
+      "centroid_mm": [
+        -10.794438970370871,
+        24.999999999999186,
+        12.531299895456923
+      ],
+      "principal_moments": [
+        4536075.673402693,
+        6166063.73740823,
+        8014364.633951671
+      ],
+      "diagonal_mm": 86.60254072485402,
+      "integration_eps": 1e-08,
+      "integration_error_estimate": 7.009155048268443e-16,
+      "backend": "OCCT adaptive Gauss",
+      "converged": true,
+      "spread": {
+        "volume_relative": 2.9110732012382533e-12,
+        "inertia_relative": 1.641932701403117e-09,
+        "centroid_mm": 9.14549199370067e-09
+      },
+      "attempts": [
+        {
+          "backend": "OCCT adaptive Gauss",
+          "eps": [
+            1e-06,
+            1e-08
+          ],
+          "spread": {
+            "volume_relative": 2.9110732012382533e-12,
+            "inertia_relative": 1.641932701403117e-09,
+            "centroid_mm": 9.14549199370067e-09
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "volume_mm3": 13104.392481417979,
+      "centroid_mm": [
+        36.205561029691054,
+        25.000000000000053,
+        12.531299895453964
+      ],
+      "principal_moments": [
+        4536075.673492721,
+        6166063.7373000905,
+        8014364.633942928
+      ],
+      "backend": "OCCT Gauss-Kronrod",
+      "integration_eps": 1e-08,
+      "integration_error_estimate": 7.876132937736635e-10,
+      "converged": true,
+      "spread": {
+        "volume_relative": 4.1642283061771443e-16,
+        "inertia_relative": 1.231887616061359e-15,
+        "centroid_mm": 1.3873790429220374e-14
+      },
+      "attempts": [
+        {
+          "backend": "OCCT adaptive Gauss",
+          "eps": [
+            1e-06,
+            1e-08
+          ],
+          "spread": {
+            "volume_relative": 2.061155036773005e-09,
+            "inertia_relative": 2.441770379765914e-06,
+            "centroid_mm": 5.2107569680526295e-06
+          }
+        },
+        {
+          "backend": "OCCT Gauss-Kronrod",
+          "eps": [
+            1e-06,
+            1e-08
+          ],
+          "spread": {
+            "volume_relative": 4.1642283061771443e-16,
+            "inertia_relative": 1.231887616061359e-15,
+            "centroid_mm": 1.3873790429220374e-14
+          }
+        }
+      ]
+    },
+    "volume_relative_error": 6.107534849059849e-15,
+    "principal_moment_relative_error": 1.9847146697361138e-11,
+    "scales": {
+      "volume": 0.05,
+      "inertia": 0.05
+    },
+    "relative_convergence_budget": 1e-06
+  },
+  "backend": {
+    "gt": "OCCT adaptive Gauss",
+    "candidate": "OCCT Gauss-Kronrod"
+  },
+  "uncertainty": {
+    "kind": "empirical_refinement_difference",
+    "gt": {
+      "volume_relative": 2.9110732012382533e-12,
+      "inertia_relative": 1.641932701403117e-09,
+      "centroid_mm": 9.14549199370067e-09
+    },
+    "candidate": {
+      "volume_relative": 4.1642283061771443e-16,
+      "inertia_relative": 1.231887616061359e-15,
+      "centroid_mm": 1.3873790429220374e-14
+    },
+    "rigorous_bound": false,
+    "converged": true
+  },
+  "timing": {
+    "compute_s": 0.06093979999968724
+  },
+  "schema_version": "4.0",
+  "protocol_id": "fusion-step-adapted-v4.0",
+  "case": "Q01",
+  "angle": "mass",
+  "coordinate_mode": "geometry",
+  "input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  },
+  "run_manifest_sha256": "7cfa63e8c8c410729cc8900a98580041a2d6aba7bf2ade90e94d4d1039bbb80b",
+  "evaluation_input_hashes": {
+    "gt": "ee28ab7d424d166a28d2e92eabe38c1a5dab59d0ca169cd2e3516e0e8015af41",
+    "candidate": "2c931493b424779d159e40cd340d629110edbdb947fdde8427bab5b4b23aa50d",
+    "annotations": "d4271ed8b7e1e50da73053367bcf1a7ccc26cc3485bf6de2b8109727966ce4e8"
+  }
+}
