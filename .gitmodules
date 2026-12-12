@@ -1,0 +1,4 @@
+[submodule "cad-drafting-3d-2-2d"]
+	path = cad-drafting-3d-2-2d
+	url = https://git.hitices.com/interx1/cad-drafting-3d-2-2d.git
+	branch = codex/iso-drafting-agent

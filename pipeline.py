@@ -35,7 +35,7 @@ def parser():
     web = subs.add_parser("serve", help="启动本机零件库、审图、数据集和评测工作台")
     web.add_argument("--work-dir", type=Path, default=Path(".pipeline"))
     web.add_argument("--port", type=positive, default=8765)
-    review = subs.add_parser("review", help="恢复库存的自动审图和修图")
+    review = subs.add_parser("review", help="核验库存图纸并读取制图引擎的审图结论")
     review.add_argument("--work-dir", type=Path, default=Path(".pipeline"))
     review.add_argument("--workers", type=positive, default=3)
     review.add_argument("--sha", action="append", default=[])
@@ -195,8 +195,7 @@ def run_batch(db, root, args):
         review_inputs.extend(list(acquired)[:room])
     if review_inputs:
         print("[stage] review", file=sys.stderr)
-    report["reviews"] = review_batch(root, review_inputs, getattr(args, "workers", 1),
-                                     retry_returned=bool(getattr(args, "retry_failed", False)))
+    report["reviews"] = review_batch(root, review_inputs, getattr(args, "workers", 1))
     report["remaining"] = dict(
         fetch=report["fetch_limit"] - (report["new_models"] if args.fill else len(report["fetch"])),
         convert=report["convert_limit"] - (report["converted"] if args.fill else len(report["convert"])),
@@ -259,7 +258,7 @@ def main(argv=None):
                 raise ValueError("请求的模型尚未成功转换")
             results = review_batch(root, args.sha or stock, args.workers)
             result = dict(outcomes=dict(Counter(r["state"] for r in results)), reviews=results)
-            code = int(bool(result["outcomes"].get("pending")))
+            code = int(any(state in result["outcomes"] for state in ("needs_revision", "needs_input", "pending")))
         elif args.command in {"backup", "restore", "verify-workbench"}:
             from cad_pipeline.workbench import maintenance
             from cad_pipeline.workbench.library import Library

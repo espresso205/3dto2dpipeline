@@ -1,28 +1,17 @@
-"""Idempotent visual review and bounded layout repair, independent from conversion timeouts."""
+"""Read upstream conversion verdicts and retain visual review for historical drawings."""
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
-import subprocess
 import sys
-from pathlib import Path
-from tempfile import TemporaryDirectory
 
-from . import RECIPE
-from .batch import worker
-from .storage import check_drawing, digest, drawing_path, model_path, writer
+from .storage import check_drawing, digest, drawing_path
 from .visual_review import review
-from .workbench.library import Library, read, fingerprint
+from .workbench.library import read, fingerprint
 
 
 def revision_id(folder):
     manifest = read(folder / "manifest.json")
     return f"P-{manifest['source_sha256'][:12]}-{digest(folder / 'manifest.json')[:12]}"
-
-
-def directory(root, sha, attempt):
-    return (
-        root / drawing_path(sha) if attempt == 0 else root / "drawings" / f"{RECIPE}-repair-{attempt}" / sha
-    )
 
 
 def benchmark_receipt(work, folder, key, sha, attempt, repair_task=None, *, geometry=None, progress=None):
@@ -81,62 +70,25 @@ def review_revision(lib, folder, key, sha, attempt, repair_task=None, *, progres
     return entry
 
 
-def audit_one(root, sha, timeout=240, *, retry_returned=False):
-    lib = Library(root)
-    target = lib.home / "review-locks" / sha
+def audit_one(root, sha):
+    folder = root / drawing_path(sha)
     try:
-        with writer(target):
-            for attempt in range(3):
-                folder = directory(root, sha, attempt)
-                if not folder.exists():
-                    folder.parent.mkdir(parents=True, exist_ok=True)
-                    with TemporaryDirectory(dir=folder.parent) as tmp:
-                        stage = Path(tmp) / "drawing"
-                        stage.mkdir()
-                        proc = worker([root / model_path(sha), stage, attempt], timeout)
-                        if proc.returncode:
-                            raise ValueError(proc.stderr[-1000:])
-                        check_drawing(stage, sha)
-                        stage.rename(folder)
-                key = revision_id(folder)
-                check_drawing(folder, sha)
-                try:
-                    entry = lib.record("ai-review", key)
-                except KeyError:
-                    entry = {}
-                stale_visual = (
-                    entry.get("state") == "returned"
-                    and entry.get("review_protocol") != "pdf-visual/2"
-                    and any(len(d["pages"]) > 4 for d in entry.get("documents", []))
-                )
-                if entry.get("state") not in {"returned", "approved"} or stale_visual:
-                    from .workbench import review_jobs
-                    task = review_jobs.request(lib, lib.resolve(key), queue=None)
-                    return dict(sha=sha, revision=task.get("result_revision", key),
-                                review_task=task["id"], repair_task=task.get("repair_task"),
-                                state="pending" if task["state"] == "failed" else task["state"],
-                                job_state=task["state"], reason=task.get("reason", ""), attempt=attempt)
-                if attempt < 2 and directory(root, sha, attempt + 1).is_dir():
-                    continue
-                from .workbench.repair import request, tasks_for
-                if entry["state"] == "returned":
-                    previous = tasks_for(lib, key) if retry_returned else []
-                    retry_id = previous[0]["id"] if previous and previous[0]["state"] == "failed" else None
-                    task = request(lib, key, queue=None, retry_of=retry_id)
-                    state = {"completed": "approved", "failed": "returned"}.get(task["state"], task["state"])
-                    return dict(sha=sha, revision=task.get("revision", key), repair_task=task["id"], state=state,
-                                attempt=task["attempt"], reason=task.get("failure_reason", ""))
-                return dict(sha=sha, revision=key, state=entry["state"], attempt=attempt, reason=entry.get("reason", ""))
-    except (OSError, RuntimeError, ValueError, TimeoutError, subprocess.SubprocessError) as error:
+        check_drawing(folder, sha)
+        report_path = folder / "upstream-review.json"
+        report = read(report_path)
+        return dict(sha=sha, revision=revision_id(folder), state=report["status"],
+                    mechanical_checks_passed=report["mechanical_checks_passed"],
+                    manufacturing_release=report["manufacturing_release"], report=str(report_path))
+    except (OSError, ValueError, KeyError) as error:
         return dict(sha=sha, state="pending", reason=str(error))
 
 
-def review_batch(root, items, workers, *, retry_returned=False):
+def review_batch(root, items, workers):
     if not items:
         return []
     results = [None] * len(items)
     with ThreadPoolExecutor(max_workers=min(len(items), workers)) as pool:
-        jobs = {pool.submit(audit_one, root, sha, retry_returned=retry_returned): i for i, sha in enumerate(items)}
+        jobs = {pool.submit(audit_one, root, sha): i for i, sha in enumerate(items)}
         for done, future in enumerate(as_completed(jobs), 1):
             entry = future.result()
             results[jobs[future]] = entry
@@ -146,13 +98,5 @@ def review_batch(root, items, workers, *, retry_returned=False):
 
 
 def interrupted(lib):
-    states={r["revision"]:r["state"] for r in lib.records("ai-review")}
-    missing=[]
-    for model in lib.inventory()["models"]:
-        if model["status"]!="converted":
-            continue
-        sha=model["sha"]
-        newest=next((folder for attempt in (2,1,0) if (folder:=directory(lib.work,sha,attempt)).is_dir()),None)
-        if newest and states.get(revision_id(newest)) not in {"approved","returned"}:
-            missing.append(sha)
-    return missing
+    return [m["sha"] for m in lib.inventory()["models"] if m["status"] == "converted"
+            and not (lib.work / drawing_path(m["sha"]) / "upstream-review.json").is_file()]

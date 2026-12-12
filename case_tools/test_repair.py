@@ -14,13 +14,33 @@ from unittest.mock import patch
 import ezdxf
 from fastapi.testclient import TestClient
 
-from cad_pipeline import RECIPE
-from cad_pipeline.auto_review import audit_one, directory, review_batch, revision_id
-from cad_pipeline.storage import atomic_json, connect, digest, model_path, now, writer
+from cad_pipeline.auto_review import audit_one, review_batch, revision_id
+from cad_pipeline.storage import atomic_json, connect, digest, drawing_path, model_path, now, writer
 from cad_pipeline.workbench import edited, repair
 from cad_pipeline.workbench.api import create_app
 from cad_pipeline.workbench.inspection import inspect
 from cad_pipeline.workbench.library import read
+
+
+class UpstreamReviewRouting(unittest.TestCase):
+    def test_batch_returns_upstream_verdict_without_legacy_repair(self):
+        sha = "c" * 64
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / drawing_path(sha)
+            atomic_json(folder / "manifest.json", {"source_sha256": sha, "recipe": "interx-step-915595c"})
+            atomic_json(folder / "upstream-review.json", {
+                "source_sha256": sha, "status": "needs_revision",
+                "issues": [{"code": "dxf_text_too_small"}],
+                "mechanical_checks_passed": False, "manufacturing_release": False,
+            })
+            with patch("cad_pipeline.auto_review.check_drawing", return_value=read(folder / "manifest.json")), \
+                 patch("cad_pipeline.workbench.review_jobs.request") as custom_review:
+                result = audit_one(root, sha)
+            custom_review.assert_not_called()
+            self.assertEqual(result["state"], "needs_revision")
+            self.assertEqual(result["revision"], revision_id(folder))
+            self.assertFalse(result["manufacturing_release"])
 
 
 class Queue:
@@ -129,16 +149,14 @@ class RepairLifecycle(unittest.TestCase):
         self.assertAlmostEqual(dim.get_measurement(), 40)
         self.assertNotEqual(digest(stage / "sheet-1.png"), before)
 
-    def test_batch_follows_the_returned_parent_task_when_geometry_cannot_be_repaired(self):
+    def test_batch_keeps_historical_repair_separate_from_new_upstream_jobs(self):
         parent = next(r for r in self.lib.revisions().values() if r.benchmark and r.name == "通孔板 01")
         source = self.lib.work / model_path(parent.sha)
         source.parent.mkdir(parents=True)
         shutil.copyfile(parent.step, source)
-        folder = directory(self.lib.work, parent.sha, 0)
+        legacy_recipe = read(parent.manifest)["recipe"]
+        folder = self.lib.work / "drawings" / legacy_recipe / parent.sha
         shutil.copytree(parent.dxf.parent, folder)
-        manifest = read(folder / "manifest.json")
-        manifest.update(recipe=RECIPE)
-        atomic_json(folder / "manifest.json", manifest)
         with closing(connect(self.lib.work)) as db, db:
             db.execute("INSERT INTO models VALUES(?,?,?)", (parent.sha, source.stat().st_size, now()))
             db.execute(
@@ -156,7 +174,7 @@ class RepairLifecycle(unittest.TestCase):
                 ),
             )
             db.execute(
-                "INSERT INTO drawings VALUES(?,?,?,?,?)", (parent.sha, RECIPE, "converted", None, now())
+                "INSERT INTO drawings VALUES(?,?,?,?,?)", (parent.sha, legacy_recipe, "converted", None, now())
             )
         key = revision_id(folder)
         self.lib.save(
@@ -170,15 +188,17 @@ class RepairLifecycle(unittest.TestCase):
                 "reason": "退回尺寸",
                 "issues": ["定位尺寸缺失"],
             },
+            replace=True,
         )
         job = self.client.post(f"/v1/drawings/{key}/repair-tasks", json={}).json()
         self.lib.save("repair", job["id"], dict(job, state="failed", failure_reason="仍未核验"), replace=True)
-        self.assertEqual(audit_one(self.lib.work, parent.sha).get("repair_task"), job["id"])
         progress = StringIO()
         with redirect_stderr(progress):
             results = review_batch(self.lib.work, [parent.sha], 1)
-        self.assertEqual(results[0]["repair_task"], job["id"])
-        self.assertIn(f"[review 1/1] returned  {key}", progress.getvalue())
+        self.assertEqual(results[0]["state"], "pending")
+        self.assertNotIn("repair_task", results[0])
+        self.assertIn(f"[review 1/1] pending  {parent.sha}", progress.getvalue())
+        self.assertEqual(self.lib.record("repair", job["id"])["state"], "failed")
 
     def test_recovery_reuses_task_and_respects_another_running_process(self):
         job = self.client.post(self.endpoint, json={}).json()
@@ -193,9 +213,12 @@ class RepairLifecycle(unittest.TestCase):
         with patch("cad_pipeline.visual_review.codex_json", side_effect=ValueError("test agent unavailable")):
             latest = func(*args)
         self.assertEqual(latest["state"], "failed")
-        self.assertIn("第 1 页图幅有误", latest["unresolved"])
-        self.assertEqual(latest["geometry"]["covered"], 29)
-        for path in ("agent.json", "visual.json", "drawing/drawing.pdf", "drawing/sheet-1.png"):
+        self.assertIn("第 1 页图幅有误", latest["issues"])
+        receipt = self.client.get(f"/v1/repair-tasks/{job['id']}/files/drawing/upstream-review.json").json()
+        self.assertEqual(latest["upstream_status"], receipt["status"])
+        self.assertFalse(receipt["complete_review_passed"])
+        self.assertTrue(latest["unresolved"])
+        for path in ("drawing/draw/receipt.json", "drawing/drawing.pdf", "drawing/sheet-1.png"):
             result = self.client.get(f"/v1/repair-tasks/{job['id']}/files/{path}")
             self.assertEqual(result.status_code, 200, result.text[:80] if result.status_code != 200 else "")
 
@@ -217,39 +240,39 @@ class RepairLifecycle(unittest.TestCase):
         self.assertNotIn("revision", result)
         self.assertTrue(result["attempt_files"])
 
-    def test_revision_without_dxf_rebuilds_a_legacy_assembly_and_edits_preserve_all_sheets(self):
+    def test_regeneration_uses_upstream_and_manual_edits_keep_historical_sheets(self):
         parent = next(r for r in self.lib.revisions().values() if r.benchmark and r.name == "双销定位装配")
         request = SimpleNamespace(binding=inspect(parent)["binding"], dxf=None, number=None, note="新模板")
         fresh = edited.derive(self.lib, parent, request, self.queue)
         child = self.lib.resolve(fresh["id"])
         facts = read(child.facts)
-        self.assertEqual(facts.get("drawing_format"), "a4-title-grid-cn/1")
         self.assertEqual(facts["part_name"], parent.name)
-        documents = facts["documents"]
+        self.assertEqual(read(child.manifest)["template"], "interx-step")
+        self.assertEqual(child.upstream_report()["source_sha256"], parent.sha)
+        self.assertTrue(all((child.dxf.parent / d["dxf"]).is_file() for d in facts["documents"]))
+        documents = read(parent.facts)["documents"]
         self.assertEqual([d["number"] for d in documents], ["A001", "P001", "P002"])
         last = documents[-1]
         edited_file = self.lib.work / "edited.dxf"
-        native = ezdxf.readfile(child.dxf.parent / last["dxf"])
+        native = ezdxf.readfile(parent.dxf.parent / last["dxf"])
         native.modelspace().add_text("检验文字", dxfattribs={"height": 2.5, "insert": (12, 25)})
         native.saveas(edited_file)
         request = SimpleNamespace(
-            binding=inspect(child)["binding"],
+            binding=inspect(parent)["binding"],
             dxf=base64.b64encode(edited_file.read_bytes()),
             number=last["number"],
             note="修改组件详图",
         )
-        updated = edited.derive(self.lib, child, request, self.queue)
+        updated = edited.derive(self.lib, parent, request, self.queue)
         final = self.lib.resolve(updated["id"])
+        self.assertEqual([d["pages"] for d in read(final.facts)["documents"]], [d["pages"] for d in documents])
         for doc in read(final.facts)["documents"]:
             native = ezdxf.readfile(final.dxf.parent / doc["dxf"])
-            grids = list(native.modelspace().query('INSERT[name=="A4_TITLE_GRID"]'))
-            self.assertEqual(len(grids), len(doc["pages"]))
-            for title in grids:
-                self.assertEqual(title.get_attrib_text("REVISION"), final.version)
-                self.assertEqual(title.get_attrib_text("DATE"), date.today().isoformat())
-            self.assertNotEqual(digest(final.dxf.parent / doc["pdf"]), digest(child.dxf.parent / doc["pdf"]))
+            labels = [t.dxf.text for t in native.modelspace().query("TEXT")]
+            self.assertIn(f"REV {final.version}    {date.today().isoformat()}", labels)
+            self.assertNotEqual(digest(final.dxf.parent / doc["pdf"]), digest(parent.dxf.parent / doc["pdf"]))
             if doc["number"] == last["number"]:
-                self.assertIn("检验文字", [t.dxf.text for t in native.modelspace().query("TEXT")])
+                self.assertIn("检验文字", labels)
 
     def test_edited_nema_rows_are_read_from_the_saved_candidate(self):
         parent = next(r for r in self.lib.revisions().values() if r.benchmark and r.sha == self.parent.sha)

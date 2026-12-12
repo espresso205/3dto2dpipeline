@@ -12,7 +12,6 @@ from uuid import uuid4
 
 import ezdxf
 
-from ..batch import worker
 from ..drawing_checks import check_documents
 from ..sheets import render_native
 from ..storage import atomic_json, check_drawing, digest, now
@@ -21,6 +20,7 @@ from .contours import benchmark_contours, compare, paths, signature
 from .inspection import inspect, nema_rows
 from .library import ROOT, read
 from .releases import Conflict, public_check
+from .revisions import regenerate
 
 
 def _stamp(dxf, drawing, version, grid_required):
@@ -122,6 +122,8 @@ def _read_edited(parent, stage, selected, payload, version):
 
 
 def derive(lib, parent, req, queue):
+    if parent.upstream_manifest:
+        raise Conflict("此图版的修订需要通过上游制图流程发布")
     if inspect(parent)["binding"] != req.binding or digest(parent.step) != parent.sha:
         raise Conflict("父图版或源 STEP 依据已变化")
     from . import review_jobs
@@ -137,22 +139,16 @@ def derive(lib, parent, req, queue):
         if t["step_sha256"] == parent.sha and t.get("version")
     ]
     version = f"{max(versions + reserved) + 1:02d}"
+    if not req.dxf:
+        return regenerate(lib, parent, version, req.note)
     key = f"P-{parent.sha[:12]}-r{version}-{uuid4().hex[:8]}"
     target = lib.home / "revisions" / key
     target.parent.mkdir(exist_ok=True)
 
     with TemporaryDirectory(dir=target.parent) as tmp:
         stage = Path(tmp) / "drawing"
-        if req.dxf:
-            shutil.copytree(parent.dxf.parent, stage)
-            _read_edited(parent, stage, selected, req.dxf, version)
-        else:
-            stage.mkdir()
-            source = Path(tmp) / (parent.sha + ".step")
-            shutil.copyfile(parent.step, source)
-            output = worker([source, stage, 0, parent.name, version], 240)
-            if output.returncode:
-                raise ValueError(output.stderr.strip()[-1800:] or "修订出图失败")
+        shutil.copytree(parent.dxf.parent, stage)
+        _read_edited(parent, stage, selected, req.dxf, version)
         facts = read(stage / "model.json")
         manifest = read(stage / "manifest.json")
         manifest.update(

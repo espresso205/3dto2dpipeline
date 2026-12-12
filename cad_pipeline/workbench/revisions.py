@@ -1,6 +1,7 @@
 """Generate reviewer projections from the source and stage a child drawing atomically."""
 
 import base64
+import json
 import os
 import re
 import shutil
@@ -19,13 +20,16 @@ from simplecadapi.dxf_engine.views import build_view
 from case_tools import case_catalog, draw, sheet_format, upstream_review
 from case_tools.compare_step import read_step
 
-from ..storage import atomic_json, digest, now
+from ..batch import worker
+from ..storage import atomic_bytes, atomic_json, check_drawing, digest, model_path, now
 from .inspection import inspect, windows
 from .library import NEMA, ROOT, read
 from .releases import Conflict
 
 
 def source_projection(rev):
+    if rev.upstream_manifest:
+        raise Conflict("此图版仅提供上游发布的图页")
     shape = read_step(rev.step)
     facts = read(rev.facts)
     template = facts.get("layout_template", rev.version)
@@ -59,7 +63,7 @@ def source_projection(rev):
 
 
 def reference_image(lib, rev, page):
-    if not 1 <= page <= len(rev.pages):
+    if rev.upstream_manifest or not 1 <= page <= len(rev.pages):
         raise KeyError(page)
     if rev.benchmark:
         from .reference import image
@@ -82,11 +86,49 @@ def reference_image(lib, rev, page):
     return image
 
 
+def generate_upstream(lib, parent, folder, version):
+    """Keep the original job and source in place for absolute paths in stock receipts."""
+    from ..auto_review import revision_id
+
+    source = lib.work / model_path(parent.sha)
+    if not source.exists():
+        atomic_bytes(source, parent.step.read_bytes())
+    if digest(source) != parent.sha:
+        raise Conflict("原始 STEP 摘要已变化")
+    if not (folder / "manifest.json").is_file():
+        result = worker([source, folder, 0, parent.name, version, parent.id], 240)
+        if result.returncode:
+            raise ValueError(result.stderr.strip()[-1800:] or result.stdout.strip()[-1800:] or "上游出图失败")
+    manifest = check_drawing(folder, parent.sha)
+    if manifest.get("parent") != parent.id or manifest.get("version") != version:
+        raise Conflict("上游回执与本次修订不匹配")
+    return revision_id(folder), read(folder / "upstream-review.json")
+
+
+def register_upstream(lib, parent, folder, key, version, note):
+    row = dict(id=key, parent=parent.id, version=version, note=note, created=now(),
+               folder=folder.relative_to(lib.home).as_posix(), manifest_sha256=digest(folder / "manifest.json"))
+    with lib.db() as db:
+        # A recovered repair may have registered the same immutable output before exiting.
+        db.execute("INSERT OR IGNORE INTO records VALUES ('revision',?,?)", (key, json.dumps(row, ensure_ascii=False)))
+    return lib.record("revision", key)
+
+
+def regenerate(lib, parent, version, note):
+    folder = lib.home / "upstream-jobs" / uuid4().hex
+    key, _ = generate_upstream(lib, parent, folder, version)
+    return register_upstream(lib, parent, folder, key, version, note)
+
+
 def derive(lib, parent, request):
+    if parent.upstream_manifest:
+        raise Conflict("此图版的修订需要通过上游制图流程发布")
     if request.binding != inspect(parent)["binding"]:
         raise Conflict("父图版或依据摘要已变化")
     versions = [int(v.version) for v in lib.revisions().values() if v.sha == parent.sha]
     version = f"{max(versions) + 1:02d}"
+    if not request.dxf:
+        return regenerate(lib, parent, version, request.note)
     key = ("Q01" if parent.sha == NEMA else "P-" + parent.sha[:12]) + "-r" + version + "-" + uuid4().hex[:8]
     target = lib.home / "revisions" / key
     target.parent.mkdir(exist_ok=True)
@@ -95,12 +137,7 @@ def derive(lib, parent, request):
         folder.mkdir()
         dxf = folder / "drawing.dxf"
         facts = read(parent.facts)
-        if request.dxf:
-            dxf.write_bytes(base64.b64decode(request.dxf, validate=True))
-        elif parent.sha == NEMA and parent.id == "Q01-r01":
-            shutil.copyfile(ROOT / "cases/nema17-r03/public/Q01/drawing.dxf", dxf)
-        else:
-            shutil.copyfile(parent.dxf, dxf)
+        dxf.write_bytes(base64.b64decode(request.dxf, validate=True))
         try:
             doc = ezdxf.readfile(dxf)
         except (OSError, ezdxf.DXFError) as error:

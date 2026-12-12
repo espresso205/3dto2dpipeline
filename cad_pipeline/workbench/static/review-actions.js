@@ -39,9 +39,9 @@ export function repairPanel(target, revision, active) {
     const opened = target.querySelector("details.review-note")?.open || false;
     const activeRepair = task && busy(task);
     target.innerHTML = `${task ? '<div class="repair-state" role="status"><strong>' + esc(task.stage) + '</strong>' +
-      (activeRepair ? '<progress aria-label="正在修图"></progress>' : task.revision ? '<a href="#review/' + encodeURIComponent(task.revision) + '">查看修复后的图纸</a>' : '') + '</div>' : ""}
+      (activeRepair ? '<progress aria-label="正在修图"></progress>' : task.upstream_revision || task.revision ? '<a href="#review/' + encodeURIComponent(task.upstream_revision || task.revision) + '">查看修订图版</a>' : '') + '</div>' : ""}
       <details class="review-note" ${opened ? "open" : ""}><summary>查看退回原因与自动修图记录</summary>${list(issues)}
-      ${revision.status === "returned" && !task?.revision ? button("repair-now", busy(task || {}) ? "刷新修图进度" : task?.state === "failed" ? "重试本机 Agent 修图并复核" : "本机 Agent 修图并复核", "primary") : ""}
+      ${revision.status === "returned" && !task?.revision && (!task?.upstream_revision || task.state === "failed") ? button("repair-now", busy(task || {}) ? "刷新修图进度" : task?.state === "failed" ? "重试上游出图" : "上游重新出图", "primary") : ""}
       ${connection ? `<p role="status">${esc(connection)}</p>` : ""}
       ${tasks.map(job => `<div class="record">${statusBadge(job.state)}　${esc(job.stage)}
         ${job.agent ? `<details><summary>Agent 修图回执</summary><p>${esc(job.agent.transport)}　${esc(job.agent.engine)}</p>${list(job.agent.response?.issues || [])}

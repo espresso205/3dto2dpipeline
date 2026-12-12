@@ -29,7 +29,10 @@ def _repair_progress(job, task):
     job.update(stage=task["stage"], repair_task=task["id"], updated=task["updated"])
     if "pages_total" in task:
         job.update(pages_done=task.get("pages_done", 0), pages_total=task["pages_total"])
-    if task["state"] == "completed":
+    if task.get("upstream_status"):
+        job.update(state=task["upstream_status"], result_revision=task["upstream_revision"], stage=task["stage"],
+                   reason=task.get("failure_reason") or task["stage"], finished=task["updated"])
+    elif task["state"] == "completed":
         job.update(state="approved", result_revision=task["revision"], stage="修订图已通过复核",
                    finished=task["updated"])
     elif task["state"] == "failed":
@@ -37,7 +40,17 @@ def _repair_progress(job, task):
                    finished=task["updated"])
 
 
+def _upstream_result(rev):
+    report = rev.upstream_report()
+    return dict(revision=rev.id, state=report["status"], mechanical_checks_passed=report["mechanical_checks_passed"],
+                manufacturing_release=report["manufacturing_release"], uncovered_checks=report["uncovered_checks"],
+                report=f"/v1/drawings/{rev.id}/assets/upstream-review.json")
+
+
 def latest(lib, key):
+    rev = lib.resolve(key)
+    if rev.upstream_manifest:
+        return _upstream_result(rev)
     try:
         job = lib.record("ai-review-job", key)
     except KeyError:
@@ -51,6 +64,8 @@ def latest(lib, key):
 
 
 def request(lib, rev, queue):
+    if rev.upstream_manifest:
+        return _upstream_result(rev)
     if not rev.pdf:
         raise ValueError("此图版缺少可送审的最终 PDF")
     binding = inspect(rev)["binding"]

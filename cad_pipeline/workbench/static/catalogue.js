@@ -60,7 +60,8 @@ export async function libraryPage(key, token) {
       "审查状态",
       select("state", [
         ["", "全部状态"],
-        ...(processing ? [["returned", "待修图"], ["pending", "待 AI 审查"], ["rejected", "几何退回"]]
+        ...(processing ? [["returned", "待修图"], ["pending", "待 AI 审查"], ["rejected", "几何退回"],
+          ["needs_revision", "需修订"], ["needs_input", "需补充输入"], ["mechanical_checks_passed", "机械检查通过"]]
           : [["approved", "审图通过"], ["eligible", "可打包"]]),
       ]),
     )}
@@ -124,7 +125,7 @@ export async function libraryPage(key, token) {
             ? p.eligible
             : value("state") === (p.current?.review || p.status))) &&
         [p.name, p.path, p.origin, p.sha, ...(pending ? [p.current] : p.versions)
-          .flatMap(v => [v.id, ...(v.numbers || [])])].join(" ").toLowerCase().includes(q),
+          .flatMap(v => [v.id, v.recipe, ...(v.numbers || [])])].join(" ").toLowerCase().includes(q),
     );
     filtered.sort((a, b) => {
       if (sort === "easy" || sort === "hard")
@@ -158,11 +159,11 @@ export async function libraryPage(key, token) {
           const r = p.current,
             url = r ? "/v1/drawings/" + encodeURIComponent(r.id) + "/assets/" : "";
           const preview = r
-            ? `<div class="paired-preview"><figure><img loading="lazy" src="${url}model-preview.png" alt="${esc(p.name)}三维模型"><figcaption>模型</figcaption></figure><figure><img loading="lazy" src="${url}sheet-1.png" alt="第 1 页工程图"><figcaption>图纸　${r.pages} 页</figcaption></figure></div>`
+            ? `<div class="paired-preview">${r.recipe ? "" : `<figure><img loading="lazy" src="${url}model-preview.png" alt="${esc(p.name)}三维模型"><figcaption>模型</figcaption></figure>`}<figure><img loading="lazy" src="${url}sheet-1.png" alt="第 1 页工程图"><figcaption>图纸　${r.pages} 页</figcaption></figure></div>`
             : '<div class="part-empty">尚无有效图版</div>';
           return `<article class="part-card"><a class="card-open" href="${r ? "#review/" + encodeURIComponent(r.id) : "#sources"}">${preview}
       <div class="part-info"><div class="spread"><small>${esc(p.family)}${processing && r ? "　图版 " + esc(r.version) : ""}</small></div>
-      <h2>${esc(p.name)}</h2><p>${esc(p.features.join("　") || p.detail || "待识别")}</p></div></a>
+      <h2>${esc(p.name)}</h2><p>${esc(r?.recipe || p.features.join("　") || p.detail || "待识别")}</p></div></a>
       <div class="part-foot">${statusBadge(r?.review || p.status)}
       ${r?.can_review && r.review === "pending" ? (reviewActive(r.ai_task)
         ? `<a href="#review/${encodeURIComponent(r.id)}/ai">${reviewLabel(r.ai_task)}，查看进度</a>`

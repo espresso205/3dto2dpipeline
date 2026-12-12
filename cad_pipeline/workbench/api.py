@@ -334,7 +334,14 @@ def create_app(work):
         releases = snapshots()
         versions = {}
         for rev in revisions.values():
-            review_state = status(lib, rev)
+            if rev.upstream_manifest and scope == "approved":
+                continue
+            try:
+                review_state = status(lib, rev)
+            except (OSError, KeyError, ValueError):
+                if not rev.upstream_manifest:
+                    raise
+                review_state = "review_unavailable"
             if (review_state == "approved") != (scope == "approved"):
                 continue
             entry = dict(
@@ -343,8 +350,9 @@ def create_app(work):
                 pages=len(rev.pages),
                 numbers=[d["number"] for d in catalogue.documents(rev)],
                 review=review_state,
-                ai_task=review_tasks.get(rev.id),
-                can_review=bool(rev.pdf),
+                recipe=rev.upstream_manifest["recipe"] if rev.upstream_manifest else None,
+                ai_task=None if rev.upstream_manifest else review_tasks.get(rev.id),
+                can_review=bool(rev.pdf) and not rev.upstream_manifest,
                 parent=rev.parent,
                 updated=visual.get(rev.id, {}).get("finished") or rev.updated,
                 frozen=rev.id in ("Q01-r02", "Q01-r03")
@@ -391,12 +399,12 @@ def create_app(work):
             cur = part["current"]
             if cur:
                 r = revisions[cur["id"]]
-                classification = catalogue.classify(lib, r, read(r.facts))
+                classification = catalogue.classify(lib, r, r.model_facts())
                 part.update(
                     classification,
                     family=r.family,
-                    eligible=classification["assessment"]["admitted"]
-                    and cur["review"] == "approved"
+                    eligible=cur["review"] == "approved"
+                    and classification["assessment"]["admitted"]
                     and (not r.benchmark or visual.get(r.id, {}).get("state") == "approved")
                     and bool(r.credit)
                     and r.credit.get("distributable") is not False,
@@ -438,9 +446,9 @@ def create_app(work):
         return dict(
             **audit,
             documents=catalogue.documents(rev),
-            ai_review=next((r for r in lib.records("ai-review") if r["revision"] == key), None),
-            ai_task=review_jobs.latest(lib, key),
-            repair_tasks=repair.tasks_for(lib, key),
+            ai_review=None if rev.upstream_manifest else next((r for r in lib.records("ai-review") if r["revision"] == key), None),
+            ai_task=None if rev.upstream_manifest else review_jobs.latest(lib, key),
+            repair_tasks=[] if rev.upstream_manifest else repair.tasks_for(lib, key),
             classification=catalogue.classify(lib, rev, audit["facts"]),
             id=key,
             name=rev.name,
@@ -458,7 +466,7 @@ def create_app(work):
                     "id": r.id,
                     "version": r.version,
                     "parent": r.parent,
-                    "note": (read(r.manifest).get("note", "") if r.manifest else ""),
+                    "note": r.note,
                 }
                 for r in revisions.values()
                 if r.sha == rev.sha
@@ -476,6 +484,8 @@ def create_app(work):
     @app.get("/v1/drawings/{key}/print.pdf")
     def print_drawing(key: str):
         rev = lib.resolve(key)
+        if rev.upstream_manifest:
+            return FileResponse(rev.upstream_asset("drawing.pdf"), media_type="application/pdf")
         docs = catalogue.documents(rev)
         if not docs:
             raise KeyError("此图版缺少 PDF")
@@ -483,10 +493,14 @@ def create_app(work):
             return FileResponse(rev.pdf, media_type="application/pdf")
         return Response(packs.combine_pdf(rev, docs), media_type="application/pdf")
 
-    @app.get("/v1/drawings/{key}/assets/{asset}")
+    @app.get("/v1/drawings/{key}/assets/{asset:path}")
     def asset(key: str, asset: str):
         rev = lib.resolve(key)
-        if asset == "model-preview.png" and not rev.benchmark:
+        if rev.upstream_manifest and asset not in {"source.step", "mesh.json"}:
+            if asset not in rev.assets():
+                raise KeyError(asset)
+            path = rev.upstream_asset(asset)
+        elif asset == "model-preview.png" and not rev.benchmark:
             path = lib.home / "thumbnails" / (rev.sha + ".png")
             with lock:
                 if not path.is_file():
@@ -549,6 +563,8 @@ def create_app(work):
     def decide(key: str, req: Decision):
         with lock:
             rev = lib.revisions()[key]
+            if rev.upstream_manifest:
+                raise Conflict("此图版的审查结论来自上游回执")
             audit = inspect(rev)
             if req.binding != audit["binding"]:
                 raise Conflict("图纸或审图证据已更新")

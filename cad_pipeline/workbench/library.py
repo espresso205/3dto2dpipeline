@@ -45,17 +45,42 @@ class Revision:
     calibrated: bool = False
     updated: str = ""
     benchmark: bool = False
+    upstream_manifest: dict | None = None
+    note: str = ""
+
+    def upstream_asset(self, name):
+        """Resolve only bytes bound to this published upstream revision."""
+        folder = self.dxf.parent
+        path = (folder / name).resolve()
+        entry = self.upstream_manifest["files"].get(name)
+        if not entry or not path.is_relative_to(folder) or not path.is_file():
+            raise ValueError("上游清单缺少图版文件 " + name)
+        if digest(path) != entry["sha256"]:
+            raise ValueError("上游图版文件摘要不符 " + name)
+        return path
+
+    def model_facts(self):
+        return read(self.upstream_asset("model.json") if self.upstream_manifest else self.facts)
+
+    def upstream_report(self):
+        report = read(self.upstream_asset("upstream-review.json"))
+        if report["source_sha256"] != self.sha:
+            raise ValueError("上游审图回执引用了其他 STEP")
+        return report
 
     def assets(self):
         files = {"drawing.dxf": self.dxf}
         files.update({f"sheet-{i}.png": p for i, p in enumerate(self.pages, 1)})
         if self.pdf:
             files["drawing.pdf"] = self.pdf
-        if self.benchmark:
-            for doc in read(self.facts)["documents"]:
+        if self.benchmark or self.upstream_manifest:
+            for doc in self.model_facts()["documents"]:
                 for name in (doc["dxf"],doc["pdf"]):
                     files[name] = self.dxf.parent/name
+        if self.benchmark:
             files["model-preview.png"] = self.dxf.parent/"model-preview.png"
+        if self.upstream_manifest:
+            files["upstream-review.json"] = self.dxf.parent / "upstream-review.json"
         return files
 
     def expected(self):
@@ -200,9 +225,13 @@ class Library:
             token = data["files"]["drawing.dxf"]["sha256"]
             key = f"P-{sha[:12]}-{token[:12]}"
             benchmark = data.get("template")=="benchmark-a4"
-            if benchmark:
-                key = f"P-{sha[:12]}-{digest(manifest)[:12]}"
-            if sha == NEMA and data["template"] == "nema17-r03":
+            upstream = data.get("recipe", "").startswith("interx-step-")
+            if benchmark or upstream:
+                from ..auto_review import revision_id
+                key = revision_id(folder)
+            if upstream and data["source_sha256"] != sha:
+                raise ValueError(f"{sha[:12]} 上游图版引用了其他 STEP")
+            if sha == NEMA and data.get("template") == "nema17-r03":
                 return
             name = Path(path).stem.replace("_", " ")
             if path.endswith("5_holes-Plate.step"):
@@ -231,18 +260,20 @@ class Library:
                 credits.get(sha),
                 src["revision"],
                 data.get("parent", max(prior,key=lambda r:int(r.version)).id if prior else ""),
+                upstream_manifest=data if upstream else None,
+                note=data.get("note", ""),
             )
             output[key].updated = src["updated"]
-            if benchmark:
+            if benchmark or upstream:
                 entry = output[key]
-                entry.benchmark = True
+                entry.benchmark = benchmark
                 entry.updated = src.get("drawn") or entry.updated
                 if prior:
                     entry.name, entry.family = prior[0].name, prior[0].family
-                drawing_facts = read(entry.facts)
+                drawing_facts = entry.model_facts()
                 if drawing_facts.get("part_name"):
                     entry.name = drawing_facts["part_name"]
-                if drawing_facts.get("assembly") or drawing_facts.get("solids", 0) > 1:
+                if drawing_facts.get("assembly") or drawing_facts.get("solids", drawing_facts.get("solid_count", 0)) > 1:
                     entry.family = "装配体"
 
         for m in members:
@@ -277,9 +308,13 @@ class Library:
         for m in stock["models"]:
             for folder in (self.work/"drawings").glob("*/"+m["sha"]):
                 folders.setdefault(m["sha"],[]).append((folder.parent.name,1,folder,self.work/m["step"],sources[m["sha"]],None))
+        upstream_folders = []
         for sha, choices in folders.items():
-            for _,_,folder,step,src,manifest_hash in sorted(choices,key=lambda row:row[:2]):
-                append(sha,folder,step,src,manifest_hash)
+            for recipe,_,folder,step,src,manifest_hash in sorted(choices,key=lambda row:row[:2]):
+                if recipe.startswith("interx-step-"):
+                    upstream_folders.append((sha, folder, step, src, manifest_hash))
+                else:
+                    append(sha,folder,step,src,manifest_hash)
         # Every recipe and its future repairs share the catalogue identity of the same STEP.
         # Imported aliases and bundled filenames such as "source.step" are provenance only.
         known = {entry["sha"]: (entry["name"], output[entry["revision"]].source_path, entry["family"])
@@ -291,9 +326,15 @@ class Library:
                 rev.family = family(source_path) if group == "回转件" else group
         for row in reversed(self.records("revision")):
             parent = output[row["parent"]]
-            folder = self.home / "revisions" / row["id"]
+            folder = self.home / row["folder"] if "folder" in row else self.home / "revisions" / row["id"]
             if digest(folder / "manifest.json") != row["manifest_sha256"]:
                 raise ValueError("派生图版清单摘要冲突 " + row["id"])
+            if "folder" in row:
+                append(parent.sha, folder, parent.step,
+                       dict(origin=parent.origin, path=parent.source_path, revision=parent.upstream,
+                            updated=row["created"]), row["manifest_sha256"])
+                output[row["id"]].note = row["note"]
+                continue
             rev = Revision(
                 **(
                     vars(parent)
@@ -308,12 +349,16 @@ class Library:
                         facts=folder / "model.json",
                         manifest=folder / "manifest.json",
                         evidence=folder,
+                        note=row.get("note", ""),
                         calibrated=False,
                         updated=row["created"],
                     )
                 )
             )
             output[rev.id] = rev
+        # Assign any implicit version after the already-published historical revisions.
+        for args in upstream_folders:
+            append(*args)
         self._resolved = output
         return output
 

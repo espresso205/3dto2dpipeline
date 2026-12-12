@@ -1,10 +1,14 @@
 """User-facing part features and an explainable estimate of reconstruction difficulty."""
 
 from ..difficulty import grade
-from .library import NEMA, read
+from .library import NEMA
 
 
 def classify(lib, rev, facts):
+    if rev.upstream_manifest:
+        count = facts.get("solids", facts.get("solid_count"))
+        kind = "unknown" if count is None else "assembly" if count > 1 else "part"
+        return dict(kind=kind, features=[], difficulty=None, assessment=None, difficulty_reasons=[])
     features = set()
     components = facts.get("assembly", {}).get("definitions", [])
     entries = [p["facts"] for p in components] or [facts]
@@ -60,7 +64,7 @@ def classify(lib, rev, facts):
 
 
 def documents(rev):
-    facts = read(rev.facts)
+    facts = rev.model_facts()
     return facts.get("documents") or (
         [
             dict(

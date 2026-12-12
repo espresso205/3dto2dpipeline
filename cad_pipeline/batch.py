@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 from http.client import HTTPException
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -12,6 +13,7 @@ import sys
 import time
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
+from uuid import uuid4
 
 from . import PROJECT_URL, RECIPE
 from .sources import DEFAULT_PREFIX, DEFAULT_REPO, GitHub, RateLimited, local_bytes, local_files
@@ -273,9 +275,11 @@ def fetch(db, root, args, report):
 
 
 def worker(args, timeout):
+    isolated = ROOT / ".pipeline/interx-python" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     return subprocess.run(
-        [sys.executable, "-X", "utf8", "-m", "cad_pipeline.worker", *map(str, args)],
-        cwd=ROOT,
+        [isolated if isolated.is_file() else sys.executable, "-X", "utf8", "-m", "cad_pipeline.worker",
+         *map(str, args)],
+        cwd=ROOT, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
         capture_output=True,
         encoding="utf-8",
         errors="replace",
@@ -290,13 +294,15 @@ def convert_one(root, sha, timeout, part_name=None, version=None, parent=None):
             check_drawing(final, sha)  # previous run may have exited just before DB commit
         else:
             final.parent.mkdir(parents=True, exist_ok=True)
+            # Official receipts bind absolute paths. Each attempt keeps its own
+            # permanent originals, including when a worker or publication fails.
+            job = root / "upstream-jobs" / uuid4().hex
             with TemporaryDirectory(dir=final.parent, prefix=".job-") as temp:
                 staging = Path(temp) / "drawing"
-                staging.mkdir()
                 args = [root / model_path(sha), staging, 0, part_name or sha[:12]]
                 if version:
                     args.extend([version, parent or ""])
-                result = worker(args, timeout)
+                result = worker([*args, "--upstream-job", job], timeout)
                 if result.returncode:
                     detail = (
                         result.stderr.strip() or result.stdout.strip() or f"worker exit {result.returncode}"
@@ -422,7 +428,9 @@ def export_dataset(db, root, destination, selected, credits_path=None):
             original = root / drawing_path(sha)
             files = check_drawing(original, sha)["files"]
             for name in ("manifest.json", *files):
-                shutil.copyfile(original / name, folder / name)
+                destination_file = folder / name
+                destination_file.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(original / name, destination_file)
             manifest = check_drawing(folder, sha)
             refs = []
             for src in inventory["sources"]:

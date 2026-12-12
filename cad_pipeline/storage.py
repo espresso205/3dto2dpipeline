@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import sqlite3
 from tempfile import NamedTemporaryFile
 
@@ -125,23 +125,41 @@ def check_drawing(directory, sha, recipe=RECIPE):
         raise ValueError(f"Incorrect drawing identity at {directory}")
     files = manifest["files"]
     required = {"drawing.dxf", "drawing.pdf", "sheet-1.png", "model.json"}
-    if recipe in {"orthographic-v2", "reconstruction-v3", RECIPE}:
+    if recipe in {"orthographic-v2", "reconstruction-v3", "reconstruction-v4"}:
         required.add("normalized.step")
         facts=json.loads((directory/"model.json").read_bytes())
         if facts.get("normalized",{}).get("sha256")!=files.get("normalized.step",{}).get("sha256"):
             raise ValueError(f"Incorrect normalized STEP binding at {directory}")
-    if recipe in {"reconstruction-v3", RECIPE}:
+    if recipe in {"reconstruction-v3", "reconstruction-v4"}:
         required.update(("model-preview.png","numeric-review.json"))
         for drawing in facts["documents"]:
             required.update([drawing["pdf"],drawing["dxf"],*drawing["pages"]])
+    if recipe == RECIPE:
+        required.update(("inspect/receipt.json", "inspect/plan.json", "inspect/proposed_plan.json",
+                         "draw/receipt.json", "draw/plan.json", "draw/drawing_set.pdf", "upstream-review.json"))
+        for stage in ("inspect", "draw"):
+            required.update(f"{stage}/{name}" for name in
+                            ("release_gate.json", "manufacturing_interaction.json", "design_intent_interaction.json"))
+        review = json.loads((directory / "upstream-review.json").read_bytes())
+        if (review["source_sha256"] != sha or review["expected_source_sha256"] != sha
+                or review["status"] != manifest["review"]):
+            raise ValueError(f"Incorrect upstream review binding at {directory}")
+        facts = json.loads((directory / "model.json").read_bytes())
+        for doc in facts["documents"]:
+            required.update((doc["pdf"], doc["dxf"], doc["preview"], *doc["pages"]))
     if manifest["template"] == "nema17-r03":
         required.update(("sheet-2.png", "format-review.json", "dimension-map.json"))
     if not required.issubset(files):
         raise ValueError(f"Incomplete drawing manifest at {directory}")
+    root = directory.resolve()
     for name, metadata in files.items():
-        if Path(name).name != name or name in {"", ".", ".."}:
+        relative = PureWindowsPath(name)
+        if (relative.anchor or not relative.parts or ".." in relative.parts or relative.as_posix() != name
+                or (recipe != RECIPE and relative.name != name)):
             raise ValueError(f"Invalid artifact name {name!r}")
         path = directory / name
+        if not path.resolve().is_relative_to(root):
+            raise ValueError(f"Artifact escapes drawing directory: {name!r}")
         if path.stat().st_size != metadata["bytes"] or digest(path) != metadata["sha256"]:
             raise ValueError(f"Artifact digest mismatch at {path}")
     return manifest
