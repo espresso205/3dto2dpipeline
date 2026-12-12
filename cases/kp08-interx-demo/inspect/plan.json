@@ -1,0 +1,37 @@
+{
+  "schema": "interx.autocad-step/1",
+  "sheet": "A3",
+  "projection": "first_angle",
+  "scale": "auto",
+  "right": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "up": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "hidden_lines": true,
+  "isometric": true,
+  "overall_dimensions": true,
+  "diameter_dimensions": true,
+  "curve_tolerance_mm": 0.02,
+  "title": "STEP ENGINEERING DRAWING",
+  "drawing_number": "UNASSIGNED",
+  "revision": "DRAFT",
+  "section": null,
+  "timeout_seconds": 180,
+  "annotation_profile": "auto",
+  "rulepack": "E:\\3dto2dpipeline\\cad-drafting-3d-2-2d\\plugin\\autocad_step\\knowledge\\rules.json",
+  "family_hint": null,
+  "inspection_only": true,
+  "sheet_layout": "multi_sheet",
+  "detail_sheet": "auto",
+  "manufacturing_manifest": null,
+  "manufacturing_decision": "proceed_without_release",
+  "design_intent_manifest": null,
+  "design_intent_decision": "proceed_geometry_review",
+  "source": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\KP08.step"
+}

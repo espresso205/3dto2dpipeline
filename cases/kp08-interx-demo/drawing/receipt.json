@@ -1,0 +1,1129 @@
+{
+  "schema": "interx.autocad-step-result/1",
+  "state": "geometry_exports_verified",
+  "stage": "complete",
+  "native_autocad_validation": false,
+  "manufacturing_release": false,
+  "started_at": 1797083282.7335525,
+  "artifacts": [
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_1.dxf",
+      "size_bytes": 88950,
+      "sha256": "abc01891b6016a47abbd9d336bbd134723e0f6378245fe2931640dd5a33a2bf2"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_1.pdf",
+      "size_bytes": 297118,
+      "sha256": "1212e5d29020e39f33763fd4d4867c1365603093288dbf17109cb871108d16a4"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_1.png",
+      "size_bytes": 232163,
+      "sha256": "39053793362ec91e44b03a9d9e8114fad9ba270c1d6aed67eaecf1d74b0e28f5"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_2.dxf",
+      "size_bytes": 75888,
+      "sha256": "bc59c1a709163c9f8cfefff636dc23c5f885363a38ded5f6ee880660d0a8d471"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_2.pdf",
+      "size_bytes": 221284,
+      "sha256": "42686cae5281a7ad83f5e4c6eaad091368c62a831e8b9a83f79703884f71fd92"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_2.png",
+      "size_bytes": 156687,
+      "sha256": "1c84e8e13356ee7c41296fc8b795076141e4ffbe01f8acb0588fa1893a0ebc37"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_instances.csv",
+      "size_bytes": 5548,
+      "sha256": "33e5b123330322da8b92f709d66ec8c4b6b92e98722ced227d84ec5e3f9139fa"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_inventory.json",
+      "size_bytes": 23101,
+      "sha256": "fc373297a366789e18d4ab42f025f832ae821898ca782b5c5c376d13c19543c5"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\design_intent_interaction.json",
+      "size_bytes": 73,
+      "sha256": "528a8bf2d80d55dac8df37ae329f11d8f2ee5f7781112901fe9fec11000e3eb9"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\drawing.dxf",
+      "size_bytes": 520088,
+      "sha256": "1845fc3e4eb7e7875c8f681fd76134a95c94f3d2b00d3a04c6ce04a2f1972068"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\drawing.pdf",
+      "size_bytes": 193102,
+      "sha256": "48c9540a6763b9cef7bf42a636d255f717d539b7f2a6ac0d6d623ce022c2bbcf"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\drawing.png",
+      "size_bytes": 210772,
+      "sha256": "291f7486ce74ea6a73a734c2c2d180e61475ad4be6095792b3456bef8023cf61"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\drawing_set.pdf",
+      "size_bytes": 710216,
+      "sha256": "790c21aa5ff9cd627617cc23f7e52c97b1bb094f8c88ab7558180fb136a3d63a"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\geometry.json",
+      "size_bytes": 776667,
+      "sha256": "eed443112ba36da02b50c3ad300819dc6e446cb3ee9b6f84532d99a29106fc05"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\layout_qa.json",
+      "size_bytes": 1068,
+      "sha256": "28e4b7d8fe8e7cddad7095d2cdf3c903b94ead9097e9f2a93bf74d4b64678781"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\manufacturing_interaction.json",
+      "size_bytes": 73,
+      "sha256": "81c49394457c5ffc99529103e039e2828379bfd6c09bea6c7f539d59024802a7"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\model.brep",
+      "size_bytes": 418548,
+      "sha256": "e5bd123dffe21dc1752e35cdc503a27e5e20b72ceb4c7e8a4b0cb739e4a9d78c"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\plan.json",
+      "size_bytes": 999,
+      "sha256": "432213a056d2903657d44c3fe86768460af1ee8d733dc6e26655ee0730683fa5"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\release_gate.json",
+      "size_bytes": 719,
+      "sha256": "331f495b08a812062e879b42057eb22b375edc877aa48ee5be43de5fe046b904"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\rule_plan.json",
+      "size_bytes": 31374,
+      "sha256": "77c16ddac06e4adf615d6edb7bd97011027aa21528481f8ef904b645e863cd2c"
+    },
+    {
+      "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\rulepack_snapshot.json",
+      "size_bytes": 7122,
+      "sha256": "1e00e80a5d6c7c8a9dc2684dff872c7e2faa7d4877aece8fb31ae75810277ce7"
+    }
+  ],
+  "source": {
+    "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\KP08.step",
+    "sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26"
+  },
+  "ocp_version": "7.9.3.1",
+  "model": {
+    "source_length_units": [
+      "millimetre"
+    ],
+    "working_units": "mm",
+    "transfer_roots": 1,
+    "transferred_roots": 1,
+    "solid_count": 35,
+    "bbox_mm": [
+      -6.500000000004356,
+      -27.500000000000014,
+      -15.00000000000005,
+      8.5,
+      27.500000000000004,
+      13.500000000000004
+    ],
+    "axis_extents_mm": [
+      15.000000000004356,
+      55.000000000000014,
+      28.500000000000053
+    ],
+    "brep_valid": true,
+    "topology_modified_by_application": false,
+    "assembly_mode": "all solids at transferred STEP placements; no BOM/visibility semantics"
+  },
+  "rule_classification": {
+    "family": "assembly",
+    "title": "通用装配体",
+    "status": "geometry_candidate",
+    "evidence": [
+      "STEP/XCAF contains explicit assembly/component references"
+    ],
+    "kind": "assembly"
+  },
+  "execution_profile": "assembly_review",
+  "sheets": [
+    {
+      "dxf": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\drawing.dxf",
+      "pdf": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\drawing.pdf",
+      "preview": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\drawing.png",
+      "dxf_reopened": true,
+      "dxf_audit_errors": 0,
+      "dxf_audit_fixes": 0,
+      "entities": 2010,
+      "entity_types": {
+        "LWPOLYLINE": 125,
+        "TEXT": 13,
+        "LINE": 1533,
+        "ARC": 218,
+        "ELLIPSE": 70,
+        "CIRCLE": 45,
+        "DIMENSION": 6
+      },
+      "pdf_vector_paths": 2035,
+      "pdf_raster_images": 0,
+      "paper_mm": [
+        419.999988132053,
+        297.0000023735894
+      ],
+      "dimensions_readback": [
+        {
+          "handle": "3CD",
+          "measured_sheet_mm": 15.000000000004377,
+          "dimlfac": 1.0,
+          "display_value_mm": 15.000000000004377,
+          "rendered_text": "15",
+          "rendered_value_mm": 15.0,
+          "text_precision_mm": 0.01,
+          "reference_parentheses": false,
+          "quantity": 1
+        },
+        {
+          "handle": "3DC",
+          "measured_sheet_mm": 28.500000000000057,
+          "dimlfac": 1.0,
+          "display_value_mm": 28.500000000000057,
+          "rendered_text": "28.5",
+          "rendered_value_mm": 28.5,
+          "text_precision_mm": 0.01,
+          "reference_parentheses": false,
+          "quantity": 1
+        },
+        {
+          "handle": "690",
+          "measured_sheet_mm": 54.999999999999986,
+          "dimlfac": 1.0,
+          "display_value_mm": 54.999999999999986,
+          "rendered_text": "55",
+          "rendered_value_mm": 55.0,
+          "text_precision_mm": 0.01,
+          "reference_parentheses": false,
+          "quantity": 1
+        },
+        {
+          "handle": "7F3",
+          "measured_sheet_mm": 18.40000000000003,
+          "dimlfac": 1.0,
+          "display_value_mm": 18.40000000000003,
+          "rendered_text": "Ø18.4",
+          "rendered_value_mm": 18.4,
+          "text_precision_mm": 0.01,
+          "reference_parentheses": false,
+          "quantity": 1
+        },
+        {
+          "handle": "7FE",
+          "measured_sheet_mm": 17.999999999999975,
+          "dimlfac": 1.0,
+          "display_value_mm": 17.999999999999975,
+          "rendered_text": "Ø18",
+          "rendered_value_mm": 18.0,
+          "text_precision_mm": 0.01,
+          "reference_parentheses": false,
+          "quantity": 1
+        },
+        {
+          "handle": "809",
+          "measured_sheet_mm": 11.999999999999954,
+          "dimlfac": 1.0,
+          "display_value_mm": 11.999999999999954,
+          "rendered_text": "Ø12",
+          "rendered_value_mm": 12.0,
+          "text_precision_mm": 0.01,
+          "reference_parentheses": false,
+          "quantity": 1
+        }
+      ],
+      "native_autocad_validation": false,
+      "dimensions_associative_to_step": false,
+      "views": [
+        {
+          "label": "FRONT",
+          "scale": 1,
+          "cell_mm": [
+            20.0,
+            158.5,
+            266.0,
+            101.5
+          ],
+          "geometry_bounds_sheet_mm": [
+            145.4999999999978,
+            195.99999999999997,
+            160.5000000000022,
+            224.50000000000003
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          "model_to_sheet": {
+            "scale": 1,
+            "translation_mm": [
+              152.0000000000022,
+              211.00000000000003
+            ]
+          },
+          "layers": {
+            "VISIBLE": 34,
+            "TANGENT": 1,
+            "HIDDEN": 764
+          },
+          "dimensions": [
+            {
+              "handle": "3CD",
+              "kind": "projected_overall_u",
+              "nominal_mm": 15.000000000004356,
+              "scale_factor": 1.0,
+              "source": "projected BRep bounding limits"
+            },
+            {
+              "handle": "3DC",
+              "kind": "projected_overall_v",
+              "nominal_mm": 28.500000000000053,
+              "scale_factor": 1.0,
+              "source": "projected BRep bounding limits"
+            }
+          ]
+        },
+        {
+          "label": "TOP",
+          "scale": 1,
+          "cell_mm": [
+            20.0,
+            57.0,
+            266.0,
+            101.5
+          ],
+          "geometry_bounds_sheet_mm": [
+            145.4999999999978,
+            81.25,
+            160.5000000000022,
+            136.25
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "model_to_sheet": {
+            "scale": 1,
+            "translation_mm": [
+              152.0000000000022,
+              108.75
+            ]
+          },
+          "layers": {
+            "VISIBLE": 70,
+            "TANGENT": 2,
+            "HIDDEN": 586
+          },
+          "dimensions": [
+            {
+              "handle": "690",
+              "kind": "projected_overall_v",
+              "nominal_mm": 55.000000000000014,
+              "scale_factor": 1.0,
+              "source": "projected BRep bounding limits"
+            }
+          ]
+        },
+        {
+          "label": "LEFT",
+          "scale": 1,
+          "cell_mm": [
+            286.0,
+            158.5,
+            114.0,
+            101.5
+          ],
+          "geometry_bounds_sheet_mm": [
+            315.5,
+            195.99999999999997,
+            370.5,
+            224.50000000000003
+          ],
+          "normal": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "right": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "up": [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          "model_to_sheet": {
+            "scale": 1,
+            "translation_mm": [
+              343.0,
+              211.00000000000003
+            ]
+          },
+          "layers": {
+            "VISIBLE": 59,
+            "TANGENT": 3,
+            "HIDDEN": 255
+          },
+          "dimensions": [
+            {
+              "handle": "7F3",
+              "kind": "diameter",
+              "nominal_mm": 18.4,
+              "scale_factor": 1.0,
+              "source_curve": "edge_0003",
+              "source_dxf_handle": "7A1",
+              "expected_center_sheet_mm": [
+                343.0,
+                211.00000000000003
+              ]
+            },
+            {
+              "handle": "7FE",
+              "kind": "diameter",
+              "nominal_mm": 18.0,
+              "scale_factor": 1.0,
+              "source_curve": "edge_0002",
+              "source_dxf_handle": "7A0",
+              "expected_center_sheet_mm": [
+                343.0,
+                211.00000000000003
+              ]
+            },
+            {
+              "handle": "809",
+              "kind": "diameter",
+              "nominal_mm": 12.0,
+              "scale_factor": 1.0,
+              "source_curve": "edge_0001",
+              "source_dxf_handle": "79F",
+              "expected_center_sheet_mm": [
+                343.0,
+                211.00000000000003
+              ]
+            }
+          ]
+        },
+        {
+          "label": "ISOMETRIC",
+          "scale": 1,
+          "cell_mm": [
+            286.0,
+            57.0,
+            114.0,
+            101.5
+          ],
+          "geometry_bounds_sheet_mm": [
+            320.37258300203047,
+            88.96283453383543,
+            365.62741699796953,
+            128.53716546616457
+          ],
+          "normal": [
+            0.5773502691896258,
+            -0.5773502691896258,
+            0.5773502691896258
+          ],
+          "right": [
+            0.7071067811865476,
+            0.7071067811865476,
+            -0.0
+          ],
+          "up": [
+            -0.4082482904638631,
+            0.4082482904638631,
+            0.8164965809277261
+          ],
+          "model_to_sheet": {
+            "scale": 1,
+            "translation_mm": [
+              343.0,
+              114.27422854259495
+            ]
+          },
+          "layers": {
+            "VISIBLE": 150,
+            "TANGENT": 12
+          },
+          "dimensions": []
+        }
+      ]
+    },
+    {
+      "dxf": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_1.dxf",
+      "pdf": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_1.pdf",
+      "preview": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_1.png",
+      "dxf_reopened": true,
+      "dxf_audit_errors": 0,
+      "dxf_audit_fixes": 0,
+      "entities": 127,
+      "entity_types": {
+        "LWPOLYLINE": 2,
+        "TEXT": 96,
+        "LINE": 29
+      },
+      "pdf_vector_paths": 128,
+      "pdf_raster_images": 0,
+      "paper_mm": [
+        419.999988132053,
+        297.0000023735894
+      ],
+      "dimensions_readback": [],
+      "native_autocad_validation": false,
+      "dimensions_associative_to_step": false,
+      "views": [],
+      "annotation_tables": [
+        {
+          "bounds_mm": [
+            16,
+            76,
+            404,
+            244
+          ],
+          "cell_text": [
+            {
+              "row": 1,
+              "column": 0,
+              "text": "1",
+              "handle": "C3"
+            },
+            {
+              "row": 1,
+              "column": 1,
+              "text": "0:1:1:3",
+              "handle": "C4"
+            },
+            {
+              "row": 1,
+              "column": 2,
+              "text": "Ball 001",
+              "handle": "C5"
+            },
+            {
+              "row": 1,
+              "column": 3,
+              "text": "1",
+              "handle": "C6"
+            },
+            {
+              "row": 2,
+              "column": 0,
+              "text": "2",
+              "handle": "C7"
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "text": "0:1:1:4",
+              "handle": "C8"
+            },
+            {
+              "row": 2,
+              "column": 2,
+              "text": "Ball 002",
+              "handle": "C9"
+            },
+            {
+              "row": 2,
+              "column": 3,
+              "text": "1",
+              "handle": "CA"
+            },
+            {
+              "row": 3,
+              "column": 0,
+              "text": "3",
+              "handle": "CB"
+            },
+            {
+              "row": 3,
+              "column": 1,
+              "text": "0:1:1:5",
+              "handle": "CC"
+            },
+            {
+              "row": 3,
+              "column": 2,
+              "text": "Ball 003",
+              "handle": "CD"
+            },
+            {
+              "row": 3,
+              "column": 3,
+              "text": "1",
+              "handle": "CE"
+            },
+            {
+              "row": 4,
+              "column": 0,
+              "text": "4",
+              "handle": "CF"
+            },
+            {
+              "row": 4,
+              "column": 1,
+              "text": "0:1:1:6",
+              "handle": "D0"
+            },
+            {
+              "row": 4,
+              "column": 2,
+              "text": "Ball 004",
+              "handle": "D1"
+            },
+            {
+              "row": 4,
+              "column": 3,
+              "text": "1",
+              "handle": "D2"
+            },
+            {
+              "row": 5,
+              "column": 0,
+              "text": "5",
+              "handle": "D3"
+            },
+            {
+              "row": 5,
+              "column": 1,
+              "text": "0:1:1:7",
+              "handle": "D4"
+            },
+            {
+              "row": 5,
+              "column": 2,
+              "text": "Ball 005",
+              "handle": "D5"
+            },
+            {
+              "row": 5,
+              "column": 3,
+              "text": "1",
+              "handle": "D6"
+            },
+            {
+              "row": 6,
+              "column": 0,
+              "text": "6",
+              "handle": "D7"
+            },
+            {
+              "row": 6,
+              "column": 1,
+              "text": "0:1:1:8",
+              "handle": "D8"
+            },
+            {
+              "row": 6,
+              "column": 2,
+              "text": "Ball 006",
+              "handle": "D9"
+            },
+            {
+              "row": 6,
+              "column": 3,
+              "text": "1",
+              "handle": "DA"
+            },
+            {
+              "row": 7,
+              "column": 0,
+              "text": "7",
+              "handle": "DB"
+            },
+            {
+              "row": 7,
+              "column": 1,
+              "text": "0:1:1:9",
+              "handle": "DC"
+            },
+            {
+              "row": 7,
+              "column": 2,
+              "text": "Ball 007",
+              "handle": "DD"
+            },
+            {
+              "row": 7,
+              "column": 3,
+              "text": "1",
+              "handle": "DE"
+            },
+            {
+              "row": 8,
+              "column": 0,
+              "text": "8",
+              "handle": "DF"
+            },
+            {
+              "row": 8,
+              "column": 1,
+              "text": "0:1:1:11",
+              "handle": "E0"
+            },
+            {
+              "row": 8,
+              "column": 2,
+              "text": "Cage 001",
+              "handle": "E1"
+            },
+            {
+              "row": 8,
+              "column": 3,
+              "text": "1",
+              "handle": "E2"
+            },
+            {
+              "row": 9,
+              "column": 0,
+              "text": "9",
+              "handle": "E3"
+            },
+            {
+              "row": 9,
+              "column": 1,
+              "text": "0:1:1:12",
+              "handle": "E4"
+            },
+            {
+              "row": 9,
+              "column": 2,
+              "text": "Cage 002",
+              "handle": "E5"
+            },
+            {
+              "row": 9,
+              "column": 3,
+              "text": "1",
+              "handle": "E6"
+            },
+            {
+              "row": 10,
+              "column": 0,
+              "text": "10",
+              "handle": "E7"
+            },
+            {
+              "row": 10,
+              "column": 1,
+              "text": "0:1:1:14",
+              "handle": "E8"
+            },
+            {
+              "row": 10,
+              "column": 2,
+              "text": "Rivet 001",
+              "handle": "E9"
+            },
+            {
+              "row": 10,
+              "column": 3,
+              "text": "1",
+              "handle": "EA"
+            },
+            {
+              "row": 11,
+              "column": 0,
+              "text": "11",
+              "handle": "EB"
+            },
+            {
+              "row": 11,
+              "column": 1,
+              "text": "0:1:1:15",
+              "handle": "EC"
+            },
+            {
+              "row": 11,
+              "column": 2,
+              "text": "Rivet 002",
+              "handle": "ED"
+            },
+            {
+              "row": 11,
+              "column": 3,
+              "text": "1",
+              "handle": "EE"
+            },
+            {
+              "row": 12,
+              "column": 0,
+              "text": "12",
+              "handle": "EF"
+            },
+            {
+              "row": 12,
+              "column": 1,
+              "text": "0:1:1:16",
+              "handle": "F0"
+            },
+            {
+              "row": 12,
+              "column": 2,
+              "text": "Rivet 003",
+              "handle": "F1"
+            },
+            {
+              "row": 12,
+              "column": 3,
+              "text": "1",
+              "handle": "F2"
+            },
+            {
+              "row": 13,
+              "column": 0,
+              "text": "13",
+              "handle": "F3"
+            },
+            {
+              "row": 13,
+              "column": 1,
+              "text": "0:1:1:17",
+              "handle": "F4"
+            },
+            {
+              "row": 13,
+              "column": 2,
+              "text": "Rivet 004",
+              "handle": "F5"
+            },
+            {
+              "row": 13,
+              "column": 3,
+              "text": "1",
+              "handle": "F6"
+            },
+            {
+              "row": 14,
+              "column": 0,
+              "text": "14",
+              "handle": "F7"
+            },
+            {
+              "row": 14,
+              "column": 1,
+              "text": "0:1:1:18",
+              "handle": "F8"
+            },
+            {
+              "row": 14,
+              "column": 2,
+              "text": "Rivet 005",
+              "handle": "F9"
+            },
+            {
+              "row": 14,
+              "column": 3,
+              "text": "1",
+              "handle": "FA"
+            },
+            {
+              "row": 15,
+              "column": 0,
+              "text": "15",
+              "handle": "FB"
+            },
+            {
+              "row": 15,
+              "column": 1,
+              "text": "0:1:1:19",
+              "handle": "FC"
+            },
+            {
+              "row": 15,
+              "column": 2,
+              "text": "Rivet 006",
+              "handle": "FD"
+            },
+            {
+              "row": 15,
+              "column": 3,
+              "text": "1",
+              "handle": "FE"
+            },
+            {
+              "row": 16,
+              "column": 0,
+              "text": "16",
+              "handle": "FF"
+            },
+            {
+              "row": 16,
+              "column": 1,
+              "text": "0:1:1:20",
+              "handle": "100"
+            },
+            {
+              "row": 16,
+              "column": 2,
+              "text": "Rivet 007",
+              "handle": "101"
+            },
+            {
+              "row": 16,
+              "column": 3,
+              "text": "1",
+              "handle": "102"
+            },
+            {
+              "row": 17,
+              "column": 0,
+              "text": "17",
+              "handle": "103"
+            },
+            {
+              "row": 17,
+              "column": 1,
+              "text": "0:1:1:22",
+              "handle": "104"
+            },
+            {
+              "row": 17,
+              "column": 2,
+              "text": "Seal 001",
+              "handle": "105"
+            },
+            {
+              "row": 17,
+              "column": 3,
+              "text": "1",
+              "handle": "106"
+            },
+            {
+              "row": 18,
+              "column": 0,
+              "text": "18",
+              "handle": "107"
+            },
+            {
+              "row": 18,
+              "column": 1,
+              "text": "0:1:1:23",
+              "handle": "108"
+            },
+            {
+              "row": 18,
+              "column": 2,
+              "text": "Seal 002",
+              "handle": "109"
+            },
+            {
+              "row": 18,
+              "column": 3,
+              "text": "1",
+              "handle": "10A"
+            },
+            {
+              "row": 19,
+              "column": 0,
+              "text": "19",
+              "handle": "10B"
+            },
+            {
+              "row": 19,
+              "column": 1,
+              "text": "0:1:1:25",
+              "handle": "10C"
+            },
+            {
+              "row": 19,
+              "column": 2,
+              "text": "Outer Ring001",
+              "handle": "10D"
+            },
+            {
+              "row": 19,
+              "column": 3,
+              "text": "1",
+              "handle": "10E"
+            },
+            {
+              "row": 20,
+              "column": 0,
+              "text": "20",
+              "handle": "10F"
+            },
+            {
+              "row": 20,
+              "column": 1,
+              "text": "0:1:1:26",
+              "handle": "110"
+            },
+            {
+              "row": 20,
+              "column": 2,
+              "text": "Inner Ring001",
+              "handle": "111"
+            },
+            {
+              "row": 20,
+              "column": 3,
+              "text": "1",
+              "handle": "112"
+            }
+          ],
+          "row_count": 20
+        }
+      ]
+    },
+    {
+      "dxf": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_2.dxf",
+      "pdf": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_2.pdf",
+      "preview": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_2.png",
+      "dxf_reopened": true,
+      "dxf_audit_errors": 0,
+      "dxf_audit_fixes": 0,
+      "entities": 37,
+      "entity_types": {
+        "LWPOLYLINE": 2,
+        "TEXT": 24,
+        "LINE": 11
+      },
+      "pdf_vector_paths": 38,
+      "pdf_raster_images": 0,
+      "paper_mm": [
+        419.999988132053,
+        297.0000023735894
+      ],
+      "dimensions_readback": [],
+      "native_autocad_validation": false,
+      "dimensions_associative_to_step": false,
+      "views": [],
+      "annotation_tables": [
+        {
+          "bounds_mm": [
+            16,
+            220,
+            404,
+            244
+          ],
+          "cell_text": [
+            {
+              "row": 1,
+              "column": 0,
+              "text": "21",
+              "handle": "B1"
+            },
+            {
+              "row": 1,
+              "column": 1,
+              "text": "0:1:1:28",
+              "handle": "B2"
+            },
+            {
+              "row": 1,
+              "column": 2,
+              "text": "Body",
+              "handle": "B3"
+            },
+            {
+              "row": 1,
+              "column": 3,
+              "text": "1",
+              "handle": "B4"
+            },
+            {
+              "row": 2,
+              "column": 0,
+              "text": "22",
+              "handle": "B5"
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "text": "0:1:1:30",
+              "handle": "B6"
+            },
+            {
+              "row": 2,
+              "column": 2,
+              "text": "Metal case",
+              "handle": "B7"
+            },
+            {
+              "row": 2,
+              "column": 3,
+              "text": "1",
+              "handle": "B8"
+            }
+          ],
+          "row_count": 2
+        }
+      ]
+    }
+  ],
+  "layout_qa": {
+    "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\layout_qa.json",
+    "passed": true,
+    "text_overlap_candidates": 0,
+    "out_of_frame_text": 0,
+    "scope": "filled vector text bounding boxes and paper margins; excludes line-over-text, leader crossings, missing feature semantics and GD&T"
+  },
+  "rule_coverage": {
+    "geometry_rules": 4,
+    "geometry_verified": 4,
+    "design_inputs_pending": 2,
+    "scope": "matched implemented rules only; not all geometric features or complete manufacturing requirements"
+  },
+  "source_unchanged": true,
+  "release_gate": {
+    "schema": "cad-drafting.manufacturing-release/1",
+    "status": "blocked",
+    "manufacturing_release": false,
+    "blockers": [
+      "manufacturing input manifest was not supplied",
+      "native_validation_passed is false; derived PDF/DXF cannot release manufacturing",
+      "feature_completeness_verified is false",
+      "association_verified is false",
+      "full_rulepack_compliance is false",
+      "design_intent_reviewed is false"
+    ],
+    "evidence": {},
+    "scope": "Manufacturing release is granted only after approved design inputs and native CAD create/save/reopen/association evidence; geometry review alone never releases.",
+    "native_validation_passed": false,
+    "full_rulepack_compliance": false
+  },
+  "limitations": [
+    "Native AutoCAD COM/DWG/plot steps require Windows and an installed licensed AutoCAD.",
+    "DXF dimensions are editable but are not associative to the source STEP.",
+    "General splines are approximated to the requested model-space tolerance; lines/circles/arcs/ellipses remain native DXF entities.",
+    "No tolerance, material, finish, thread or standard-part semantics are inferred.",
+    "No GB/ISO compliance certification; layout follows the explicitly selected projection convention."
+  ],
+  "finished_at": 1797083288.2692618
+}

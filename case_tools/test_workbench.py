@@ -1,7 +1,6 @@
 """Regression coverage for drawing identity, negative fixtures, release gates, and worker leases."""
 
 import base64
-import os
 import shutil
 import unittest
 from copy import deepcopy
@@ -588,7 +587,6 @@ class Workbench(unittest.TestCase):
         form["observations"][0]["png_sha256"] = "0" * 64
         self.assertEqual(self.client.post(base + "/responses", json=form).status_code, 409)
 
-    @unittest.skipUnless(os.environ.get("CAD_DRAFTING_UPSTREAM"), "pinned upstream checkout required")
     def test_derived_drawing_is_immutable_and_requires_review(self):
         rev = self.revs["Q01-r03"]
         data = self.client.post(
@@ -598,6 +596,9 @@ class Workbench(unittest.TestCase):
         self.assertEqual(data["parent"], rev.id)
         child = self.client.get("/v1/drawings/" + data["id"] + "/review").json()
         version=f"{1+max(int(r.version) for r in self.revs.values() if r.sha==rev.sha):02}"
-        self.assertEqual((child["status"], child["covered"], child["version"]), ("pending", 29, version))
-        self.assertEqual(child["format_report"]["pages"][0]["fields"]["REVISION"], version)
+        self.assertEqual(child["version"], version)
+        self.assertEqual(child["upstream_review"]["status"], child["status"])
+        self.assertEqual(child["upstream_review"]["source_sha256"], rev.sha)
+        self.assertFalse(child["upstream_review"]["complete_review_passed"])
+        self.assertIsNone(child["total"])
         self.assertNotEqual(child["dxf_sha256"], digest(rev.dxf))

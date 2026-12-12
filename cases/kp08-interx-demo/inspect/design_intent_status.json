@@ -1,0 +1,19 @@
+{
+  "schema": "cad-drafting.design-intent-status/1",
+  "status": "needs_input",
+  "reviewed": false,
+  "model_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "feature_count": 0,
+  "blockers": [
+    "design intent manifest was not supplied"
+  ],
+  "unanswered": [
+    "functional_datums",
+    "feature_roles",
+    "hole_types",
+    "material",
+    "tolerances",
+    "surface_finish",
+    "manufacturing_signoff"
+  ]
+}

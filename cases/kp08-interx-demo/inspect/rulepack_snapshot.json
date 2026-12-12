@@ -1,0 +1,287 @@
+{
+  "schema": "interx.annotation-rulepack/1",
+  "id": "INTERX-GEOMETRY-ANNOTATIONS",
+  "revision": "2",
+  "status": "experimental",
+  "sources": [
+    {
+      "id": "implementation-policy",
+      "title": "InterX geometric review policy",
+      "kind": "internal_policy",
+      "approval": "draft"
+    }
+  ],
+  "rules": [
+    {
+      "id": "G-001",
+      "families": [
+        "*"
+      ],
+      "title": "Overall dimensions",
+      "priority": "P0",
+      "scope": "geometry",
+      "producer": "overall",
+      "requires": [
+        "valid_brep"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "G-002",
+      "families": [
+        "*"
+      ],
+      "title": "Visible/hidden edges and geometric axes",
+      "priority": "P0",
+      "scope": "geometry",
+      "producer": "views",
+      "requires": [
+        "valid_brep"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "G-003",
+      "families": [
+        "*"
+      ],
+      "title": "Vector-only PDF, text bounding-box overlap and paper-margin checks",
+      "priority": "P0",
+      "scope": "geometry",
+      "producer": "layout_qa",
+      "requires": [
+        "valid_brep"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "S-001",
+      "families": [
+        "rotational_shaft"
+      ],
+      "title": "Axial stations and cylindrical diameters",
+      "priority": "P0",
+      "scope": "geometry",
+      "producer": "shaft_dimensions",
+      "requires": [
+        "shaft_x_supported"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "S-002",
+      "families": [
+        "rotational_shaft"
+      ],
+      "title": "Small grooves, cones and blend radii",
+      "priority": "P1",
+      "scope": "geometry",
+      "producer": "surface_schedule",
+      "requires": [
+        "shaft_x_supported"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "S-003",
+      "families": [
+        "rotational_shaft"
+      ],
+      "title": "Flange cylindrical groups and coordinate schedule",
+      "priority": "P0",
+      "scope": "geometry",
+      "producer": "flange_holes",
+      "requires": [
+        "shaft_x_supported"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "S-004",
+      "families": [
+        "rotational_shaft",
+        "bushing_sleeve"
+      ],
+      "title": "Fits, thread classes and functional datums",
+      "priority": "P0",
+      "scope": "design",
+      "producer": "design_input",
+      "requires": [
+        "approved_functional_spec"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "P-001",
+      "families": [
+        "prismatic_machined",
+        "flange_cover"
+      ],
+      "title": "Hole diameters, X/Y locations and thickness",
+      "priority": "P0",
+      "scope": "geometry",
+      "producer": "plate_holes",
+      "requires": [
+        "plate_z_supported"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "P-002",
+      "families": [
+        "prismatic_machined",
+        "flange_cover",
+        "bracket_support"
+      ],
+      "title": "Functional datum, positional tolerance and sealing surface",
+      "priority": "P0",
+      "scope": "design",
+      "producer": "design_input",
+      "requires": [
+        "approved_functional_spec"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "A-001",
+      "families": [
+        "assembly"
+      ],
+      "title": "Definition/instance identity, hierarchy and quantities",
+      "priority": "P0",
+      "scope": "geometry",
+      "producer": "assembly_bom",
+      "requires": [
+        "assembly_hierarchy_complete"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "A-002",
+      "families": [
+        "assembly"
+      ],
+      "title": "Balloon-to-instance attachment and interfaces",
+      "priority": "P0",
+      "scope": "design",
+      "producer": "design_input",
+      "requires": [
+        "approved_assembly_interfaces"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "M-001",
+      "families": [
+        "sheet_metal"
+      ],
+      "title": "Bend rules, flat pattern and bend sequence",
+      "priority": "P0",
+      "scope": "design",
+      "producer": "not_implemented",
+      "requires": [
+        "sheet_metal_feature_history"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "B-001",
+      "families": [
+        "prismatic_box_shell"
+      ],
+      "title": "Wall thicknesses and functional internal sections",
+      "priority": "P0",
+      "scope": "design",
+      "producer": "not_implemented",
+      "requires": [
+        "approved_section_plan"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "D-001",
+      "families": [
+        "gear_chain_drive"
+      ],
+      "title": "Module, tooth count, pressure angle and gear quality",
+      "priority": "P0",
+      "scope": "design",
+      "producer": "not_implemented",
+      "requires": [
+        "approved_gear_spec"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "T-001",
+      "families": [
+        "tube_pipe_serpentine",
+        "header_vessel_shell"
+      ],
+      "title": "Wall gauge, bend radii and pressure-boundary specification",
+      "priority": "P0",
+      "scope": "design",
+      "producer": "not_implemented",
+      "requires": [
+        "approved_process_spec"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "W-001",
+      "families": [
+        "welded_structure"
+      ],
+      "title": "Weld symbols, joint preparation and inspection",
+      "priority": "P0",
+      "scope": "design",
+      "producer": "not_implemented",
+      "requires": [
+        "approved_weld_spec"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "F-001",
+      "families": [
+        "fastener"
+      ],
+      "title": "Fastener standard, grade and thread designation",
+      "priority": "P0",
+      "scope": "design",
+      "producer": "not_implemented",
+      "requires": [
+        "approved_fastener_spec"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "R-001",
+      "families": [
+        "rotating_surface_impeller"
+      ],
+      "title": "Surface profile and balancing requirements",
+      "priority": "P0",
+      "scope": "design",
+      "producer": "not_implemented",
+      "requires": [
+        "approved_surface_spec"
+      ],
+      "source": "implementation-policy"
+    },
+    {
+      "id": "U-001",
+      "families": [
+        "*"
+      ],
+      "title": "Material, finish and general tolerances",
+      "priority": "P1",
+      "scope": "design",
+      "producer": "design_input",
+      "requires": [
+        "approved_material_finish_tolerance"
+      ],
+      "source": "implementation-policy"
+    }
+  ]
+}

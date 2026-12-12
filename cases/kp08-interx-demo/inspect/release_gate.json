@@ -1,0 +1,19 @@
+{
+  "schema": "cad-drafting.manufacturing-release/1",
+  "status": "blocked",
+  "manufacturing_release": false,
+  "blockers": [
+    "manufacturing input manifest was not supplied",
+    "native_validation_passed is false; derived PDF/DXF cannot release manufacturing",
+    "feature_completeness_verified is false",
+    "layout_verified is false",
+    "dimension_readback_verified is false",
+    "association_verified is false",
+    "full_rulepack_compliance is false",
+    "design_intent_reviewed is false"
+  ],
+  "evidence": {},
+  "scope": "Manufacturing release is granted only after approved design inputs and native CAD create/save/reopen/association evidence; geometry review alone never releases.",
+  "native_validation_passed": false,
+  "full_rulepack_compliance": false
+}

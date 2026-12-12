@@ -1,0 +1,1207 @@
+{
+  "root_count": 1,
+  "is_assembly": true,
+  "instances": [
+    {
+      "instance_id": "0:1:1:1",
+      "parent_instance_id": null,
+      "definition_id": "0:1:1:1",
+      "name": "KP08",
+      "assembly": true,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:1",
+      "parent_instance_id": "0:1:1:1",
+      "definition_id": "0:1:1:2",
+      "name": "Balls",
+      "assembly": true,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:1/0:1:1:2:1",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:1",
+      "definition_id": "0:1:1:3",
+      "name": "Ball 001",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:1/0:1:1:2:2",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:1",
+      "definition_id": "0:1:1:4",
+      "name": "Ball 002",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.6234898077070941,
+          0.781831477804118,
+          0.0
+        ],
+        [
+          0.0,
+          -0.781831477804118,
+          0.6234898077070941,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:1/0:1:1:2:3",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:1",
+      "definition_id": "0:1:1:5",
+      "name": "Ball 003",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.22252091937096236,
+          0.974927915510835,
+          0.0
+        ],
+        [
+          0.0,
+          -0.974927915510835,
+          -0.22252091937096236,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:1/0:1:1:2:4",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:1",
+      "definition_id": "0:1:1:6",
+      "name": "Ball 004",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.9009688581661721,
+          0.4338837593350829,
+          0.0
+        ],
+        [
+          0.0,
+          -0.4338837593350829,
+          -0.9009688581661721,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:1/0:1:1:2:5",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:1",
+      "definition_id": "0:1:1:7",
+      "name": "Ball 005",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.9009688581661721,
+          -0.4338837593350829,
+          0.0
+        ],
+        [
+          0.0,
+          0.4338837593350829,
+          -0.9009688581661721,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:1/0:1:1:2:6",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:1",
+      "definition_id": "0:1:1:8",
+      "name": "Ball 006",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.22252091937096236,
+          -0.974927915510835,
+          0.0
+        ],
+        [
+          0.0,
+          0.974927915510835,
+          -0.22252091937096236,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:1/0:1:1:2:7",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:1",
+      "definition_id": "0:1:1:9",
+      "name": "Ball 007",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.6234898077070941,
+          -0.781831477804118,
+          0.0
+        ],
+        [
+          0.0,
+          0.781831477804118,
+          0.6234898077070941,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:2",
+      "parent_instance_id": "0:1:1:1",
+      "definition_id": "0:1:1:10",
+      "name": "Cages",
+      "assembly": true,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:2/0:1:1:10:1",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:2",
+      "definition_id": "0:1:1:11",
+      "name": "Cage 001",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:2/0:1:1:10:2",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:2",
+      "definition_id": "0:1:1:12",
+      "name": "Cage 002",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:3",
+      "parent_instance_id": "0:1:1:1",
+      "definition_id": "0:1:1:13",
+      "name": "Rivets",
+      "assembly": true,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:3/0:1:1:13:1",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:3",
+      "definition_id": "0:1:1:14",
+      "name": "Rivet 001",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9009688657389783,
+          -0.4338837436099895,
+          0.0
+        ],
+        [
+          0.0,
+          0.4338837436099895,
+          0.9009688657389783,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:3/0:1:1:13:2",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:3",
+      "definition_id": "0:1:1:15",
+      "name": "Rivet 002",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.6234897940612509,
+          -0.7818314886863146,
+          0.0
+        ],
+        [
+          0.0,
+          0.7818314886863146,
+          0.6234897940612509,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:3/0:1:1:13:3",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:3",
+      "definition_id": "0:1:1:16",
+      "name": "Rivet 003",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.222520953403053,
+          -0.9749279077432322,
+          0.0
+        ],
+        [
+          0.0,
+          0.9749279077432322,
+          -0.222520953403053,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:3/0:1:1:13:4",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:3",
+      "definition_id": "0:1:1:17",
+      "name": "Rivet 004",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.9009688808840104,
+          -0.433883712161005,
+          0.0
+        ],
+        [
+          0.0,
+          0.433883712161005,
+          -0.9009688808840104,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:3/0:1:1:13:5",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:3",
+      "definition_id": "0:1:1:18",
+      "name": "Rivet 005",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.9009688808840104,
+          0.433883712161005,
+          0.0
+        ],
+        [
+          0.0,
+          -0.433883712161005,
+          -0.9009688808840104,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:3/0:1:1:13:6",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:3",
+      "definition_id": "0:1:1:19",
+      "name": "Rivet 006",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.222520953403053,
+          0.9749279077432322,
+          0.0
+        ],
+        [
+          0.0,
+          -0.9749279077432322,
+          -0.222520953403053,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:3/0:1:1:13:7",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:3",
+      "definition_id": "0:1:1:20",
+      "name": "Rivet 007",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.6234897940612509,
+          0.7818314886863146,
+          0.0
+        ],
+        [
+          0.0,
+          -0.7818314886863146,
+          0.6234897940612509,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:4",
+      "parent_instance_id": "0:1:1:1",
+      "definition_id": "0:1:1:21",
+      "name": "Seals",
+      "assembly": true,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:4/0:1:1:21:1",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:4",
+      "definition_id": "0:1:1:22",
+      "name": "Seal 001",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:4/0:1:1:21:2",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:4",
+      "definition_id": "0:1:1:23",
+      "name": "Seal 002",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:5",
+      "parent_instance_id": "0:1:1:1",
+      "definition_id": "0:1:1:24",
+      "name": "Rings",
+      "assembly": true,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:5/0:1:1:24:1",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:5",
+      "definition_id": "0:1:1:25",
+      "name": "Outer Ring001",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:5/0:1:1:24:2",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:5",
+      "definition_id": "0:1:1:26",
+      "name": "Inner Ring001",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:6",
+      "parent_instance_id": "0:1:1:1",
+      "definition_id": "0:1:1:27",
+      "name": "Set screws",
+      "assembly": true,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:6/0:1:1:27:1",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:6",
+      "definition_id": "0:1:1:28",
+      "name": "Body",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:7",
+      "parent_instance_id": "0:1:1:1",
+      "definition_id": "0:1:1:29",
+      "name": "Case",
+      "assembly": true,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "instance_id": "0:1:1:1/0:1:1:1:7/0:1:1:29:1",
+      "parent_instance_id": "0:1:1:1/0:1:1:1:7",
+      "definition_id": "0:1:1:30",
+      "name": "Metal case",
+      "assembly": false,
+      "external": false,
+      "world_transform_mm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "bom": [
+    {
+      "definition_id": "0:1:1:3",
+      "name": "Ball 001",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:1/0:1:1:2:1"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:4",
+      "name": "Ball 002",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:1/0:1:1:2:2"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:5",
+      "name": "Ball 003",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:1/0:1:1:2:3"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:6",
+      "name": "Ball 004",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:1/0:1:1:2:4"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:7",
+      "name": "Ball 005",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:1/0:1:1:2:5"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:8",
+      "name": "Ball 006",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:1/0:1:1:2:6"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:9",
+      "name": "Ball 007",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:1/0:1:1:2:7"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:11",
+      "name": "Cage 001",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:2/0:1:1:10:1"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:12",
+      "name": "Cage 002",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:2/0:1:1:10:2"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:14",
+      "name": "Rivet 001",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:3/0:1:1:13:1"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:15",
+      "name": "Rivet 002",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:3/0:1:1:13:2"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:16",
+      "name": "Rivet 003",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:3/0:1:1:13:3"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:17",
+      "name": "Rivet 004",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:3/0:1:1:13:4"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:18",
+      "name": "Rivet 005",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:3/0:1:1:13:5"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:19",
+      "name": "Rivet 006",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:3/0:1:1:13:6"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:20",
+      "name": "Rivet 007",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:3/0:1:1:13:7"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:22",
+      "name": "Seal 001",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:4/0:1:1:21:1"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:23",
+      "name": "Seal 002",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:4/0:1:1:21:2"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:25",
+      "name": "Outer Ring001",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:5/0:1:1:24:1"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:26",
+      "name": "Inner Ring001",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:5/0:1:1:24:2"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:28",
+      "name": "Body",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:6/0:1:1:27:1"
+      ]
+    },
+    {
+      "definition_id": "0:1:1:30",
+      "name": "Metal case",
+      "quantity": 1,
+      "instances": [
+        "0:1:1:1/0:1:1:1:7/0:1:1:29:1"
+      ]
+    }
+  ],
+  "complete": true,
+  "errors": [],
+  "identity_scope": "XCAF label identities tied to this source STEP hash; no part-number/material inference"
+}
