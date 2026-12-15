@@ -88,6 +88,7 @@ def reference_image(lib, rev, page):
 
 def generate_upstream(lib, parent, folder, version):
     """Keep the original job and source in place for absolute paths in stock receipts."""
+    from .. import NX_RECIPE, RECIPE
     from ..auto_review import revision_id
 
     source = lib.work / model_path(parent.sha)
@@ -95,11 +96,13 @@ def generate_upstream(lib, parent, folder, version):
         atomic_bytes(source, parent.step.read_bytes())
     if digest(source) != parent.sha:
         raise Conflict("原始 STEP 摘要已变化")
+    recipe = (parent.upstream_manifest or {}).get("recipe", RECIPE)
     if not (folder / "manifest.json").is_file():
-        result = worker([source, folder, 0, parent.name, version, parent.id], 240)
+        result = worker([source, folder, 0, parent.name, version, parent.id],
+                        900 if recipe == NX_RECIPE else 240, recipe=recipe)
         if result.returncode:
             raise ValueError(result.stderr.strip()[-1800:] or result.stdout.strip()[-1800:] or "上游出图失败")
-    manifest = check_drawing(folder, parent.sha)
+    manifest = check_drawing(folder, parent.sha, recipe)
     if manifest.get("parent") != parent.id or manifest.get("version") != version:
         raise Conflict("上游回执与本次修订不匹配")
     return revision_id(folder), read(folder / "upstream-review.json")

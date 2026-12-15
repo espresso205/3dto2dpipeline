@@ -1,6 +1,17 @@
 # STEP 批量制图与审图工作台
 
-当前 STEP 转图使用完整 Git 子模块 `cad-drafting-3d-2-2d` 中的 STEP 桥和审图器。KP08 示例生成 3 页 A3 图集，上游字高检查返回 `needs_revision`。[接入与复跑交接](docs/kp08-interx-handoff.md) · [本次 KP08 图集](cases/kp08-interx-demo/drawing/drawing_set.pdf)
+**NX 7.5 出图与验收**　[KP08 新图集](cases/kp08-nx75-r2/drawing/drawing.pdf) · [设计待确认项和尺寸对照](cases/kp08-nx75-r2/README.md) · [通孔与盲孔板](cases/nx75-plate-demo/README.md) · [下一位 agent 的交接文档](docs/nx75-pipeline-handoff.md)
+
+在已配置 NX 7.5 的 Windows 工作区执行以下命令。设置当前进程的 `CAD_DRAWING_ENGINE` 为 `nx75` 后，批处理、工作台、审图与归档都使用独立的 NX 配方。也可在子命令后指定 `--engine nx75`。新图版进入待确认队列，历史图版保留。
+
+```powershell
+$env:CAD_DRAWING_ENGINE = "nx75"
+& .\.venv\Scripts\python.exe pipeline.py run --work-dir .pipeline/nx-proof --local-file cases/kp08-interx-demo/KP08.step
+& .\.venv\Scripts\python.exe pipeline.py verify --work-dir .pipeline/nx-proof
+& .\.venv\Scripts\python.exe pipeline.py serve --work-dir .pipeline/nx-proof
+```
+
+未选择引擎时保留 interX。原有 Git 子模块 `cad-drafting-3d-2-2d` 中的 STEP 桥与审图器生成 3 页 KP08 图集，上游字高检查返回 `needs_revision`。[原版交接](docs/kp08-interx-handoff.md) · [原版图集](cases/kp08-interx-demo/drawing/drawing_set.pdf)
 
 历史工作台另存有管夹图纸、KP08 的 17 页合订图和 GitLab 下载样件。[历史图版与验收记录](docs/drawing-workbench-delivery.md)
 
@@ -71,7 +82,7 @@ python pipeline.py status --details
 
 ## 图纸和质量记录
 
-当前 `run` 和 `convert` 使用上游 `plugin.autocad_step.bridge`、原仓库规则包、自动生成的出图计划和 `cad_drafting.drawing_review.review_job`。模型类型和图页由上游决定。KP08 使用第一角法，包含一张投影和两张 STEP 实例明细。图纸上六个尺寸的显示值通过回读，字号与零件特征覆盖限制见交接文档。[本次回执](cases/kp08-interx-demo/upstream-review.json)
+interX 模式的 `run` 和 `convert` 使用上游 `plugin.autocad_step.bridge`、原仓库规则包、自动生成的出图计划和 `cad_drafting.drawing_review.review_job`。KP08 包含一张投影和两张 STEP 实例明细。图纸上六个尺寸的显示值通过回读。[原版回执](cases/kp08-interx-demo/upstream-review.json)
 
 ### 历史图版
 

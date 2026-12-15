@@ -302,7 +302,8 @@ def _execute(lib, task, root):
     candidate = task.get("candidate_directory", "drawing")
     stage = root / candidate
     manifest = stage / "manifest.json"
-    if stage.exists() and (not manifest.is_file() or not read(manifest).get("recipe", "").startswith("interx-step-")):
+    from .. import UPSTREAM_PREFIXES
+    if stage.exists() and (not manifest.is_file() or not read(manifest).get("recipe", "").startswith(UPSTREAM_PREFIXES)):
         candidate = "drawing-" + uuid4().hex[:8]
         stage = root / candidate
     _save(lib, task, candidate_directory=candidate)

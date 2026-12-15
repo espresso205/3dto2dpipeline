@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import quote
 from uuid import uuid4
 
-from . import PROJECT_URL, RECIPE
+from . import NX_RECIPE, PROJECT_URL, RECIPE
 from .sources import DEFAULT_PREFIX, DEFAULT_REPO, GitHub, RateLimited, local_bytes, local_files
 from .storage import (
     atomic_bytes,
@@ -274,10 +274,16 @@ def fetch(db, root, args, report):
             args.web_source.update(state="no_step", detail="已检查此来源，未发现可下载的 STEP/STP 文件")
 
 
-def worker(args, timeout):
+def worker(args, timeout, recipe=RECIPE):
     isolated = ROOT / ".pipeline/interx-python" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    module = "cad_pipeline.worker"
+    if recipe == NX_RECIPE:
+        isolated = Path(os.getenv("CAD_NX75_HOME", ROOT / ".pipeline/nx75")).resolve() / "active/Scripts/python.exe"
+        if not isolated.is_file():
+            raise ValueError("NX 7.5 尚未配置，请先运行 case_tools/nx75_demo/prepare.py --work .pipeline/nx75 --split")
+        module = "cad_pipeline.nx75"
     return subprocess.run(
-        [isolated if isolated.is_file() else sys.executable, "-X", "utf8", "-m", "cad_pipeline.worker",
+        [isolated if isolated.is_file() else sys.executable, "-X", "utf8", "-m", module,
          *map(str, args)],
         cwd=ROOT, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
         capture_output=True,
@@ -328,6 +334,8 @@ def convert(db, root, args, report):
         return
     ready = worker(["--check"], 90)
     if ready.returncode:
+        if RECIPE == NX_RECIPE:
+            raise RuntimeError("NX 7.5 环境预检失败，请查阅 docs/nx75-pipeline-handoff.md\n" + ready.stderr.strip()[-1000:])
         raise RuntimeError(
             "Drawing dependencies unavailable. Install case_tools/requirements.txt.\n"
             + ready.stderr.strip()[-1000:]
@@ -354,7 +362,8 @@ def convert(db, root, args, report):
         status, detail = convert_one(root, sha, args.part_timeout, name, version, parent.id if parent else None)
         return status, detail, round(time.monotonic() - started, 3)
 
-    with ThreadPoolExecutor(max_workers=min(args.workers, remaining, len(queue))) as pool:
+    workers = 1 if RECIPE == NX_RECIPE else args.workers
+    with ThreadPoolExecutor(max_workers=min(workers, remaining, len(queue))) as pool:
         while remaining and offset < len(queue):
             group = queue[offset : offset + remaining]
             offset += len(group)

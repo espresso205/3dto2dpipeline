@@ -7,6 +7,7 @@ from contextlib import closing, contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
+from .. import NX_RECIPE, UPSTREAM_PREFIXES
 from ..storage import catalog, connect, digest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -81,6 +82,10 @@ class Revision:
             files["model-preview.png"] = self.dxf.parent/"model-preview.png"
         if self.upstream_manifest:
             files["upstream-review.json"] = self.dxf.parent / "upstream-review.json"
+            if self.upstream_manifest["recipe"] == NX_RECIPE:
+                for name in self.upstream_manifest["files"]:
+                    if Path(name).name == name and name.endswith((".svg", ".prt", ".zip", ".json")):
+                        files[name] = self.dxf.parent / name
         return files
 
     def expected(self):
@@ -225,7 +230,7 @@ class Library:
             token = data["files"]["drawing.dxf"]["sha256"]
             key = f"P-{sha[:12]}-{token[:12]}"
             benchmark = data.get("template")=="benchmark-a4"
-            upstream = data.get("recipe", "").startswith("interx-step-")
+            upstream = data.get("recipe", "").startswith(UPSTREAM_PREFIXES)
             if benchmark or upstream:
                 from ..auto_review import revision_id
                 key = revision_id(folder)
@@ -311,7 +316,7 @@ class Library:
         upstream_folders = []
         for sha, choices in folders.items():
             for recipe,_,folder,step,src,manifest_hash in sorted(choices,key=lambda row:row[:2]):
-                if recipe.startswith("interx-step-"):
+                if recipe.startswith(UPSTREAM_PREFIXES):
                     upstream_folders.append((sha, folder, step, src, manifest_hash))
                 else:
                     append(sha,folder,step,src,manifest_hash)
@@ -324,6 +329,14 @@ class Library:
                 name, source_path, group = known[rev.sha]
                 rev.name = name
                 rev.family = family(source_path) if group == "回转件" else group
+        # A repaired drawing can be a child of an inventory entry. Load
+        # versioned entries before resolving their saved children.
+        deferred = []
+        for args in upstream_folders:
+            if (args[1] / "manifest.json").is_file() and read(args[1] / "manifest.json").get("version"):
+                append(*args)
+            else:
+                deferred.append(args)
         for row in reversed(self.records("revision")):
             parent = output[row["parent"]]
             folder = self.home / row["folder"] if "folder" in row else self.home / "revisions" / row["id"]
@@ -357,7 +370,7 @@ class Library:
             )
             output[rev.id] = rev
         # Assign any implicit version after the already-published historical revisions.
-        for args in upstream_folders:
+        for args in deferred:
             append(*args)
         self._resolved = output
         return output

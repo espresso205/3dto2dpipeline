@@ -1,0 +1,4458 @@
+{
+  "schema": "draftwright.plan/1",
+  "binding": {
+    "face_count": 332,
+    "loader": "haecceity via draftwright 0.6.0-alpha.2",
+    "part": "KP08",
+    "source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26"
+  },
+  "status": "needs_attention",
+  "completeness": {
+    "claimed_faces": 214,
+    "faces": 332,
+    "unplanned_features": 10
+  },
+  "feature_dispositions": [
+    {
+      "disposition": "deferred",
+      "reason_code": "dimensions_not_ported",
+      "severity": "info",
+      "subject": "f:section_recess:f241"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:0"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:1"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:2"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:3"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:4"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:5"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:6"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:7"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:8"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:9"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:10"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:11"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:12"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:13"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:14"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:15"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:16"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:17"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:18"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:19"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:20"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:21"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:22"
+    },
+    {
+      "disposition": "unsupported",
+      "reason_code": "recognition_refused",
+      "severity": "info",
+      "subject": "recognition:refusal:0"
+    },
+    {
+      "disposition": "unsupported",
+      "reason_code": "recognition_refused",
+      "severity": "info",
+      "subject": "recognition:refusal:1"
+    },
+    {
+      "disposition": "unsupported",
+      "reason_code": "recognition_refused",
+      "severity": "info",
+      "subject": "recognition:refusal:2"
+    }
+  ],
+  "sheet_basis": "selected A3 1:1 fill 19.3% (2 annotation conflicts); from the automatic paper/scale search; the views may not fit; drawn-item fill 18.9%; initial paper search preferred scale trials: A4 at 10:1: not planned: the front view with its annotation bands needs at least 255 × 406 mm at 10:1; A4 drawable area is 271 × 184 mm; A4 at 5:1: not planned: the front view with its annotation bands needs at least 180 × 263 mm at 5:1; A4 drawable area is 271 × 184 mm; A4 at 2:1: not planned: aligned front and side views need at least 334 mm across at 2:1; A4 drawable area is 271 × 184 mm; A4 at 1:1: not planned: aligned front and plan views need at least 239 mm high at 1:1; A4 drawable area is 271 × 184 mm; A3 at 10:1: not planned: the front view with its annotation bands needs at least 255 × 406 mm at 10:1; A3 drawable area is 394 × 271 mm; A3 at 5:1: not planned: the plan view with its annotation bands needs at least 180 × 304 mm at 5:1; A3 drawable area is 394 × 271 mm; A3 at 2:1: not planned: aligned front and plan views need at least 322 mm high at 2:1; A3 drawable area is 394 × 271 mm; A3 at 1:1 (Normal): valid and complete; usable; 3 final annotation conflicts; sheet/preferred_max_size A3, sheet/preferred_max_sheets 2; sheet choice: A3: usable at 1:1 (1 sheet(s)); nothing clipped, readable scale, no unreadable ink or required losses; A4 up to 1 sheet(s), scales []: ruled out: aligned front and plan views need at least 239 mm high at 1:1; A4 drawable area is 271 × 184 mm; 1:1 is the smallest readable scale; A3 up to 1 sheet(s), scales [1:1]: A3: usable at 1:1 (1 sheet(s)); nothing clipped, readable scale, no unreadable ink or required losses; largest-clean-scale search preferred scale trials: A4 at 10:1: not planned: the front view with its annotation bands needs at least 247 × 388 mm at 10:1; A4 drawable area is 271 × 184 mm; A4 at 5:1: not planned: the front view with its annotation bands needs at least 172 × 245 mm at 5:1; A4 drawable area is 271 × 184 mm; A4 at 2:1: not planned: aligned front and side views need at least 319 mm across at 2:1; A4 drawable area is 271 × 184 mm; A4 at 1:1: not planned: aligned front and plan views need at least 213 mm high at 1:1; A4 drawable area is 271 × 184 mm; A3 at 10:1: not planned: the front view with its annotation bands needs at least 247 × 388 mm at 10:1; A3 drawable area is 394 × 271 mm; A3 at 5:1: not planned: the plan view with its annotation bands needs at least 171 × 296 mm at 5:1; A3 drawable area is 394 × 271 mm; A3 at 2:1: not planned: aligned front and plan views need at least 297 mm high at 2:1; A3 drawable area is 394 × 271 mm; A3 at 1:1 (Normal): base retained without a replacement; initial automatic reference A3 at 1:1; base retained without changing its findings; Spec: part; Frame changes require reanalysis (#309); Spec: sheet keys [size, scale, preferred_max_size, preferred_max_sheets, view_gutter, dimension_spacing, projection]; sheets; views/<view> keys [sheet, place]; iso_scale_factor; Captions state actual scale; caption placement unavailable (#309); Spec: hole_table; sheet keys [table_columns, title]; notes; tables; Automatic tag order and block placement unavailable (#309); Spec: precision; features/<feature>/callouts/style; sheet/callouts/style; Keep measured values; wrap width unavailable (#309); Spec: feature_declarations; features/<feature> keys [reclassify, suppress, split, pattern]; Unrelated GD&T moves report gdt_position_changed; named support overrides unavailable (#309)",
+  "problems": {
+    "assembly_drawn_whole": 1,
+    "features_not_recognised": 1,
+    "page_fit_uncertain": 1,
+    "general_tolerance_missing": 1,
+    "hole_bottom_unknown": 2,
+    "feature_not_dimensioned": 10,
+    "dimensions_not_ported": 1,
+    "angular_dimension_dropped": 5,
+    "annotation_overlap": 1,
+    "annotation_leader_crossing": 2,
+    "extension_through_feature": 12,
+    "nominal_rounded": 1,
+    "unclaimed_geometry": 1,
+    "shape_not_recognised": 5,
+    "label_crowded": 4,
+    "leader_along_centreline": 1,
+    "leader_to_hidden_edge": 9
+  },
+  "dimensions": [
+    {
+      "id": "d:f:turned_step:f222/step.diameter",
+      "label": "ø11.4",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f222",
+          "parameter": "step.diameter",
+          "value": 11.4
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              78.089,
+              134.70001
+            ],
+            [
+              75.8558952729656,
+              136.21765398924668
+            ]
+          ]
+        ],
+        "label_at": [
+          62.303,
+          137.15001
+        ],
+        "label_box": [
+          62.443999999999996,
+          137.03001,
+          71.189,
+          139.24401
+        ],
+        "lines": [
+          [
+            [
+              78.089,
+              134.70001
+            ],
+            [
+              72.939,
+              138.20001000000002
+            ]
+          ],
+          [
+            [
+              72.939,
+              138.20001000000002
+            ],
+            [
+              72.189,
+              138.20001000000002
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:turned_step:f225/step.diameter",
+      "label": "ø12",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f225",
+          "parameter": "step.diameter",
+          "value": 12.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              87.28899999999999,
+              123.00001
+            ],
+            [
+              89.13999557594816,
+              121.03435098129398
+            ]
+          ]
+        ],
+        "label_at": [
+          96.79799999999999,
+          115.95000999999999
+        ],
+        "label_box": [
+          96.939,
+          115.83000999999999,
+          102.00899999999999,
+          118.08000999999999
+        ],
+        "lines": [
+          [
+            [
+              87.28899999999999,
+              123.00001
+            ],
+            [
+              92.939,
+              117.00001
+            ]
+          ],
+          [
+            [
+              92.939,
+              117.00001
+            ],
+            [
+              95.939,
+              117.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:turned_step:f222/step.length",
+      "label": "0.3",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f222",
+          "parameter": "step.length",
+          "value": 0.2999999999999998
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              77.939,
+              62.00001
+            ],
+            [
+              75.23899999999999,
+              62.00001
+            ]
+          ],
+          [
+            [
+              78.23899999999999,
+              62.00001
+            ],
+            [
+              80.939,
+              62.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          81.77099999999999,
+          63.00001
+        ],
+        "label_box": [
+          81.939,
+          62.96401,
+          86.92499999999998,
+          65.13001
+        ],
+        "lines": [
+          [
+            [
+              77.939,
+              113.00001
+            ],
+            [
+              77.939,
+              60.00001
+            ]
+          ],
+          [
+            [
+              78.23899999999999,
+              113.00001
+            ],
+            [
+              78.23899999999999,
+              60.00001
+            ]
+          ],
+          [
+            [
+              74.73899999999999,
+              62.00001
+            ],
+            [
+              81.439,
+              62.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:turned_step:f225/step.length",
+      "label": "5.3",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f225",
+          "parameter": "step.length",
+          "value": 5.3
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              84.639,
+              166.50001
+            ],
+            [
+              81.939,
+              166.50001
+            ]
+          ],
+          [
+            [
+              89.939,
+              166.50001
+            ],
+            [
+              92.639,
+              166.50001
+            ]
+          ]
+        ],
+        "label_at": [
+          84.60249999999999,
+          168.00001
+        ],
+        "label_box": [
+          84.82149999999999,
+          167.96401,
+          89.75649999999999,
+          170.13001
+        ],
+        "lines": [
+          [
+            [
+              84.639,
+              143.50001
+            ],
+            [
+              84.639,
+              168.50001
+            ]
+          ],
+          [
+            [
+              89.939,
+              143.50001
+            ],
+            [
+              89.939,
+              168.50001
+            ]
+          ],
+          [
+            [
+              81.439,
+              166.50001
+            ],
+            [
+              93.139,
+              166.50001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:envelope/width.length",
+      "label": "15",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "envelope",
+          "parameter": "width.length",
+          "value": 15.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              74.939,
+              55.00001
+            ],
+            [
+              77.639,
+              55.00001
+            ]
+          ],
+          [
+            [
+              89.939,
+              55.00001
+            ],
+            [
+              87.23899999999999,
+              55.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          80.65999999999998,
+          56.00001
+        ],
+        "label_box": [
+          80.81899999999999,
+          55.96401,
+          84.05899999999998,
+          58.09401
+        ],
+        "lines": [
+          [
+            [
+              74.939,
+              113.00001
+            ],
+            [
+              74.939,
+              53.00001
+            ]
+          ],
+          [
+            [
+              89.939,
+              113.00001
+            ],
+            [
+              89.939,
+              53.00001
+            ]
+          ],
+          [
+            [
+              74.939,
+              55.00001
+            ],
+            [
+              89.939,
+              55.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:envelope/depth.length",
+      "label": "55",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "envelope",
+          "parameter": "depth.length",
+          "value": 55.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              218.123,
+              76.00001
+            ],
+            [
+              220.82299999999998,
+              76.00001
+            ]
+          ],
+          [
+            [
+              273.123,
+              76.00001
+            ],
+            [
+              270.423,
+              76.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          243.814,
+          77.00001
+        ],
+        "label_box": [
+          244.033,
+          76.96401,
+          247.213,
+          79.09401
+        ],
+        "lines": [
+          [
+            [
+              218.123,
+              113.00001
+            ],
+            [
+              218.123,
+              74.00001
+            ]
+          ],
+          [
+            [
+              273.123,
+              113.00001
+            ],
+            [
+              273.123,
+              74.00001
+            ]
+          ],
+          [
+            [
+              218.123,
+              76.00001
+            ],
+            [
+              273.123,
+              76.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:envelope/height.length",
+      "label": "28.5",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "envelope",
+          "parameter": "height.length",
+          "value": 28.500000000000004
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              106.939,
+              114.00001
+            ],
+            [
+              106.939,
+              116.70000999999999
+            ]
+          ],
+          [
+            [
+              106.939,
+              142.50001
+            ],
+            [
+              106.939,
+              139.80001000000001
+            ]
+          ]
+        ],
+        "label_at": [
+          105.939,
+          124.65301000000002
+        ],
+        "label_box": [
+          103.809,
+          124.84801000000002,
+          105.975,
+          131.65201000000002
+        ],
+        "lines": [
+          [
+            [
+              90.939,
+              114.00001
+            ],
+            [
+              108.939,
+              114.00001
+            ]
+          ],
+          [
+            [
+              90.939,
+              142.50001
+            ],
+            [
+              108.939,
+              142.50001
+            ]
+          ],
+          [
+            [
+              106.939,
+              114.00001
+            ],
+            [
+              106.939,
+              142.50001
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole_pattern:f15/bore.diameter",
+      "label": "7× ⌀0.5 THRU EQ SP ON ø15\nBC",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:hole:f15",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f24",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f33",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f42",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f51",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f60",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f69",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole_pattern:f15",
+          "parameter": "bolt_circle.diameter",
+          "value": 15.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              247.41469642903013,
+              136.5297370094068
+            ],
+            [
+              248.74082221179563,
+              138.88162782496022
+            ]
+          ]
+        ],
+        "label_at": [
+          256.8469070047,
+          151.40301
+        ],
+        "label_box": [
+          257.04190700469997,
+          147.46701,
+          301.4959070047,
+          153.53301
+        ],
+        "lines": [
+          [
+            [
+              247.41469642903013,
+              136.5297370094068
+            ],
+            [
+              255.2919070047,
+              150.50001
+            ]
+          ],
+          [
+            [
+              255.2919070047,
+              150.50001
+            ],
+            [
+              256.04190700469997,
+              150.50001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole_pattern:f78/bore.diameter",
+      "label": "7× ⌀0.5 THRU EQ SP ON ø15\nBC",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:hole:f78",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f87",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f96",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f105",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f114",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f123",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole:f132",
+          "parameter": "bore.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:hole_pattern:f78",
+          "parameter": "bolt_circle.diameter",
+          "value": 15.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              247.33317258796288,
+              136.55854012553442
+            ],
+            [
+              247.7788408872021,
+              139.22150459526608
+            ]
+          ]
+        ],
+        "label_at": [
+          251.3469070047,
+          152.15301
+        ],
+        "label_box": [
+          251.5419070047,
+          148.21701,
+          295.99590700470003,
+          154.28301
+        ],
+        "lines": [
+          [
+            [
+              247.33317258796288,
+              136.55854012553442
+            ],
+            [
+              249.7919070047,
+              151.25001
+            ]
+          ],
+          [
+            [
+              249.7919070047,
+              151.25001
+            ],
+            [
+              250.5419070047,
+              151.25001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f273/bore.diameter",
+      "label": "2× ⌀5 THRU",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f273",
+          "parameter": "bore.diameter",
+          "value": 5.0
+        },
+        {
+          "feature": "f:hole:f325",
+          "parameter": "bore.diameter",
+          "value": 5.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              82.02687829075265,
+              193.17011306488905
+            ],
+            [
+              82.66178684476552,
+              190.5458243749692
+            ]
+          ]
+        ],
+        "label_at": [
+          85.244,
+          185.25000999999997
+        ],
+        "label_box": [
+          85.439,
+          185.13000999999997,
+          104.654,
+          187.38000999999997
+        ],
+        "lines": [
+          [
+            [
+              82.02687829075265,
+              193.17011306488905
+            ],
+            [
+              83.689,
+              186.30001
+            ]
+          ],
+          [
+            [
+              83.689,
+              186.30001
+            ],
+            [
+              84.439,
+              186.30001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f273/location.length.x",
+      "label": "6.5",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f273",
+          "parameter": "location.length.x",
+          "value": 6.5
+        },
+        {
+          "feature": "f:hole:f325",
+          "parameter": "location.length.x",
+          "value": 6.5
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              74.939,
+              254.30001
+            ],
+            [
+              72.23899999999999,
+              254.30001
+            ]
+          ],
+          [
+            [
+              81.439,
+              254.30001
+            ],
+            [
+              84.139,
+              254.30001
+            ]
+          ]
+        ],
+        "label_at": [
+          75.4935,
+          255.80001
+        ],
+        "label_box": [
+          75.68549999999999,
+          255.76400999999998,
+          80.6925,
+          257.89401
+        ],
+        "lines": [
+          [
+            [
+              74.939,
+              245.30001
+            ],
+            [
+              74.939,
+              256.30001
+            ]
+          ],
+          [
+            [
+              81.439,
+              245.30001
+            ],
+            [
+              81.439,
+              256.30001
+            ]
+          ],
+          [
+            [
+              71.73899999999999,
+              254.30001
+            ],
+            [
+              84.639,
+              254.30001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f325/location.length.y",
+      "label": "6.3",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f325",
+          "parameter": "location.length.y",
+          "value": 6.300000000000001
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              64.939,
+              189.30001
+            ],
+            [
+              64.939,
+              186.60001
+            ]
+          ],
+          [
+            [
+              64.939,
+              195.60001
+            ],
+            [
+              64.939,
+              198.30001
+            ]
+          ]
+        ],
+        "label_at": [
+          63.43899999999999,
+          189.77701000000002
+        ],
+        "label_box": [
+          61.30899999999999,
+          189.96901000000003,
+          63.474999999999994,
+          194.93101000000001
+        ],
+        "lines": [
+          [
+            [
+              73.939,
+              189.30001
+            ],
+            [
+              62.93899999999999,
+              189.30001
+            ]
+          ],
+          [
+            [
+              73.939,
+              195.60001
+            ],
+            [
+              62.93899999999999,
+              195.60001
+            ]
+          ],
+          [
+            [
+              64.939,
+              186.10001
+            ],
+            [
+              64.939,
+              198.80001
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f273/location.length.y",
+      "label": "48.7",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f273",
+          "parameter": "location.length.y",
+          "value": 48.7
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              50.93899999999999,
+              189.30001
+            ],
+            [
+              50.93899999999999,
+              192.00000999999997
+            ]
+          ],
+          [
+            [
+              50.93899999999999,
+              238.00000999999997
+            ],
+            [
+              50.93899999999999,
+              235.30001
+            ]
+          ]
+        ],
+        "label_at": [
+          49.93899999999999,
+          210.10251
+        ],
+        "label_box": [
+          47.80899999999999,
+          210.20450999999997,
+          49.974999999999994,
+          217.09551
+        ],
+        "lines": [
+          [
+            [
+              73.939,
+              189.30001
+            ],
+            [
+              48.93899999999999,
+              189.30001
+            ]
+          ],
+          [
+            [
+              80.439,
+              238.00000999999997
+            ],
+            [
+              48.93899999999999,
+              238.00000999999997
+            ]
+          ],
+          [
+            [
+              50.93899999999999,
+              189.30001
+            ],
+            [
+              50.93899999999999,
+              238.00000999999997
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f135/boss_height.length",
+      "label": "7× 0.2",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:boss:f135",
+          "parameter": "boss_height.length",
+          "value": 0.2
+        },
+        {
+          "feature": "f:boss:f140",
+          "parameter": "boss_height.length",
+          "value": 0.2
+        },
+        {
+          "feature": "f:boss:f145",
+          "parameter": "boss_height.length",
+          "value": 0.2
+        },
+        {
+          "feature": "f:boss:f150",
+          "parameter": "boss_height.length",
+          "value": 0.2
+        },
+        {
+          "feature": "f:boss:f155",
+          "parameter": "boss_height.length",
+          "value": 0.2
+        },
+        {
+          "feature": "f:boss:f160",
+          "parameter": "boss_height.length",
+          "value": 0.2
+        },
+        {
+          "feature": "f:boss:f165",
+          "parameter": "boss_height.length",
+          "value": 0.2
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              81.339,
+              152.50001
+            ],
+            [
+              78.639,
+              152.50001
+            ]
+          ],
+          [
+            [
+              81.53899999999999,
+              152.50001
+            ],
+            [
+              84.23899999999999,
+              152.50001
+            ]
+          ]
+        ],
+        "label_at": [
+          67.478,
+          153.50001
+        ],
+        "label_box": [
+          67.67299999999999,
+          153.46401,
+          77.639,
+          155.63001
+        ],
+        "lines": [
+          [
+            [
+              81.339,
+              143.50001
+            ],
+            [
+              81.339,
+              154.50001
+            ]
+          ],
+          [
+            [
+              81.53899999999999,
+              143.50001
+            ],
+            [
+              81.53899999999999,
+              154.50001
+            ]
+          ],
+          [
+            [
+              78.139,
+              152.50001
+            ],
+            [
+              84.73899999999999,
+              152.50001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f175/boss_height.length",
+      "label": "0.1",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:boss:f175",
+          "parameter": "boss_height.length",
+          "value": 0.1
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              84.639,
+              159.50001
+            ],
+            [
+              81.939,
+              159.50001
+            ]
+          ],
+          [
+            [
+              84.73899999999999,
+              159.50001
+            ],
+            [
+              87.439,
+              159.50001
+            ]
+          ]
+        ],
+        "label_at": [
+          75.67999999999999,
+          160.50001
+        ],
+        "label_box": [
+          75.848,
+          160.46401,
+          80.939,
+          162.63001
+        ],
+        "lines": [
+          [
+            [
+              84.639,
+              143.50001
+            ],
+            [
+              84.639,
+              161.50001
+            ]
+          ],
+          [
+            [
+              84.73899999999999,
+              143.50001
+            ],
+            [
+              84.73899999999999,
+              161.50001
+            ]
+          ],
+          [
+            [
+              81.43899999999998,
+              159.50001
+            ],
+            [
+              87.939,
+              159.50001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f179/boss_height.length",
+      "label": "2× 0.3",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:boss:f179",
+          "parameter": "boss_height.length",
+          "value": 0.3
+        },
+        {
+          "feature": "f:boss:f176",
+          "parameter": "boss_height.length",
+          "value": 0.3
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              84.339,
+              90.00001
+            ],
+            [
+              81.639,
+              90.00001
+            ]
+          ],
+          [
+            [
+              84.639,
+              90.00001
+            ],
+            [
+              87.339,
+              90.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          90.144,
+          91.00001
+        ],
+        "label_box": [
+          90.339,
+          90.96401,
+          100.248,
+          93.13001
+        ],
+        "lines": [
+          [
+            [
+              84.639,
+              134.50001
+            ],
+            [
+              84.639,
+              88.00001
+            ]
+          ],
+          [
+            [
+              84.339,
+              134.50001
+            ],
+            [
+              84.339,
+              88.00001
+            ]
+          ],
+          [
+            [
+              79.639,
+              90.00001
+            ],
+            [
+              89.339,
+              90.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f189/boss_height.length",
+      "label": "0.1",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:boss:f189",
+          "parameter": "boss_height.length",
+          "value": 0.1
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              78.139,
+              69.00001
+            ],
+            [
+              75.439,
+              69.00001
+            ]
+          ],
+          [
+            [
+              78.23899999999999,
+              69.00001
+            ],
+            [
+              80.939,
+              69.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          81.77099999999999,
+          70.00001
+        ],
+        "label_box": [
+          81.939,
+          69.96401,
+          87.02999999999999,
+          72.13001
+        ],
+        "lines": [
+          [
+            [
+              78.23899999999999,
+              113.00001
+            ],
+            [
+              78.23899999999999,
+              67.00001
+            ]
+          ],
+          [
+            [
+              78.139,
+              113.00001
+            ],
+            [
+              78.139,
+              67.00001
+            ]
+          ],
+          [
+            [
+              74.939,
+              69.00001
+            ],
+            [
+              81.439,
+              69.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f190/boss_height.length",
+      "label": "2× 0.3",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:boss:f190",
+          "parameter": "boss_height.length",
+          "value": 0.3
+        },
+        {
+          "feature": "f:boss:f193",
+          "parameter": "boss_height.length",
+          "value": 0.3
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              78.23899999999999,
+              90.00001
+            ],
+            [
+              75.53899999999999,
+              90.00001
+            ]
+          ],
+          [
+            [
+              78.53899999999999,
+              90.00001
+            ],
+            [
+              81.23899999999999,
+              90.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          62.43499999999999,
+          91.00001
+        ],
+        "label_box": [
+          62.62999999999998,
+          90.96401,
+          72.53899999999999,
+          93.13001
+        ],
+        "lines": [
+          [
+            [
+              78.23899999999999,
+              134.50001
+            ],
+            [
+              78.23899999999999,
+              88.00001
+            ]
+          ],
+          [
+            [
+              78.53899999999999,
+              134.50001
+            ],
+            [
+              78.53899999999999,
+              88.00001
+            ]
+          ],
+          [
+            [
+              73.53899999999999,
+              90.00001
+            ],
+            [
+              83.23899999999999,
+              90.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f199/boss_height.length",
+      "label": "7",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:boss:f199",
+          "parameter": "boss_height.length",
+          "value": 7.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              77.939,
+              97.00001
+            ],
+            [
+              75.23899999999999,
+              97.00001
+            ]
+          ],
+          [
+            [
+              84.939,
+              97.00001
+            ],
+            [
+              87.639,
+              97.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          80.54499999999999,
+          99.00001
+        ],
+        "label_box": [
+          80.73999999999998,
+          99.00001,
+          82.13799999999999,
+          101.09401
+        ],
+        "lines": [
+          [
+            [
+              77.939,
+              113.00001
+            ],
+            [
+              77.939,
+              95.00001
+            ]
+          ],
+          [
+            [
+              84.939,
+              113.00001
+            ],
+            [
+              84.939,
+              95.00001
+            ]
+          ],
+          [
+            [
+              74.73899999999999,
+              97.00001
+            ],
+            [
+              88.139,
+              97.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f214/boss_height.length",
+      "label": "1.58",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:boss:f214",
+          "parameter": "boss_height.length",
+          "value": 1.58
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              78.53899999999999,
+              83.00001
+            ],
+            [
+              75.83899999999998,
+              83.00001
+            ]
+          ],
+          [
+            [
+              80.119,
+              83.00001
+            ],
+            [
+              82.819,
+              83.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          65.80399999999999,
+          84.00001
+        ],
+        "label_box": [
+          65.963,
+          83.96401,
+          72.83899999999998,
+          86.13001
+        ],
+        "lines": [
+          [
+            [
+              80.119,
+              134.00001
+            ],
+            [
+              80.119,
+              81.00001
+            ]
+          ],
+          [
+            [
+              78.53899999999999,
+              134.00001
+            ],
+            [
+              78.53899999999999,
+              81.00001
+            ]
+          ],
+          [
+            [
+              73.83899999999998,
+              83.00001
+            ],
+            [
+              84.819,
+              83.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f215/boss_height.length",
+      "label": "1.5",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:boss:f215",
+          "parameter": "boss_height.length",
+          "value": 1.5
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              82.839,
+              83.00001
+            ],
+            [
+              80.139,
+              83.00001
+            ]
+          ],
+          [
+            [
+              84.339,
+              83.00001
+            ],
+            [
+              87.039,
+              83.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          89.88,
+          84.00001
+        ],
+        "label_box": [
+          90.039,
+          83.96401,
+          95.079,
+          86.09401
+        ],
+        "lines": [
+          [
+            [
+              82.839,
+              134.00001
+            ],
+            [
+              82.839,
+              81.00001
+            ]
+          ],
+          [
+            [
+              84.339,
+              134.00001
+            ],
+            [
+              84.339,
+              81.00001
+            ]
+          ],
+          [
+            [
+              78.139,
+              83.00001
+            ],
+            [
+              89.039,
+              83.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f228/boss_height.length",
+      "label": "3",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:boss:f228",
+          "parameter": "boss_height.length",
+          "value": 3.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              99.939,
+              133.00001
+            ],
+            [
+              99.939,
+              130.30001000000001
+            ]
+          ],
+          [
+            [
+              99.939,
+              136.00001
+            ],
+            [
+              99.939,
+              138.70001
+            ]
+          ]
+        ],
+        "label_at": [
+          98.439,
+          133.65101
+        ],
+        "label_box": [
+          96.309,
+          133.79501000000002,
+          98.475,
+          135.20501000000002
+        ],
+        "lines": [
+          [
+            [
+              89.939,
+              136.00001
+            ],
+            [
+              101.939,
+              136.00001
+            ]
+          ],
+          [
+            [
+              89.939,
+              133.00001
+            ],
+            [
+              101.939,
+              133.00001
+            ]
+          ],
+          [
+            [
+              99.939,
+              129.80001000000001
+            ],
+            [
+              99.939,
+              139.20001
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f276/boss_height.length",
+      "label": "13",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:boss:f276",
+          "parameter": "boss_height.length",
+          "value": 13.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              74.939,
+              76.00001
+            ],
+            [
+              77.639,
+              76.00001
+            ]
+          ],
+          [
+            [
+              87.939,
+              76.00001
+            ],
+            [
+              85.23899999999999,
+              76.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          79.68249999999999,
+          77.00001
+        ],
+        "label_box": [
+          79.8415,
+          76.96401,
+          83.03649999999999,
+          79.13001
+        ],
+        "lines": [
+          [
+            [
+              87.939,
+              113.00001
+            ],
+            [
+              87.939,
+              74.00001
+            ]
+          ],
+          [
+            [
+              74.939,
+              113.00001
+            ],
+            [
+              74.939,
+              74.00001
+            ]
+          ],
+          [
+            [
+              74.939,
+              76.00001
+            ],
+            [
+              87.939,
+              76.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f135/boss.diameter",
+      "label": "7× ø0.5",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:boss:f135",
+          "parameter": "boss.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:boss:f140",
+          "parameter": "boss.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:boss:f145",
+          "parameter": "boss.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:boss:f150",
+          "parameter": "boss.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:boss:f155",
+          "parameter": "boss.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:boss:f160",
+          "parameter": "boss.diameter",
+          "value": 0.5
+        },
+        {
+          "feature": "f:boss:f165",
+          "parameter": "boss.diameter",
+          "value": 0.5
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              247.29190689528787,
+              121.43805063366679
+            ],
+            [
+              247.29190689528787,
+              118.73805063366679
+            ]
+          ]
+        ],
+        "label_at": [
+          248.84690689528787,
+          108.45001
+        ],
+        "label_box": [
+          249.04190689528787,
+          108.33001,
+          260.7959068952879,
+          110.58001
+        ],
+        "lines": [
+          [
+            [
+              247.29190689528787,
+              121.43805063366679
+            ],
+            [
+              247.29190689528787,
+              109.50001
+            ]
+          ],
+          [
+            [
+              247.29190689528787,
+              109.50001
+            ],
+            [
+              248.04190689528787,
+              109.50001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f175/boss.diameter",
+      "label": "2× ø18",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:boss:f175",
+          "parameter": "boss.diameter",
+          "value": 18.0
+        },
+        {
+          "feature": "f:boss:f189",
+          "parameter": "boss.diameter",
+          "value": 18.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              249.0671508912858,
+              137.31492579260157
+            ],
+            [
+              250.10039615867154,
+              139.80940053038205
+            ]
+          ]
+        ],
+        "label_at": [
+          256.16793338913203,
+          144.22164859753386
+        ],
+        "label_box": [
+          256.3629333891321,
+          144.10164859753385,
+          266.3529333891321,
+          146.35164859753385
+        ],
+        "lines": [
+          [
+            [
+              249.0671508912858,
+              137.31492579260157
+            ],
+            [
+              252.36293338913205,
+              145.27164859753387
+            ]
+          ],
+          [
+            [
+              252.36293338913205,
+              145.27164859753387
+            ],
+            [
+              255.36293338913205,
+              145.27164859753387
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f176/boss.diameter",
+      "label": "2× ø13",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:boss:f176",
+          "parameter": "boss.diameter",
+          "value": 13.0
+        },
+        {
+          "feature": "f:boss:f190",
+          "parameter": "boss.diameter",
+          "value": 13.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              244.59606174280663,
+              122.58164589254142
+            ],
+            [
+              244.1694873898186,
+              119.9155561863663
+            ]
+          ]
+        ],
+        "label_at": [
+          227.519,
+          102.95001
+        ],
+        "label_box": [
+          227.714,
+          102.83001,
+          237.623,
+          105.08001
+        ],
+        "lines": [
+          [
+            [
+              244.59606174280663,
+              122.58164589254142
+            ],
+            [
+              241.623,
+              104.00001
+            ]
+          ],
+          [
+            [
+              241.623,
+              104.00001
+            ],
+            [
+              238.623,
+              104.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f179/boss.diameter",
+      "label": "2× ø19",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:boss:f179",
+          "parameter": "boss.diameter",
+          "value": 19.0
+        },
+        {
+          "feature": "f:boss:f193",
+          "parameter": "boss.diameter",
+          "value": 19.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              237.39575866404783,
+              124.25001
+            ],
+            [
+              234.69575866404784,
+              124.25001
+            ]
+          ]
+        ],
+        "label_at": [
+          203.23775866404782,
+          123.20001
+        ],
+        "label_box": [
+          203.4327586640478,
+          123.08001,
+          213.39575866404783,
+          125.33001
+        ],
+        "lines": [
+          [
+            [
+              237.39575866404783,
+              124.25001
+            ],
+            [
+              217.39575866404783,
+              124.25001
+            ]
+          ],
+          [
+            [
+              217.39575866404783,
+              124.25001
+            ],
+            [
+              214.39575866404783,
+              124.25001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f199/boss.diameter",
+      "label": "ø22",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:boss:f199",
+          "parameter": "boss.diameter",
+          "value": 22.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              241.41348224398402,
+              139.16268485762416
+            ],
+            [
+              240.38023697659827,
+              141.65715959540464
+            ]
+          ]
+        ],
+        "label_at": [
+          228.14133288140758,
+          147.917166727579
+        ],
+        "label_box": [
+          228.28233288140757,
+          147.797166727579,
+          233.3523328814076,
+          150.047166727579
+        ],
+        "lines": [
+          [
+            [
+              241.41348224398402,
+              139.16268485762416
+            ],
+            [
+              237.3523328814076,
+              148.967166727579
+            ]
+          ],
+          [
+            [
+              237.3523328814076,
+              148.967166727579
+            ],
+            [
+              234.3523328814076,
+              148.967166727579
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f214/boss.diameter",
+      "label": "2× ø12",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:boss:f214",
+          "parameter": "boss.diameter",
+          "value": 12.0
+        },
+        {
+          "feature": "f:boss:f215",
+          "parameter": "boss.diameter",
+          "value": 12.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              244.87879159246475,
+              123.046342739718
+            ],
+            [
+              244.54389780907388,
+              120.36719247259109
+            ]
+          ]
+        ],
+        "label_at": [
+          227.462,
+          95.95001
+        ],
+        "label_box": [
+          227.65699999999998,
+          95.83001,
+          237.623,
+          98.08001
+        ],
+        "lines": [
+          [
+            [
+              244.87879159246475,
+              123.046342739718
+            ],
+            [
+              241.623,
+              97.00001
+            ]
+          ],
+          [
+            [
+              241.623,
+              97.00001
+            ],
+            [
+              238.623,
+              97.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f228/boss.diameter",
+      "label": "ø3",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:boss:f228",
+          "parameter": "boss.diameter",
+          "value": 3.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              88.36573232789785,
+              215.62053249176637
+            ],
+            [
+              90.033850518114,
+              213.4974729769458
+            ]
+          ]
+        ],
+        "label_at": [
+          96.79799999999999,
+          208.75000999999997
+        ],
+        "label_box": [
+          96.939,
+          208.63000999999997,
+          100.15199999999999,
+          210.88000999999997
+        ],
+        "lines": [
+          [
+            [
+              88.36573232789785,
+              215.62053249176637
+            ],
+            [
+              92.939,
+              209.80001
+            ]
+          ],
+          [
+            [
+              92.939,
+              209.80001
+            ],
+            [
+              95.939,
+              209.80001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f276/boss.diameter",
+      "label": "ø27",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:boss:f276",
+          "parameter": "boss.diameter",
+          "value": 27.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              240.4567736630713,
+              116.52763631109764
+            ],
+            [
+              239.42352839568554,
+              114.03316157331716
+            ]
+          ]
+        ],
+        "label_at": [
+          227.53801253784792,
+          106.482853272421
+        ],
+        "label_box": [
+          227.6790125378479,
+          106.36285327242099,
+          232.73101253784793,
+          108.61285327242099
+        ],
+        "lines": [
+          [
+            [
+              240.4567736630713,
+              116.52763631109764
+            ],
+            [
+              236.73101253784793,
+              107.532853272421
+            ]
+          ],
+          [
+            [
+              236.73101253784793,
+              107.532853272421
+            ],
+            [
+              233.73101253784793,
+              107.532853272421
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f238/boss.diameter",
+      "label": "ø3",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:boss:f238",
+          "parameter": "boss.diameter",
+          "value": 3.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              88.939,
+              125.50000999999943
+            ],
+            [
+              90.7327823648409,
+              123.48200483955367
+            ]
+          ]
+        ],
+        "label_at": [
+          96.79799999999999,
+          119.95000999999999
+        ],
+        "label_box": [
+          96.939,
+          119.83000999999999,
+          100.15199999999999,
+          122.08000999999999
+        ],
+        "lines": [
+          [
+            [
+              88.939,
+              125.50000999999943
+            ],
+            [
+              92.939,
+              121.00001
+            ]
+          ],
+          [
+            [
+              92.939,
+              121.00001
+            ],
+            [
+              95.939,
+              121.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f228/location.length.x",
+      "label": "12.5",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:boss:f228",
+          "parameter": "location.length.x",
+          "value": 12.5
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              74.939,
+              261.30001
+            ],
+            [
+              72.23899999999999,
+              261.30001
+            ]
+          ],
+          [
+            [
+              87.439,
+              261.30001
+            ],
+            [
+              90.139,
+              261.30001
+            ]
+          ]
+        ],
+        "label_at": [
+          77.61,
+          262.80001
+        ],
+        "label_box": [
+          77.769,
+          262.76401,
+          84.609,
+          264.93001
+        ],
+        "lines": [
+          [
+            [
+              74.939,
+              245.30001
+            ],
+            [
+              74.939,
+              263.30001
+            ]
+          ],
+          [
+            [
+              87.439,
+              245.30001
+            ],
+            [
+              87.439,
+              263.30001
+            ]
+          ],
+          [
+            [
+              71.73899999999999,
+              261.30001
+            ],
+            [
+              90.639,
+              261.30001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:boss:f228/location.length.y",
+      "label": "27.5",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:boss:f228",
+          "parameter": "location.length.y",
+          "value": 27.5
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              57.93899999999999,
+              189.30001
+            ],
+            [
+              57.93899999999999,
+              192.00000999999997
+            ]
+          ],
+          [
+            [
+              57.93899999999999,
+              216.80001
+            ],
+            [
+              57.93899999999999,
+              214.10001
+            ]
+          ]
+        ],
+        "label_at": [
+          56.93899999999999,
+          199.45301
+        ],
+        "label_box": [
+          54.80899999999999,
+          199.64801,
+          56.974999999999994,
+          206.45201000000003
+        ],
+        "lines": [
+          [
+            [
+              73.939,
+              189.30001
+            ],
+            [
+              55.93899999999999,
+              189.30001
+            ]
+          ],
+          [
+            [
+              73.939,
+              216.80001
+            ],
+            [
+              55.93899999999999,
+              216.80001
+            ]
+          ],
+          [
+            [
+              57.93899999999999,
+              189.30001
+            ],
+            [
+              57.93899999999999,
+              216.80001
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:chamfer:f318/chamfer.length",
+      "label": "4× C2",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:chamfer:f250",
+          "parameter": "chamfer.length",
+          "value": 2.0
+        },
+        {
+          "feature": "f:chamfer:f254",
+          "parameter": "chamfer.length",
+          "value": 2.0
+        },
+        {
+          "feature": "f:chamfer:f318",
+          "parameter": "chamfer.length",
+          "value": 2.0
+        },
+        {
+          "feature": "f:chamfer:f319",
+          "parameter": "chamfer.length",
+          "value": 2.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              86.939,
+              190.30001
+            ],
+            [
+              89.639,
+              190.30001
+            ]
+          ]
+        ],
+        "label_at": [
+          96.83699999999999,
+          189.25000999999997
+        ],
+        "label_box": [
+          96.939,
+          189.21400999999997,
+          105.198,
+          191.38000999999997
+        ],
+        "lines": [
+          [
+            [
+              86.939,
+              190.30001
+            ],
+            [
+              92.939,
+              190.30001
+            ]
+          ],
+          [
+            [
+              92.939,
+              190.30001
+            ],
+            [
+              95.939,
+              190.30001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:cylindrical_profile:f75/cylindrical_profile.radius",
+      "label": "14× R6.5",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:cylindrical_profile:f12",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f21",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f30",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f39",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f48",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f57",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f66",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f75",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f84",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f93",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f102",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f111",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f120",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f129",
+          "parameter": "cylindrical_profile.radius",
+          "value": 6.5
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              242.6295411061286,
+              134.76968970087617
+            ],
+            [
+              241.3861043348282,
+              137.16632588431705
+            ]
+          ]
+        ],
+        "label_at": [
+          219.81468759342323,
+          143.48376304082043
+        ],
+        "label_box": [
+          219.97368759342322,
+          143.44776304082043,
+          233.56368759342323,
+          145.57776304082043
+        ],
+        "lines": [
+          [
+            [
+              242.6295411061286,
+              134.76968970087617
+            ],
+            [
+              237.56368759342323,
+              144.53376304082045
+            ]
+          ],
+          [
+            [
+              237.56368759342323,
+              144.53376304082045
+            ],
+            [
+              234.56368759342323,
+              144.53376304082045
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:cylindrical_profile:f70/cylindrical_profile.radius",
+      "label": "14× R8.5",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:cylindrical_profile:f7",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f16",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f25",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f34",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f43",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f52",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f61",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f70",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f79",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f88",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f97",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f106",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f115",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        },
+        {
+          "feature": "f:cylindrical_profile:f124",
+          "parameter": "cylindrical_profile.radius",
+          "value": 8.5
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              248.22231396723248,
+              120.9072004199005
+            ],
+            [
+              248.3545095388134,
+              118.21043859674029
+            ]
+          ]
+        ],
+        "label_at": [
+          252.45500454969448,
+          111.86679501794433
+        ],
+        "label_box": [
+          252.61400454969447,
+          111.83079501794433,
+          266.2040045496945,
+          113.99679501794432
+        ],
+        "lines": [
+          [
+            [
+              248.22231396723248,
+              120.9072004199005
+            ],
+            [
+              248.61400454969447,
+              112.91679501794432
+            ]
+          ],
+          [
+            [
+              248.61400454969447,
+              112.91679501794432
+            ],
+            [
+              251.61400454969447,
+              112.91679501794432
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:blend:f197/blend.radius",
+      "label": "2× R0.3",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:blend:f197",
+          "parameter": "blend.radius",
+          "value": 0.3
+        },
+        {
+          "feature": "f:blend:f201",
+          "parameter": "blend.radius",
+          "value": 0.3
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              78.07232893009417,
+              139.94945088369082
+            ],
+            [
+              76.87814946650357,
+              142.37100728582942
+            ]
+          ]
+        ],
+        "label_at": [
+          59.514596788781716,
+          144.2806873328877
+        ],
+        "label_box": [
+          59.70959678878172,
+          144.2446873328877,
+          71.41859678878171,
+          146.4106873328877
+        ],
+        "lines": [
+          [
+            [
+              78.07232893009417,
+              139.94945088369082
+            ],
+            [
+              75.41859678878171,
+              145.33068733288772
+            ]
+          ],
+          [
+            [
+              75.41859678878171,
+              145.33068733288772
+            ],
+            [
+              72.41859678878171,
+              145.33068733288772
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:blend:f290/blend.radius",
+      "label": "R13.5",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:blend:f290",
+          "parameter": "blend.radius",
+          "value": 13.5
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              254.84446939472292,
+              138.8597514875943
+            ],
+            [
+              257.5444693947229,
+              138.8597514875943
+            ]
+          ]
+        ],
+        "label_at": [
+          279.85299999999995,
+          137.8097514875943
+        ],
+        "label_box": [
+          280.123,
+          137.7737514875943,
+          288.652,
+          139.9397514875943
+        ],
+        "lines": [
+          [
+            [
+              254.84446939472292,
+              138.8597514875943
+            ],
+            [
+              276.123,
+              138.8597514875943
+            ]
+          ],
+          [
+            [
+              276.123,
+              138.8597514875943
+            ],
+            [
+              279.123,
+              138.8597514875943
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:annular_groove:f176/annular_groove_outer.diameter",
+      "label": "⌀17 × ⌀13 ↧ 0.3",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:annular_groove:f176",
+          "parameter": "annular_groove_outer.diameter",
+          "value": 17.0
+        },
+        {
+          "feature": "f:annular_groove:f176",
+          "parameter": "annular_groove_inner.diameter",
+          "value": 13.0
+        },
+        {
+          "feature": "f:annular_groove:f176",
+          "parameter": "annular_groove_depth.length",
+          "value": 0.3
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              244.54662896255752,
+              137.43158312663272
+            ],
+            [
+              244.20472286831108,
+              140.1098475315631
+            ]
+          ]
+        ],
+        "label_at": [
+          207.36899999999997,
+          151.45001
+        ],
+        "label_box": [
+          208.10999999999999,
+          151.33001,
+          238.623,
+          153.58001
+        ],
+        "lines": [
+          [
+            [
+              244.54662896255752,
+              137.43158312663272
+            ],
+            [
+              242.623,
+              152.50001
+            ]
+          ],
+          [
+            [
+              242.623,
+              152.50001
+            ],
+            [
+              239.623,
+              152.50001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:annular_groove:f176/location.length.y",
+      "label": "27.5",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:annular_groove:f176",
+          "parameter": "location.length.y",
+          "value": 27.5
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              218.123,
+              166.50001
+            ],
+            [
+              220.82299999999998,
+              166.50001
+            ]
+          ],
+          [
+            [
+              245.623,
+              166.50001
+            ],
+            [
+              242.923,
+              166.50001
+            ]
+          ]
+        ],
+        "label_at": [
+          228.276,
+          167.50001
+        ],
+        "label_box": [
+          228.471,
+          167.46401,
+          235.275,
+          169.63001
+        ],
+        "lines": [
+          [
+            [
+              218.123,
+              163.533011
+            ],
+            [
+              218.123,
+              168.50001
+            ]
+          ],
+          [
+            [
+              245.623,
+              160.500011
+            ],
+            [
+              245.623,
+              168.50001
+            ]
+          ],
+          [
+            [
+              218.123,
+              166.50001
+            ],
+            [
+              245.623,
+              166.50001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:annular_groove:f176/location.length.z",
+      "label": "15",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:annular_groove:f176",
+          "parameter": "location.length.z",
+          "value": 15.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              290.123,
+              114.00001
+            ],
+            [
+              290.123,
+              116.70000999999999
+            ]
+          ],
+          [
+            [
+              290.123,
+              129.00001
+            ],
+            [
+              290.123,
+              126.30001000000001
+            ]
+          ]
+        ],
+        "label_at": [
+          289.123,
+          119.72101
+        ],
+        "label_box": [
+          287.029,
+          119.88001,
+          289.159,
+          123.12001000000001
+        ],
+        "lines": [
+          [
+            [
+              274.123,
+              114.00001
+            ],
+            [
+              292.123,
+              114.00001
+            ]
+          ],
+          [
+            [
+              274.123,
+              129.00001
+            ],
+            [
+              292.123,
+              129.00001
+            ]
+          ],
+          [
+            [
+              290.123,
+              114.00001
+            ],
+            [
+              290.123,
+              129.00001
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:annular_groove:f190/annular_groove_outer.diameter",
+      "label": "⌀17 × ⌀13 ↧ 0.3",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:annular_groove:f190",
+          "parameter": "annular_groove_outer.diameter",
+          "value": 17.0
+        },
+        {
+          "feature": "f:annular_groove:f190",
+          "parameter": "annular_groove_inner.diameter",
+          "value": 13.0
+        },
+        {
+          "feature": "f:annular_groove:f190",
+          "parameter": "annular_groove_depth.length",
+          "value": 0.3
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              246.56166797163618,
+              137.44802174472576
+            ],
+            [
+              246.85983309203826,
+              140.13150782834452
+            ]
+          ]
+        ],
+        "label_at": [
+          250.13199999999998,
+          159.45001
+        ],
+        "label_box": [
+          250.873,
+          159.33001,
+          281.38599999999997,
+          161.58001
+        ],
+        "lines": [
+          [
+            [
+              246.56166797163618,
+              137.44802174472576
+            ],
+            [
+              249.123,
+              160.50001
+            ]
+          ],
+          [
+            [
+              249.123,
+              160.50001
+            ],
+            [
+              249.873,
+              160.50001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:groove:f218/groove.length",
+      "label": "2× 0.3 WIDE × ø11",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:groove:f218",
+          "parameter": "groove.length",
+          "value": 0.3
+        },
+        {
+          "feature": "f:groove:f218",
+          "parameter": "groove.diameter",
+          "value": 11.0
+        },
+        {
+          "feature": "f:groove:f221",
+          "parameter": "groove.length",
+          "value": 0.3
+        },
+        {
+          "feature": "f:groove:f221",
+          "parameter": "groove.diameter",
+          "value": 11.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              78.389,
+              134.50001
+            ],
+            [
+              75.689,
+              134.50001
+            ]
+          ]
+        ],
+        "label_at": [
+          39.27999999999999,
+          133.45001
+        ],
+        "label_box": [
+          39.47499999999999,
+          133.33001,
+          67.939,
+          135.58001
+        ],
+        "lines": [
+          [
+            [
+              78.389,
+              134.50001
+            ],
+            [
+              71.939,
+              134.50001
+            ]
+          ],
+          [
+            [
+              71.939,
+              134.50001
+            ],
+            [
+              68.939,
+              134.50001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:section_recess:f267/pocket_width.length",
+      "label": "2.4 × 10.4 × 0.4 DEEP",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:section_recess:f267",
+          "parameter": "pocket_width.length",
+          "value": 2.3999999999999986
+        },
+        {
+          "feature": "f:section_recess:f267",
+          "parameter": "pocket_length.length",
+          "value": 10.399999999999999
+        },
+        {
+          "feature": "f:section_recess:f267",
+          "parameter": "pocket_depth.length",
+          "value": 0.40000000000000036
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              267.623,
+              117.70000999999999
+            ],
+            [
+              268.65624526738577,
+              120.19448473778047
+            ]
+          ]
+        ],
+        "label_at": [
+          278.07605029709526,
+          132.69982319058587
+        ],
+        "label_box": [
+          278.27105029709526,
+          132.66382319058587,
+          313.4550502970953,
+          134.82982319058587
+        ],
+        "lines": [
+          [
+            [
+              267.623,
+              117.70000999999999
+            ],
+            [
+              274.27105029709526,
+              133.7498231905859
+            ]
+          ],
+          [
+            [
+              274.27105029709526,
+              133.7498231905859
+            ],
+            [
+              277.27105029709526,
+              133.7498231905859
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:section_recess:f267/location_pocket.y",
+      "label": "46.9",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:section_recess:f267",
+          "parameter": "location_pocket.y",
+          "value": 46.9
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              218.123,
+              90.00001
+            ],
+            [
+              220.82299999999998,
+              90.00001
+            ]
+          ],
+          [
+            [
+              265.023,
+              90.00001
+            ],
+            [
+              262.323,
+              90.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          238.01799999999997,
+          91.00001
+        ],
+        "label_box": [
+          238.11999999999998,
+          90.96401,
+          245.02599999999998,
+          93.13001
+        ],
+        "lines": [
+          [
+            [
+              218.123,
+              113.00001
+            ],
+            [
+              218.123,
+              88.00001
+            ]
+          ],
+          [
+            [
+              265.023,
+              108.91400900000001
+            ],
+            [
+              265.023,
+              88.00001
+            ]
+          ],
+          [
+            [
+              218.123,
+              90.00001
+            ],
+            [
+              265.023,
+              90.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:section_recess:f267/location_pocket.z",
+      "label": "2.5",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:section_recess:f267",
+          "parameter": "location_pocket.z",
+          "value": 2.5
+        },
+        {
+          "feature": "f:section_recess:f326",
+          "parameter": "location_pocket.z",
+          "value": 2.5
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              283.123,
+              114.00001
+            ],
+            [
+              283.123,
+              111.30001000000001
+            ]
+          ],
+          [
+            [
+              283.123,
+              116.50001
+            ],
+            [
+              283.123,
+              119.20000999999999
+            ]
+          ]
+        ],
+        "label_at": [
+          282.123,
+          120.00501
+        ],
+        "label_box": [
+          279.993,
+          120.20000999999999,
+          282.159,
+          125.20401000000001
+        ],
+        "lines": [
+          [
+            [
+              274.123,
+              114.00001
+            ],
+            [
+              285.123,
+              114.00001
+            ]
+          ],
+          [
+            [
+              274.123,
+              116.50001
+            ],
+            [
+              285.123,
+              116.50001
+            ]
+          ],
+          [
+            [
+              283.123,
+              109.30001000000001
+            ],
+            [
+              283.123,
+              121.20000999999999
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:section_recess:f326/pocket_width.length",
+      "label": "2.4 × 10.4 × 0.4 DEEP",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:section_recess:f326",
+          "parameter": "pocket_width.length",
+          "value": 2.3999999999999986
+        },
+        {
+          "feature": "f:section_recess:f326",
+          "parameter": "pocket_length.length",
+          "value": 10.399999999999999
+        },
+        {
+          "feature": "f:section_recess:f326",
+          "parameter": "pocket_depth.length",
+          "value": 0.40000000000000036
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              221.023,
+              115.90001000000001
+            ],
+            [
+              218.44051120865464,
+              115.11213206365736
+            ]
+          ]
+        ],
+        "label_at": [
+          175.74399999999997,
+          113.05000999999999
+        ],
+        "label_box": [
+          175.93899999999996,
+          113.01400999999998,
+          211.123,
+          115.18000999999998
+        ],
+        "lines": [
+          [
+            [
+              221.023,
+              115.90001000000001
+            ],
+            [
+              215.123,
+              114.10001
+            ]
+          ],
+          [
+            [
+              215.123,
+              114.10001
+            ],
+            [
+              212.123,
+              114.10001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:section_recess:f326/location_pocket.y",
+      "label": "8.1",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:section_recess:f326",
+          "parameter": "location_pocket.y",
+          "value": 8.100000000000001
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              218.123,
+              83.00001
+            ],
+            [
+              215.423,
+              83.00001
+            ]
+          ],
+          [
+            [
+              226.22299999999998,
+              83.00001
+            ],
+            [
+              228.92299999999997,
+              83.00001
+            ]
+          ]
+        ],
+        "label_at": [
+          229.75799999999998,
+          84.00001
+        ],
+        "label_box": [
+          229.92299999999997,
+          83.96401,
+          235.017,
+          86.13001
+        ],
+        "lines": [
+          [
+            [
+              218.123,
+              113.00001
+            ],
+            [
+              218.123,
+              81.00001
+            ]
+          ],
+          [
+            [
+              226.22299999999998,
+              113.00001
+            ],
+            [
+              226.22299999999998,
+              81.00001
+            ]
+          ],
+          [
+            [
+              213.423,
+              83.00001
+            ],
+            [
+              230.92299999999997,
+              83.00001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:section_recess:f231/polygon_across_flats.length",
+      "label": "HEX 1.500 A/F × 1 DEEP",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:section_recess:f231",
+          "parameter": "polygon_across_flats.length",
+          "value": 1.4999669991529738
+        },
+        {
+          "feature": "f:section_recess:f231",
+          "parameter": "pocket_depth.length",
+          "value": 1.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              87.86388726919978,
+              217.41802784610877
+            ],
+            [
+              89.39351509099485,
+              219.6429410414471
+            ]
+          ]
+        ],
+        "label_at": [
+          96.699,
+          223.75000999999997
+        ],
+        "label_box": [
+          96.939,
+          223.33601,
+          133.878,
+          226.03001
+        ],
+        "lines": [
+          [
+            [
+              87.86388726919978,
+              217.41802784610877
+            ],
+            [
+              92.939,
+              224.80001
+            ]
+          ],
+          [
+            [
+              92.939,
+              224.80001
+            ],
+            [
+              95.939,
+              224.80001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:envelope/profile_angle.angle.f237",
+      "label": "6× 120°",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "outer_profile:f237:e485:e487",
+          "parameter": "profile_angle.angle",
+          "value": 120.0
+        },
+        {
+          "feature": "outer_profile:f237:e487:e477",
+          "parameter": "profile_angle.angle",
+          "value": 120.0
+        },
+        {
+          "feature": "outer_profile:f237:e477:e479",
+          "parameter": "profile_angle.angle",
+          "value": 120.0
+        },
+        {
+          "feature": "outer_profile:f237:e479:e481",
+          "parameter": "profile_angle.angle",
+          "value": 120.0
+        },
+        {
+          "feature": "outer_profile:f237:e481:e483",
+          "parameter": "profile_angle.angle",
+          "value": 120.0
+        },
+        {
+          "feature": "outer_profile:f237:e483:e485",
+          "parameter": "profile_angle.angle",
+          "value": 120.0
+        }
+      ],
+      "placed": null,
+      "state": {
+        "kind": "not_drawable",
+        "reason_code": "angular_dimension_dropped"
+      }
+    },
+    {
+      "id": "d:envelope/profile_angle.angle.f256_e537_e513",
+      "label": "93.832°",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "outer_profile:f256:e537:e513",
+          "parameter": "profile_angle.angle",
+          "value": 93.831692517
+        }
+      ],
+      "placed": null,
+      "state": {
+        "kind": "not_drawable",
+        "reason_code": "angular_dimension_dropped"
+      }
+    },
+    {
+      "id": "d:envelope/profile_angle.angle.f256_e541_e542",
+      "label": "86.168°",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "outer_profile:f256:e541:e542",
+          "parameter": "profile_angle.angle",
+          "value": 86.168307483
+        }
+      ],
+      "placed": null,
+      "state": {
+        "kind": "not_drawable",
+        "reason_code": "angular_dimension_dropped"
+      }
+    },
+    {
+      "id": "d:envelope/profile_angle.angle.f320_e668_e677",
+      "label": "93.832°",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "outer_profile:f320:e668:e677",
+          "parameter": "profile_angle.angle",
+          "value": 93.831692517
+        }
+      ],
+      "placed": null,
+      "state": {
+        "kind": "not_drawable",
+        "reason_code": "angular_dimension_dropped"
+      }
+    },
+    {
+      "id": "d:envelope/profile_angle.angle.f320_e682_e684",
+      "label": "86.168°",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "outer_profile:f320:e682:e684",
+          "parameter": "profile_angle.angle",
+          "value": 86.168307482
+        }
+      ],
+      "placed": null,
+      "state": {
+        "kind": "not_drawable",
+        "reason_code": "angular_dimension_dropped"
+      }
+    },
+    {
+      "id": "d:f:hole:f172/bore.diameter",
+      "label": "⌀11 THRU ⌴SF ⌀17 ↧ 0.3",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:hole:f172",
+          "parameter": "bore.diameter",
+          "value": 11.0
+        },
+        {
+          "feature": "f:hole:f172",
+          "parameter": "spotface.diameter",
+          "value": 17.0
+        },
+        {
+          "feature": "f:hole:f172",
+          "parameter": "spotface.depth",
+          "value": 0.3
+        }
+      ],
+      "placed": null,
+      "state": {
+        "by": "hole_schedule_side",
+        "kind": "covered"
+      }
+    },
+    {
+      "id": "d:f:hole:f182/bore.diameter",
+      "label": "⌀11 THRU ⌴SF ⌀12 ↧ 0.1",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:hole:f182",
+          "parameter": "bore.diameter",
+          "value": 11.0
+        },
+        {
+          "feature": "f:hole:f182",
+          "parameter": "spotface.diameter",
+          "value": 12.0
+        },
+        {
+          "feature": "f:hole:f182",
+          "parameter": "spotface.depth",
+          "value": 0.1
+        }
+      ],
+      "placed": null,
+      "state": {
+        "by": "hole_schedule_side",
+        "kind": "covered"
+      }
+    },
+    {
+      "id": "d:f:hole:f198/bore.diameter",
+      "label": "⌀18 ↧ 1.58 ⌴SF ⌀18.4\n↧ 0.3",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:hole:f198",
+          "parameter": "bore.diameter",
+          "value": 18.0
+        },
+        {
+          "feature": "f:hole:f198",
+          "parameter": "bore.depth",
+          "value": 1.58
+        },
+        {
+          "feature": "f:hole:f198",
+          "parameter": "spotface.diameter",
+          "value": 18.4
+        },
+        {
+          "feature": "f:hole:f198",
+          "parameter": "spotface.depth",
+          "value": 0.3
+        }
+      ],
+      "placed": null,
+      "state": {
+        "by": "hole_schedule_side",
+        "kind": "covered"
+      }
+    },
+    {
+      "id": "d:f:hole:f205/bore.diameter",
+      "label": "⌀18 ↧ 1.58 ⌴SF ⌀18.4\n↧ 0.3",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:hole:f205",
+          "parameter": "bore.diameter",
+          "value": 18.0
+        },
+        {
+          "feature": "f:hole:f205",
+          "parameter": "bore.depth",
+          "value": 1.58
+        },
+        {
+          "feature": "f:hole:f205",
+          "parameter": "spotface.diameter",
+          "value": 18.4
+        },
+        {
+          "feature": "f:hole:f205",
+          "parameter": "spotface.depth",
+          "value": 0.3
+        }
+      ],
+      "placed": null,
+      "state": {
+        "by": "hole_schedule_side",
+        "kind": "covered"
+      }
+    },
+    {
+      "id": "d:f:hole:f226/bore.diameter",
+      "label": "⌀8 THRU",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:hole:f226",
+          "parameter": "bore.diameter",
+          "value": 8.0
+        }
+      ],
+      "placed": null,
+      "state": {
+        "by": "hole_schedule_side",
+        "kind": "covered"
+      }
+    },
+    {
+      "id": "d:f:hole:f274/bore.diameter",
+      "label": "⌀22 THRU ⌴ ⌀24.4 ↧ 7.75",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "f:hole:f274",
+          "parameter": "bore.diameter",
+          "value": 22.0
+        },
+        {
+          "feature": "f:hole:f274",
+          "parameter": "counterbore.diameter",
+          "value": 24.4
+        },
+        {
+          "feature": "f:hole:f274",
+          "parameter": "counterbore.depth",
+          "value": 7.75
+        }
+      ],
+      "placed": null,
+      "state": {
+        "by": "hole_schedule_side",
+        "kind": "covered"
+      }
+    }
+  ]
+}

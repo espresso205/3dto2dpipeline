@@ -1,0 +1,1109 @@
+{
+  "schema": "nx75-feature-graph/1",
+  "source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "dimensions": [
+    {
+      "id": "SHAFT_BORE",
+      "feature": "外形及轴线",
+      "views": [
+        "KP08_FRONT"
+      ],
+      "expected_mm": 8.0,
+      "actual_mm": 8,
+      "status": "matched"
+    },
+    {
+      "id": "FOOT_DIAMETER",
+      "feature": "总装安装孔",
+      "views": [
+        "KP08_TOP"
+      ],
+      "expected_mm": 5.0,
+      "actual_mm": 5,
+      "status": "matched"
+    },
+    {
+      "id": "SHAFT_CENTER_HEIGHT",
+      "feature": "外形及轴线",
+      "views": [
+        "KP08_FRONT"
+      ],
+      "expected_mm": 15.0,
+      "actual_mm": 14.999999999999998,
+      "status": "matched"
+    },
+    {
+      "id": "FOOT_PITCH",
+      "feature": "总装安装孔",
+      "views": [
+        "KP08_TOP"
+      ],
+      "expected_mm": 42.4,
+      "actual_mm": 42.400000000000034,
+      "status": "matched"
+    },
+    {
+      "id": "TOTAL_LENGTH",
+      "feature": "外形及轴线",
+      "views": [
+        "KP08_FRONT"
+      ],
+      "expected_mm": 55.0,
+      "actual_mm": 55,
+      "status": "matched"
+    },
+    {
+      "id": "TOTAL_WIDTH",
+      "feature": "外形及轴线",
+      "views": [
+        "KP08_RIGHT"
+      ],
+      "expected_mm": 15.0,
+      "actual_mm": 15,
+      "status": "matched"
+    },
+    {
+      "id": "TOTAL_HEIGHT",
+      "feature": "外形及轴线",
+      "views": [
+        "KP08_FRONT"
+      ],
+      "expected_mm": 28.5,
+      "actual_mm": 28.5,
+      "status": "matched"
+    },
+    {
+      "id": "INNER_RING_WIDTH",
+      "feature": "轴承套圈",
+      "views": [
+        "KP08_SECTION_AA"
+      ],
+      "expected_mm": 12.0,
+      "actual_mm": 12,
+      "status": "matched"
+    },
+    {
+      "id": "OUTER_RING_WIDTH",
+      "feature": "轴承套圈",
+      "views": [
+        "KP08_SECTION_AA"
+      ],
+      "expected_mm": 7.0,
+      "actual_mm": 7,
+      "status": "matched"
+    },
+    {
+      "id": "COLLAR_DIA",
+      "feature": "轴承套圈",
+      "views": [
+        "KP08_FRONT"
+      ],
+      "expected_mm": 12.0,
+      "actual_mm": 11.999999999954,
+      "status": "matched"
+    },
+    {
+      "id": "HOLE_PITCH",
+      "feature": "安装孔及底面凹腔",
+      "views": [
+        "KP08_BOTTOM"
+      ],
+      "expected_mm": 42.4,
+      "actual_mm": 42.4,
+      "status": "matched"
+    },
+    {
+      "id": "HOLE_DIA",
+      "feature": "安装孔及底面凹腔",
+      "views": [
+        "KP08_BOTTOM"
+      ],
+      "expected_mm": 5.0,
+      "actual_mm": 5,
+      "status": "matched"
+    },
+    {
+      "id": "RECESS_LENGTH",
+      "feature": "安装孔及底面凹腔",
+      "views": [
+        "DETAIL_C"
+      ],
+      "expected_mm": 10.0,
+      "actual_mm": 9.999999999999998,
+      "status": "matched"
+    },
+    {
+      "id": "RECESS_WIDTH",
+      "feature": "安装孔及底面凹腔",
+      "views": [
+        "DETAIL_C"
+      ],
+      "expected_mm": 8.3,
+      "actual_mm": 8.3,
+      "status": "matched"
+    },
+    {
+      "id": "RECESS_OFFSET",
+      "feature": "安装孔及底面凹腔",
+      "views": [
+        "DETAIL_C"
+      ],
+      "expected_mm": 1.3,
+      "actual_mm": 1.3000000000000007,
+      "status": "matched"
+    },
+    {
+      "id": "FOOT_THICKNESS",
+      "feature": "座脚及座孔",
+      "views": [
+        "SECTION_BB"
+      ],
+      "expected_mm": 5.0,
+      "actual_mm": 5,
+      "status": "matched"
+    },
+    {
+      "id": "ROUND_DEPTH",
+      "feature": "安装孔及底面凹腔",
+      "views": [
+        "SECTION_BB"
+      ],
+      "expected_mm": 2.7,
+      "actual_mm": 2.6999999999999993,
+      "status": "matched"
+    },
+    {
+      "id": "RECESS_DEPTH",
+      "feature": "安装孔及底面凹腔",
+      "views": [
+        "SECTION_BB"
+      ],
+      "expected_mm": 2.3,
+      "actual_mm": 2.3000000000000007,
+      "status": "matched"
+    },
+    {
+      "id": "FOOT_WIDTH",
+      "feature": "座脚及座孔",
+      "views": [
+        "KP08_BOTTOM"
+      ],
+      "expected_mm": 13.0,
+      "actual_mm": 13.000000000000002,
+      "status": "matched"
+    },
+    {
+      "id": "CHAMFER_SIZE",
+      "feature": "座脚及座孔",
+      "views": [
+        "KP08_BOTTOM"
+      ],
+      "expected_mm": 2.0,
+      "actual_mm": 1.9999999999999982,
+      "status": "matched"
+    },
+    {
+      "id": "SEAT_DIA",
+      "feature": "座脚及座孔",
+      "views": [
+        "KP08_SIDE_SLOTS"
+      ],
+      "expected_mm": 22.0,
+      "actual_mm": 22,
+      "status": "matched"
+    },
+    {
+      "id": "WEB_GAP",
+      "feature": "座脚及座孔",
+      "views": [
+        "SECTION_BB"
+      ],
+      "expected_mm": 1.5,
+      "actual_mm": 1.5,
+      "status": "matched"
+    },
+    {
+      "id": "SIDE_SLOT_LENGTH",
+      "feature": "座脚侧槽",
+      "views": [
+        "KP08_SIDE_SLOTS"
+      ],
+      "expected_mm": 10.4,
+      "actual_mm": 10.400000000000002,
+      "status": "matched"
+    },
+    {
+      "id": "SIDE_SLOT_HEIGHT",
+      "feature": "座脚侧槽",
+      "views": [
+        "KP08_SIDE_SLOTS"
+      ],
+      "expected_mm": 2.4,
+      "actual_mm": 2.4000000000000004,
+      "status": "matched"
+    },
+    {
+      "id": "SIDE_SLOT_END_MARGIN",
+      "feature": "座脚侧槽",
+      "views": [
+        "KP08_SIDE_SLOTS"
+      ],
+      "expected_mm": 2.9,
+      "actual_mm": 2.8999999999999986,
+      "status": "matched"
+    },
+    {
+      "id": "SIDE_SLOT_BASE_MARGIN",
+      "feature": "座脚侧槽",
+      "views": [
+        "KP08_SIDE_SLOTS"
+      ],
+      "expected_mm": 1.3,
+      "actual_mm": 1.299999999999999,
+      "status": "matched"
+    },
+    {
+      "id": "SIDE_SLOT_DEPTH",
+      "feature": "座脚侧槽",
+      "views": [
+        "SECTION_DD_SLOT"
+      ],
+      "expected_mm": 0.4,
+      "actual_mm": 0.40000000000000124,
+      "status": "matched"
+    }
+  ],
+  "relations": [
+    [
+      "外形及轴线",
+      "requires",
+      "SHAFT_BORE"
+    ],
+    [
+      "SHAFT_BORE",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "SHAFT_BORE",
+      "placed_in",
+      "KP08_FRONT"
+    ],
+    [
+      "总装安装孔",
+      "requires",
+      "FOOT_DIAMETER"
+    ],
+    [
+      "FOOT_DIAMETER",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "FOOT_DIAMETER",
+      "placed_in",
+      "KP08_TOP"
+    ],
+    [
+      "外形及轴线",
+      "requires",
+      "SHAFT_CENTER_HEIGHT"
+    ],
+    [
+      "SHAFT_CENTER_HEIGHT",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "SHAFT_CENTER_HEIGHT",
+      "placed_in",
+      "KP08_FRONT"
+    ],
+    [
+      "总装安装孔",
+      "requires",
+      "FOOT_PITCH"
+    ],
+    [
+      "FOOT_PITCH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "FOOT_PITCH",
+      "placed_in",
+      "KP08_TOP"
+    ],
+    [
+      "外形及轴线",
+      "requires",
+      "TOTAL_LENGTH"
+    ],
+    [
+      "TOTAL_LENGTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "TOTAL_LENGTH",
+      "placed_in",
+      "KP08_FRONT"
+    ],
+    [
+      "外形及轴线",
+      "requires",
+      "TOTAL_WIDTH"
+    ],
+    [
+      "TOTAL_WIDTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "TOTAL_WIDTH",
+      "placed_in",
+      "KP08_RIGHT"
+    ],
+    [
+      "外形及轴线",
+      "requires",
+      "TOTAL_HEIGHT"
+    ],
+    [
+      "TOTAL_HEIGHT",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "TOTAL_HEIGHT",
+      "placed_in",
+      "KP08_FRONT"
+    ],
+    [
+      "轴承套圈",
+      "requires",
+      "INNER_RING_WIDTH"
+    ],
+    [
+      "INNER_RING_WIDTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "INNER_RING_WIDTH",
+      "placed_in",
+      "KP08_SECTION_AA"
+    ],
+    [
+      "轴承套圈",
+      "requires",
+      "OUTER_RING_WIDTH"
+    ],
+    [
+      "OUTER_RING_WIDTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "OUTER_RING_WIDTH",
+      "placed_in",
+      "KP08_SECTION_AA"
+    ],
+    [
+      "轴承套圈",
+      "requires",
+      "COLLAR_DIA"
+    ],
+    [
+      "COLLAR_DIA",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "COLLAR_DIA",
+      "placed_in",
+      "KP08_FRONT"
+    ],
+    [
+      "安装孔及底面凹腔",
+      "requires",
+      "HOLE_PITCH"
+    ],
+    [
+      "HOLE_PITCH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "HOLE_PITCH",
+      "placed_in",
+      "KP08_BOTTOM"
+    ],
+    [
+      "安装孔及底面凹腔",
+      "requires",
+      "HOLE_DIA"
+    ],
+    [
+      "HOLE_DIA",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "HOLE_DIA",
+      "placed_in",
+      "KP08_BOTTOM"
+    ],
+    [
+      "安装孔及底面凹腔",
+      "requires",
+      "RECESS_LENGTH"
+    ],
+    [
+      "RECESS_LENGTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "RECESS_LENGTH",
+      "placed_in",
+      "DETAIL_C"
+    ],
+    [
+      "安装孔及底面凹腔",
+      "requires",
+      "RECESS_WIDTH"
+    ],
+    [
+      "RECESS_WIDTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "RECESS_WIDTH",
+      "placed_in",
+      "DETAIL_C"
+    ],
+    [
+      "安装孔及底面凹腔",
+      "requires",
+      "RECESS_OFFSET"
+    ],
+    [
+      "RECESS_OFFSET",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "RECESS_OFFSET",
+      "placed_in",
+      "DETAIL_C"
+    ],
+    [
+      "座脚及座孔",
+      "requires",
+      "FOOT_THICKNESS"
+    ],
+    [
+      "FOOT_THICKNESS",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "FOOT_THICKNESS",
+      "placed_in",
+      "SECTION_BB"
+    ],
+    [
+      "安装孔及底面凹腔",
+      "requires",
+      "ROUND_DEPTH"
+    ],
+    [
+      "ROUND_DEPTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "ROUND_DEPTH",
+      "placed_in",
+      "SECTION_BB"
+    ],
+    [
+      "安装孔及底面凹腔",
+      "requires",
+      "RECESS_DEPTH"
+    ],
+    [
+      "RECESS_DEPTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "RECESS_DEPTH",
+      "placed_in",
+      "SECTION_BB"
+    ],
+    [
+      "座脚及座孔",
+      "requires",
+      "FOOT_WIDTH"
+    ],
+    [
+      "FOOT_WIDTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "FOOT_WIDTH",
+      "placed_in",
+      "KP08_BOTTOM"
+    ],
+    [
+      "座脚及座孔",
+      "requires",
+      "CHAMFER_SIZE"
+    ],
+    [
+      "CHAMFER_SIZE",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "CHAMFER_SIZE",
+      "placed_in",
+      "KP08_BOTTOM"
+    ],
+    [
+      "座脚及座孔",
+      "requires",
+      "SEAT_DIA"
+    ],
+    [
+      "SEAT_DIA",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "SEAT_DIA",
+      "placed_in",
+      "KP08_SIDE_SLOTS"
+    ],
+    [
+      "座脚及座孔",
+      "requires",
+      "WEB_GAP"
+    ],
+    [
+      "WEB_GAP",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "WEB_GAP",
+      "placed_in",
+      "SECTION_BB"
+    ],
+    [
+      "座脚侧槽",
+      "requires",
+      "SIDE_SLOT_LENGTH"
+    ],
+    [
+      "SIDE_SLOT_LENGTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "SIDE_SLOT_LENGTH",
+      "placed_in",
+      "KP08_SIDE_SLOTS"
+    ],
+    [
+      "座脚侧槽",
+      "requires",
+      "SIDE_SLOT_HEIGHT"
+    ],
+    [
+      "SIDE_SLOT_HEIGHT",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "SIDE_SLOT_HEIGHT",
+      "placed_in",
+      "KP08_SIDE_SLOTS"
+    ],
+    [
+      "座脚侧槽",
+      "requires",
+      "SIDE_SLOT_END_MARGIN"
+    ],
+    [
+      "SIDE_SLOT_END_MARGIN",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "SIDE_SLOT_END_MARGIN",
+      "placed_in",
+      "KP08_SIDE_SLOTS"
+    ],
+    [
+      "座脚侧槽",
+      "requires",
+      "SIDE_SLOT_BASE_MARGIN"
+    ],
+    [
+      "SIDE_SLOT_BASE_MARGIN",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "SIDE_SLOT_BASE_MARGIN",
+      "placed_in",
+      "KP08_SIDE_SLOTS"
+    ],
+    [
+      "座脚侧槽",
+      "requires",
+      "SIDE_SLOT_DEPTH"
+    ],
+    [
+      "SIDE_SLOT_DEPTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "SIDE_SLOT_DEPTH",
+      "placed_in",
+      "SECTION_DD_SLOT"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "HOLE_DIA"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "ROUND_DEPTH"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "RECESS_DEPTH"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "RECESS_WIDTH"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "RECESS_LENGTH"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "RECESS_OFFSET"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "HOLE_DIA"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "ROUND_DEPTH"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "RECESS_DEPTH"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "RECESS_WIDTH"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "RECESS_LENGTH"
+    ],
+    [
+      "d:f:hole:f273/bore.diameter",
+      "resolved_by",
+      "RECESS_OFFSET"
+    ]
+  ],
+  "standards": {
+    "sheet_size": {
+      "standard": "GB/T 14689-2008",
+      "clause": "3.1、3.2，表1—3"
+    },
+    "scale_series": {
+      "standard": "GB/T 14690-1993",
+      "clause": "4.1、4.2，表1、表2"
+    },
+    "values_units": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "3.1—3.3"
+    },
+    "same_dimension": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "3.4"
+    },
+    "diameter_radius": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "5.2、5.7"
+    },
+    "cut_name": {
+      "standard": "GB/T 4458.6-2002",
+      "clause": "6.1—6.3"
+    },
+    "repeat_group": {
+      "standard": "GB/T 16675.2-2012",
+      "clause": "4.1.1、4.2.2"
+    },
+    "limit_deviation": {
+      "standard": "GB/T 4458.5-2003",
+      "clause": "4.1.1—4.1.6"
+    }
+  },
+  "policy_sha256": "dee02a44a50d9de2865e0ccdae62cf5bc6457139390c9effbe14d97ee5d29543",
+  "hole_check": {
+    "housing_index": 34,
+    "mounting_holes": [
+      {
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "location": [
+          0.0,
+          -21.2,
+          -10.0
+        ],
+        "diameter": 5.0,
+        "depth": 2.7,
+        "bottom": "through",
+        "cbore": null,
+        "spotface": null,
+        "csink": null
+      },
+      {
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "location": [
+          0.0,
+          21.2,
+          -10.0
+        ],
+        "diameter": 5.0,
+        "depth": 2.7,
+        "bottom": "through",
+        "cbore": null,
+        "spotface": null,
+        "csink": null
+      }
+    ],
+    "conclusion": "2 × Ø5 圆柱段深 2.7，下接 10 × 8.3、深 2.3 的矩形凹腔，孔腔中心偏置 1.3。不用 THRU 代替复合孔剖面。",
+    "chamfer_count": 4,
+    "side_slot_count": 2
+  },
+  "view_checks": [
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_FRONT",
+        "KP08_TOP"
+      ],
+      "separating_gap_mm": 29.8
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_FRONT",
+        "KP08_RIGHT"
+      ],
+      "separating_gap_mm": 15.3
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_FRONT",
+        "KP08_ISO"
+      ],
+      "separating_gap_mm": 86.0
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_FRONT",
+        "KP08_SECTION_AA"
+      ],
+      "separating_gap_mm": 29.3
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_FRONT",
+        "KP08_RIVETS"
+      ],
+      "separating_gap_mm": 1.9641
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_TOP",
+        "KP08_RIGHT"
+      ],
+      "separating_gap_mm": 29.8
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_TOP",
+        "KP08_ISO"
+      ],
+      "separating_gap_mm": 86.0
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_TOP",
+        "KP08_SECTION_AA"
+      ],
+      "separating_gap_mm": 29.8
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_TOP",
+        "KP08_RIVETS"
+      ],
+      "separating_gap_mm": 101.4641
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_RIGHT",
+        "KP08_ISO"
+      ],
+      "separating_gap_mm": 224.0
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_RIGHT",
+        "KP08_SECTION_AA"
+      ],
+      "separating_gap_mm": 167.3
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_RIGHT",
+        "KP08_RIVETS"
+      ],
+      "separating_gap_mm": 1.9641
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_ISO",
+        "KP08_SECTION_AA"
+      ],
+      "separating_gap_mm": 14.0
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_ISO",
+        "KP08_RIVETS"
+      ],
+      "separating_gap_mm": 203.7141
+    },
+    {
+      "sheet": "KP08-01",
+      "views": [
+        "KP08_SECTION_AA",
+        "KP08_RIVETS"
+      ],
+      "separating_gap_mm": 147.0141
+    },
+    {
+      "sheet": "KP08-02",
+      "views": [
+        "KP08_BOTTOM",
+        "SECTION_BB"
+      ],
+      "separating_gap_mm": 39.55
+    },
+    {
+      "sheet": "KP08-02",
+      "views": [
+        "KP08_BOTTOM",
+        "DETAIL_C"
+      ],
+      "separating_gap_mm": 69.65
+    },
+    {
+      "sheet": "KP08-02",
+      "views": [
+        "KP08_BOTTOM",
+        "KP08_SIDE_SLOTS"
+      ],
+      "separating_gap_mm": 61.3
+    },
+    {
+      "sheet": "KP08-02",
+      "views": [
+        "KP08_BOTTOM",
+        "SECTION_DD_SLOT"
+      ],
+      "separating_gap_mm": 158.65
+    },
+    {
+      "sheet": "KP08-02",
+      "views": [
+        "SECTION_BB",
+        "DETAIL_C"
+      ],
+      "separating_gap_mm": 42.15
+    },
+    {
+      "sheet": "KP08-02",
+      "views": [
+        "SECTION_BB",
+        "KP08_SIDE_SLOTS"
+      ],
+      "separating_gap_mm": 33.8
+    },
+    {
+      "sheet": "KP08-02",
+      "views": [
+        "SECTION_BB",
+        "SECTION_DD_SLOT"
+      ],
+      "separating_gap_mm": 20.9
+    },
+    {
+      "sheet": "KP08-02",
+      "views": [
+        "DETAIL_C",
+        "KP08_SIDE_SLOTS"
+      ],
+      "separating_gap_mm": 31.15
+    },
+    {
+      "sheet": "KP08-02",
+      "views": [
+        "DETAIL_C",
+        "SECTION_DD_SLOT"
+      ],
+      "separating_gap_mm": 146
+    },
+    {
+      "sheet": "KP08-02",
+      "views": [
+        "KP08_SIDE_SLOTS",
+        "SECTION_DD_SLOT"
+      ],
+      "separating_gap_mm": 137.65
+    }
+  ],
+  "proposal_checks": [
+    {
+      "candidate": "d:envelope/width.length",
+      "check": "width.length",
+      "value": 15.0,
+      "occt_mm": 15.0,
+      "status": "matched"
+    },
+    {
+      "candidate": "d:envelope/depth.length",
+      "check": "depth.length",
+      "value": 55.0,
+      "occt_mm": 55.0,
+      "status": "matched"
+    },
+    {
+      "candidate": "d:envelope/height.length",
+      "check": "height.length",
+      "value": 28.500000000000004,
+      "occt_mm": 28.5,
+      "status": "matched"
+    },
+    {
+      "candidate": "d:f:hole:f273/bore.diameter",
+      "check": "f:hole:f273",
+      "status": "replace",
+      "require": [
+        "HOLE_DIA",
+        "ROUND_DEPTH",
+        "RECESS_DEPTH",
+        "RECESS_WIDTH",
+        "RECESS_LENGTH",
+        "RECESS_OFFSET"
+      ],
+      "view": "SECTION_BB"
+    },
+    {
+      "candidate": "d:f:hole:f273/bore.diameter",
+      "check": "f:hole:f325",
+      "status": "replace",
+      "require": [
+        "HOLE_DIA",
+        "ROUND_DEPTH",
+        "RECESS_DEPTH",
+        "RECESS_WIDTH",
+        "RECESS_LENGTH",
+        "RECESS_OFFSET"
+      ],
+      "view": "SECTION_BB"
+    }
+  ],
+  "design_confirmation": [
+    "材料、配合、公差与表面要求",
+    "紧定螺钉螺纹和内圈孔形"
+  ],
+  "interference": {
+    "scope": "inner ring vs outboard set screws",
+    "overlaps": [
+      {
+        "solid_indices": [
+          31,
+          32
+        ],
+        "volume_mm3": 13.803187
+      },
+      {
+        "solid_indices": [
+          31,
+          33
+        ],
+        "volume_mm3": 13.803187
+      }
+    ]
+  },
+  "layout": {
+    "strategy": "KP08 两页专用布局",
+    "proposal_risks": {
+      "page_fit_uncertain": 1,
+      "annotation_overlap": 1,
+      "annotation_leader_crossing": 2,
+      "label_crowded": 4
+    },
+    "pages": 2,
+    "native_views": 11
+  }
+}

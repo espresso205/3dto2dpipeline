@@ -1,0 +1,12 @@
+........................................ss......ss....sssssss...s....... [ 47%]
+.............................................sssss.ssssssssss........... [ 95%]
+.......                                                                  [100%]
+=========================== short test summary info ===========================
+SKIPPED [17] tests\local_fixtures.py:10: requires optional local validation fixtures
+SKIPPED [1] tests\test_beveled.py:145: requires optional local validation fixtures
+SKIPPED [1] tests\test_phase3b_section_and_conical.py:35: requires optional local validation fixtures
+SKIPPED [4] tests\test_phase3b_section_and_conical.py:53: requires optional local validation fixtures
+SKIPPED [2] tests\test_phase3b_section_and_conical.py:68: requires optional local validation fixtures
+SKIPPED [1] tests\test_phase3b_section_and_conical.py:95: requires optional local validation fixtures
+SKIPPED [1] tests\test_phase3b_section_and_conical.py:106: requires optional local validation fixtures
+124 passed, 27 skipped in 309.54s (0:05:09)

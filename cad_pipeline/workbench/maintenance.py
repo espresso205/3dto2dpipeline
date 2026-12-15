@@ -6,7 +6,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .. import batch
+from .. import NX_RECIPE, batch
 from ..storage import atomic_json, connect, digest, writer
 from .library import Library, fingerprint, read
 
@@ -57,6 +57,18 @@ def verify(lib):
     return dict(releases_checked=len(releases)+len(lib.records("pack")), issues=issues)
 
 
+def _backup_ignore(directory, names):
+    ignored = shutil.ignore_patterns(
+        "*.sqlite", "*.sqlite-wal", "*.sqlite-shm", ".job-*", "*.zip", "__pycache__"
+    )(directory, names)
+    # These ZIPs are manifest-bound NX deliverables, including in derived drawings.
+    if "manifest.json" in names and ignored.intersection({"drawing-prt.zip", "drawing-dxf.zip"}):
+        manifest = read(Path(directory) / "manifest.json")
+        if manifest.get("recipe") == NX_RECIPE:
+            ignored.difference_update({"drawing-prt.zip", "drawing-dxf.zip"} & manifest["files"].keys())
+    return ignored
+
+
 def checkpoint(source, destination, restore=False):
     source, destination = Path(source).resolve(), Path(destination).resolve()
     if destination.exists() or destination.is_relative_to(source):
@@ -89,9 +101,7 @@ def checkpoint(source, destination, restore=False):
                     shutil.copytree(
                         directory,
                         stage / relative,
-                        ignore=shutil.ignore_patterns(
-                            "*.sqlite", "*.sqlite-wal", "*.sqlite-shm", ".job-*", "*.zip", "__pycache__"
-                        ),
+                        ignore=_backup_ignore,
                     )
                 for relative in ("catalog.sqlite", "workbench/platform.sqlite"):
                     if (source / relative).exists():

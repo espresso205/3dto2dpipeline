@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 
-from . import PROJECT_URL, RECIPE
+from . import INTERX_RECIPE as RECIPE, PROJECT_URL
 from .storage import atomic_json, digest
 
 UPSTREAM = Path(__file__).resolve().parents[1] / "cad-drafting-3d-2-2d"

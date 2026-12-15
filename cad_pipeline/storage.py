@@ -8,7 +8,7 @@ from pathlib import Path, PureWindowsPath
 import sqlite3
 from tempfile import NamedTemporaryFile
 
-from . import RECIPE
+from . import INTERX_RECIPE, NX_RECIPE, RECIPE
 
 
 def now():
@@ -134,7 +134,10 @@ def check_drawing(directory, sha, recipe=RECIPE):
         required.update(("model-preview.png","numeric-review.json"))
         for drawing in facts["documents"]:
             required.update([drawing["pdf"],drawing["dxf"],*drawing["pages"]])
-    if recipe == RECIPE:
+    if recipe == NX_RECIPE:
+        from .nx_audit import validate_package
+        required.update(validate_package(directory, manifest, sha))
+    if recipe == INTERX_RECIPE:
         required.update(("inspect/receipt.json", "inspect/plan.json", "inspect/proposed_plan.json",
                          "draw/receipt.json", "draw/plan.json", "draw/drawing_set.pdf", "upstream-review.json"))
         for stage in ("inspect", "draw"):
@@ -155,7 +158,7 @@ def check_drawing(directory, sha, recipe=RECIPE):
     for name, metadata in files.items():
         relative = PureWindowsPath(name)
         if (relative.anchor or not relative.parts or ".." in relative.parts or relative.as_posix() != name
-                or (recipe != RECIPE and relative.name != name)):
+                or (recipe not in (INTERX_RECIPE, NX_RECIPE) and relative.name != name)):
             raise ValueError(f"Invalid artifact name {name!r}")
         path = directory / name
         if not path.resolve().is_relative_to(root):

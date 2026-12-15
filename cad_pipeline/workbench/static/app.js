@@ -197,6 +197,7 @@ async function reviewPage(key, t, initialTab) {
     key,
   )}</select>`;
   const facts = r.facts;
+  const nativeFile = ["drawing-prt.zip", "drawing.prt"].find(name => r.files.includes(name));
   const pages = r.documents.flatMap((d) =>
     d.pages.map((_, i) => upstream ? d.number : d.number + "　" + (i + 1) + " / " + d.pages.length),
   );
@@ -219,7 +220,7 @@ async function reviewPage(key, t, initialTab) {
     1,
   )}</select></div></div>
   <div class="stage paper-stage" id="paper-stage"><div class="paper" id="paper"><img id="sheet" draggable="false" alt="当前图版工程图"><div id="marks"></div></div></div>
-  <div class="panel-foot"><div class="paper-actions">${button("zoom-out", "−")}${button("fit", "整页")}${button("zoom-in", "＋")}</div><span>${upstream ? '<a id="sheet-png" target="_blank">原始 PNG</a>　' : ""}<a id="drawing-dxf" href="${base}drawing.dxf" download>下载 DXF</a>　${r.files.includes("drawing.pdf") ? `<a href="${pdfUrl}" target="_blank">${upstream || r.policy === "benchmark-a4" ? "打开完整 PDF" : "打开 PDF"} ↗</a>` : ""}</span></div></article></div>
+  <div class="panel-foot"><div class="paper-actions">${button("zoom-out", "−")}${button("fit", "整页")}${button("zoom-in", "＋")}</div><span>${upstream ? '<a id="sheet-png" target="_blank">原始 PNG</a>　' : ""}${nativeFile ? '<a id="sheet-svg" download>SVG ↓</a>　' : ""}<a id="drawing-dxf" href="${base}drawing.dxf" download>下载 DXF</a>　${r.files.includes("drawing.pdf") ? `<a href="${pdfUrl}" target="_blank">${upstream || r.policy === "benchmark-a4" ? "打开完整 PDF" : "打开 PDF"} ↗</a>` : ""}</span></div></article></div>
   <article class="card"><div id="tabs" class="tabbar"></div><div id="tab-content"></div></article></div>`;
   if (!upstream) repairPanel($("#repair-panel"), r, () => current(t));
   if (
@@ -373,6 +374,7 @@ async function reviewPage(key, t, initialTab) {
   function drawSheet() {
     const img = $("#sheet");
     const doc = r.documents.find((d) => d.pages.includes(`sheet-${page}.png`));
+    if (doc?.svg && $("#sheet-svg")) $("#sheet-svg").href = base + encodeURIComponent(doc.svg);
     if (doc?.dxf) {
       $("#drawing-dxf").href = base + doc.dxf.split("/").map(encodeURIComponent).join("/");
       $("#drawing-dxf").textContent = doc.number + " DXF ↓";
@@ -439,6 +441,9 @@ async function reviewPage(key, t, initialTab) {
       content.innerHTML = `<div class="record"><b>${statusBadge(upstream.status)}　<code>${esc(upstream.status)}</code></b>
         <p>${verdicts.map(([label, passed]) => label + "　" + (passed ? "是" : "否")).join("　·　")}</p>
         <p>${upstream.needs_human_review ? "需要人工复核。 " : ""}完整特征覆盖率未知。</p>
+        ${nativeFile ? `<p>NX 7.5 重开后独立核对了 <b>${esc(upstream.dimensions_verified)} / ${esc(upstream.dimension_count)}</b> 项图示尺寸。</p>
+          <p><a href="${base}${nativeFile}" download>下载原生 PRT${nativeFile.endsWith(".zip") ? " 包" : ""}</a>　<a href="${base}drawing-dxf.zip" download>全部 DXF</a></p>
+          <p><a href="${base}feature-graph.json" target="_blank">特征与尺寸对照</a>　<a href="${base}nx-check.json" target="_blank">NX 回读</a></p>` : ""}
         <a href="${base}upstream-review.json" target="_blank">打开原始上游审查回执 ↗</a></div>
         ${upstream.issues.length ? '<div class="record"><b>审查发现</b><ul>' + list(upstream.issues.map(i =>
           [i.code, i.file, i.message].filter(Boolean).join("　"))) + '</ul></div>' : ""}

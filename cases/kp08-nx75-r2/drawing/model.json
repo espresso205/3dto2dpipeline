@@ -1,0 +1,37 @@
+{
+  "part_name": "KP08",
+  "source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "bounds_mm": [
+    -6.5,
+    -27.5,
+    -15.0,
+    8.5,
+    27.5,
+    13.5
+  ],
+  "solids": 35,
+  "documents": [
+    {
+      "number": "KP08-01",
+      "part_name": "KP08",
+      "pages": [
+        "sheet-1.png"
+      ],
+      "preview": "sheet-1.png",
+      "pdf": "sheet-1.pdf",
+      "svg": "sheet-1.svg",
+      "dxf": "sheet-1.dxf"
+    },
+    {
+      "number": "KP08-02",
+      "part_name": "KP08",
+      "pages": [
+        "sheet-2.png"
+      ],
+      "preview": "sheet-2.png",
+      "pdf": "sheet-2.pdf",
+      "svg": "sheet-2.svg",
+      "dxf": "sheet-2.dxf"
+    }
+  ]
+}

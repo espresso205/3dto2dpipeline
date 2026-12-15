@@ -9,6 +9,11 @@ cases/** -text
 # The upstream Windows drawing receipts and tables are archived byte-for-byte.
 cases/kp08-interx-demo/** whitespace=trailing-space,space-before-tab,cr-at-eol
 cases/kp08-interx-demo/drawing/model.brep binary
+# Preserve original Windows NX receipts and PDF-derived vector plots byte for byte.
+cases/kp08-nx75-demo/verification/** whitespace=cr-at-eol
+cases/kp08-nx75-r2/drawing/*.svg whitespace=cr-at-eol
+cases/nx75-plate-demo/drawing/*.svg whitespace=cr-at-eol
+*.prt binary
 docs/sample/** -text
 docs/evidence/** -text
 data/** -text whitespace=trailing-space,space-before-tab,cr-at-eol

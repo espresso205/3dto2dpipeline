@@ -5,13 +5,14 @@ from collections import Counter
 from contextlib import closing
 from http.client import HTTPException
 import json
+import os
 from pathlib import Path
 import sqlite3
 import subprocess
 import sys
 from uuid import uuid4
 
-from cad_pipeline import batch
+from cad_pipeline import ENGINE, ENGINES, batch
 from cad_pipeline.storage import atomic_json, catalog, connect, now, writer
 
 
@@ -112,7 +113,8 @@ def parser():
             )
             sub.add_argument("--workers", type=positive, default=1, help="并行几何进程数，默认 1")
             sub.add_argument(
-                "--part-timeout", type=positive, default=180, help="单件转换超时秒数，默认 180"
+                "--part-timeout", type=positive, default=900 if ENGINE=="nx75" else 180,
+                help="单件转换超时秒数，NX 7.5 默认 900，interX 默认 180"
             )
         if name == "status":
             sub.add_argument("--details", action="store_true", help="显示逐个模型、来源和失败原因")
@@ -129,6 +131,9 @@ def parser():
                     type=Path,
                     help="按 STEP SHA-256 关联署名与许可的 JSON，默认 data/attribution.json",
                 )
+    for command in subs.choices.values():
+        command.add_argument("--engine", choices=list(ENGINES), default=ENGINE,
+                             help="制图引擎，默认读取 CAD_DRAWING_ENGINE，未指定时沿用 interx")
     return cli
 
 
@@ -228,6 +233,10 @@ def run_batch(db, root, args):
 
 def main(argv=None):
     args = parser().parse_args(argv)
+    if args.engine != ENGINE:
+        # Each process retains one immutable recipe, including workbench subprocesses.
+        return subprocess.call([sys.executable, __file__, *(sys.argv[1:] if argv is None else argv)],
+                               env=dict(os.environ, CAD_DRAWING_ENGINE=args.engine))
     root = getattr(args, "work_dir", Path(".pipeline")).resolve()
     try:
         if args.command == "score-step":

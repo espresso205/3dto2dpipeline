@@ -1,0 +1,72 @@
+{
+  "out": "KP08-NX75.pdf",
+  "sha256": "bcf02774c504f560e142ca40a54dc35afb1e134891da678035732b970a2fdb2d",
+  "page_count": 2,
+  "widths_verified": true,
+  "pages": [
+    {
+      "page": 1,
+      "source": "KP08-01.pdf",
+      "source_page": 1,
+      "bookmark": "01 | KP08-01 总装图",
+      "size_mm": [
+        419.9996005588107,
+        297.0000885009765
+      ],
+      "rotation": 0,
+      "stroke_widths_mm": {
+        "0.250014": 5,
+        "0.499992": 2
+      },
+      "frame_left_top_right_bottom_mm": [
+        25.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "frame_widths_mm": {
+        "left": 0.499992,
+        "right": 0.499992,
+        "top": 0.499992,
+        "bottom": 0.499992
+      },
+      "text_mode": "outlined_with_hidden_search_text",
+      "actual_frame_clearance_mm": 6.499599541558155,
+      "hidden_text_runs": 39,
+      "images": 0,
+      "issues": []
+    },
+    {
+      "page": 2,
+      "source": "KP08-02.pdf",
+      "source_page": 1,
+      "bookmark": "02 | KP08-02 安装接口详图",
+      "size_mm": [
+        419.9996005588107,
+        297.0000885009765
+      ],
+      "rotation": 0,
+      "stroke_widths_mm": {
+        "0.250014": 4,
+        "0.499992": 1
+      },
+      "frame_left_top_right_bottom_mm": [
+        25.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "frame_widths_mm": {
+        "left": 0.499992,
+        "right": 0.499992,
+        "top": 0.499992,
+        "bottom": 0.499992
+      },
+      "text_mode": "outlined_with_hidden_search_text",
+      "actual_frame_clearance_mm": 6.499599541558155,
+      "hidden_text_runs": 37,
+      "images": 0,
+      "issues": []
+    }
+  ]
+}
