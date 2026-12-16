@@ -1,0 +1,58 @@
+{
+  "source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "expected_source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "status": "needs_input",
+  "mechanical_checks_passed": false,
+  "manufacturing_release": false,
+  "complete_review_passed": false,
+  "native_validation_passed": true,
+  "needs_human_review": true,
+  "issues": [
+    {
+      "code": "solid_overlap",
+      "message": "两颗紧定螺钉与内圈存在实体交叠，须核实螺纹和装配意图。"
+    },
+    {
+      "code": "draft_unplanned",
+      "message": "Draftwright 候选图仍有 10 个未规划特征，需按出图范围复核。"
+    }
+  ],
+  "dimensions_verified": 27,
+  "dimension_count": 27,
+  "questions": [
+    {
+      "prompt": "材料、配合、公差与表面要求"
+    },
+    {
+      "prompt": "紧定螺钉螺纹和内圈孔形"
+    }
+  ],
+  "scope": "名义几何与安装接口，保留设计确认。DXF、SVG 是图面轮廓，关联标注在 PRT 内。",
+  "uncovered_checks": [
+    "完整制造特征覆盖",
+    "公差、材料、粗糙度和签审",
+    "标注引线与文字的全页人工复核"
+  ],
+  "checks": [
+    {
+      "check": "NX 重开与关联",
+      "file": "nx-check.json",
+      "status": "passed"
+    },
+    {
+      "check": "图框及矢量线宽",
+      "file": "drawing.pdf",
+      "status": "passed"
+    },
+    {
+      "check": "视图边界与间距",
+      "file": "feature-graph.json",
+      "status": "passed"
+    },
+    {
+      "check": "独立尺寸校验 27/27",
+      "file": "step.json",
+      "status": "passed"
+    }
+  ]
+}

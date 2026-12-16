@@ -1,14 +1,30 @@
 # STEP 批量制图与审图工作台
 
-本轮交付包含本机管夹的两套已审图、KP08 的 17 页合订图及 GitLab 下载样件。仓库内可直接查看 PDF，下载管夹 DXF、Fusion 重开件和测量结果。[验收入口与图纸下载](docs/drawing-workbench-delivery.md)
+**默认使用 NX 7.5 R4**　[复合孔槽板单页图](cases/nx75-direct/flange/drawing.pdf) · [自建 STEP](cases/nx75-direct/flange.step) · [复建证据和制图依据](cases/nx75-direct/README.md) · [部署和排查](docs/nx75-pipeline-handoff.md)
+
+工作台上传 STEP/STP、批处理、重新出图与新计划任务默认使用 `nx75-gb-20261214-r4`。尺寸标在相应视图、剖视或放大图上。优先单页，保留必要分图。复杂模型可能只生成注明范围的审阅图，证据不足时拒绝出图。所有 NX 图纸保留设计确认状态。
+
+在已按[交接文档](docs/nx75-pipeline-handoff.md#新机器准备)配置 NX 的 Windows 工作区执行。打开[本机工作台](http://127.0.0.1:8776/#parts)，在“采集与转换”上传模型，在审图页下载 PDF、原生 PRT 和全部 DXF。管夹精确复建需同时使用 PDF 附件里的原大曲线和图示宽度。
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py pipeline.py run --work-dir .pipeline/nx-r4/platform --local-file cases/nx75-direct/flange.step --convert-count 1
+& $py pipeline.py verify --work-dir .pipeline/nx-r4/platform
+& $py pipeline.py serve --work-dir .pipeline/nx-r4/platform --port 8776
+```
+
+历史图版均保留。子命令后可传 `--engine interx` 或将进程变量 `CAD_DRAWING_ENGINE` 设为 `interx` 以使用旧版。[interX 对照](docs/kp08-interx-handoff.md) · [KP08 两页装配图](cases/kp08-nx75-r2/drawing/drawing.pdf) · [KP08 设计待确认项](cases/kp08-nx75-r2/README.md)
+
+历史工作台另存有管夹图纸、KP08 的 17 页合订图和 GitLab 下载样件。[历史图版与验收记录](docs/drawing-workbench-delivery.md)
 
 从 GitHub、指定网站或本机 STEP 生成带标注的零件图和装配图，以二维题面评测 agent 的三维重建。当前难例包包含 8 齿链轮、NEMA‑17 安装支架和 LM10uu 直线轴承。链轮用五页公开图像完成同账号读图重建，体积 IoU 为 0.999224，得分 99.9224/100。[难例配对题包](data/benchmark-v1/challenge-v2.zip) · [模型读图记录](data/benchmark-v1/evidence/sprocket-z08/drawing-only.json) · [复原评分](data/benchmark-v1/evidence/sprocket-z08/score.json)
 
 ## 打开工作台
 
-在仓库根目录用 Windows PowerShell 安装 64 位 Python 3.12 环境和制图依赖。
+在仓库根目录用 Windows PowerShell 安装 64 位 Python 3.12 环境和制图依赖。首次出图还需完成 [NX 7.5 工具包配置](docs/nx75-pipeline-handoff.md#新机器准备)。
 
 ```powershell
+git submodule update --init --recursive
 uv venv --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe -r case_tools/requirements.txt
 .\.venv\Scripts\python.exe pipeline.py serve --work-dir .pipeline/platform-demo
@@ -20,7 +36,7 @@ uv pip install --python .venv/Scripts/python.exe -r case_tools/requirements.txt
 
 - **采集与转换** 独立设置抓取数、转换数和工作进程数。浏览器模式在指定站点搜索，智能体从真实页面链接中选择下载和翻页路径。每个源保留游标、内容摘要和提交或 ETag。可以在表单填写适用于该来源的作者、分发许可及依据。
 - **定时采集** 在 Windows 任务计划程序中登记每日或按分钟间隔执行的作业。任务以登记用户身份从 Python 入口启动，工作台网页和服务均可关闭。每日时间使用北京时间。定时作业和手动批次的结果在同一页面查询。
-- **自动审图** 从原始 STEP 量取尺寸与位姿，回读 DXF，并用最终 PDF 渲染的逐页图像送审。待审图版可点击「开始 AI 审图」查看阶段和页数。首审或人工抽检退回后，工作台自动委托本机 Agent 修图，几何与逐页复核均通过后登记子图版。
+- **审图** 新出图作业保存上游对 PDF、DXF、尺寸显示及字高的独立复核结果。历史工作台图版可按各自的审图记录查看 AI 审查及修订。
 - **勾选打包** 在零件库勾选图版，进入「评测题包」预览图号、页数及准入结果，再确认冻结。默认每题一份 PDF，多图号按清单合订。也可选择逐页 PNG、JPEG 或附加 DXF。将「仅题面，发给建模 Agent」用于发题，将「题面与标准 STEP，供评分」留给评分端。
 - **提交评测** 在「评测记录」选择「提交 STEP 评分」，上传对应冻结题目的候选件。评分记录列出几何、数量、位姿和两份 STEP 的摘要。「检查本机连接」可单独查看本次 Fusion 握手进度。「用 Fusion 建模评测」适用于带私有探针标注的冻结快照，选择执行环境并提交后开始派发。
 
@@ -67,6 +83,10 @@ python pipeline.py status --details
 ```
 
 ## 图纸和质量记录
+
+interX 模式的 `run` 和 `convert` 使用上游 `plugin.autocad_step.bridge`、原仓库规则包、自动生成的出图计划和 `cad_drafting.drawing_review.review_job`。KP08 包含一张投影和两张 STEP 实例明细。图纸上六个尺寸的显示值通过回读。[原版回执](cases/kp08-interx-demo/upstream-review.json)
+
+### 历史图版
 
 通用图按第三角法排版，外形尺寸使用原生 DXF 尺寸实体，孔径、中心位置、深度、台阶和圆角通过与特征相连的引线标在对应视图。深孔附纵剖，周期齿形按实测节距和局部轮廓出详图。图号、纸幅、单位、投影和页次随图保存。出图机从同一份 DXF 生成矢量 PDF，从最终 PDF 渲染逐页 AI 输入。NEMA‑17 使用已完成 29 项尺寸核验的两页专用图版。[NEMA‑17 专用图版](cases/nema17-r03/README.md)
 

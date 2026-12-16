@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 from http.client import HTTPException
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -12,8 +13,9 @@ import sys
 import time
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
+from uuid import uuid4
 
-from . import PROJECT_URL, RECIPE
+from . import INTERX_RECIPE, NX_RECIPE, PROJECT_URL, RECIPE
 from .sources import DEFAULT_PREFIX, DEFAULT_REPO, GitHub, RateLimited, local_bytes, local_files
 from .storage import (
     atomic_bytes,
@@ -272,10 +274,20 @@ def fetch(db, root, args, report):
             args.web_source.update(state="no_step", detail="已检查此来源，未发现可下载的 STEP/STP 文件")
 
 
-def worker(args, timeout):
+def worker(args, timeout, recipe=RECIPE):
+    if recipe not in (INTERX_RECIPE, NX_RECIPE):
+        raise ValueError(f"历史配方仅供复核，不能用于生成新图版 {recipe}")
+    isolated = ROOT / ".pipeline/interx-python" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    module = "cad_pipeline.worker"
+    if recipe == NX_RECIPE:
+        isolated = Path(os.getenv("CAD_NX75_HOME", ROOT / ".pipeline/nx75")).resolve() / "active/Scripts/python.exe"
+        if not isolated.is_file():
+            raise ValueError("NX 7.5 尚未配置，请先运行 case_tools/nx75_demo/prepare.py --work .pipeline/nx75 --split")
+        module = "cad_pipeline.nx75"
     return subprocess.run(
-        [sys.executable, "-X", "utf8", "-m", "cad_pipeline.worker", *map(str, args)],
-        cwd=ROOT,
+        [isolated if isolated.is_file() else sys.executable, "-X", "utf8", "-m", module,
+         *map(str, args)],
+        cwd=ROOT, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
         capture_output=True,
         encoding="utf-8",
         errors="replace",
@@ -290,13 +302,15 @@ def convert_one(root, sha, timeout, part_name=None, version=None, parent=None):
             check_drawing(final, sha)  # previous run may have exited just before DB commit
         else:
             final.parent.mkdir(parents=True, exist_ok=True)
+            # Official receipts bind absolute paths. Each attempt keeps its own
+            # permanent originals, including when a worker or publication fails.
+            job = root / "upstream-jobs" / uuid4().hex
             with TemporaryDirectory(dir=final.parent, prefix=".job-") as temp:
                 staging = Path(temp) / "drawing"
-                staging.mkdir()
                 args = [root / model_path(sha), staging, 0, part_name or sha[:12]]
                 if version:
                     args.extend([version, parent or ""])
-                result = worker(args, timeout)
+                result = worker([*args, "--upstream-job", job], timeout)
                 if result.returncode:
                     detail = (
                         result.stderr.strip() or result.stdout.strip() or f"worker exit {result.returncode}"
@@ -307,6 +321,15 @@ def convert_one(root, sha, timeout, part_name=None, version=None, parent=None):
         return "converted", None
     except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
         return "failed", str(error)
+
+
+def part_names(db):
+    # Prefer a name for the actual source bytes over a rotated duplicate.
+    rows = db.execute("""
+        SELECT sha,path FROM sources WHERE sha IS NOT NULL
+        ORDER BY status='duplicate' DESC,updated,path
+    """)
+    return {row["sha"]: Path(row["path"]).stem for row in rows}
 
 
 def convert(db, root, args, report):
@@ -322,6 +345,8 @@ def convert(db, root, args, report):
         return
     ready = worker(["--check"], 90)
     if ready.returncode:
+        if RECIPE == NX_RECIPE:
+            raise RuntimeError("NX 7.5 环境预检失败，请查阅 docs/nx75-pipeline-handoff.md\n" + ready.stderr.strip()[-1000:])
         raise RuntimeError(
             "Drawing dependencies unavailable. Install case_tools/requirements.txt.\n"
             + ready.stderr.strip()[-1000:]
@@ -330,8 +355,7 @@ def convert(db, root, args, report):
     offset = 0
 
     # Resolve titles on the inventory connection before submitting geometry workers.
-    names = {row["sha"]: Path(row["path"]).stem for row in
-             db.execute("SELECT sha,path FROM sources WHERE sha IS NOT NULL ORDER BY updated,path")}
+    names = part_names(db)
     names.update(getattr(args, "input_names", {}))
     from .workbench.library import Library
 
@@ -348,7 +372,8 @@ def convert(db, root, args, report):
         status, detail = convert_one(root, sha, args.part_timeout, name, version, parent.id if parent else None)
         return status, detail, round(time.monotonic() - started, 3)
 
-    with ThreadPoolExecutor(max_workers=min(args.workers, remaining, len(queue))) as pool:
+    workers = 1 if RECIPE == NX_RECIPE else args.workers
+    with ThreadPoolExecutor(max_workers=min(workers, remaining, len(queue))) as pool:
         while remaining and offset < len(queue):
             group = queue[offset : offset + remaining]
             offset += len(group)
@@ -422,7 +447,9 @@ def export_dataset(db, root, destination, selected, credits_path=None):
             original = root / drawing_path(sha)
             files = check_drawing(original, sha)["files"]
             for name in ("manifest.json", *files):
-                shutil.copyfile(original / name, folder / name)
+                destination_file = folder / name
+                destination_file.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(original / name, destination_file)
             manifest = check_drawing(folder, sha)
             refs = []
             for src in inventory["sources"]:

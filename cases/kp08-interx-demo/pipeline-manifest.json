@@ -1,0 +1,192 @@
+{
+  "schema": "step-drawing/1",
+  "recipe": "interx-step-915595c",
+  "source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "template": "interx-step",
+  "review": "needs_revision",
+  "upstream": {
+    "path": "cad-drafting-3d-2-2d",
+    "repository": "https://git.hitices.com/interx1/cad-drafting-3d-2-2d.git",
+    "commit": "915595c066fd4f9577935c52396adb8a498f2dfa"
+  },
+  "upstream_job": "E:\\3dto2dpipeline\\.pipeline\\kp08-interx-handoff\\upstream-jobs\\b5190fc6961a4b48842a88a5e40d3943",
+  "files": {
+    "draw/assembly_bom_1.dxf": {
+      "sha256": "76147bcc96de4acade14fdc4ec0acbd2b32a3aaa99252910556bf3fdb9eb7f65",
+      "bytes": 88950
+    },
+    "draw/assembly_bom_1.pdf": {
+      "sha256": "1d89781a505da695d6534d9cb933e62193f409523cf2fce8bc780b5d9e1c27df",
+      "bytes": 297118
+    },
+    "draw/assembly_bom_1.png": {
+      "sha256": "39053793362ec91e44b03a9d9e8114fad9ba270c1d6aed67eaecf1d74b0e28f5",
+      "bytes": 232163
+    },
+    "draw/assembly_bom_2.dxf": {
+      "sha256": "2cd95e70610e73315c73ce7d14615018a2ebcf64b3ea16cdd01068a25eaa7f1d",
+      "bytes": 75888
+    },
+    "draw/assembly_bom_2.pdf": {
+      "sha256": "4c3d0836514244c7a3884ee5cb5585f172b609cd9ec8e46e7d8f8def23b377e4",
+      "bytes": 221284
+    },
+    "draw/assembly_bom_2.png": {
+      "sha256": "1c84e8e13356ee7c41296fc8b795076141e4ffbe01f8acb0588fa1893a0ebc37",
+      "bytes": 156687
+    },
+    "draw/assembly_instances.csv": {
+      "sha256": "33e5b123330322da8b92f709d66ec8c4b6b92e98722ced227d84ec5e3f9139fa",
+      "bytes": 5548
+    },
+    "draw/assembly_inventory.json": {
+      "sha256": "fc373297a366789e18d4ab42f025f832ae821898ca782b5c5c376d13c19543c5",
+      "bytes": 23101
+    },
+    "draw/design_intent_interaction.json": {
+      "sha256": "528a8bf2d80d55dac8df37ae329f11d8f2ee5f7781112901fe9fec11000e3eb9",
+      "bytes": 73
+    },
+    "draw/drawing.dxf": {
+      "sha256": "5584708b33dc28dcb60b227ef44cc8fc92778aaabea9f015a5c1e97554659936",
+      "bytes": 520088
+    },
+    "draw/drawing.pdf": {
+      "sha256": "9470c369772ca4738c79fd552c2599125fe8427b676d6b6ca43dc665e698ef38",
+      "bytes": 193102
+    },
+    "draw/drawing.png": {
+      "sha256": "291f7486ce74ea6a73a734c2c2d180e61475ad4be6095792b3456bef8023cf61",
+      "bytes": 210772
+    },
+    "draw/drawing_set.pdf": {
+      "sha256": "4d73166bb738e89e8696b5e16647ed721db90a421c5b0f388d944860b08dc3da",
+      "bytes": 710216
+    },
+    "draw/geometry.json": {
+      "sha256": "eed443112ba36da02b50c3ad300819dc6e446cb3ee9b6f84532d99a29106fc05",
+      "bytes": 776667
+    },
+    "draw/layout_qa.json": {
+      "sha256": "cce3dc81577f10817abb66f3da408c224284f8fbb568a50e198bf93beddd89fb",
+      "bytes": 1280
+    },
+    "draw/manufacturing_interaction.json": {
+      "sha256": "81c49394457c5ffc99529103e039e2828379bfd6c09bea6c7f539d59024802a7",
+      "bytes": 73
+    },
+    "draw/model.brep": {
+      "sha256": "e5bd123dffe21dc1752e35cdc503a27e5e20b72ceb4c7e8a4b0cb739e4a9d78c",
+      "bytes": 418548
+    },
+    "draw/plan.json": {
+      "sha256": "f422385940c7276c61802189e5abb90e1078c9d6720a953795f605c653835868",
+      "bytes": 1078
+    },
+    "draw/receipt.json": {
+      "sha256": "02216f4f78a5ae81355e80fa044c73fdcd5817180912052d055fc48dccae0b2d",
+      "bytes": 33454
+    },
+    "draw/release_gate.json": {
+      "sha256": "331f495b08a812062e879b42057eb22b375edc877aa48ee5be43de5fe046b904",
+      "bytes": 719
+    },
+    "draw/rule_plan.json": {
+      "sha256": "57a8ac8e261c77593a4084001c4ccb98f3d21b4f6605a59ad852d45fd722e5db",
+      "bytes": 31824
+    },
+    "draw/rulepack_snapshot.json": {
+      "sha256": "1e00e80a5d6c7c8a9dc2684dff872c7e2faa7d4877aece8fb31ae75810277ce7",
+      "bytes": 7122
+    },
+    "draw/worker.log": {
+      "sha256": "c0d668e612e457490071de0020320e981566219669a551f51e2c40406e2c62ea",
+      "bytes": 76
+    },
+    "drawing.dxf": {
+      "sha256": "5584708b33dc28dcb60b227ef44cc8fc92778aaabea9f015a5c1e97554659936",
+      "bytes": 520088
+    },
+    "drawing.pdf": {
+      "sha256": "4d73166bb738e89e8696b5e16647ed721db90a421c5b0f388d944860b08dc3da",
+      "bytes": 710216
+    },
+    "inspect/assembly_instances.csv": {
+      "sha256": "33e5b123330322da8b92f709d66ec8c4b6b92e98722ced227d84ec5e3f9139fa",
+      "bytes": 5548
+    },
+    "inspect/assembly_inventory.json": {
+      "sha256": "fc373297a366789e18d4ab42f025f832ae821898ca782b5c5c376d13c19543c5",
+      "bytes": 23101
+    },
+    "inspect/design_intent_interaction.json": {
+      "sha256": "528a8bf2d80d55dac8df37ae329f11d8f2ee5f7781112901fe9fec11000e3eb9",
+      "bytes": 73
+    },
+    "inspect/design_intent_status.json": {
+      "sha256": "4b17fcd5306115ea2d89febf26a869087abcef3325a2ba544602813cab748530",
+      "bytes": 467
+    },
+    "inspect/manufacturing_interaction.json": {
+      "sha256": "81c49394457c5ffc99529103e039e2828379bfd6c09bea6c7f539d59024802a7",
+      "bytes": 73
+    },
+    "inspect/plan.json": {
+      "sha256": "8b136a4acb9a73b1424c26f4b819b9ac2ad29ff074b125a16071de46ee99824d",
+      "bytes": 1077
+    },
+    "inspect/proposed_plan.json": {
+      "sha256": "f422385940c7276c61802189e5abb90e1078c9d6720a953795f605c653835868",
+      "bytes": 1078
+    },
+    "inspect/receipt.json": {
+      "sha256": "2f9e8b11fbae776b43e34cf0f060af7243a9f84978dc524b388955824965c552",
+      "bytes": 39044
+    },
+    "inspect/release_gate.json": {
+      "sha256": "f0bf6007eb2bdbfb6469654cc48da57f9cf637c06c2e3d8caf52b2f994533b73",
+      "bytes": 797
+    },
+    "inspect/rule_plan.json": {
+      "sha256": "0de09db411499b4482b782c2e90b6348aa365162208a1a405b4c87ed7c76c90b",
+      "bytes": 30541
+    },
+    "inspect/rulepack_snapshot.json": {
+      "sha256": "1e00e80a5d6c7c8a9dc2684dff872c7e2faa7d4877aece8fb31ae75810277ce7",
+      "bytes": 7122
+    },
+    "inspect/worker.log": {
+      "sha256": "0f426e463426f37b7168b77805f90c5839f1dea679efcd8d8f5f5bb8814fae0f",
+      "bytes": 70
+    },
+    "model.json": {
+      "sha256": "8350f1fad3458aaa100617de8e29f965baa455b964b78c5cea35f71b42fec529",
+      "bytes": 1008
+    },
+    "sheet-1.png": {
+      "sha256": "291f7486ce74ea6a73a734c2c2d180e61475ad4be6095792b3456bef8023cf61",
+      "bytes": 210772
+    },
+    "sheet-2.png": {
+      "sha256": "39053793362ec91e44b03a9d9e8114fad9ba270c1d6aed67eaecf1d74b0e28f5",
+      "bytes": 232163
+    },
+    "sheet-3.png": {
+      "sha256": "1c84e8e13356ee7c41296fc8b795076141e4ffbe01f8acb0588fa1893a0ebc37",
+      "bytes": 156687
+    },
+    "upstream-review.json": {
+      "sha256": "51f5422aeaa76dc3f74d4a71fcebcb6039f80d69582d96889ca4e52203273fd1",
+      "bytes": 14389
+    }
+  },
+  "version": "01",
+  "parent": "",
+  "repository": "https://github.com/espresso205/3dto2dpipeline",
+  "code_commit": "7a7a2509b2ffd8ac7b65af0e4b260fe06bd55a07",
+  "tools": {
+    "cadquery-ocp": "7.9.3.1.1",
+    "ezdxf": "1.4.5",
+    "pymupdf": "1.26.7"
+  }
+}

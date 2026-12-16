@@ -1,34 +1,20 @@
-"""Run a STEP-bound repair plan and publish only a completely reviewed drawing."""
+"""Track repair requests and publish the stock converter's evidence for historical revisions."""
 
 import json
 import math
-import shutil
-import subprocess
 from contextlib import ExitStack
-from dataclasses import replace
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 import ezdxf
 
-from .. import agent_settings, visual_review
-from ..batch import worker
-from ..drawing_checks import check_documents
-from ..storage import atomic_bytes, atomic_json, check_drawing, digest, now, writer
-from .contours import compare
+from .. import visual_review
+from ..storage import atomic_bytes, atomic_json, digest, now, writer
 from .inspection import inspect
-from .library import NEMA, read
+from .library import read
 from .releases import Conflict, status
+from .revisions import generate_upstream, register_upstream
 
 ACTIVE = {"queued", "repairing", "verifying"}
-PLAN = visual_review.schema_object(
-    {
-        "action": {"type": "string", "enum": ["regenerate", "spread", "enlarge", "remeasure"]},
-        "reason": visual_review.TEXT,
-        "issues": {"type": "array", "items": visual_review.TEXT},
-    }
-)
 LAYOUT = visual_review.schema_object({"moves": {"type": "array", "items": visual_review.schema_object({
     "document": visual_review.TEXT, "annotation": visual_review.TEXT,
     "x": {"type": "number"}, "y": {"type": "number"},
@@ -58,6 +44,8 @@ def _issues(lib, rev, audit):
 
 def request(lib, revision, queue, retry_of=None, *, on_task=None):
     rev = lib.resolve(revision)
+    if rev.upstream_manifest:
+        raise Conflict("此图版的修订需要通过上游制图流程发布")
     audit = inspect(rev)
     if status(lib, rev, audit) != "returned":
         raise Conflict("当前图版未退回")
@@ -114,7 +102,7 @@ def request(lib, revision, queue, retry_of=None, *, on_task=None):
                 "version": f"{max(versions + reserved) + 1:02d}",
                 "retry_of": retry_of,
                 "state": "queued",
-                "stage": "等待本机 Agent",
+                "stage": "等待上游出图",
                 "created": now(),
                 "updated": now(),
                 "drawing_path": str(rev.dxf),
@@ -207,98 +195,6 @@ def _stage_inputs(lib, parent, task, folder):
     return inputs, step
 
 
-def _plan(lib, task, root, inputs, step):
-    path = root / "agent.json"
-    if path.exists() and (previous := read(path)).get("finished"):
-        return previous
-    folder = root / "inputs"
-    settings = agent_settings.public(lib.work)
-    issues = "\n".join(f"{i}. {issue}" for i, issue in enumerate(task["issues"], 1))
-    title_rule = "图号沿用原有图号。"
-    if task["step_sha256"] == NEMA:
-        title_rule += "Q01 母版的标题栏图号为 Q01-001。"
-    prompt = (
-        "你在修复一份实际退回的工程图。根据所附图页、原始 STEP 和退回项，"
-        "为本机出图器选择操作，并用中文对每个问题给出具体修订指令。"
-        "regenerate 按现行图框从 STEP 重新出图；spread 分开密集的尺寸；enlarge 放大详图并减少每页标注；"
-        "remeasure 重新量取源件并补画能独立核验的特征，若仍缺定形尺寸请明确指出。"
-        f"\n父图版 {task['parent_revision']}；任务 {task['id']}；新图版版本 {task['version']}。"
-        "母版版本仅供版式参考。优先在同一视图内排好关联标注，能在 A4 上清晰打印的内容合并。" + title_rule + f"\n退回项\n{issues}"
-    )
-    if inputs.get("previous_attempt"):
-        prompt += f"\n上次尝试 {inputs['previous_attempt']}。优先核对上次候选的逐页意见，保留已经修正的内容。"
-    if settings["configured"]:
-        transport = "原始 STEP 全文与逐页 PNG"
-    else:
-        transport = "只读工作目录内的原始 STEP、父图 DXF/PDF 及逐页 PNG"
-        prompt += (
-            f"\n请只读检查当前工作目录中的 {inputs['source']} 和 parent/ 下的父图。"
-            "inputs.json 包含本次文件清单。所附图页按该清单 pages 列表排序。"
-        )
-    receipt = {
-        "started": now(),
-        "engine": "openai-api" if settings["configured"] else "codex-cli",
-        "requested_model": settings["model"],
-        "transport": transport,
-        "prompt": prompt,
-        "inputs": inputs,
-        "state": "requested",
-    }
-    atomic_json(path, receipt)
-    try:
-        result = visual_review.codex_json(
-            prompt, PLAN, [folder / p for p in inputs["pages"]], timeout=300,
-            work=lib.work, workspace=folder, step=step
-        )
-        receipt["response"] = result
-        if (
-            result["action"] not in PLAN["properties"]["action"]["enum"]
-            or not result["reason"].strip()
-            or not result["issues"]
-            or not all(i.strip() for i in result["issues"])
-        ):
-            raise ValueError("修图 Agent 未逐项返回可执行的修订指令")
-        receipt["state"] = "received"
-    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
-        receipt.update(state="failed", error=str(error))
-    receipt["finished"] = now()
-    atomic_json(path, receipt)
-    return receipt
-
-
-def _geometry(parent, step, stage, version, facts):
-    current = read(stage / "numeric-review.json")
-    reopened = check_documents(stage, facts, source=step)
-    pages = [stage / p for doc in facts["documents"] for p in doc["pages"]]
-    contour = compare(
-        replace(
-            parent,
-            version=version,
-            step=step,
-            dxf=stage / "drawing.dxf",
-            pdf=stage / "drawing.pdf",
-            facts=stage / "model.json",
-            pages=pages,
-        )
-    )
-    issues = list(current["issues"]) + reopened["issues"] + contour.get("issues", [])
-    if not contour["passed"]:
-        issues.append("图纸可见轮廓与原始 STEP 不一致")
-    report = current if facts.get("master") else reopened
-    if not report["total"] or report["covered"] != report["total"]:
-        issues.append(f"尺寸回读通过 {report['covered']} / {report['total']} 项")
-    issues.extend(f"{r['label']}：{'、'.join(r['issues'])}" for r in report["rows"] if r["issues"])
-    return {
-        "covered": report["covered"],
-        "total": report["total"],
-        "rows": report["rows"],
-        "source_sha256": digest(step),
-        "contours": contour,
-        "pages": len(pages),
-        "issues": list(dict.fromkeys(issues)),
-    }
-
-
 def apply_layout_feedback(stage, facts, problems, work, progress=None):
     """Let the agent place text on the actual regenerated sheets, preserving feature geometry."""
     from ..sheets import render_native
@@ -388,75 +284,10 @@ def apply_layout_feedback(stage, facts, problems, work, progress=None):
     return moves
 
 
-def _verify_candidate(lib, parent, task, root, step, stage):
-    manifest = check_drawing(stage, parent.sha)
-    facts = read(stage / "model.json")
-    _save(lib, task, state="verifying", stage="从源 STEP 复测并回读候选 DXF", candidate_directory=stage.name)
-    geometry = _geometry(parent, step, stage, task["version"], facts)
-    atomic_json(root / "geometry.json", geometry)
-    summary = {k: geometry[k] for k in ("covered", "total", "pages", "issues", "source_sha256")}
-    _save(lib, task, geometry=summary)
-    if geometry["issues"]:
-        _save(lib, task, visual={"state": "skipped", "reason": "几何核验未通过"})
-        return None, geometry["issues"]
-    manifest.update(parent=parent.id, version=task["version"], repair_task=task["id"],
-                    note="本机 Agent 修图并复核　" + task["id"])
-    atomic_json(stage / "manifest.json", manifest)
-    key = f"P-{parent.sha[:12]}-{digest(stage / 'manifest.json')[:12]}"
-    _save(lib, task, stage="逐页复核最终 PDF 与 PNG", pages_done=0, pages_total=summary["pages"])
-    from ..auto_review import review_revision
-
-    def page_progress(_phase, message, done, total):
-        _save(lib, task, stage="修订图复核　" + message, pages_done=done, pages_total=total)
-    try:
-        review = lib.record("ai-review", key)
-    except KeyError:
-        review = {}
-    if review.get("state") not in {"approved", "returned"}:
-        review = review_revision(lib, stage, key, parent.sha, task["profile"], repair_task=task, progress=page_progress)
-    atomic_json(root / "visual.json", review)
-    _save(lib, task, visual={k: review[k] for k in ("state", "engine", "started", "finished", "reason") if k in review})
-    return key, visual_review.receipt_issues(review, stage, key, parent.sha, facts["documents"])
-
-
-def _layout_revision(lib, task, root, parent, step, problems):
-    target = root / "revised-drawing"
-    if target.is_dir():
-        return target  # Renamed only after a complete render, numerical check and manifest.
-    originals = root / "drawing"
-    facts = read(originals / "model.json")
-    if facts.get("master") or not problems:
-        return None
-    for name in ("geometry.json", "visual.json"):
-        if (root / name).is_file():
-            atomic_bytes(root / ("initial-" + name), (root / name).read_bytes())
-    def progress(number, page):
-        _save(lib, task, state="repairing", stage=f"Agent 正在调整 {number} 第 {page} 页标注")
-    with TemporaryDirectory(dir=root) as tmp:
-        candidate = Path(tmp) / "drawing"
-        shutil.copytree(originals, candidate)
-        moves = apply_layout_feedback(candidate, facts, problems, lib.work, progress)
-        if not moves:
-            return None
-        atomic_json(candidate / "model.json", facts)
-        numeric = check_documents(candidate, facts, source=step)
-        for body in [facts, *[d["facts"] for d in facts.get("assembly", {}).get("definitions", [])]]:
-            if body.get("unbound_surfaces"):
-                numeric["issues"].append("曲面缺少定形尺寸　" + "、".join(body["unbound_surfaces"]))
-        atomic_json(candidate / "numeric-review.json", numeric)
-        manifest = read(candidate / "manifest.json")
-        for name in manifest["files"]:
-            path = candidate / name
-            manifest["files"][name] = dict(sha256=digest(path), bytes=path.stat().st_size)
-        atomic_json(candidate / "manifest.json", manifest)
-        check_drawing(candidate, parent.sha)
-        atomic_json(root / "layout-edits.json", dict(issues=problems, moves=moves))
-        candidate.rename(target)
-    return target
-
-
 def _execute(lib, task, root):
     parent = lib.resolve(task["parent_revision"])
+    if parent.upstream_manifest:
+        raise Conflict("此图版的修订需要通过上游制图流程发布")
     if inspect(parent)["binding"] != task["drawing_binding"] or digest(parent.step) != task["step_sha256"]:
         raise Conflict("退回图版或源 STEP 已变化，请从当前版本重新发起")
     if task["state"] != "queued":
@@ -465,86 +296,34 @@ def _execute(lib, task, root):
         task["version"] = (
             f"{max(int(r.version) for r in lib.revisions().values() if r.sha == parent.sha) + 1:02d}"
         )
-    _save(lib, task, state="repairing", stage="向本机 Agent 交付父图、原始 STEP 与退回项")
-    inputs, step = _stage_inputs(lib, parent, task, root / "inputs")
-    plan = _plan(lib, task, root, inputs, step)
-    action = plan.get("response", {}).get("action") if plan["state"] == "received" else None
-    profile = {"regenerate": 0, "spread": max(1, task["attempt"]), "enlarge": 2}.get(action, task["attempt"])
-    _save(lib, task, agent=plan, profile=profile, stage="按原始 STEP 重生成候选图纸")
-    stage = root / "drawing"
-    if not (stage / "manifest.json").is_file():
-        if stage.exists():
-            stage.rename(root / ("interrupted-drawing-" + uuid4().hex[:8]))
-        stage.mkdir()
-        result = worker([step, stage, profile, parent.name, task["version"]], 240)
-        if result.returncode:
-            raise ValueError(
-                result.stderr.strip()[-1800:] or result.stdout.strip()[-1800:] or "本机出图进程失败"
-            )
-    if (root / "revised-drawing").is_dir():
-        stage = root / "revised-drawing"
-    key, problems = _verify_candidate(lib, parent, task, root, step, stage)
-    if problems and plan["state"] == "received" and stage.name == "drawing":
-        if revised := _layout_revision(lib, task, root, parent, step, problems):
-            stage = revised
-            key, problems = _verify_candidate(lib, parent, task, root, step, stage)
-    if plan["state"] != "received":
-        problems = [plan["error"], *problems]
-    if problems:
-        _save(
-            lib,
-            task,
-            state="failed",
-            stage="修图未通过复核",
-            failure_reason="；".join(problems),
-            unresolved=list(dict.fromkeys(task["issues"] + problems)),
-            attempt_files=_inventory(root),
-        )
-        return
-    manifest = check_drawing(stage, parent.sha)
-    sha = digest(stage / "manifest.json")
-    facts = read(stage / "model.json")
-    target = lib.home / "revisions" / key
-    target.parent.mkdir(exist_ok=True)
-    if not target.is_dir():
-        with TemporaryDirectory(dir=target.parent) as tmp:
-            candidate = Path(tmp) / "drawing"
-            shutil.copytree(stage, candidate)
-            check_drawing(candidate, parent.sha)
-            candidate.rename(target)
-    if digest(target / "manifest.json") != sha:
-        raise Conflict("子图版清单摘要冲突")
-    check_drawing(target, parent.sha)
-    pages = [p for d in facts["documents"] for p in d["pages"]]
-    child = {
-        "id": key,
-        "parent": parent.id,
-        "version": task["version"],
-        "note": manifest["note"],
-        "benchmark": True,
-        "created": now(),
-        "pages": pages,
-        "manifest_sha256": sha,
-    }
-    task.update(
-        state="completed",
-        stage="完成几何核验与逐页复核",
-        revision=key,
-        result=task["geometry"],
-        unresolved=[],
-        attempt_files=_inventory(root),
-        updated=now(),
-    )
-    # A restart after the atomic directory rename can finish this transaction using the same staged bytes.
-    with lib.db() as db:
-        db.execute(
-            "INSERT OR IGNORE INTO records VALUES (?,?,?)",
-            ("revision", key, json.dumps(child, ensure_ascii=False)),
-        )
-        db.execute(
-            "UPDATE records SET body=? WHERE kind='repair' AND id=?",
-            (json.dumps(task, ensure_ascii=False), task["id"]),
-        )
+    _save(lib, task, state="repairing", stage="正在运行上游出图与审查")
+    _stage_inputs(lib, parent, task, root / "inputs")
+    # Keep incomplete attempts in place: their original receipts can contain absolute paths.
+    candidate = task.get("candidate_directory", "drawing")
+    stage = root / candidate
+    manifest = stage / "manifest.json"
+    from .. import RECIPE
+    if stage.exists() and (not manifest.is_file() or read(manifest).get("recipe") != RECIPE):
+        candidate = "drawing-" + uuid4().hex[:8]
+        stage = root / candidate
+    _save(lib, task, candidate_directory=candidate)
+    key, report = generate_upstream(lib, parent, stage, task["version"])
+    register_upstream(lib, parent, stage, key, task["version"], "上游重新出图")
+    findings = ["　".join(filter(None, (issue["code"], issue.get("file"), issue["message"])))
+                for issue in report["issues"]]
+    if not findings:
+        findings = list(report["uncovered_checks"])
+    verdict = report["status"]
+    state, message = {
+        "needs_revision": ("failed", "候选图需修订"),
+        "mechanical_checks_passed": ("pending_review", "已出图，等待人工工程复核"),
+        "needs_input": ("needs_input", "已出图，等待补充输入"),
+    }[verdict]
+    _save(lib, task, state=state, stage=message + "　" + verdict,
+          upstream_revision=key, upstream_status=verdict,
+          failure_reason="　".join([verdict, *findings]) if state == "failed" else "",
+          unresolved=list(dict.fromkeys([*task["issues"], *findings])),
+          attempt_files=_inventory(root))
 
 
 def run(lib, task_id):

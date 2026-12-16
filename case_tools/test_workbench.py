@@ -1,7 +1,6 @@
 """Regression coverage for drawing identity, negative fixtures, release gates, and worker leases."""
 
 import base64
-import os
 import shutil
 import unittest
 from copy import deepcopy
@@ -461,7 +460,7 @@ class Workbench(unittest.TestCase):
         ).raise_for_status()
         self.assertEqual(self.client.get(f"/v1/drawings/{rev.id}/review").json()["status"], "returned")
 
-    def test_successful_repair_saves_an_approved_child_bound_to_its_parent(self):
+    def test_regenerated_revision_keeps_the_upstream_verdict_and_parent_binding(self):
         rev = self.revs["Q01-r03"]
         binding = inspect(rev)["binding"]
         jobs = []
@@ -472,30 +471,22 @@ class Workbench(unittest.TestCase):
         ).raise_for_status()
         task = self.client.post(f"/v1/drawings/{rev.id}/repair-tasks", json={}).json()
         original_sha = digest(rev.dxf)
-        def answer(prompt, schema, images, **context):
-            if "action" in schema["properties"]:
-                self.assertEqual(digest(context["step"]), rev.sha)
-                self.assertEqual(digest(context["workspace"] / "parent/drawing.dxf"), original_sha)
-                self.assertEqual([digest(p) for p in images], [digest(p) for p in rev.pages])
-                self.assertIn("布局需调整", prompt)
-                return {"action": "spread", "reason": "分开引线文字",
-                        "issues": ["移开拥挤文字", "用最终图页核对文字和引线位置"]}
-            return {"decision": "approved", "repair": "none", "reason": "",
-                    "pages": [{"page": i, "observed": "测试审查图页", "issues": []}
-                              for i in range(1, len(images) + 1)]}
-
-        with patch("cad_pipeline.visual_review.codex_json", side_effect=answer):
+        with patch("cad_pipeline.visual_review.codex_json") as legacy_review:
             jobs[0][0](*jobs[0][1:])
+        legacy_review.assert_not_called()
 
         completed = self.client.get(f"/v1/repair-tasks/{task['id']}").json()
-        child = self.lib.resolve(completed["revision"])
-        self.assertEqual(completed["state"], "completed")
+        child = self.lib.resolve(completed["upstream_revision"])
+        verdict = child.upstream_report()
+        self.assertEqual(completed["upstream_status"], verdict["status"])
+        self.assertEqual(verdict["source_sha256"], rev.sha)
+        self.assertFalse(verdict["complete_review_passed"])
         self.assertEqual(child.parent, rev.id)
-        self.assertTrue(child.benchmark)
         self.assertEqual(digest(rev.dxf), original_sha)
-        self.assertEqual(inspect(child)["covered"], inspect(child)["total"])
-        self.assertEqual(completed["agent"]["response"]["action"], "spread")
-        self.assertEqual(len(self.lib.record("ai-review", child.id)["pages"]), 2)
+        response = self.client.get(f"/v1/drawings/{child.id}/review")
+        response.raise_for_status()
+        self.assertEqual(response.json()["status"], verdict["status"])
+        self.assertIn("布局需调整", completed["issues"])
         again = self.client.post(f"/v1/drawings/{rev.id}/repair-tasks", json={}).json()
         self.assertEqual(again["id"], task["id"])
         self.assertEqual(len(jobs), 1)
@@ -596,7 +587,6 @@ class Workbench(unittest.TestCase):
         form["observations"][0]["png_sha256"] = "0" * 64
         self.assertEqual(self.client.post(base + "/responses", json=form).status_code, 409)
 
-    @unittest.skipUnless(os.environ.get("CAD_DRAFTING_UPSTREAM"), "pinned upstream checkout required")
     def test_derived_drawing_is_immutable_and_requires_review(self):
         rev = self.revs["Q01-r03"]
         data = self.client.post(
@@ -606,6 +596,9 @@ class Workbench(unittest.TestCase):
         self.assertEqual(data["parent"], rev.id)
         child = self.client.get("/v1/drawings/" + data["id"] + "/review").json()
         version=f"{1+max(int(r.version) for r in self.revs.values() if r.sha==rev.sha):02}"
-        self.assertEqual((child["status"], child["covered"], child["version"]), ("pending", 29, version))
-        self.assertEqual(child["format_report"]["pages"][0]["fields"]["REVISION"], version)
+        self.assertEqual(child["version"], version)
+        self.assertEqual(child["upstream_review"]["status"], child["status"])
+        self.assertEqual(child["upstream_review"]["source_sha256"], rev.sha)
+        self.assertFalse(child["upstream_review"]["complete_review_passed"])
+        self.assertIsNone(child["total"])
         self.assertNotEqual(child["dxf_sha256"], digest(rev.dxf))

@@ -1,0 +1,42 @@
+{
+  "nx": "7.5.0.32",
+  "input": {
+    "source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+    "parts": 30,
+    "solids": 35,
+    "verified_split_pairs": 35,
+    "volume_sum_mm3": 5497.200550939056,
+    "planner_blocks": {
+      "几何未通过认证：unproven_closed_manifold_incidence": 3,
+      "几何未通过认证：unsupported_curve_or_surface": 32
+    },
+    "planner_ready": 0
+  },
+  "drawing": "KP08",
+  "status": "awaiting_review",
+  "views": 8,
+  "checked_dimensions_mm": {
+    "SHAFT_BORE": 8,
+    "FOOT_DIAMETER": 5,
+    "SHAFT_CENTER_HEIGHT": 14.999999999999998,
+    "FOOT_PITCH": 42.400000000000034,
+    "TOTAL_LENGTH": 55,
+    "TOTAL_WIDTH": 15,
+    "TOTAL_HEIGHT": 28.5,
+    "HOLE_PITCH": 42.4,
+    "HOLE_DIA": 5,
+    "RECESS_LENGTH": 9.999999999999998,
+    "RECESS_WIDTH": 8.3,
+    "RECESS_OFFSET": 1.3000000000000007,
+    "FOOT_THICKNESS": 5,
+    "ROUND_DEPTH": 2.6999999999999993,
+    "RECESS_DEPTH": 2.3000000000000007
+  },
+  "files": {
+    "KP08-01.png": "02b6e9d883d3e5be380823f29444ebc5e8dac54c0fc7d14795ad1d1e6db76c7b",
+    "KP08-02.png": "c71cecc6427bc6de7bced3769b6610f9ba654d15927e998b969a546c9cf82599",
+    "KP08-NX75-DXF.zip": "461f3bc7d2767ec88d9df7c673e53bcad137be3db19c2eecc8dbee4c489afdc8",
+    "KP08-NX75-PRT.zip": "d4e468d130881acbecec1ed21106dd4a5f924a34940b2b2efcfca497ef352538",
+    "KP08-NX75.pdf": "bcf02774c504f560e142ca40a54dc35afb1e134891da678035732b970a2fdb2d"
+  }
+}

@@ -131,6 +131,13 @@ def nema_rows(doc, catalog, dim, boxes):
 
 
 def inspect(rev):
+    if rev.upstream_manifest:
+        report = rev.upstream_report()
+        manifest = rev.upstream_manifest
+        return dict(policy=manifest["template"], binding=fingerprint(manifest),
+                    dxf_sha256=manifest["files"]["drawing.dxf"]["sha256"], facts=rev.model_facts(),
+                    upstream_review=report, issues=[i["message"] for i in report["issues"]],
+                    rows=[], covered=None, total=None)
     if rev.benchmark:
         from ..storage import check_drawing
         folder = rev.dxf.parent
@@ -168,6 +175,10 @@ def inspect(rev):
 def geometry_issues(rev, report):
     """Collect blocking source and DXF discrepancies for a manual decision or a new pack."""
     issues = list(report["issues"])
+    if rev.upstream_manifest:
+        if not report["upstream_review"]["complete_review_passed"]:
+            issues.append("上游回执尚未确认完整特征覆盖")
+        return issues
     if not report["total"] or report["total"] != report["covered"]:
         issues.append(f"必标尺寸仅覆盖 {report['covered']} / {report['total']} 项")
     if digest(rev.step) != rev.sha:

@@ -1,0 +1,37 @@
+{
+  "part_name": "plate-occt",
+  "source_sha256": "1d621061687935985f2b888328164e7b50876040c7d23436aeafa05197ad71c6",
+  "bounds_mm": [
+    0.0,
+    0.0,
+    0.0,
+    44.0,
+    26.0,
+    8.0
+  ],
+  "solids": 1,
+  "documents": [
+    {
+      "number": "R02",
+      "part_name": "plate-occt",
+      "pages": [
+        "sheet-1.png"
+      ],
+      "preview": "sheet-1.png",
+      "pdf": "sheet-1.pdf",
+      "svg": "sheet-1.svg",
+      "dxf": "sheet-1.dxf"
+    },
+    {
+      "number": "R02_H02",
+      "part_name": "plate-occt",
+      "pages": [
+        "sheet-2.png"
+      ],
+      "preview": "sheet-2.png",
+      "pdf": "sheet-2.pdf",
+      "svg": "sheet-2.svg",
+      "dxf": "sheet-2.dxf"
+    }
+  ]
+}

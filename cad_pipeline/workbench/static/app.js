@@ -38,6 +38,10 @@ export const states = {
   fetch_disabled: "已跳过抓取",
   approved: "审图通过",
   pending: "待审图",
+  mechanical_checks_passed: "机械检查通过",
+  needs_revision: "需修订",
+  needs_input: "需补充输入",
+  review_unavailable: "审查回执不可用",
   returned: "待修图",
   withdrawn: "已撤回",
   converted: "已出图",
@@ -177,11 +181,12 @@ export async function route(preferredTab) {
 async function reviewPage(key, t, initialTab) {
   const r = await api(`drawings/${encodeURIComponent(key)}/review`);
   if (!current(t)) return;
+  const upstream = r.upstream_review;
   sessionStorage.lastDrawing = key;
   const base = `/v1/drawings/${encodeURIComponent(key)}/assets/`;
   let selected = r.rows.find((v) => v.id === "bore_d") || r.rows[0],
     page = 1,
-    tab = initialTab,
+    tab = upstream && !["修订历史", "来源与许可"].includes(initialTab) ? "上游审查" : initialTab,
     expanded = false,
     zoom = 1,
     pan = [0, 0],
@@ -192,32 +197,34 @@ async function reviewPage(key, t, initialTab) {
     key,
   )}</select>`;
   const facts = r.facts;
+  const nativeFile = ["drawing-prt.zip", "drawing.prt"].find(name => r.files.includes(name));
   const pages = r.documents.flatMap((d) =>
-    d.pages.map((_, i) => d.number + "　" + (i + 1) + " / " + d.pages.length),
+    d.pages.map((_, i) => upstream ? d.number : d.number + "　" + (i + 1) + " / " + d.pages.length),
   );
-  const pdfUrl = r.policy === "benchmark-a4" ? `/v1/drawings/${encodeURIComponent(key)}/print.pdf` : base + "drawing.pdf";
+  const pdfUrl = r.policy === "benchmark-a4" ? `/v1/drawings/${encodeURIComponent(key)}/print.pdf` : base + (r.files.includes("with-profile.pdf") ? "with-profile.pdf" : "drawing.pdf");
   const meta = `<span>${esc(r.family)}</span><span>${r.pages} 页工程图</span>${statusBadge(r.status)}`;
   $("#app").innerHTML =
     hero(
       r.name,
       meta,
-      revisionSelect +
+      revisionSelect + (upstream ? (nativeFile ? button("new-rev", "从 STEP 重新出图") : "") :
         (r.files.includes("drawing.pdf") ? button("rerun-ai", reviewLabel(r.ai_task, !!r.ai_review), r.status === "pending" ? "primary" : "") : "") +
         button("new-rev", "新建修订") +
-        button("decision", "人工抽检"),
+        button("decision", "人工抽检")),
     ) +
     `<div class="body"><section id="review-progress" class="review-progress" aria-live="polite" hidden></section><div id="repair-panel"></div><div class="panels"><article class="panel"><div class="panel-head"><h2>三维模型</h2><small>毫米</small></div>
   <div class="stage model" id="mesh"><span class="stage-message">正在读取实体网格…</span><span class="axis-key">X　Y　Z</span><div class="overlay">${button("front", "正视")}${button("slice", "剖切")}${button("reset", "复位")}</div><input class="slice" id="plane" aria-label="剖切位置" type="range" min="0" max="100" value="50" hidden></div>
-  <div class="panel-foot"><span>${facts.solids ?? facts.solid_count} 个实体　${facts.faces ?? facts.face_count} 个面</span><b id="face-label"></b></div></article>
-  <article class="panel"><div class="panel-head"><h2>二维图纸</h2><div class="paper-actions"><button id="ref">参考投影</button><select id="page" aria-label="选择图页">${options(
+  <div class="panel-foot"><span>${[["个实体", facts.solids ?? facts.solid_count], ["个面", facts.faces ?? facts.face_count]].filter(([, n]) => n != null).map(([unit, n]) => esc(n) + " " + unit).join("　")}</span><b id="face-label"></b></div></article>
+  <article class="panel"><div class="panel-head"><h2>二维图纸</h2><div class="paper-actions">${upstream ? "" : button("ref", "参考投影")}<select id="page" aria-label="选择图页">${options(
     Array.from({ length: r.pages }, (_, i) => [i + 1, pages[i] || "第 " + (i + 1) + " 页"]),
     1,
   )}</select></div></div>
   <div class="stage paper-stage" id="paper-stage"><div class="paper" id="paper"><img id="sheet" draggable="false" alt="当前图版工程图"><div id="marks"></div></div></div>
-  <div class="panel-foot"><div class="paper-actions">${button("zoom-out", "−")}${button("fit", "整页")}${button("zoom-in", "＋")}</div><span><a id="drawing-dxf" href="${base}drawing.dxf" download>下载 DXF</a>　${r.files.includes("drawing.pdf") ? `<a href="${pdfUrl}" target="_blank">${r.policy === "benchmark-a4" ? "打开完整 PDF" : "打开 PDF"} ↗</a>` : ""}</span></div></article></div>
+  <div class="panel-foot"><div class="paper-actions">${button("zoom-out", "−")}${button("fit", "整页")}${button("zoom-in", "＋")}</div><span>${upstream ? '<a id="sheet-png" target="_blank">原始 PNG</a>　' : ""}${nativeFile ? '<a id="sheet-svg" download>SVG ↓</a>　' : ""}<a id="drawing-dxf" href="${base}drawing.dxf" download>下载 DXF</a>　${r.files.includes("drawing.pdf") ? `<a href="${pdfUrl}" target="_blank">${upstream || r.policy === "benchmark-a4" ? "打开完整 PDF" : "打开 PDF"} ↗</a>` : ""}</span></div></article></div>
   <article class="card"><div id="tabs" class="tabbar"></div><div id="tab-content"></div></article></div>`;
-  repairPanel($("#repair-panel"), r, () => current(t));
+  if (!upstream) repairPanel($("#repair-panel"), r, () => current(t));
   if (
+    !upstream &&
     (r.policy !== "benchmark-a4" || r.ai_review?.state === "approved") &&
     r.classification.assessment.admitted &&
     r.status === "approved" &&
@@ -231,7 +238,7 @@ async function reviewPage(key, t, initialTab) {
   $("#revision").onchange = (e) => {
     location.hash = "review/" + e.target.value;
   };
-  $("#decision").onclick = () =>
+  if ($("#decision")) $("#decision").onclick = () =>
     dialog(
       "记录人工抽检",
       `<div class="form-grid">${field(
@@ -263,13 +270,13 @@ async function reviewPage(key, t, initialTab) {
       const since = Date.parse(job.started || job.created);
       const seconds = Number.isFinite(since) ? Math.max(0, Math.floor((Date.now() - since) / 1000)) : 0;
       const label = active ? job.stage || reviewLabel(job) :
-        job.state === "failed" ? "审图中断，可重试" : job.state === "returned" ? "本版未通过复核" : "已完成审图";
+        job.state === "failed" ? "审图中断，可重试" : job.stage || (job.state === "returned" ? "本版未通过复核" : "已完成审图");
       const child = job.result_revision && job.result_revision !== key;
       panel.innerHTML = `<div class="spread"><strong>${esc(label)}</strong><small>${active ? "已用 " + seconds + " 秒" : date(job.finished)}</small></div>
         ${active ? '<ol class="review-steps">' + steps.map((v,i) => '<li class="' + (i === index ? 'now' : i < index ? 'done' : '') + '">' + v + '</li>').join("") + '</ol>' : ""}
         ${job.pages_total ? `<span>已读 ${job.pages_done || 0} / ${job.pages_total} 页</span>` : ""}
         ${active ? '<progress aria-label="正在处理"></progress>' : ""}
-        ${child ? `<a class="btn primary" href="#review/${encodeURIComponent(job.result_revision)}/ai">打开已修复图纸</a>` : ""}
+        ${child ? `<a class="btn primary" href="#review/${encodeURIComponent(job.result_revision)}/ai">打开修订图版</a>` : ""}
         ${feedback(progressError || job.reason, "图纸仍有待修项")}`;
     }
     if (reviewControl) {
@@ -331,10 +338,10 @@ async function reviewPage(key, t, initialTab) {
                 true,
               )
             : ""
-        }${field("", "替换 DXF（可选）", '<input type="file" name="drawing" accept=".dxf">', true)}${field("", "修订说明", '<textarea required name="note" rows="3"></textarea>', true)}</div><p class="muted">留空时从本图版重新出图。新修订将重新渲染并回读尺寸。</p>`,
+        }${upstream ? "" : field("", "替换 DXF（可选）", '<input type="file" name="drawing" accept=".dxf">', true)}${field("", "修订说明", '<textarea required name="note" rows="3"></textarea>', true)}</div><p class="muted">${upstream ? "通过 NX 7.5 从原始 STEP 生成新图版，保留当前图版和全部历史。" : "留空时使用上游制图流程从源 STEP 重新出图。"}</p>`,
         "生成修订",
         async (v, f) => {
-          const file = f.elements.drawing.files[0];
+          const file = f.elements.drawing?.files[0];
           let dxf = null;
           if (file) {
             dxf = await new Promise((res, rej) => {
@@ -367,11 +374,13 @@ async function reviewPage(key, t, initialTab) {
   function drawSheet() {
     const img = $("#sheet");
     const doc = r.documents.find((d) => d.pages.includes(`sheet-${page}.png`));
+    if (doc?.svg && $("#sheet-svg")) $("#sheet-svg").href = base + encodeURIComponent(doc.svg);
     if (doc?.dxf) {
-      $("#drawing-dxf").href = base + encodeURIComponent(doc.dxf);
+      $("#drawing-dxf").href = base + doc.dxf.split("/").map(encodeURIComponent).join("/");
       $("#drawing-dxf").textContent = doc.number + " DXF ↓";
     }
     img.src = base + (refMode ? `reference-${page}.png` : `sheet-${page}.png`);
+    if (upstream) $("#sheet-png").href = img.src;
     const paint = () => {
       const stage = $("#paper-stage"),
         paper = $("#paper");
@@ -403,7 +412,7 @@ async function reviewPage(key, t, initialTab) {
         );
   }
   function drawTab() {
-    const tabs = [
+    const tabs = upstream ? ["上游审查", "修订历史", "来源与许可"] : [
       ...(r.files.includes("drawing.pdf") || r.ai_review ? ["AI 审图"] : []),
       "图纸核验",
       "图框与打印",
@@ -423,7 +432,29 @@ async function reviewPage(key, t, initialTab) {
         drawTab();
       };
     const content = $("#tab-content");
-    if (tab === "AI 审图") {
+    if (tab === "上游审查") {
+      const list = entries => entries.map(v => `<li>${esc(v)}</li>`).join("");
+      const verdicts = [
+        ["机械检查", upstream.mechanical_checks_passed], ["完整审查", upstream.complete_review_passed],
+        ["原生 CAD 验证", upstream.native_validation_passed], ["制造放行", upstream.manufacturing_release],
+      ];
+      content.innerHTML = `<div class="record"><b>${statusBadge(upstream.status)}　<code>${esc(upstream.status)}</code></b>
+        <p>${verdicts.map(([label, passed]) => label + "　" + (passed ? "是" : "否")).join("　·　")}</p>
+        <p>${upstream.needs_human_review ? "需要人工复核。 " : ""}完整特征覆盖率未知。</p>
+        ${nativeFile ? `<p>NX 7.5 重开后独立核对了 <b>${esc(upstream.dimensions_verified)} / ${esc(upstream.dimension_count)}</b> 项图示尺寸。</p>
+          <p><a href="${base}${nativeFile}" download>下载原生 PRT${nativeFile.endsWith(".zip") ? " 包" : ""}</a>　<a href="${base}drawing-dxf.zip" download>全部 DXF</a></p>
+          ${r.files.includes("with-profile.pdf") ? `<p><a href="${base}with-profile.pdf" download>下载单页 PDF（含原大轮廓附件）</a></p>` : ""}
+          ${r.files.includes("rebuilt.step") && !r.files.includes("profile.dxf") ? `<p>已按图示尺寸复建并对比实体。　<a href="${base}rebuilt.step" download>复建 STEP</a></p>` : ""}
+          ${r.files.includes("profile.dxf") ? `<p>精确复建请使用原大样条轮廓和图示宽度。</p><p><a href="${base}profile.dxf" download>原大轮廓 DXF</a>　<a href="${base}rebuilt.step" download>复建 STEP</a></p>` : ""}
+          <p><a href="${base}feature-graph.json" target="_blank">特征与尺寸对照</a>　<a href="${base}nx-check.json" target="_blank">NX 回读</a></p>` : ""}
+        <a href="${base}upstream-review.json" target="_blank">打开原始上游审查回执 ↗</a></div>
+        ${upstream.issues.length ? '<div class="record"><b>审查发现</b><ul>' + list(upstream.issues.map(i =>
+          [i.code, i.file, i.message].filter(Boolean).join("　"))) + '</ul></div>' : ""}
+        ${upstream.questions.length ? '<div class="record"><b>待确认</b><ul>' + list(upstream.questions.map(q => q.prompt)) + '</ul></div>' : ""}
+        <div class="record"><b>未覆盖的检查</b><ul>${list(upstream.uncovered_checks)}</ul></div>
+        <details class="record"><summary>检查明细</summary><ul>${list(upstream.checks.map(c =>
+          [c.check, c.file, c.status].filter(Boolean).join("　")))}</ul><p>${esc(upstream.scope)}</p></details>`;
+    } else if (tab === "AI 审图") {
       const a = r.ai_review;
       const job = r.ai_task;
       const progress = progressError || (reviewActive(job) ? reviewLabel(job) :
@@ -543,7 +574,7 @@ async function reviewPage(key, t, initialTab) {
     pan = [0, 0];
     drawSheet();
   };
-  $("#ref").onclick = () => {
+  if ($("#ref")) $("#ref").onclick = () => {
     refMode = !refMode;
     $("#ref").textContent = refMode ? "返回图纸" : "参考投影";
     drawSheet();
@@ -595,9 +626,9 @@ async function reviewPage(key, t, initialTab) {
   };
   $("#plane").oninput = (e) => model?.section(true, +e.target.value);
   highlight(selected, false);
-  const mesh = await api(`drawings/${key}/assets/mesh.json`);
-  if (!current(t)) return;
   try {
+    const mesh = await api(`drawings/${key}/assets/mesh.json`);
+    if (!current(t)) return;
     model = viewModel($("#mesh"), mesh, (id) => {
       const row =
         r.rows.find((v) => v.id === "bore_d" && v.faces.includes(id)) ||
@@ -611,7 +642,7 @@ async function reviewPage(key, t, initialTab) {
     $(".stage-message").remove();
     model.highlight(selected?.faces || []);
   } catch (err) {
-    $(".stage-message").textContent = "三维预览需要 WebGL。";
+    if (current(t)) $(".stage-message").textContent = "三维预览暂不可用。";
     console.error(err);
   }
 }

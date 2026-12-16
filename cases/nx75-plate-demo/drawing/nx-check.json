@@ -1,0 +1,700 @@
+{
+  "status": "passed",
+  "issues": [],
+  "dimensions": [
+    {
+      "id": "OVERALL_U",
+      "journal_id": "HANDLE R-2307",
+      "actual_mm": 26,
+      "x_mm": 158.5,
+      "y_mm": 142.55,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2210",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            44,
+            0,
+            8
+          ]
+        },
+        {
+          "object": "HANDLE R-2209",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            44,
+            26,
+            8
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2210",
+        "HANDLE R-2209"
+      ]
+    },
+    {
+      "id": "OVERALL_V",
+      "journal_id": "HANDLE R-2327",
+      "actual_mm": 44,
+      "x_mm": 72.45,
+      "y_mm": 267.5,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2210",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            44,
+            0,
+            8
+          ]
+        },
+        {
+          "object": "HANDLE R-2207",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            0,
+            0,
+            8
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2210",
+        "HANDLE R-2207"
+      ]
+    },
+    {
+      "id": "THICKNESS",
+      "journal_id": "HANDLE R-2347",
+      "actual_mm": 8,
+      "x_mm": 80.45,
+      "y_mm": 102.5,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2519",
+          "view": "IX75_TOP",
+          "pick_mm": [
+            44,
+            0,
+            0
+          ]
+        },
+        {
+          "object": "HANDLE R-2519",
+          "view": "IX75_TOP",
+          "pick_mm": [
+            44,
+            0,
+            8
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2519",
+        "HANDLE R-2519"
+      ]
+    },
+    {
+      "id": "H01_U",
+      "journal_id": "HANDLE R-2367",
+      "actual_mm": 8.00000000000001,
+      "x_mm": 113.5,
+      "y_mm": 150.55,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2210",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            44,
+            0,
+            8
+          ]
+        },
+        {
+          "object": "HANDLE R-2212",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            10,
+            8,
+            8
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2210",
+        "HANDLE R-2212"
+      ]
+    },
+    {
+      "id": "H01_V",
+      "journal_id": "HANDLE R-2386",
+      "actual_mm": 34,
+      "x_mm": 80.45,
+      "y_mm": 242.5,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2210",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            44,
+            0,
+            8
+          ]
+        },
+        {
+          "object": "HANDLE R-2212",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            10,
+            8,
+            8
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2210",
+        "HANDLE R-2212"
+      ]
+    },
+    {
+      "id": "H01_D",
+      "journal_id": "HANDLE R-2405",
+      "actual_mm": 5,
+      "x_mm": 147.995689014324,
+      "y_mm": 341.995689014324,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "Horizontal",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2212",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            10,
+            8,
+            8
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2212"
+      ]
+    },
+    {
+      "id": "H02_U",
+      "journal_id": "HANDLE R-2425",
+      "actual_mm": 18,
+      "x_mm": 138.5,
+      "y_mm": 390.55,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2210",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            44,
+            0,
+            8
+          ]
+        },
+        {
+          "object": "HANDLE R-2214",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            32,
+            18,
+            8
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2210",
+        "HANDLE R-2214"
+      ]
+    },
+    {
+      "id": "H02_V",
+      "journal_id": "HANDLE R-2444",
+      "actual_mm": 12,
+      "x_mm": 230.45,
+      "y_mm": 187.5,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2210",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            44,
+            0,
+            8
+          ]
+        },
+        {
+          "object": "HANDLE R-2214",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            32,
+            18,
+            8
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2210",
+        "HANDLE R-2214"
+      ]
+    },
+    {
+      "id": "H02_D",
+      "journal_id": "HANDLE R-2463",
+      "actual_mm": 4,
+      "x_mm": 196.227922061358,
+      "y_mm": 230.227922061358,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "Horizontal",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2214",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            32,
+            18,
+            8
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2214"
+      ]
+    },
+    {
+      "id": "H02_DEPTH",
+      "journal_id": "HANDLE R-2824",
+      "actual_mm": 5,
+      "x_mm": 191.45,
+      "y_mm": 131.35,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "EDGE * 8 * 9 {(31,19.7320508075689,3)(34,18,3)(31,16.2679491924311,3) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_SEC_H02",
+          "pick_mm": [
+            32,
+            18,
+            3
+          ]
+        },
+        {
+          "object": "EDGE * 1 * 9 {(31,19.7320508075689,8)(34,18,8)(31,16.2679491924311,8) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_SEC_H02",
+          "pick_mm": [
+            32,
+            18,
+            8
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "EDGE * 8 * 9 {(31,19.7320508075689,3)(34,18,3)(31,16.2679491924311,3) UNPARAMETERIZED_FEATURE(1)}",
+        "EDGE * 1 * 9 {(31,19.7320508075689,8)(34,18,8)(31,16.2679491924311,8) UNPARAMETERIZED_FEATURE(1)}"
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "name": "R02",
+      "views": [
+        {
+          "id": "IX75_FRONT",
+          "bounds_mm": [
+            87.15,
+            151.15,
+            229.85,
+            383.85
+          ],
+          "out_of_date": false,
+          "matrix": [
+            -1.83690953073357e-16,
+            1,
+            0,
+            -1,
+            -1.83690953073357e-16,
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": 0.103411736015948,
+          "native_type": "BaseView",
+          "journal_id": "IX75_FRONT"
+        },
+        {
+          "id": "IX75_TOP",
+          "bounds_mm": [
+            87.15,
+            76.15,
+            229.85,
+            128.85
+          ],
+          "out_of_date": false,
+          "matrix": [
+            0,
+            1,
+            -1.22460635382238e-16,
+            0,
+            -1.22460635382238e-16,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "scale": 0.103411736015948,
+          "native_type": "BaseView",
+          "journal_id": "IX75_TOP"
+        }
+      ],
+      "width_mm": 297,
+      "height_mm": 420
+    },
+    {
+      "name": "R02_H02",
+      "views": [
+        {
+          "id": "IX75_SEC_PARENT_H02",
+          "bounds_mm": [
+            126.15,
+            235.25,
+            190.85,
+            335.95
+          ],
+          "out_of_date": false,
+          "matrix": [
+            -1.83690953073357e-16,
+            1,
+            0,
+            -1,
+            -1.83690953073357e-16,
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": 1.18002322880372,
+          "native_type": "BaseView",
+          "journal_id": "IX75_SEC_PARENT_H02"
+        },
+        {
+          "id": "IX75_SEC_H02",
+          "bounds_mm": [
+            126.15,
+            103.25,
+            190.85,
+            131.95
+          ],
+          "out_of_date": false,
+          "matrix": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "scale": 1.18002322880372,
+          "native_type": "SectionView",
+          "journal_id": "IX75_SEC_H02",
+          "section_tag": "15849",
+          "section_source_tag": "15822",
+          "section_solids": 1,
+          "section_hatches": [
+            "15848"
+          ],
+          "has_view_label": true,
+          "section_letter": "A",
+          "section_line_type": "SimpleSxline",
+          "section_line_tag": "15847",
+          "section_parent": "IX75_SEC_PARENT_H02",
+          "cut_direction": [
+            1,
+            0,
+            0
+          ],
+          "arrow_direction": [
+            0,
+            1,
+            0
+          ],
+          "section_status": "ValidSxline",
+          "cut_association": "HANDLE R-2580"
+        }
+      ],
+      "width_mm": 297,
+      "height_mm": 420
+    }
+  ],
+  "views": [
+    {
+      "id": "IX75_FRONT",
+      "bounds_mm": [
+        87.15,
+        151.15,
+        229.85,
+        383.85
+      ],
+      "out_of_date": false,
+      "matrix": [
+        -1.83690953073357e-16,
+        1,
+        0,
+        -1,
+        -1.83690953073357e-16,
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 0.103411736015948,
+      "native_type": "BaseView",
+      "journal_id": "IX75_FRONT",
+      "sheet": "R02"
+    },
+    {
+      "id": "IX75_TOP",
+      "bounds_mm": [
+        87.15,
+        76.15,
+        229.85,
+        128.85
+      ],
+      "out_of_date": false,
+      "matrix": [
+        0,
+        1,
+        -1.22460635382238e-16,
+        0,
+        -1.22460635382238e-16,
+        -1,
+        -1,
+        0,
+        0
+      ],
+      "scale": 0.103411736015948,
+      "native_type": "BaseView",
+      "journal_id": "IX75_TOP",
+      "sheet": "R02"
+    },
+    {
+      "id": "IX75_SEC_PARENT_H02",
+      "bounds_mm": [
+        126.15,
+        235.25,
+        190.85,
+        335.95
+      ],
+      "out_of_date": false,
+      "matrix": [
+        -1.83690953073357e-16,
+        1,
+        0,
+        -1,
+        -1.83690953073357e-16,
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 1.18002322880372,
+      "native_type": "BaseView",
+      "journal_id": "IX75_SEC_PARENT_H02",
+      "sheet": "R02_H02"
+    },
+    {
+      "id": "IX75_SEC_H02",
+      "bounds_mm": [
+        126.15,
+        103.25,
+        190.85,
+        131.95
+      ],
+      "out_of_date": false,
+      "matrix": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "scale": 1.18002322880372,
+      "native_type": "SectionView",
+      "journal_id": "IX75_SEC_H02",
+      "section_tag": "15849",
+      "section_source_tag": "15822",
+      "section_solids": 1,
+      "section_hatches": [
+        "15848"
+      ],
+      "has_view_label": true,
+      "section_letter": "A",
+      "section_line_type": "SimpleSxline",
+      "section_line_tag": "15847",
+      "section_parent": "IX75_SEC_PARENT_H02",
+      "cut_direction": [
+        1,
+        0,
+        0
+      ],
+      "arrow_direction": [
+        0,
+        1,
+        0
+      ],
+      "section_status": "ValidSxline",
+      "cut_association": "HANDLE R-2580",
+      "sheet": "R02_H02"
+    }
+  ],
+  "workflow_review_state": "待盲建",
+  "paper_gate": {
+    "pages": [
+      {
+        "page": 1,
+        "size_mm": [
+          297.0000885009765,
+          419.9996005588107
+        ],
+        "frame_left_top_right_bottom_mm": [
+          25.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "frame_widths_mm": {
+          "left": 0.499992,
+          "right": 0.499992,
+          "top": 0.499992,
+          "bottom": 0.499992
+        },
+        "stroke_widths_mm": {
+          "0.250014": 3,
+          "0.499992": 1
+        },
+        "text_mode": "outlined_with_hidden_search_text",
+        "actual_frame_clearance_mm": 5.000009918212889,
+        "hidden_text_runs": 37,
+        "images": 0,
+        "issues": []
+      },
+      {
+        "page": 2,
+        "size_mm": [
+          297.0000885009765,
+          419.9996005588107
+        ],
+        "frame_left_top_right_bottom_mm": [
+          25.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "frame_widths_mm": {
+          "left": 0.499992,
+          "right": 0.499992,
+          "top": 0.499992,
+          "bottom": 0.499992
+        },
+        "stroke_widths_mm": {
+          "0.250014": 2,
+          "0.499992": 1
+        },
+        "text_mode": "outlined_with_hidden_search_text",
+        "actual_frame_clearance_mm": 84.12834523518879,
+        "hidden_text_runs": 37,
+        "images": 0,
+        "issues": []
+      }
+    ],
+    "issues": []
+  },
+  "certificate_kind": "plate",
+  "native_prt_source_sha256": "1d85321ced0aac48bae3a8244fbe610c7b3d1c7da664a4989a572a208ac4c685",
+  "native_receipt_sha256": "893c9a8f45355e3a5986b2f043dfc330b15869ca21ef02424e73c7a7c806dc71",
+  "host_version": "7.5.0.32",
+  "workflow_id": "UG75W_af0bd47991dd0d672fc5447c",
+  "job_id": "UG75J_5c075d70dfeb48488f77",
+  "manufacturing_release": false,
+  "source_sha256": "7e17944058b06a9c1ca143fb432204f42610fe67ba92205889e73efa1aa63e9c",
+  "artifacts": {
+    "drawing.prt": "78c15abbf8038a017feeda0f8ebe0e72e210b6cbac2938b710b28ba8f90aaeda",
+    "drawing.pdf": "e57a1ea3ff6282df5f77066757047da1d1e968e4ed598668f33d183dbb2a8523"
+  }
+}

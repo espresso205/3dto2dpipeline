@@ -1,5 +1,17 @@
 """Incremental STEP acquisition and orthographic drawing production."""
 
-# A new recipe writes a separate directory and queues the existing models again.
-RECIPE = "reconstruction-v4"
+import os
+
+# Recipe selection is process-wide so CLI, scheduler, catalogue and child jobs agree.
+INTERX_RECIPE = "interx-step-915595c"
+NX_R2 = "nx75-gb-20261214-r2"
+NX_R3 = "nx75-gb-20261214-r3"
+NX_RECIPE = "nx75-gb-20261214-r4"
+NX_RECIPES = (NX_R2, NX_R3, NX_RECIPE)
+ENGINES = {"interx": INTERX_RECIPE, "nx75": NX_RECIPE}
+ENGINE = os.environ.get("CAD_DRAWING_ENGINE", "nx75")
+if ENGINE not in ENGINES:
+    raise ValueError(f"Unknown CAD_DRAWING_ENGINE {ENGINE!r}")
+RECIPE = ENGINES[ENGINE]
+UPSTREAM_PREFIXES = ("interx-step-", "nx75-gb-")
 PROJECT_URL = "https://github.com/espresso205/3dto2dpipeline"

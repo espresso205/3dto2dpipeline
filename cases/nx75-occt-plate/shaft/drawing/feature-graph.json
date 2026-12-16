@@ -1,0 +1,130 @@
+{
+  "schema": "nx75-feature-graph/1",
+  "source_sha256": "ce968b5a0747f918d5e24ad5c49751d2e16c308e0243c0ff3f477d6ea461d938",
+  "dimensions": [
+    {
+      "id": "DIAMETER_OUTER",
+      "feature": "DIAMETER",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 12.0,
+      "actual_mm": 12,
+      "status": "matched"
+    },
+    {
+      "id": "THICKNESS",
+      "feature": "THICKNESS",
+      "views": [
+        "IX75_TOP"
+      ],
+      "expected_mm": 36.0,
+      "actual_mm": 36,
+      "status": "matched"
+    }
+  ],
+  "relations": [
+    [
+      "DIAMETER",
+      "requires",
+      "DIAMETER_OUTER"
+    ],
+    [
+      "DIAMETER_OUTER",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "DIAMETER_OUTER",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "THICKNESS",
+      "requires",
+      "THICKNESS"
+    ],
+    [
+      "THICKNESS",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "THICKNESS",
+      "placed_in",
+      "IX75_TOP"
+    ]
+  ],
+  "standards": {
+    "sheet_size": {
+      "standard": "GB/T 14689-2008",
+      "clause": "3.1、3.2，表1—3"
+    },
+    "scale_series": {
+      "standard": "GB/T 14690-1993",
+      "clause": "4.1、4.2，表1、表2"
+    },
+    "values_units": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "3.1—3.3"
+    },
+    "same_dimension": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "3.4"
+    },
+    "diameter_radius": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "5.2、5.7"
+    },
+    "cut_name": {
+      "standard": "GB/T 4458.6-2002",
+      "clause": "6.1—6.3"
+    },
+    "repeat_group": {
+      "standard": "GB/T 16675.2-2012",
+      "clause": "4.1.1、4.2.2"
+    },
+    "limit_deviation": {
+      "standard": "GB/T 4458.5-2003",
+      "clause": "4.1.1—4.1.6"
+    }
+  },
+  "policy_sha256": "dee02a44a50d9de2865e0ccdae62cf5bc6457139390c9effbe14d97ee5d29543",
+  "hole_check": {},
+  "periodic_seams": [
+    {
+      "nx_edge": 0,
+      "nx_face": 0,
+      "step_cylinder": 0
+    }
+  ],
+  "view_checks": [
+    {
+      "sheet": "R02",
+      "views": [
+        "IX75_FRONT",
+        "IX75_TOP"
+      ],
+      "separating_gap_mm": 22.3
+    }
+  ],
+  "proposal_checks": [
+    {
+      "candidate": "d:envelope/height.length",
+      "check": "height.length",
+      "value": 36.0,
+      "occt_mm": 36.0,
+      "status": "matched"
+    }
+  ],
+  "design_confirmation": [
+    "材料、配合、公差与表面要求"
+  ],
+  "interference": null,
+  "layout": {
+    "strategy": "GB 规划器自动选幅、布置和局部剖视",
+    "proposal_risks": {},
+    "pages": 1,
+    "native_views": 2
+  }
+}

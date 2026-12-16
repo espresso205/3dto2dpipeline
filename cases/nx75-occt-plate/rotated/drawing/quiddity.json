@@ -1,0 +1,50 @@
+{
+  "source_sha256": "e59ca8da389decda17278fc5c21fc1ec9be0ba290f6ff203e2a2096c642459b6",
+  "version": "0.3.12",
+  "solids": [
+    {
+      "index": 0,
+      "volume_mm3": 8932.08851424901,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -0.305906438058,
+            0.0764357015479,
+            -0.948988321679
+          ],
+          "location": [
+            20.980592066,
+            5.9058657137,
+            15.735892169
+          ],
+          "diameter": 5.0,
+          "depth": 8.0,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        },
+        {
+          "axis": [
+            -0.305906438058,
+            0.0764357015479,
+            -0.948988321679
+          ],
+          "location": [
+            36.137279313,
+            24.419416142,
+            12.341296134
+          ],
+          "diameter": 4.0,
+          "depth": 5.0,
+          "bottom": "flat",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    }
+  ]
+}

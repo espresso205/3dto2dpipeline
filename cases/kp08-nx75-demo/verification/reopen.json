@@ -1,0 +1,613 @@
+[
+  {
+    "members": [
+      {
+        "address": "/root",
+        "file": "KP08.prt",
+        "solids": 0
+      },
+      {
+        "address": "/root/1",
+        "file": "Case.prt",
+        "solids": 0
+      },
+      {
+        "address": "/root/1/1",
+        "file": "Metal case.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/2",
+        "file": "Set screws.prt",
+        "solids": 0
+      },
+      {
+        "address": "/root/2/1",
+        "file": "Body.prt",
+        "solids": 2
+      },
+      {
+        "address": "/root/3",
+        "file": "Rings.prt",
+        "solids": 0
+      },
+      {
+        "address": "/root/3/1",
+        "file": "Outer Ring001.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/3/2",
+        "file": "Inner Ring001.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/4",
+        "file": "Seals.prt",
+        "solids": 0
+      },
+      {
+        "address": "/root/4/1",
+        "file": "Seal 001.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/4/2",
+        "file": "Seal 002.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/5",
+        "file": "Rivets.prt",
+        "solids": 0
+      },
+      {
+        "address": "/root/5/1",
+        "file": "Rivet 001.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/5/2",
+        "file": "Rivet 002.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/5/3",
+        "file": "Rivet 003.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/5/4",
+        "file": "Rivet 004.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/5/5",
+        "file": "Rivet 005.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/5/6",
+        "file": "Rivet 006.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/5/7",
+        "file": "Rivet 007.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/6",
+        "file": "Cages.prt",
+        "solids": 0
+      },
+      {
+        "address": "/root/6/1",
+        "file": "Cage 001.prt",
+        "solids": 7
+      },
+      {
+        "address": "/root/6/2",
+        "file": "Cage 002.prt",
+        "solids": 7
+      },
+      {
+        "address": "/root/7",
+        "file": "Balls.prt",
+        "solids": 0
+      },
+      {
+        "address": "/root/7/1",
+        "file": "Ball 001.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/7/2",
+        "file": "Ball 002.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/7/3",
+        "file": "Ball 003.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/7/4",
+        "file": "Ball 004.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/7/5",
+        "file": "Ball 005.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/7/6",
+        "file": "Ball 006.prt",
+        "solids": 1
+      },
+      {
+        "address": "/root/7/7",
+        "file": "Ball 007.prt",
+        "solids": 1
+      }
+    ],
+    "sheets": [
+      {
+        "name": "KP08-01",
+        "size": [
+          420,
+          297
+        ],
+        "projection": "FirstAngle",
+        "views": [
+          {
+            "name": "KP08_FRONT",
+            "type": "BaseView",
+            "scale": 2,
+            "bounds_mm": [
+              89.65,
+              148.14999999999998,
+              212.35,
+              217.85000000000002
+            ],
+            "stale": false,
+            "section": false,
+            "cuts": 0,
+            "hatches": 0
+          },
+          {
+            "name": "KP08_TOP",
+            "type": "ProjectedView",
+            "scale": 2,
+            "bounds_mm": [
+              89.65,
+              75.64999999999999,
+              212.35,
+              118.35
+            ],
+            "stale": false,
+            "section": false,
+            "cuts": 0,
+            "hatches": 0
+          },
+          {
+            "name": "KP08_RIGHT",
+            "type": "ProjectedView",
+            "scale": 2,
+            "bounds_mm": [
+              31.649999999999995,
+              148.14999999999998,
+              74.35,
+              217.85000000000002
+            ],
+            "stale": false,
+            "section": false,
+            "cuts": 0,
+            "hatches": 0
+          },
+          {
+            "name": "KP08_ISO",
+            "type": "BaseView",
+            "scale": 2,
+            "bounds_mm": [
+              287.39516600406097,
+              178.07566906767087,
+              390.6048339959391,
+              269.92433093232916
+            ],
+            "stale": false,
+            "section": false,
+            "cuts": 0,
+            "hatches": 0
+          },
+          {
+            "name": "KP08_SECTION_AA",
+            "type": "SectionView",
+            "scale": 2,
+            "bounds_mm": [
+              241.65,
+              148.14999999999998,
+              284.35,
+              217.85000000000002
+            ],
+            "stale": false,
+            "section": true,
+            "cuts": 12,
+            "hatches": 12
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "SHAFT_BORE",
+        "kind": "HoleDimension",
+        "retained": false,
+        "measured": 8,
+        "text": [
+          "8"
+        ],
+        "links": [
+          {
+            "type": "Arc",
+            "id": "HANDLE R-2206",
+            "view": "KP08_FRONT"
+          }
+        ]
+      },
+      {
+        "name": "FOOT_DIAMETER",
+        "kind": "HoleDimension",
+        "retained": false,
+        "measured": 5,
+        "text": [
+          "5"
+        ],
+        "links": [
+          {
+            "type": "Arc",
+            "id": "HANDLE R-2475",
+            "view": "KP08_TOP"
+          }
+        ]
+      },
+      {
+        "name": "SHAFT_CENTER_HEIGHT",
+        "kind": "VerticalDimension",
+        "retained": false,
+        "measured": 14.999999999999998,
+        "text": [
+          "15"
+        ],
+        "links": [
+          {
+            "type": "Arc",
+            "id": "HANDLE R-2206",
+            "view": "KP08_FRONT"
+          },
+          {
+            "type": "Line",
+            "id": "HANDLE R-2265",
+            "view": "KP08_FRONT"
+          }
+        ]
+      },
+      {
+        "name": "FOOT_PITCH",
+        "kind": "HorizontalDimension",
+        "retained": false,
+        "measured": 42.400000000000034,
+        "text": [
+          "42.4"
+        ],
+        "links": [
+          {
+            "type": "Arc",
+            "id": "HANDLE R-2484",
+            "view": "KP08_TOP"
+          },
+          {
+            "type": "Arc",
+            "id": "HANDLE R-2475",
+            "view": "KP08_TOP"
+          }
+        ]
+      },
+      {
+        "name": "TOTAL_LENGTH",
+        "kind": "HorizontalDimension",
+        "retained": false,
+        "measured": 55,
+        "text": [
+          "55"
+        ],
+        "links": [
+          {
+            "type": "Line",
+            "id": "HANDLE R-5960",
+            "view": "KP08_FRONT"
+          },
+          {
+            "type": "Line",
+            "id": "HANDLE R-5961",
+            "view": "KP08_FRONT"
+          }
+        ]
+      },
+      {
+        "name": "TOTAL_WIDTH",
+        "kind": "HorizontalDimension",
+        "retained": false,
+        "measured": 15,
+        "text": [
+          "15"
+        ],
+        "links": [
+          {
+            "type": "Arc",
+            "id": "HANDLE R-7257",
+            "view": "KP08_RIGHT"
+          },
+          {
+            "type": "Line",
+            "id": "HANDLE R-2615",
+            "view": "KP08_RIGHT"
+          }
+        ]
+      },
+      {
+        "name": "TOTAL_HEIGHT",
+        "kind": "VerticalDimension",
+        "retained": false,
+        "measured": 28.5,
+        "text": [
+          "28.5"
+        ],
+        "links": [
+          {
+            "type": "Line",
+            "id": "HANDLE R-5929",
+            "view": "KP08_FRONT"
+          },
+          {
+            "type": "Line",
+            "id": "HANDLE R-2265",
+            "view": "KP08_FRONT"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "members": [
+      {
+        "address": "/root",
+        "file": "KP08-02.prt",
+        "solids": 1
+      }
+    ],
+    "sheets": [
+      {
+        "name": "KP08-02",
+        "size": [
+          420,
+          297
+        ],
+        "projection": "FirstAngle",
+        "views": [
+          {
+            "name": "KP08_BOTTOM",
+            "type": "BaseView",
+            "scale": 2,
+            "bounds_mm": [
+              77.65,
+              196.64999999999998,
+              200.35000000000002,
+              235.35
+            ],
+            "stale": false,
+            "section": false,
+            "cuts": 0,
+            "hatches": 0
+          },
+          {
+            "name": "SECTION_BB",
+            "type": "SectionView",
+            "scale": 3,
+            "bounds_mm": [
+              50.14999999999999,
+              58.89999999999998,
+              227.85000000000008,
+              157.10000000000008
+            ],
+            "stale": false,
+            "section": true,
+            "cuts": 1,
+            "hatches": 1
+          },
+          {
+            "name": "DETAIL_C",
+            "type": "DetailView",
+            "scale": 5,
+            "bounds_mm": [
+              270,
+              175.99999999999997,
+              358,
+              264
+            ],
+            "stale": false,
+            "section": false,
+            "cuts": 0,
+            "hatches": 0
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "HOLE_PITCH",
+        "kind": "HorizontalDimension",
+        "retained": false,
+        "measured": 42.4,
+        "text": [
+          "42.4"
+        ],
+        "links": [
+          {
+            "type": "Edge",
+            "id": "EDGE * 78 * 83 {(2.1650635094612,-19.95,-12.7)(0,-23.7,-12.7)(-2.165063509461,-19.95,-12.7) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "KP08_BOTTOM"
+          },
+          {
+            "type": "Edge",
+            "id": "EDGE * 24 * 26 {(2.1650635094611,19.95,-12.7)(0.0000000000001,23.7,-12.7)(-2.1650635094611,19.95,-12.7) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "KP08_BOTTOM"
+          }
+        ]
+      },
+      {
+        "name": "HOLE_DIA",
+        "kind": "HoleDimension",
+        "retained": false,
+        "measured": 5,
+        "text": [
+          "5"
+        ],
+        "links": [
+          {
+            "type": "Edge",
+            "id": "EDGE * 78 * 83 {(2.1650635094612,-19.95,-12.7)(0,-23.7,-12.7)(-2.165063509461,-19.95,-12.7) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "KP08_BOTTOM"
+          }
+        ]
+      },
+      {
+        "name": "RECESS_LENGTH",
+        "kind": "HorizontalDimension",
+        "retained": false,
+        "measured": 9.999999999999998,
+        "text": [
+          "10"
+        ],
+        "links": [
+          {
+            "type": "Edge",
+            "id": "EDGE * 1 * 13 {(4.15,24.9,-15)(4.15,19.9,-15)(4.15,14.9,-15) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "DETAIL_C"
+          },
+          {
+            "type": "Edge",
+            "id": "EDGE * 1 * 13 {(4.15,24.9,-15)(4.15,19.9,-15)(4.15,14.9,-15) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "DETAIL_C"
+          }
+        ]
+      },
+      {
+        "name": "RECESS_WIDTH",
+        "kind": "VerticalDimension",
+        "retained": false,
+        "measured": 8.3,
+        "text": [
+          "8.3"
+        ],
+        "links": [
+          {
+            "type": "Edge",
+            "id": "EDGE * 1 * 10 {(-4.15,24.9,-15)(0,24.9,-15)(4.15,24.9,-15) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "DETAIL_C"
+          },
+          {
+            "type": "Edge",
+            "id": "EDGE * 1 * 10 {(-4.15,24.9,-15)(0,24.9,-15)(4.15,24.9,-15) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "DETAIL_C"
+          }
+        ]
+      },
+      {
+        "name": "RECESS_OFFSET",
+        "kind": "HorizontalDimension",
+        "retained": false,
+        "measured": 1.3000000000000007,
+        "text": [
+          "1.3"
+        ],
+        "links": [
+          {
+            "type": "Point",
+            "id": "HANDLE R-2453",
+            "view": "DETAIL_C"
+          },
+          {
+            "type": "Edge",
+            "id": "EDGE * 24 * 26 {(2.1650635094611,19.95,-12.7)(0.0000000000001,23.7,-12.7)(-2.1650635094611,19.95,-12.7) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "DETAIL_C"
+          }
+        ]
+      },
+      {
+        "name": "FOOT_THICKNESS",
+        "kind": "VerticalDimension",
+        "retained": false,
+        "measured": 5,
+        "text": [
+          "5"
+        ],
+        "links": [
+          {
+            "type": "Edge",
+            "id": "EDGE * 70 * 71 {(-4.5,-27.5,-10)(-4.5,-27.5,-12.5)(-4.5,-27.5,-15) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "SECTION_BB"
+          },
+          {
+            "type": "Edge",
+            "id": "EDGE * 70 * 71 {(-4.5,-27.5,-10)(-4.5,-27.5,-12.5)(-4.5,-27.5,-15) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "SECTION_BB"
+          }
+        ]
+      },
+      {
+        "name": "ROUND_DEPTH",
+        "kind": "VerticalDimension",
+        "retained": false,
+        "measured": 2.6999999999999993,
+        "text": [
+          "2.7"
+        ],
+        "links": [
+          {
+            "type": "Edge",
+            "id": "EDGE * 3 * 5 {(-4.5,27.5,-15)(-4.5,27.5,-12.5)(-4.5,27.5,-10) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "SECTION_BB"
+          },
+          {
+            "type": "Edge",
+            "id": "EDGE * 10 * 13 {(4.15,24.9,-15)(4.15,24.9,-13.85)(4.15,24.9,-12.7) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "SECTION_BB"
+          }
+        ]
+      },
+      {
+        "name": "RECESS_DEPTH",
+        "kind": "VerticalDimension",
+        "retained": false,
+        "measured": 2.3000000000000007,
+        "text": [
+          "2.3"
+        ],
+        "links": [
+          {
+            "type": "Edge",
+            "id": "EDGE * 10 * 13 {(4.15,24.9,-15)(4.15,24.9,-13.85)(4.15,24.9,-12.7) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "SECTION_BB"
+          },
+          {
+            "type": "Edge",
+            "id": "EDGE * 3 * 5 {(-4.5,27.5,-15)(-4.5,27.5,-12.5)(-4.5,27.5,-10) UNPARAMETERIZED_FEATURE(1)}",
+            "view": "SECTION_BB"
+          }
+        ]
+      }
+    ]
+  }
+]

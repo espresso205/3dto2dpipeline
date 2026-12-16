@@ -1,0 +1,689 @@
+{
+  "schema": "nx75-feature-graph/1",
+  "source_sha256": "e2ce9e92f3a8b94b580721ff5faaec9f6be1aede019743b7f16c559b267c86d0",
+  "dimensions": [
+    {
+      "id": "LENGTH",
+      "feature": "LENGTH",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 160.0,
+      "actual_mm": 160,
+      "status": "matched"
+    },
+    {
+      "id": "WIDTH",
+      "feature": "WIDTH",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 100.0,
+      "actual_mm": 100,
+      "status": "matched"
+    },
+    {
+      "id": "X_1",
+      "feature": "X",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 20.0,
+      "actual_mm": 20,
+      "status": "matched"
+    },
+    {
+      "id": "X_2",
+      "feature": "X",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 24.0,
+      "actual_mm": 24,
+      "status": "matched"
+    },
+    {
+      "id": "X_3",
+      "feature": "X",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 36.0,
+      "actual_mm": 36,
+      "status": "matched"
+    },
+    {
+      "id": "X_4",
+      "feature": "X",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 30.0,
+      "actual_mm": 30,
+      "status": "matched"
+    },
+    {
+      "id": "X_5",
+      "feature": "X",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 18.0,
+      "actual_mm": 18,
+      "status": "matched"
+    },
+    {
+      "id": "X_6",
+      "feature": "X",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 12.0,
+      "actual_mm": 12,
+      "status": "matched"
+    },
+    {
+      "id": "Y_1",
+      "feature": "Y",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 18.0,
+      "actual_mm": 18,
+      "status": "matched"
+    },
+    {
+      "id": "Y_2",
+      "feature": "Y",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 32.0,
+      "actual_mm": 32,
+      "status": "matched"
+    },
+    {
+      "id": "Y_3",
+      "feature": "Y",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 32.0,
+      "actual_mm": 32,
+      "status": "matched"
+    },
+    {
+      "id": "THICKNESS",
+      "feature": "THICKNESS",
+      "views": [
+        "IX75_A"
+      ],
+      "expected_mm": 16.0,
+      "actual_mm": 16,
+      "status": "matched"
+    },
+    {
+      "id": "H1_D",
+      "feature": "H1",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 8.0,
+      "actual_mm": 8,
+      "status": "matched"
+    },
+    {
+      "id": "H1_CB",
+      "feature": "H1",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 15.0,
+      "actual_mm": 15,
+      "status": "matched"
+    },
+    {
+      "id": "H1_STEP",
+      "feature": "H1",
+      "views": [
+        "IX75_A"
+      ],
+      "expected_mm": 6.0,
+      "actual_mm": 6,
+      "status": "matched"
+    },
+    {
+      "id": "H2_D",
+      "feature": "H2",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 10.0,
+      "actual_mm": 10,
+      "status": "matched"
+    },
+    {
+      "id": "H2_DEPTH",
+      "feature": "H2",
+      "views": [
+        "IX75_B"
+      ],
+      "expected_mm": 9.0,
+      "actual_mm": 9,
+      "status": "matched"
+    },
+    {
+      "id": "H3_D",
+      "feature": "H3",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 30.0,
+      "actual_mm": 30,
+      "status": "matched"
+    },
+    {
+      "id": "S1_WIDTH",
+      "feature": "S1",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 12.0,
+      "actual_mm": 12,
+      "status": "matched"
+    }
+  ],
+  "relations": [
+    [
+      "LENGTH",
+      "requires",
+      "LENGTH"
+    ],
+    [
+      "LENGTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "LENGTH",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "WIDTH",
+      "requires",
+      "WIDTH"
+    ],
+    [
+      "WIDTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "WIDTH",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "X",
+      "requires",
+      "X_1"
+    ],
+    [
+      "X_1",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "X_1",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "X",
+      "requires",
+      "X_2"
+    ],
+    [
+      "X_2",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "X_2",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "X",
+      "requires",
+      "X_3"
+    ],
+    [
+      "X_3",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "X_3",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "X",
+      "requires",
+      "X_4"
+    ],
+    [
+      "X_4",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "X_4",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "X",
+      "requires",
+      "X_5"
+    ],
+    [
+      "X_5",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "X_5",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "X",
+      "requires",
+      "X_6"
+    ],
+    [
+      "X_6",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "X_6",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "Y",
+      "requires",
+      "Y_1"
+    ],
+    [
+      "Y_1",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "Y_1",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "Y",
+      "requires",
+      "Y_2"
+    ],
+    [
+      "Y_2",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "Y_2",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "Y",
+      "requires",
+      "Y_3"
+    ],
+    [
+      "Y_3",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "Y_3",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "THICKNESS",
+      "requires",
+      "THICKNESS"
+    ],
+    [
+      "THICKNESS",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "THICKNESS",
+      "placed_in",
+      "IX75_A"
+    ],
+    [
+      "H1",
+      "requires",
+      "H1_D"
+    ],
+    [
+      "H1_D",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H1_D",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "H1",
+      "requires",
+      "H1_CB"
+    ],
+    [
+      "H1_CB",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H1_CB",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "H1",
+      "requires",
+      "H1_STEP"
+    ],
+    [
+      "H1_STEP",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H1_STEP",
+      "placed_in",
+      "IX75_A"
+    ],
+    [
+      "H2",
+      "requires",
+      "H2_D"
+    ],
+    [
+      "H2_D",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H2_D",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "H2",
+      "requires",
+      "H2_DEPTH"
+    ],
+    [
+      "H2_DEPTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H2_DEPTH",
+      "placed_in",
+      "IX75_B"
+    ],
+    [
+      "H3",
+      "requires",
+      "H3_D"
+    ],
+    [
+      "H3_D",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H3_D",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "S1",
+      "requires",
+      "S1_WIDTH"
+    ],
+    [
+      "S1_WIDTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "S1_WIDTH",
+      "placed_in",
+      "IX75_FRONT"
+    ]
+  ],
+  "standards": {
+    "sheet_size": {
+      "standard": "GB/T 14689-2008",
+      "clause": "3.1、3.2，表1—3"
+    },
+    "scale_series": {
+      "standard": "GB/T 14690-1993",
+      "clause": "4.1、4.2，表1、表2"
+    },
+    "values_units": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "3.1—3.3"
+    },
+    "same_dimension": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "3.4"
+    },
+    "extension": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "4.1.1、4.1.3、4.1.4"
+    },
+    "dimension_line": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "4.2.1、4.2.2，图9"
+    },
+    "radial_leader": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "4.2.3，图12、13"
+    },
+    "small_dimension": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "4.2.6、4.3.1、4.3.2"
+    },
+    "no_line_through_digits": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "4.3.4，图24"
+    },
+    "diameter_radius": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "5.2、5.7"
+    },
+    "cut_name": {
+      "standard": "GB/T 4458.6-2002",
+      "clause": "6.1—6.3"
+    },
+    "repeat_group": {
+      "standard": "GB/T 16675.2-2012",
+      "clause": "4.1.1、4.2.2"
+    },
+    "limit_deviation": {
+      "standard": "GB/T 4458.5-2003",
+      "clause": "4.1.1—4.1.6"
+    }
+  },
+  "policy_sha256": "dee02a44a50d9de2865e0ccdae62cf5bc6457139390c9effbe14d97ee5d29543",
+  "hole_check": {},
+  "periodic_seams": [],
+  "clamp": null,
+  "limited_scope": null,
+  "reconstruction": {
+    "symmetric_difference_mm3": 0.0,
+    "source_volume_mm3": 232466.08135090736,
+    "rebuilt_volume_mm3": 232466.0813509075,
+    "displayed": {
+      "size": [
+        160,
+        100,
+        16
+      ],
+      "holes": [
+        {
+          "x": 20,
+          "y": 18,
+          "diameter": 8,
+          "depth": 16,
+          "side": "top",
+          "cbore": {
+            "diameter": 15,
+            "depth": 6
+          }
+        },
+        {
+          "x": 140,
+          "y": 18,
+          "diameter": 8,
+          "depth": 16,
+          "side": "top",
+          "cbore": {
+            "diameter": 15,
+            "depth": 6
+          }
+        },
+        {
+          "x": 20,
+          "y": 82,
+          "diameter": 8,
+          "depth": 16,
+          "side": "top",
+          "cbore": {
+            "diameter": 15,
+            "depth": 6
+          }
+        },
+        {
+          "x": 140,
+          "y": 82,
+          "diameter": 8,
+          "depth": 16,
+          "side": "top",
+          "cbore": {
+            "diameter": 15,
+            "depth": 6
+          }
+        },
+        {
+          "x": 44,
+          "y": 50,
+          "diameter": 10,
+          "depth": 9,
+          "side": "top"
+        },
+        {
+          "x": 80,
+          "y": 50,
+          "diameter": 30,
+          "depth": 16,
+          "side": "top"
+        }
+      ],
+      "slots": [
+        {
+          "a": [
+            110,
+            50
+          ],
+          "b": [
+            128,
+            50
+          ],
+          "width": 12
+        }
+      ]
+    },
+    "rebuilt_sha256": "96266b82411f9236c0d719f4fa5ca5be9a29b9e30dbc14110e3361da93a37515"
+  },
+  "view_checks": [
+    {
+      "sheet": "PLATE",
+      "views": [
+        "IX75_FRONT",
+        "IX75_A"
+      ],
+      "separating_gap_mm": 59.3
+    },
+    {
+      "sheet": "PLATE",
+      "views": [
+        "IX75_FRONT",
+        "IX75_B"
+      ],
+      "separating_gap_mm": 160.3
+    },
+    {
+      "sheet": "PLATE",
+      "views": [
+        "IX75_A",
+        "IX75_B"
+      ],
+      "separating_gap_mm": 56.3
+    }
+  ],
+  "proposal_checks": [
+    {
+      "candidate": "d:envelope/width.length",
+      "check": "width.length",
+      "value": 160.0,
+      "occt_mm": 160.0,
+      "status": "matched"
+    },
+    {
+      "candidate": "d:envelope/depth.length",
+      "check": "depth.length",
+      "value": 100.0,
+      "occt_mm": 100.0,
+      "status": "matched"
+    },
+    {
+      "candidate": "d:envelope/height.length",
+      "check": "height.length",
+      "value": 16.0,
+      "occt_mm": 16.0,
+      "status": "matched"
+    }
+  ],
+  "design_confirmation": [
+    "材料、配合、公差与表面要求"
+  ],
+  "interference": null,
+  "layout": {
+    "strategy": "孔槽板主视图、关联孔径与深度剖视",
+    "proposal_risks": {
+      "label_crowded": 1
+    },
+    "pages": 1,
+    "native_views": 3
+  }
+}

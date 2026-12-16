@@ -5,13 +5,14 @@ from collections import Counter
 from contextlib import closing
 from http.client import HTTPException
 import json
+import os
 from pathlib import Path
 import sqlite3
 import subprocess
 import sys
 from uuid import uuid4
 
-from cad_pipeline import batch
+from cad_pipeline import ENGINE, ENGINES, batch
 from cad_pipeline.storage import atomic_json, catalog, connect, now, writer
 
 
@@ -35,7 +36,7 @@ def parser():
     web = subs.add_parser("serve", help="启动本机零件库、审图、数据集和评测工作台")
     web.add_argument("--work-dir", type=Path, default=Path(".pipeline"))
     web.add_argument("--port", type=positive, default=8765)
-    review = subs.add_parser("review", help="恢复库存的自动审图和修图")
+    review = subs.add_parser("review", help="核验库存图纸并读取制图引擎的审图结论")
     review.add_argument("--work-dir", type=Path, default=Path(".pipeline"))
     review.add_argument("--workers", type=positive, default=3)
     review.add_argument("--sha", action="append", default=[])
@@ -112,7 +113,8 @@ def parser():
             )
             sub.add_argument("--workers", type=positive, default=1, help="并行几何进程数，默认 1")
             sub.add_argument(
-                "--part-timeout", type=positive, default=180, help="单件转换超时秒数，默认 180"
+                "--part-timeout", type=positive, default=900 if ENGINE=="nx75" else 180,
+                help="单件转换超时秒数，NX 7.5 默认 900，interX 默认 180"
             )
         if name == "status":
             sub.add_argument("--details", action="store_true", help="显示逐个模型、来源和失败原因")
@@ -129,6 +131,9 @@ def parser():
                     type=Path,
                     help="按 STEP SHA-256 关联署名与许可的 JSON，默认 data/attribution.json",
                 )
+    for command in subs.choices.values():
+        command.add_argument("--engine", choices=list(ENGINES), default=ENGINE,
+                             help="制图引擎，默认 NX 7.5，可用 CAD_DRAWING_ENGINE 或 --engine interx 指定旧引擎")
     return cli
 
 
@@ -195,8 +200,7 @@ def run_batch(db, root, args):
         review_inputs.extend(list(acquired)[:room])
     if review_inputs:
         print("[stage] review", file=sys.stderr)
-    report["reviews"] = review_batch(root, review_inputs, getattr(args, "workers", 1),
-                                     retry_returned=bool(getattr(args, "retry_failed", False)))
+    report["reviews"] = review_batch(root, review_inputs, getattr(args, "workers", 1))
     report["remaining"] = dict(
         fetch=report["fetch_limit"] - (report["new_models"] if args.fill else len(report["fetch"])),
         convert=report["convert_limit"] - (report["converted"] if args.fill else len(report["convert"])),
@@ -229,6 +233,10 @@ def run_batch(db, root, args):
 
 def main(argv=None):
     args = parser().parse_args(argv)
+    if args.engine != ENGINE:
+        # Each process retains one immutable recipe, including workbench subprocesses.
+        return subprocess.call([sys.executable, __file__, *(sys.argv[1:] if argv is None else argv)],
+                               env=dict(os.environ, CAD_DRAWING_ENGINE=args.engine))
     root = getattr(args, "work_dir", Path(".pipeline")).resolve()
     try:
         if args.command == "score-step":
@@ -259,7 +267,7 @@ def main(argv=None):
                 raise ValueError("请求的模型尚未成功转换")
             results = review_batch(root, args.sha or stock, args.workers)
             result = dict(outcomes=dict(Counter(r["state"] for r in results)), reviews=results)
-            code = int(bool(result["outcomes"].get("pending")))
+            code = int(any(state in result["outcomes"] for state in ("needs_revision", "needs_input", "pending")))
         elif args.command in {"backup", "restore", "verify-workbench"}:
             from cad_pipeline.workbench import maintenance
             from cad_pipeline.workbench.library import Library

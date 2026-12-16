@@ -10,6 +10,7 @@ import subprocess
 import sys
 from uuid import uuid4
 
+from .. import ENGINE
 from ..storage import now
 from .library import ROOT, fingerprint
 
@@ -85,6 +86,8 @@ def batch_args(lib, source, req):
         "utf8",
         str(ROOT / "pipeline.py"),
         "run",
+        "--engine",
+        ENGINE,
         "--work-dir",
         str(lib.work),
         "--fetch-count",
@@ -178,6 +181,8 @@ def install(lib, req):
             "utf8",
             str(ROOT / "pipeline.py"),
             "scheduled-run",
+            "--engine",
+            ENGINE,
             "--work-dir",
             str(lib.work),
             "--id",

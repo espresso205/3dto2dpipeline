@@ -1,0 +1,528 @@
+{
+  "schema": "cad-drafting.independent-drawing-review/1",
+  "status": "needs_revision",
+  "passed": false,
+  "mechanical_checks_passed": false,
+  "complete_review_passed": false,
+  "needs_human_review": true,
+  "source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "expected_source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "issues": [
+    {
+      "code": "dxf_text_too_small",
+      "message": "DXF 实际文字/尺寸缓存字高低于纸面下限。",
+      "severity": "error",
+      "repairable": true,
+      "file": "assembly_bom_1.dxf",
+      "count": 95,
+      "samples": [
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 2.6,
+          "text": "UNASSIGNED  |  FIRST ANGLE  |  UNITS: mm"
+        },
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "Nominal geometry from STEP. Tolerances, material and finish: unspecified."
+        },
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "Review dimensions and manufacturing requirements before production."
+        },
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "CENTER: cylinder axes / circle centers; HIDDEN: occluded edges."
+        },
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "All dimensions in mm. Sheet coordinates are scaled; do not scale the drawing."
+        },
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 3.0,
+          "text": "DRAWING: UNASSIGNED"
+        },
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "REV: DRAFT    SHEET: 2/3    A3 LANDSCAPE"
+        },
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "STEP PROJECTION / DESIGN REVIEW"
+        },
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 2.4,
+          "text": "Quantities come from explicit STEP instance references, not equal-volume or equal-shape guesses."
+        },
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "Item"
+        },
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "STEP definition"
+        },
+        {
+          "file": "assembly_bom_1.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "Name from source"
+        }
+      ],
+      "measurement": "DXF text height, including transformed block text; cap height may differ from PDF em"
+    },
+    {
+      "code": "dxf_text_too_small",
+      "message": "DXF 实际文字/尺寸缓存字高低于纸面下限。",
+      "severity": "error",
+      "repairable": true,
+      "file": "assembly_bom_2.dxf",
+      "count": 23,
+      "samples": [
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 2.6,
+          "text": "UNASSIGNED  |  FIRST ANGLE  |  UNITS: mm"
+        },
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "Nominal geometry from STEP. Tolerances, material and finish: unspecified."
+        },
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "Review dimensions and manufacturing requirements before production."
+        },
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "CENTER: cylinder axes / circle centers; HIDDEN: occluded edges."
+        },
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "All dimensions in mm. Sheet coordinates are scaled; do not scale the drawing."
+        },
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 3.0,
+          "text": "DRAWING: UNASSIGNED"
+        },
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "REV: DRAFT    SHEET: 3/3    A3 LANDSCAPE"
+        },
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "STEP PROJECTION / DESIGN REVIEW"
+        },
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 2.4,
+          "text": "Quantities come from explicit STEP instance references, not equal-volume or equal-shape guesses."
+        },
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "Item"
+        },
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "STEP definition"
+        },
+        {
+          "file": "assembly_bom_2.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "Name from source"
+        }
+      ],
+      "measurement": "DXF text height, including transformed block text; cap height may differ from PDF em"
+    },
+    {
+      "code": "dxf_text_too_small",
+      "message": "DXF 实际文字/尺寸缓存字高低于纸面下限。",
+      "severity": "error",
+      "repairable": true,
+      "file": "drawing.dxf",
+      "count": 18,
+      "samples": [
+        {
+          "file": "drawing.dxf",
+          "type": "TEXT",
+          "height_mm": 2.6,
+          "text": "UNASSIGNED  |  FIRST ANGLE  |  UNITS: mm"
+        },
+        {
+          "file": "drawing.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "Nominal geometry from STEP. Tolerances, material and finish: unspecified."
+        },
+        {
+          "file": "drawing.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "Review dimensions and manufacturing requirements before production."
+        },
+        {
+          "file": "drawing.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "CENTER: cylinder axes / circle centers; HIDDEN: occluded edges."
+        },
+        {
+          "file": "drawing.dxf",
+          "type": "TEXT",
+          "height_mm": 2.2,
+          "text": "All dimensions in mm. Sheet coordinates are scaled; do not scale the drawing."
+        },
+        {
+          "file": "drawing.dxf",
+          "type": "TEXT",
+          "height_mm": 3.0,
+          "text": "DRAWING: UNASSIGNED"
+        },
+        {
+          "file": "drawing.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "REV: DRAFT    SHEET: 1/3    A3 LANDSCAPE"
+        },
+        {
+          "file": "drawing.dxf",
+          "type": "TEXT",
+          "height_mm": 2.5,
+          "text": "STEP PROJECTION / DESIGN REVIEW"
+        },
+        {
+          "file": "drawing.dxf",
+          "type": "MTEXT",
+          "height_mm": 2.5,
+          "text": "15"
+        },
+        {
+          "file": "drawing.dxf",
+          "type": "MTEXT",
+          "height_mm": 2.5,
+          "text": "28.5"
+        },
+        {
+          "file": "drawing.dxf",
+          "type": "TEXT",
+          "height_mm": 2.8,
+          "text": "FRONT   1:1"
+        },
+        {
+          "file": "drawing.dxf",
+          "type": "MTEXT",
+          "height_mm": 2.5,
+          "text": "55"
+        }
+      ],
+      "measurement": "DXF text height, including transformed block text; cap height may differ from PDF em"
+    }
+  ],
+  "questions": [],
+  "question_candidates": [],
+  "repairable": true,
+  "checks": [
+    {
+      "check": "source_sha256",
+      "status": "passed",
+      "expected": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+      "actual": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26"
+    },
+    {
+      "check": "artifacts_present",
+      "status": "passed",
+      "counts": {
+        ".svg": 0,
+        ".pdf": 4,
+        ".dxf": 3
+      }
+    },
+    {
+      "check": "pdf_reopen",
+      "status": "passed",
+      "file": "assembly_bom_1.pdf"
+    },
+    {
+      "check": "pdf_reopen",
+      "status": "passed",
+      "file": "assembly_bom_2.pdf"
+    },
+    {
+      "check": "pdf_reopen",
+      "status": "passed",
+      "file": "drawing.pdf"
+    },
+    {
+      "check": "pdf_reopen",
+      "status": "passed",
+      "file": "drawing_set.pdf"
+    },
+    {
+      "check": "pdf_text_bounds",
+      "status": "not_checked",
+      "checked": 0,
+      "scope": "searchable PDF text spans; paper boundary, not inner frame or leader geometry"
+    },
+    {
+      "check": "dxf_reopen",
+      "status": "passed",
+      "file": "assembly_bom_1.dxf",
+      "errors": 0,
+      "repairs": 0
+    },
+    {
+      "check": "dxf_reopen",
+      "status": "passed",
+      "file": "assembly_bom_2.dxf",
+      "errors": 0,
+      "repairs": 0
+    },
+    {
+      "check": "dxf_reopen",
+      "status": "passed",
+      "file": "drawing.dxf",
+      "errors": 0,
+      "repairs": 0
+    },
+    {
+      "check": "dxf_text_height",
+      "status": "failed",
+      "checked": 139,
+      "minimum_mm": 3.5
+    },
+    {
+      "check": "dimension_text_readback",
+      "status": "passed",
+      "checked": 6
+    },
+    {
+      "check": "independent_dimension_measurements",
+      "status": "not_checked",
+      "checked": 0,
+      "expected": 0
+    }
+  ],
+  "uncovered_checks": [
+    "all_model_edge_and_leader_crossings",
+    "complete_feature_coverage",
+    "functional_datums_and_manufacturing_intent",
+    "independent_source_dimension_mapping",
+    "pdf_text_bounds:assembly_bom_1.pdf:1:outlined_text",
+    "pdf_text_bounds:assembly_bom_2.pdf:1:outlined_text",
+    "pdf_text_bounds:drawing.pdf:1:outlined_text",
+    "pdf_text_bounds:drawing_set.pdf:1:outlined_text",
+    "pdf_text_bounds:drawing_set.pdf:2:outlined_text",
+    "pdf_text_bounds:drawing_set.pdf:3:outlined_text",
+    "persistent_native_model_association"
+  ],
+  "artifacts": [
+    {
+      "path": "assembly_bom_1.pdf",
+      "sha256": "1212e5d29020e39f33763fd4d4867c1365603093288dbf17109cb871108d16a4",
+      "size_bytes": 297118
+    },
+    {
+      "path": "assembly_bom_2.pdf",
+      "sha256": "42686cae5281a7ad83f5e4c6eaad091368c62a831e8b9a83f79703884f71fd92",
+      "size_bytes": 221284
+    },
+    {
+      "path": "drawing.pdf",
+      "sha256": "48c9540a6763b9cef7bf42a636d255f717d539b7f2a6ac0d6d623ce022c2bbcf",
+      "size_bytes": 193102
+    },
+    {
+      "path": "drawing_set.pdf",
+      "sha256": "790c21aa5ff9cd627617cc23f7e52c97b1bb094f8c88ab7558180fb136a3d63a",
+      "size_bytes": 710216
+    },
+    {
+      "path": "assembly_bom_1.dxf",
+      "sha256": "abc01891b6016a47abbd9d336bbd134723e0f6378245fe2931640dd5a33a2bf2",
+      "size_bytes": 88950
+    },
+    {
+      "path": "assembly_bom_2.dxf",
+      "sha256": "bc59c1a709163c9f8cfefff636dc23c5f885363a38ded5f6ee880660d0a8d471",
+      "size_bytes": 75888
+    },
+    {
+      "path": "drawing.dxf",
+      "sha256": "1845fc3e4eb7e7875c8f681fd76134a95c94f3d2b00d3a04c6ce04a2f1972068",
+      "size_bytes": 520088
+    }
+  ],
+  "pdf_pages": [
+    {
+      "file": "assembly_bom_1.pdf",
+      "page": 1,
+      "paper_mm": [
+        419.9999881320529,
+        297.0000023735894
+      ],
+      "vector_paths": 128,
+      "raster_images": 0,
+      "searchable_text_spans": 0
+    },
+    {
+      "file": "assembly_bom_2.pdf",
+      "page": 1,
+      "paper_mm": [
+        419.9999881320529,
+        297.0000023735894
+      ],
+      "vector_paths": 38,
+      "raster_images": 0,
+      "searchable_text_spans": 0
+    },
+    {
+      "file": "drawing.pdf",
+      "page": 1,
+      "paper_mm": [
+        419.9999881320529,
+        297.0000023735894
+      ],
+      "vector_paths": 2035,
+      "raster_images": 0,
+      "searchable_text_spans": 0
+    },
+    {
+      "file": "drawing_set.pdf",
+      "page": 1,
+      "paper_mm": [
+        419.9999881320529,
+        297.0000023735894
+      ],
+      "vector_paths": 2035,
+      "raster_images": 0,
+      "searchable_text_spans": 0
+    },
+    {
+      "file": "drawing_set.pdf",
+      "page": 2,
+      "paper_mm": [
+        419.9999881320529,
+        297.0000023735894
+      ],
+      "vector_paths": 128,
+      "raster_images": 0,
+      "searchable_text_spans": 0
+    },
+    {
+      "file": "drawing_set.pdf",
+      "page": 3,
+      "paper_mm": [
+        419.9999881320529,
+        297.0000023735894
+      ],
+      "vector_paths": 38,
+      "raster_images": 0,
+      "searchable_text_spans": 0
+    }
+  ],
+  "dimensions": [
+    {
+      "file": "drawing.dxf",
+      "handle": "3CD",
+      "dimtype": 0,
+      "measured_value_mm": 15.000000000004377,
+      "rendered_text": [
+        "15"
+      ],
+      "rendered_value_mm": 15.0
+    },
+    {
+      "file": "drawing.dxf",
+      "handle": "3DC",
+      "dimtype": 0,
+      "measured_value_mm": 28.500000000000057,
+      "rendered_text": [
+        "28.5"
+      ],
+      "rendered_value_mm": 28.5
+    },
+    {
+      "file": "drawing.dxf",
+      "handle": "690",
+      "dimtype": 0,
+      "measured_value_mm": 54.999999999999986,
+      "rendered_text": [
+        "55"
+      ],
+      "rendered_value_mm": 55.0
+    },
+    {
+      "file": "drawing.dxf",
+      "handle": "7F3",
+      "dimtype": 3,
+      "measured_value_mm": 18.40000000000003,
+      "rendered_text": [
+        "Ø18.4"
+      ],
+      "rendered_value_mm": 18.4
+    },
+    {
+      "file": "drawing.dxf",
+      "handle": "7FE",
+      "dimtype": 3,
+      "measured_value_mm": 17.999999999999975,
+      "rendered_text": [
+        "Ø18"
+      ],
+      "rendered_value_mm": 18.0
+    },
+    {
+      "file": "drawing.dxf",
+      "handle": "809",
+      "dimtype": 3,
+      "measured_value_mm": 11.999999999999954,
+      "rendered_text": [
+        "Ø12"
+      ],
+      "rendered_value_mm": 12.0
+    }
+  ],
+  "native_validation_passed": false,
+  "manufacturing_release": false,
+  "scope": "Saved derived artifacts only. Passed means mechanical checks passed, not complete geometry/intent/standards/native verification. Repeated text or similar views is not judged duplicate without feature identity."
+}

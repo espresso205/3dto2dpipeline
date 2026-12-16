@@ -1,0 +1,750 @@
+{
+  "source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "version": "0.3.12",
+  "solids": [
+    {
+      "index": 0,
+      "volume_mm3": 33.51032163829113,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 1,
+      "volume_mm3": 33.51032163829113,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 2,
+      "volume_mm3": 33.51032163829114,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 3,
+      "volume_mm3": 33.510321638291124,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 4,
+      "volume_mm3": 33.510321638291124,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 5,
+      "volume_mm3": 33.51032163829114,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 6,
+      "volume_mm3": 33.51032163829114,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 7,
+      "volume_mm3": 0.556090779522729,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.1,
+            6.7572665093,
+            -3.2541280434
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 8,
+      "volume_mm3": 0.5560603190721163,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.1,
+            1.6689070047,
+            -7.3119593414
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 9,
+      "volume_mm3": 0.5560603189515088,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.1,
+            -4.6761735139,
+            -5.8637361185
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 10,
+      "volume_mm3": 0.5560603189473996,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.1,
+            -7.5,
+            0.0
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 11,
+      "volume_mm3": 0.5560603189421955,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.1,
+            -4.6761735139,
+            5.8637361185
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 12,
+      "volume_mm3": 0.5560603191006415,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.1,
+            1.6689070047,
+            7.3119593414
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 13,
+      "volume_mm3": 0.5560603152216056,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.1,
+            6.7572665093,
+            3.2541280434
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 14,
+      "volume_mm3": 0.5560907795227276,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.0,
+            6.7572665093,
+            3.2541280434
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 15,
+      "volume_mm3": 0.5560603190721177,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.0,
+            1.6689070047,
+            7.3119593414
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 16,
+      "volume_mm3": 0.5560603189515048,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.0,
+            -4.6761735139,
+            5.8637361185
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 17,
+      "volume_mm3": 0.5560603189473997,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.0,
+            -7.5,
+            0.0
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 18,
+      "volume_mm3": 0.5560603189421955,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.0,
+            -4.6761735139,
+            -5.8637361185
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 19,
+      "volume_mm3": 0.5560603191006415,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.0,
+            1.6689070047,
+            -7.3119593414
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 20,
+      "volume_mm3": 0.5560603152216056,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            0.0,
+            6.7572665093,
+            -3.2541280434
+          ],
+          "diameter": 0.5,
+          "depth": 0.1,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 21,
+      "volume_mm3": 0.0720792770633006,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 22,
+      "volume_mm3": 0.07207927706337253,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 23,
+      "volume_mm3": 0.07207927706337255,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 24,
+      "volume_mm3": 0.07207927706337255,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 25,
+      "volume_mm3": 0.07207927706337253,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 26,
+      "volume_mm3": 0.07207927706337254,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 27,
+      "volume_mm3": 0.07207927706337253,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 28,
+      "volume_mm3": 69.87680484194216,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            3.3,
+            0.0,
+            0.0
+          ],
+          "diameter": 11.0,
+          "depth": 0.3,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": {
+            "diameter": 12.0,
+            "depth": 0.1
+          },
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 29,
+      "volume_mm3": 69.87680484194216,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            -3.3,
+            0.0,
+            0.0
+          ],
+          "diameter": 11.0,
+          "depth": 0.3,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": {
+            "diameter": 12.0,
+            "depth": 0.1
+          },
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 30,
+      "volume_mm3": 800.2745195796181,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            -3.5,
+            0.0,
+            0.0
+          ],
+          "diameter": 18.0,
+          "depth": 1.58,
+          "bottom": "unknown",
+          "cbore": null,
+          "spotface": {
+            "diameter": 18.4,
+            "depth": 0.3
+          },
+          "csink": null
+        },
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            3.5,
+            0.0,
+            0.0
+          ],
+          "diameter": 18.0,
+          "depth": 1.58,
+          "bottom": "unknown",
+          "cbore": null,
+          "spotface": {
+            "diameter": 18.4,
+            "depth": 0.3
+          },
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 31,
+      "volume_mm3": 706.4654721138593,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            8.5,
+            0.0,
+            0.0
+          ],
+          "diameter": 8.0,
+          "depth": 12.0,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    },
+    {
+      "index": 32,
+      "volume_mm3": 19.257193253217515,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 33,
+      "volume_mm3": 19.25719325321689,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    },
+    {
+      "index": 34,
+      "volume_mm3": 3569.331020092447,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "location": [
+            0.0,
+            21.2,
+            -10.0
+          ],
+          "diameter": 5.0,
+          "depth": 2.7,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "location": [
+            0.0,
+            -21.2,
+            -10.0
+          ],
+          "diameter": 5.0,
+          "depth": 2.7,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "location": [
+            -6.5,
+            0.0,
+            0.0
+          ],
+          "diameter": 22.0,
+          "depth": 7.5,
+          "bottom": "through",
+          "cbore": {
+            "diameter": 24.4,
+            "depth": 7.75
+          },
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": [
+        {
+          "axis": "z",
+          "leg1": 2.0,
+          "leg2": 2.0,
+          "angle": 45.0,
+          "at": [
+            -5.5,
+            -26.5,
+            -12.5
+          ],
+          "turned": false,
+          "corner": [
+            -6.5,
+            -27.5,
+            -12.5
+          ]
+        },
+        {
+          "axis": "z",
+          "leg1": 2.0,
+          "leg2": 2.0,
+          "angle": 45.0,
+          "at": [
+            -5.5,
+            26.5,
+            -12.5
+          ],
+          "turned": false,
+          "corner": [
+            -6.5,
+            27.5,
+            -12.5
+          ]
+        },
+        {
+          "axis": "z",
+          "leg1": 2.0,
+          "leg2": 2.0,
+          "angle": 45.0,
+          "at": [
+            5.5,
+            -26.5,
+            -12.5
+          ],
+          "turned": false,
+          "corner": [
+            6.5,
+            -27.5,
+            -12.5
+          ]
+        },
+        {
+          "axis": "z",
+          "leg1": 2.0,
+          "leg2": 2.0,
+          "angle": 45.0,
+          "at": [
+            5.5,
+            26.5,
+            -12.5
+          ],
+          "turned": false,
+          "corner": [
+            6.5,
+            27.5,
+            -12.5
+          ]
+        }
+      ]
+    }
+  ]
+}

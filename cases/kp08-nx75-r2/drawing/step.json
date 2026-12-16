@@ -1,0 +1,140 @@
+{
+  "source_sha256": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+  "reader": "OCCT STEPControl",
+  "solids": 35,
+  "bbox_mm": [
+    -6.5,
+    -27.5,
+    -15.0,
+    8.5,
+    27.5,
+    13.5
+  ],
+  "volume_sum_mm3": 5497.199482044542,
+  "bore_bbox_mm": [
+    -3.5,
+    -4.0,
+    -4.0,
+    8.5,
+    4.0,
+    4.0
+  ],
+  "mounting_cylinder_bounds_mm": [
+    [
+      -2.5,
+      -23.7,
+      -12.7,
+      2.5,
+      -18.7,
+      -10.0
+    ],
+    [
+      -2.5,
+      18.7,
+      -12.7,
+      2.5,
+      23.7,
+      -10.0
+    ]
+  ],
+  "side_slots_mm": [
+    [
+      6.1,
+      14.2,
+      -13.7,
+      6.1,
+      24.6,
+      -11.3
+    ],
+    [
+      6.1,
+      -24.6,
+      -13.7,
+      6.1,
+      -14.2,
+      -11.3
+    ]
+  ],
+  "chamfers_mm": [
+    [
+      -6.5,
+      25.5,
+      -15.0,
+      -4.5,
+      27.5,
+      -10.0
+    ],
+    [
+      4.5,
+      25.5,
+      -15.0,
+      6.5,
+      27.5,
+      -10.0
+    ],
+    [
+      -6.5,
+      -27.5,
+      -15.0,
+      -4.5,
+      -25.5,
+      -10.0
+    ],
+    [
+      4.5,
+      -27.5,
+      -15.0,
+      6.5,
+      -25.5,
+      -10.0
+    ]
+  ],
+  "interference": {
+    "scope": "inner ring vs outboard set screws",
+    "overlaps": [
+      {
+        "solid_indices": [
+          31,
+          32
+        ],
+        "volume_mm3": 13.803187
+      },
+      {
+        "solid_indices": [
+          31,
+          33
+        ],
+        "volume_mm3": 13.803187
+      }
+    ]
+  },
+  "expected_mm": {
+    "SHAFT_BORE": 8.0,
+    "SHAFT_CENTER_HEIGHT": 15.0,
+    "FOOT_DIAMETER": 5.0,
+    "FOOT_PITCH": 42.4,
+    "HOLE_PITCH": 42.4,
+    "TOTAL_WIDTH": 15.0,
+    "TOTAL_LENGTH": 55.0,
+    "TOTAL_HEIGHT": 28.5,
+    "INNER_RING_WIDTH": 12.0,
+    "OUTER_RING_WIDTH": 7.0,
+    "COLLAR_DIA": 12.0,
+    "SEAT_DIA": 22.0,
+    "FOOT_WIDTH": 13.0,
+    "WEB_GAP": 1.5,
+    "CHAMFER_SIZE": 2.0,
+    "SIDE_SLOT_LENGTH": 10.4,
+    "SIDE_SLOT_HEIGHT": 2.4,
+    "SIDE_SLOT_DEPTH": 0.4,
+    "SIDE_SLOT_END_MARGIN": 2.9,
+    "SIDE_SLOT_BASE_MARGIN": 1.3,
+    "HOLE_DIA": 5.0,
+    "RECESS_LENGTH": 10.0,
+    "RECESS_WIDTH": 8.3,
+    "RECESS_OFFSET": 1.3,
+    "FOOT_THICKNESS": 5.0,
+    "ROUND_DEPTH": 2.7,
+    "RECESS_DEPTH": 2.3
+  }
+}

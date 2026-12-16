@@ -1,0 +1,46 @@
+{
+  "source_sha256": "e59ca8da389decda17278fc5c21fc1ec9be0ba290f6ff203e2a2096c642459b6",
+  "expected_source_sha256": "e59ca8da389decda17278fc5c21fc1ec9be0ba290f6ff203e2a2096c642459b6",
+  "status": "needs_input",
+  "mechanical_checks_passed": true,
+  "manufacturing_release": false,
+  "complete_review_passed": false,
+  "native_validation_passed": true,
+  "needs_human_review": true,
+  "issues": [],
+  "dimensions_verified": 10,
+  "dimension_count": 10,
+  "questions": [
+    {
+      "prompt": "材料、配合、公差与表面要求"
+    }
+  ],
+  "scope": "名义几何与安装接口，保留设计确认。DXF、SVG 是图面轮廓，关联标注在 PRT 内。",
+  "uncovered_checks": [
+    "完整制造特征覆盖",
+    "公差、材料、粗糙度和签审",
+    "标注引线与文字的全页人工复核"
+  ],
+  "checks": [
+    {
+      "check": "NX 重开与关联",
+      "file": "nx-check.json",
+      "status": "passed"
+    },
+    {
+      "check": "图框及矢量线宽",
+      "file": "drawing.pdf",
+      "status": "passed"
+    },
+    {
+      "check": "视图边界与间距",
+      "file": "feature-graph.json",
+      "status": "passed"
+    },
+    {
+      "check": "独立尺寸校验 10/10",
+      "file": "step.json",
+      "status": "passed"
+    }
+  ]
+}

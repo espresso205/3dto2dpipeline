@@ -1,0 +1,384 @@
+{
+  "status": "passed",
+  "issues": [],
+  "dimensions": [
+    {
+      "id": "DIAMETER_OUTER",
+      "journal_id": "HANDLE R-2277",
+      "actual_mm": 12,
+      "x_mm": 185.370057685089,
+      "y_mm": 364.370057685089,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "Horizontal",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2187",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            0,
+            0,
+            36
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2187"
+      ]
+    },
+    {
+      "id": "THICKNESS",
+      "journal_id": "HANDLE R-2297",
+      "actual_mm": 36,
+      "x_mm": 115.45,
+      "y_mm": 182.5,
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2200",
+          "view": "IX75_TOP",
+          "pick_mm": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "object": "HANDLE R-2204",
+          "view": "IX75_TOP",
+          "pick_mm": [
+            0,
+            0,
+            36
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2200",
+        "HANDLE R-2204"
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "name": "R02",
+      "views": [
+        {
+          "id": "IX75_FRONT",
+          "bounds_mm": [
+            122.15,
+            301.15,
+            194.85,
+            373.85
+          ],
+          "out_of_date": false,
+          "matrix": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": 2.95005807200929,
+          "native_type": "BaseView",
+          "journal_id": "IX75_FRONT"
+        },
+        {
+          "id": "IX75_TOP",
+          "bounds_mm": [
+            122.15,
+            86.15,
+            194.85,
+            278.85
+          ],
+          "out_of_date": false,
+          "matrix": [
+            1,
+            0,
+            -1.22460635382238e-16,
+            -1.22460635382238e-16,
+            0,
+            -1,
+            0,
+            1,
+            0
+          ],
+          "scale": 2.95005807200929,
+          "native_type": "BaseView",
+          "journal_id": "IX75_TOP"
+        }
+      ],
+      "width_mm": 297,
+      "height_mm": 420
+    }
+  ],
+  "views": [
+    {
+      "id": "IX75_FRONT",
+      "bounds_mm": [
+        122.15,
+        301.15,
+        194.85,
+        373.85
+      ],
+      "out_of_date": false,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 2.95005807200929,
+      "native_type": "BaseView",
+      "journal_id": "IX75_FRONT",
+      "sheet": "R02"
+    },
+    {
+      "id": "IX75_TOP",
+      "bounds_mm": [
+        122.15,
+        86.15,
+        194.85,
+        278.85
+      ],
+      "out_of_date": false,
+      "matrix": [
+        1,
+        0,
+        -1.22460635382238e-16,
+        -1.22460635382238e-16,
+        0,
+        -1,
+        0,
+        1,
+        0
+      ],
+      "scale": 2.95005807200929,
+      "native_type": "BaseView",
+      "journal_id": "IX75_TOP",
+      "sheet": "R02"
+    }
+  ],
+  "workflow_review_state": "待盲建",
+  "paper_gate": {
+    "pages": [
+      {
+        "page": 1,
+        "size_mm": [
+          297.0000885009765,
+          419.9996005588107
+        ],
+        "frame_left_top_right_bottom_mm": [
+          25.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "frame_widths_mm": {
+          "left": 0.499992,
+          "right": 0.499992,
+          "top": 0.499992,
+          "bottom": 0.499992
+        },
+        "stroke_widths_mm": {
+          "0.250014": 2,
+          "0.499992": 1
+        },
+        "text_mode": "outlined_with_hidden_search_text",
+        "actual_frame_clearance_mm": 45.49958767361111,
+        "hidden_text_runs": 30,
+        "images": 0,
+        "issues": []
+      }
+    ],
+    "issues": []
+  },
+  "certificate_kind": "circular_disk",
+  "native_prt_source_sha256": "e54e5b7d3c60d31146117b165c35482bf0d426b05b462d0d050b76299a6133f7",
+  "native_receipt_sha256": "151dbb1fba80822aa5316da7adb32b9540d9e4fa5e11159bc3e1a6cc360d1f8a",
+  "host_version": "7.5.0.32",
+  "workflow_id": "UG75W_fd5b347c57a32f8be84550b6",
+  "job_id": "UG75J_000c2f79ff824982b73e",
+  "manufacturing_release": false,
+  "seam_proof": {
+    "raw_brep": {
+      "edges": [
+        {
+          "kind": "Linear",
+          "start": [
+            6,
+            -1.469576158977e-15,
+            0
+          ],
+          "end": [
+            6,
+            -1.469576158977e-15,
+            36.00000000000001
+          ]
+        },
+        {
+          "kind": "circle",
+          "center": [
+            0,
+            0,
+            36.00000000000001
+          ],
+          "radius": 6,
+          "axis_x": [
+            1,
+            0,
+            0
+          ],
+          "axis_y": [
+            0,
+            1,
+            0
+          ],
+          "full": true,
+          "start": [
+            6,
+            0,
+            36.00000000000001
+          ],
+          "mid": [
+            -6,
+            7.347638122934264e-16,
+            36.00000000000001
+          ],
+          "end": [
+            6,
+            -1.4695276245868527e-15,
+            36.00000000000001
+          ],
+          "sweep_rad": 6.283185307179586
+        },
+        {
+          "kind": "circle",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 6,
+          "axis_x": [
+            1,
+            0,
+            0
+          ],
+          "axis_y": [
+            0,
+            1,
+            0
+          ],
+          "full": true,
+          "start": [
+            6,
+            0,
+            0
+          ],
+          "mid": [
+            -6,
+            7.347638122934264e-16,
+            0
+          ],
+          "end": [
+            6,
+            -1.4695276245868527e-15,
+            0
+          ],
+          "sweep_rad": 6.283185307179586
+        }
+      ],
+      "faces": [
+        {
+          "kind": 16,
+          "point": [
+            0,
+            0,
+            18.000000000000004
+          ],
+          "direction": [
+            0,
+            0,
+            1
+          ],
+          "radius": 6,
+          "sense": 1,
+          "edges": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": 22,
+          "point": [
+            0,
+            0,
+            36.00000000000001
+          ],
+          "direction": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0,
+          "sense": 1,
+          "edges": [
+            1
+          ]
+        },
+        {
+          "kind": 22,
+          "point": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "radius": 0,
+          "sense": -1,
+          "edges": [
+            2
+          ]
+        }
+      ],
+      "volume_mm3": 4071.504079052372
+    },
+    "matches": [
+      {
+        "nx_edge": 0,
+        "nx_face": 0,
+        "step_cylinder": 0
+      }
+    ]
+  },
+  "source_sha256": "ce968b5a0747f918d5e24ad5c49751d2e16c308e0243c0ff3f477d6ea461d938",
+  "artifacts": {
+    "drawing.prt": "6195ef08d28c2b0bc68d3105b0c627a72672aa6c61acf16d30966f0c85b3d137",
+    "drawing.pdf": "deaad8ddbbe81b96cf9b4ae98590c9d676dede42086614377229f3689ff93991"
+  }
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "file": "KP08-01.dxf",
+    "size_mm": [
+      420,
+      297
+    ],
+    "primitives": {
+      "LINE": 3893,
+      "SPLINE": 96
+    },
+    "lineweights_mm": [
+      0.25,
+      0.5
+    ],
+    "audit_errors": 0,
+    "audit_fixes": 0
+  },
+  {
+    "file": "KP08-02.dxf",
+    "size_mm": [
+      420,
+      297
+    ],
+    "primitives": {
+      "LINE": 2192,
+      "SPLINE": 24
+    },
+    "lineweights_mm": [
+      0.25,
+      0.5
+    ],
+    "audit_errors": 0,
+    "audit_fixes": 0
+  }
+]

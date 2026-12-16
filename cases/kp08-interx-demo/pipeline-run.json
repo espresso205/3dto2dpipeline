@@ -1,0 +1,46 @@
+{
+  "run_id": "13df7ebc943e40588117cb2247fa0b48",
+  "started": "2026-12-12T14:14:48+00:00",
+  "counting": "attempt",
+  "fetch_limit": 1,
+  "convert_limit": 1,
+  "fetch": [
+    {
+      "keyword": "",
+      "origin": "file:///E:/3dto2dpipeline/cases/kp08-interx-demo",
+      "revision": "1796973289579023700-1229331",
+      "path": "KP08.step",
+      "status": "fetched",
+      "sha": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+      "new_model": true,
+      "detail": null
+    }
+  ],
+  "convert": [
+    {
+      "sha": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+      "status": "converted",
+      "detail": null,
+      "seconds": 7.141
+    }
+  ],
+  "errors": [],
+  "scope": "source",
+  "new_models": 1,
+  "converted": 1,
+  "reviews": [
+    {
+      "sha": "36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26",
+      "revision": "P-36db30999125-812047fb6d0f",
+      "state": "needs_revision",
+      "mechanical_checks_passed": false,
+      "manufacturing_release": false,
+      "report": "E:\\3dto2dpipeline\\.pipeline\\kp08-interx-handoff\\drawings\\interx-step-915595c\\36db30999125844222fce7c15c9e49a91fec92cd5776f96207fa4c2c48527e26\\upstream-review.json"
+    }
+  ],
+  "remaining": {
+    "fetch": 0,
+    "convert": 0
+  },
+  "finished": "2026-12-12T14:15:05+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "interx.drawing-layout-qa/1",
+  "path": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\layout_qa.json",
+  "pages": [
+    {
+      "pdf": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\drawing.pdf",
+      "text_bounds_checked": 19,
+      "pdf_vectors": 2035,
+      "raster_images": 0,
+      "dimension_count": 6
+    },
+    {
+      "pdf": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_1.pdf",
+      "text_bounds_checked": 96,
+      "pdf_vectors": 128,
+      "raster_images": 0,
+      "dimension_count": 0
+    },
+    {
+      "pdf": "E:\\3dto2dpipeline\\cases\\kp08-interx-demo\\drawing\\assembly_bom_2.pdf",
+      "text_bounds_checked": 24,
+      "pdf_vectors": 38,
+      "raster_images": 0,
+      "dimension_count": 0
+    }
+  ],
+  "text_overlap_candidates": 0,
+  "out_of_frame_text": 0,
+  "overlaps": [],
+  "outside": [],
+  "passed": true,
+  "scope": "filled vector text bounding boxes and paper margins; excludes line-over-text, leader crossings, missing feature semantics and GD&T"
+}

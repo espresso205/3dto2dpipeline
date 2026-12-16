@@ -15,6 +15,9 @@ class Conflict(ValueError):
 
 
 def status(lib, rev, report=None):
+    if rev.upstream_manifest:
+        upstream = report["upstream_review"] if report else rev.upstream_report()
+        return upstream["status"]
     history = lib.decisions(rev.id)
     decision = next((item for item in history if item["action"] in {"returned", "withdrawn"}), None)
     if decision:
