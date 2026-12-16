@@ -1,24 +1,41 @@
-"""Independent KP08 checks, using OCCT on the STEP instead of NX drawing values."""
+"""Measure original STEP geometry independently of the NX drawing."""
 
 from __future__ import annotations
 
 import sys
-from math import isclose
+from itertools import combinations
+from math import dist, isclose, isfinite, pi, sumprod, tau
 from pathlib import Path
 
 from OCP.Bnd import Bnd_Box
-from OCP.BRepAdaptor import BRepAdaptor_Surface
+from OCP.BRep import BRep_Tool
+from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
 from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
 from OCP.BRepBndLib import BRepBndLib
+from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.BRepGProp import BRepGProp
-from OCP.GeomAbs import GeomAbs_Cylinder, GeomAbs_Plane
+from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Cylinder, GeomAbs_Line, GeomAbs_Plane
+from OCP.gp import gp_Vec
 from OCP.GProp import GProp_GProps
 from OCP.IFSelect import IFSelect_RetDone
 from OCP.STEPControl import STEPControl_Reader
-from OCP.TopAbs import TopAbs_FACE, TopAbs_SOLID
+from OCP.TopAbs import (
+    TopAbs_COMPOUND,
+    TopAbs_EDGE,
+    TopAbs_FACE,
+    TopAbs_FORWARD,
+    TopAbs_REVERSED,
+    TopAbs_SHELL,
+    TopAbs_SOLID,
+    TopAbs_VERTEX,
+)
 from OCP.TopExp import TopExp_Explorer
-from OCP.TopoDS import TopoDS
-from prepare import KP08_SHA, SOURCE, save, sha
+from OCP.TopoDS import TopoDS, TopoDS_Iterator
+
+if __package__:
+    from .prepare import KP08_SHA, SOURCE, save, sha
+else:
+    from prepare import KP08_SHA, SOURCE, save, sha
 
 
 def explore(shape, kind):
@@ -34,10 +51,96 @@ def bounds(shape):
     return [round(x, 7) for x in box.Get()]
 
 
+def closed_solid(root):
+    # A compound containing a solid plus a loose sheet is not a single part.
+    while root.ShapeType() == TopAbs_COMPOUND:
+        children = TopoDS_Iterator(root)
+        if not children.More():
+            return False
+        root = children.Value()
+        children.Next()
+        if children.More():
+            return False
+    shells = list(explore(root, TopAbs_SHELL))
+    return (
+        root.ShapeType() == TopAbs_SOLID
+        and bool(shells)
+        and all(BRep_Tool.IsClosed_s(s) for s in shells)
+        and BRepCheck_Analyzer(root).IsValid()
+    )
+
+
+def cylinder_seam(face, surf):
+    """Require two opposite coedges of one straight seam and two complete rims."""
+    if not surf.IsUPeriodic() or not isclose(
+        surf.LastUParameter() - surf.FirstUParameter(), tau, abs_tol=1e-8
+    ):
+        return None
+    seam, rims = [], []
+    for item in explore(face, TopAbs_EDGE):
+        edge = TopoDS.Edge_s(item)
+        curve = BRepAdaptor_Curve(edge)
+        if BRep_Tool.IsClosed_s(edge, face) and curve.GetType() == GeomAbs_Line:
+            seam.append(edge)
+        elif curve.GetType() == GeomAbs_Circle and isclose(
+            curve.LastParameter() - curve.FirstParameter(), tau, abs_tol=1e-8
+        ):
+            rims.append(edge)
+        else:
+            return None
+    if (
+        len(rims) != 2
+        or rims[0].IsSame(rims[1])
+        or len(seam) != 2
+        or not seam[0].IsSame(seam[1])
+        or {e.Orientation() for e in seam} != {TopAbs_FORWARD, TopAbs_REVERSED}
+    ):
+        return None
+    line = BRepAdaptor_Curve(seam[0])
+    return [
+        list(line.Value(t).Coord())
+        for t in (line.FirstParameter(), line.LastParameter())
+    ]
+
+
+def interference(solids):
+    """Screen every unordered pair. Tangency alone has zero common volume."""
+    boxes = [bounds(s) for s in solids]
+    separated, checks, overlaps = 0, 0, []
+    for i, j in combinations(range(len(solids)), 2):
+        a, b = boxes[i], boxes[j]
+        if any(max(a[k], b[k]) - min(a[k + 3], b[k + 3]) > 1e-6 for k in range(3)):
+            separated += 1
+            continue
+        common = BRepAlgoAPI_Common(solids[i], solids[j])
+        if not common.IsDone() or common.Shape().IsNull():
+            raise ValueError(f"OCCT interference check failed for {i}, {j}")
+        checks += 1
+        props = GProp_GProps()
+        BRepGProp.VolumeProperties_s(common.Shape(), props, 1e-8)
+        volume = props.Mass()
+        if not isfinite(volume) or volume < -1e-6:
+            raise ValueError(f"Invalid common volume for {i}, {j}")
+        if volume > 1e-6:
+            overlaps.append({"solid_indices": [i, j], "volume_mm3": round(volume, 6)})
+    return {
+        "scope": "all STEP solids",
+        "pairs": separated + checks,
+        "separated": separated,
+        "boolean_checks": checks,
+        "volume_threshold_mm3": 1e-6,
+        "overlaps": overlaps,
+    }
+
+
 def measure(source=SOURCE):
     reader = STEPControl_Reader()
     digest = sha(source)
-    if reader.ReadFile(str(source)) != IFSelect_RetDone or reader.TransferRoots() == 0:
+    if (
+        reader.ReadFile(str(source)) != IFSelect_RetDone
+        or not reader.NbRootsForTransfer()
+        or reader.TransferRoots() != reader.NbRootsForTransfer()
+    ):
         raise ValueError("OCCT cannot read STEP")
     root = reader.OneShape()
     box = bounds(root)
@@ -53,9 +156,21 @@ def measure(source=SOURCE):
     }
     if digest != KP08_SHA:
         # Independent envelope and cylinder evidence for the generic planner.
-        walls = []
-        for face in explore(root, TopAbs_FACE):
-            surf = BRepAdaptor_Surface(TopoDS.Face_s(face))
+        closed = len(solids) == 1 and closed_solid(root)
+        if (
+            len(solids) > 1
+            and all(closed_solid(s) for s in solids)
+            and (
+                sum(1 for _ in explore(root, TopAbs_FACE))
+                == sum(1 for s in solids for _ in explore(s, TopAbs_FACE))
+            )
+        ):
+            result["body_bounds_mm"] = [bounds(s) for s in solids]
+        walls, planes = [], []
+        polygonal = closed
+        for item in explore(root, TopAbs_FACE) if closed else ():
+            face = TopoDS.Face_s(item)
+            surf = BRepAdaptor_Surface(face)
             if surf.GetType() == GeomAbs_Cylinder:
                 c = surf.Cylinder()
                 walls.append(
@@ -64,9 +179,67 @@ def measure(source=SOURCE):
                         "axis": c.Axis().Direction().Coord(),
                         "center": c.Location().Coord(),
                         "bounds_mm": bounds(face),
+                        "seam_mm": cylinder_seam(face, surf),
+                        "inward": face.Orientation() == TopAbs_REVERSED,
+                        "rim_centers_mm": [
+                            c.Location()
+                            .Translated(gp_Vec(c.Axis().Direction()) * t)
+                            .Coord()
+                            for t in (surf.FirstVParameter(), surf.LastVParameter())
+                        ],
                     }
                 )
-        result.update(cylinders=walls)
+                polygonal &= walls[-1]["inward"] and walls[-1]["seam_mm"] is not None
+            elif surf.GetType() == GeomAbs_Plane:
+                plane = surf.Plane()
+                sign = -1 if face.Orientation() == TopAbs_REVERSED else 1
+                planes.append(
+                    (
+                        plane.Location().Coord(),
+                        [sign * x for x in plane.Axis().Direction().Coord()],
+                    )
+                )
+            else:
+                polygonal = False
+        if (
+            len(walls) == 1
+            and not walls[0]["inward"]
+            and walls[0]["seam_mm"]
+            and len(planes) == 2
+            and len(list(explore(root, TopAbs_FACE))) == 3
+        ):
+            wall = walls[0]
+            ends = wall["rim_centers_mm"]
+            length, diameter = dist(*ends), wall["diameter_mm"]
+            normals = [[sign * x for x in wall["axis"]] for sign in (-1, 1)]
+            if all(
+                any(
+                    dist(normal, n) < 1e-7
+                    and abs(sumprod(center, n) - sumprod(point, n)) < 1e-6
+                    for point, n in planes
+                )
+                for center, normal in zip(ends, normals, strict=True)
+            ) and isclose(
+                props.Mass(), pi * (diameter / 2) ** 2 * length, rel_tol=1e-8
+            ):
+                result["round_stock"] = {
+                    "length_mm": length,
+                    "diameter_mm": diameter,
+                    "normals": normals,
+                }
+        # With only flat exterior faces and bounded straight bores all
+        # directional extrema occur at vertices, even for tilted plates.
+        if polygonal:
+            result["support_vertices_mm"] = [
+                list(p)
+                for p in sorted(
+                    {
+                        BRep_Tool.Pnt_s(TopoDS.Vertex_s(v)).Coord()
+                        for v in explore(root, TopAbs_VERTEX)
+                    }
+                )
+            ]
+        result.update(cylinders=walls, closed_solid=closed)
         return result
     if len(solids) != 35:
         raise ValueError("Unexpected KP08 solid count")
@@ -123,18 +296,6 @@ def measure(source=SOURCE):
     ):
         raise ValueError("Expected two matching side slots")
     slot = slots[0]
-    collisions = []
-    for i, solid in enumerate(solids):
-        if bounds(solid)[0] <= outer_box[3]:
-            continue
-        common = BRepAlgoAPI_Common(solids[inner], solid)
-        if not common.IsDone():
-            raise ValueError("OCCT interference check failed")
-        BRepGProp.VolumeProperties_s(common.Shape(), props, 1e-8)
-        if props.Mass() > 1e-6:
-            collisions.append(
-                {"solid_indices": [inner, i], "volume_mm3": round(props.Mass(), 6)}
-            )
     (yl, dl, left), (yr, _dr, right) = sorted(holes)
     feet = []
     for y, dia, b in sorted(holes):
@@ -182,10 +343,7 @@ def measure(source=SOURCE):
         "mounting_cylinder_bounds_mm": [left, right],
         "side_slots_mm": slots,
         "chamfers_mm": chamfers,
-        "interference": {
-            "scope": "inner ring vs outboard set screws",
-            "overlaps": collisions,
-        },
+        "interference": interference(solids),
         "expected_mm": {k: round(v, 6) for k, v in fields.items()},
     }
 

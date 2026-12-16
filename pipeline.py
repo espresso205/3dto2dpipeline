@@ -133,7 +133,7 @@ def parser():
                 )
     for command in subs.choices.values():
         command.add_argument("--engine", choices=list(ENGINES), default=ENGINE,
-                             help="制图引擎，默认读取 CAD_DRAWING_ENGINE，未指定时沿用 interx")
+                             help="制图引擎，默认 NX 7.5，可用 CAD_DRAWING_ENGINE 或 --engine interx 指定旧引擎")
     return cli
 
 

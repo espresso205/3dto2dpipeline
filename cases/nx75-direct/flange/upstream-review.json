@@ -1,0 +1,46 @@
+{
+  "source_sha256": "e2ce9e92f3a8b94b580721ff5faaec9f6be1aede019743b7f16c559b267c86d0",
+  "expected_source_sha256": "e2ce9e92f3a8b94b580721ff5faaec9f6be1aede019743b7f16c559b267c86d0",
+  "status": "needs_input",
+  "mechanical_checks_passed": true,
+  "manufacturing_release": false,
+  "complete_review_passed": false,
+  "native_validation_passed": true,
+  "needs_human_review": true,
+  "issues": [],
+  "dimensions_verified": 19,
+  "dimension_count": 19,
+  "questions": [
+    {
+      "prompt": "材料、配合、公差与表面要求"
+    }
+  ],
+  "scope": "名义几何与安装接口，保留设计确认。图面 DXF、SVG 为矢量轮廓，关联标注在 PRT 内。",
+  "uncovered_checks": [
+    "完整制造特征覆盖",
+    "公差、材料、粗糙度和签审",
+    "标注引线与文字的全页人工复核"
+  ],
+  "checks": [
+    {
+      "check": "NX 重开与关联",
+      "file": "nx-check.json",
+      "status": "passed"
+    },
+    {
+      "check": "图框及矢量线宽",
+      "file": "drawing.pdf",
+      "status": "passed"
+    },
+    {
+      "check": "视图边界与间距",
+      "file": "feature-graph.json",
+      "status": "passed"
+    },
+    {
+      "check": "独立尺寸校验 19/19",
+      "file": "step.json",
+      "status": "passed"
+    }
+  ]
+}

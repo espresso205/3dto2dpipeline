@@ -1,0 +1,399 @@
+{
+  "schema": "draftwright.plan/1",
+  "binding": {
+    "face_count": 9,
+    "loader": "haecceity via draftwright 0.6.0-alpha.2",
+    "part": "model",
+    "source_sha256": "e59ca8da389decda17278fc5c21fc1ec9be0ba290f6ff203e2a2096c642459b6"
+  },
+  "status": "needs_attention",
+  "completeness": {
+    "claimed_faces": 9,
+    "faces": 9,
+    "unplanned_features": 0
+  },
+  "feature_dispositions": [],
+  "sheet_basis": "selected A4 1:1 fill 22.3% (0 annotation conflicts); from the automatic paper/scale search; the finished drawing fits; drawn-item fill 22.3%; inner planner reference before paper preferences A3 at 2:1: smallest fit A4 at 1:1; at most one larger sheet only with enlargement; drawn-item fill 24.8%, target 60–85% (validity and completeness first); first estimate A4 at 1:1 (valid and complete); candidates: A4 10:1 (principal ink exceeds usable paper; not a fit candidate); A4 5:1 (principal ink exceeds usable paper; not a fit candidate); A4 2:1 fill 54.7% (3 hard layout findings [annotation_off_sheet: 1, finished_items_do_not_fit: 1, page_fit_uncertain: 1], 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); A4 1:1 fill 22.3% (valid and complete, 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); A4 1:2 fill 7.6% (valid and complete, 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); A3 10:1 (principal ink exceeds usable paper; not a fit candidate); A3 5:1 fill 70.7% (5 hard layout findings [annotation_off_sheet: 3, finished_items_do_not_fit: 1, page_fit_uncertain: 1], 2 hole locations too close to read, 1 hole item dropped for want of room, 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); A3 2:1 fill 24.8% (valid and complete, 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); initial paper search preferred scale trials: A4 at 10:1: not planned: the front view with its annotation bands needs at least 548 × 257 mm at 10:1; A4 drawable area is 271 × 184 mm; A4 at 5:1: not planned: the front view with its annotation bands needs at least 294 × 140 mm at 5:1; A4 drawable area is 271 × 184 mm; A4 at 2:1: not planned: aligned front and plan views need at least 199 mm high at 2:1; A4 drawable area is 271 × 184 mm; A4 at 1:1 (Normal): valid and complete; usable; 0 final annotation conflicts; sheet/preferred_max_size A3, sheet/preferred_max_sheets 2; sheet choice: A4: usable at 1:1 (1 sheet(s)); nothing clipped, readable scale, no unreadable ink or required losses; A4 up to 1 sheet(s), scales [1:1]: A4: usable at 1:1 (1 sheet(s)); nothing clipped, readable scale, no unreadable ink or required losses; largest-clean-scale search preferred scale trials: A4 at 10:1: not planned: the front view with its annotation bands needs at least 542 × 251 mm at 10:1; A4 drawable area is 271 × 184 mm; A4 at 5:1: not planned: the front view with its annotation bands needs at least 288 × 134 mm at 5:1; A4 drawable area is 271 × 184 mm; A4 at 2:1: not planned: aligned front and plan views need at least 187 mm high at 2:1; A4 drawable area is 271 × 184 mm; A4 at 1:1 (Normal): base retained without a replacement; initial automatic reference A4 at 1:1; base retained without changing its findings; Spec: part; Frame changes require reanalysis (#309); Spec: sheet keys [size, scale, preferred_max_size, preferred_max_sheets, view_gutter, dimension_spacing, projection]; sheets; views/<view> keys [sheet, place]; iso_scale_factor; Captions state actual scale; caption placement unavailable (#309); Spec: hole_table; sheet keys [table_columns, title]; notes; tables; Automatic tag order and block placement unavailable (#309); Spec: precision; features/<feature>/callouts/style; sheet/callouts/style; Keep measured values; wrap width unavailable (#309); Spec: feature_declarations; features/<feature> keys [reclassify, suppress, split, pattern]; Unrelated GD&T moves report gdt_position_changed; named support overrides unavailable (#309)",
+  "problems": {
+    "general_tolerance_missing": 1,
+    "feature_not_dimensioned": 2,
+    "nominal_rounded": 3
+  },
+  "dimensions": [
+    {
+      "id": "d:envelope/width.length",
+      "label": "50.818",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "envelope",
+          "parameter": "width.length",
+          "value": 50.817671861586994
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              33.0,
+              60.000009995722
+            ],
+            [
+              35.7,
+              60.000009995722
+            ]
+          ],
+          [
+            [
+              83.817671861587,
+              60.000009995722
+            ],
+            [
+              81.117671861587,
+              60.000009995722
+            ]
+          ]
+        ],
+        "label_at": [
+          52.9818359307935,
+          61.000009995722
+        ],
+        "label_box": [
+          53.2008359307935,
+          60.964009995722,
+          63.6168359307935,
+          63.130009995722006
+        ],
+        "lines": [
+          [
+            [
+              33.0,
+              69.000009995722
+            ],
+            [
+              33.0,
+              58.000009995722
+            ]
+          ],
+          [
+            [
+              83.817671861587,
+              69.000009995722
+            ],
+            [
+              83.817671861587,
+              58.000009995722
+            ]
+          ],
+          [
+            [
+              33.0,
+              60.000009995722
+            ],
+            [
+              83.817671861587,
+              60.000009995722
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:envelope/depth.length",
+      "label": "43.026",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "envelope",
+          "parameter": "depth.length",
+          "value": 43.026446328461
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              128.70702613158699,
+              60.000009995722
+            ],
+            [
+              131.407026131587,
+              60.000009995722
+            ]
+          ],
+          [
+            [
+              171.733472460048,
+              60.000009995722
+            ],
+            [
+              169.03347246004802,
+              60.000009995722
+            ]
+          ]
+        ],
+        "label_at": [
+          144.86524929581748,
+          61.000009995722
+        ],
+        "label_box": [
+          144.9672492958175,
+          60.964009995722,
+          155.47324929581748,
+          63.130009995722006
+        ],
+        "lines": [
+          [
+            [
+              128.70702613158699,
+              69.000009995722
+            ],
+            [
+              128.70702613158699,
+              58.000009995722
+            ]
+          ],
+          [
+            [
+              171.733472460048,
+              69.000009995722
+            ],
+            [
+              171.733472460048,
+              58.000009995722
+            ]
+          ],
+          [
+            [
+              128.70702613158699,
+              60.000009995722
+            ],
+            [
+              171.733472460048,
+              60.000009995722
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:envelope/height.length",
+      "label": "23.529",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "envelope",
+          "parameter": "height.length",
+          "value": 23.528830200095
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              93.817671861587,
+              70.000009995722
+            ],
+            [
+              93.817671861587,
+              72.70000999572201
+            ]
+          ],
+          [
+            [
+              93.817671861587,
+              93.528840195817
+            ],
+            [
+              93.817671861587,
+              90.82884019581701
+            ]
+          ]
+        ],
+        "label_at": [
+          92.817671861587,
+          76.3629250957695
+        ],
+        "label_box": [
+          90.687671861587,
+          76.55792509576949,
+          92.853671861587,
+          86.9709250957695
+        ],
+        "lines": [
+          [
+            [
+              84.817671861587,
+              70.000009995722
+            ],
+            [
+              95.817671861587,
+              70.000009995722
+            ]
+          ],
+          [
+            [
+              84.817671861587,
+              93.528840195817
+            ],
+            [
+              95.817671861587,
+              93.528840195817
+            ]
+          ],
+          [
+            [
+              93.817671861587,
+              70.000009995722
+            ],
+            [
+              93.817671861587,
+              93.528840195817
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f6/bore.diameter",
+      "label": "⌀5 THRU",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f6",
+          "parameter": "bore.diameter",
+          "value": 5.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              51.186748423011,
+              142.99896500988095
+            ],
+            [
+              51.186748423011,
+              140.29896500988093
+            ]
+          ]
+        ],
+        "label_at": [
+          54.445748423011,
+          129.923543675817
+        ],
+        "label_box": [
+          55.186748423011,
+          129.803543675817,
+          68.905748423011,
+          132.017543675817
+        ],
+        "lines": [
+          [
+            [
+              51.186748423011,
+              142.99896500988095
+            ],
+            [
+              51.186748423011,
+              130.973543675817
+            ]
+          ],
+          [
+            [
+              51.186748423011,
+              130.973543675817
+            ],
+            [
+              54.186748423011,
+              130.973543675817
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f7/bore.diameter",
+      "label": "⌀4 ↧ 5",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f7",
+          "parameter": "bore.diameter",
+          "value": 4.0
+        },
+        {
+          "feature": "f:hole:f7",
+          "parameter": "bore.depth",
+          "value": 5.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              66.343435670011,
+              165.99798942381526
+            ],
+            [
+              66.343435670011,
+              168.69798942381524
+            ]
+          ]
+        ],
+        "label_at": [
+          69.602435670011,
+          178.949990004278
+        ],
+        "label_box": [
+          70.343435670011,
+          178.829990004278,
+          83.051435670011,
+          181.049990004278
+        ],
+        "lines": [
+          [
+            [
+              66.343435670011,
+              165.99798942381526
+            ],
+            [
+              66.343435670011,
+              179.999990004278
+            ]
+          ],
+          [
+            [
+              66.343435670011,
+              179.999990004278
+            ],
+            [
+              69.343435670011,
+              179.999990004278
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    }
+  ]
+}

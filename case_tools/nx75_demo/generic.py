@@ -12,13 +12,21 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 if __package__:
-    from .prepare import nx_environment, sha
+    from .compact import compact_plan
+    from .prepare import REPO, nx_environment, sha
+    from .seams import INCIDENCE, planning_brep
 else:
-    from prepare import nx_environment, sha
+    from compact import compact_plan
+    from prepare import REPO, nx_environment, sha
+    from seams import INCIDENCE, planning_brep
 
 
 class Rejected(ValueError):
     """NX evidence or the GB drawing checks disqualify this input."""
+
+
+class WrappedSolid(Rejected):
+    """A valid solid is inside an assembly, outside the part planner's scope."""
 
 
 def read(path):
@@ -67,11 +75,11 @@ def import_step(source, scratch, env, digest, title="part"):
     return prt, receipt
 
 
-def check_step_import(receipt):
+def check_step_import(receipt, count=1):
     text = receipt.read_text(encoding="ascii", errors="replace")
     outcomes = {
-        "Total number of solids input for this translation": 1,
-        "Number of solids created without body validation faults": 1,
+        "Total number of solids input for this translation": count,
+        "Number of solids created without body validation faults": count,
         "Number of solids created with body validation fault(s)": 0,
         "Number of solids ending up as sheet bodies": 0,
     }
@@ -79,7 +87,7 @@ def check_step_import(receipt):
         actual = re.findall(re.escape(label) + r"[ \t]*:[ \t]*(\d+)", text)
         if actual != [str(expected)]:
             raise Rejected(
-                f"STEP214UG could not confirm lossless single-solid import ({label}: {actual}). See {receipt}"
+                f"STEP214UG could not confirm import of {count} solids ({label}: {actual}). See {receipt}"
             )
 
 
@@ -100,7 +108,68 @@ def stage_kit(kit, copy):
     old = b"sy+(h/2-z)/den"
     if content.count(old) != 1:
         raise ValueError("Unrecognised blind-hole section placement rule")
-    plan.write_bytes(content.replace(old, b"sy+(z-h/2)/den"))
+    plan.write_text(
+        compact_plan(content.decode("utf-8").replace(old.decode(), "sy+(z-h/2)/den")),
+        encoding="utf-8",
+        newline="",
+    )
+    engineering = copy / "runtime/native/Engineering.cs"
+    marker = b'if(label==Tag.Null)throw new InvalidOperationException("Missing native section label");'
+    data = engineering.read_bytes()
+    if data.count(marker) != 1:
+        raise ValueError("Unrecognised NX section line style")
+    engineering.write_bytes(
+        data.replace(
+            marker,
+            marker
+            + b"""
+                if (Text(spec,"parent","")=="FRONT" && !spec.ContainsKey("section_matrix")) {
+                    Tag sx; draw.AskSxlineOfSxview(tag,out sx);
+                    SectionLine lineObject=(SectionLine)NXOpen.Utilities.NXObjectManager.Get(sx);
+                    SectionLineStyleBuilder editor=p.Drafting.SectionLines.CreateSectionLineStyleBuilder(lineObject);
+                    try {editor.BorderToArrowDistance=32;editor.Commit();}
+                    finally {editor.Destroy();}
+                }""",
+        )
+    )
+    # Calibrate after NX has computed the actual view border. Dimensions,
+    # section lines and all view-dependent geometry are created afterwards.
+    native = copy / "runtime/native/Native.cs"
+    content = native.read_bytes()
+    # The imported model origin can otherwise plot as an isolated cross
+    # outside the part. Hide only standalone points at the global origin.
+    marker = b"foreach(CartesianCoordinateSystem csys in part.CoordinateSystems)csys.Blank();"
+    if content.count(marker) != 1:
+        raise ValueError("Unrecognised NX construction geometry rule")
+    content = content.replace(
+        marker,
+        marker
+        + b"""
+                    foreach (NXOpen.Point pt in part.Points) {
+                        Point3d pos = pt.Coordinates;
+                        if (pos.X == 0 && pos.Y == 0 && pos.Z == 0) pt.Blank();
+                    }""",
+    )
+    old = b'view.SetName("IX75_"+Text(spec,"id","VIEW"));view.Update();'
+    if content.count(old) != 1:
+        raise ValueError("Unrecognised NX base view placement rule")
+    native.write_bytes(
+        content.replace(
+            old,
+            old
+            + b"""
+            if (r02 && spec.ContainsKey("calibration_model_mm")) {
+                double[] center = Paper(view, spec["calibration_model_mm"]);
+                double x = Number(spec,"x_mm",80), y = Number(spec,"y_mm",80);
+                if (Math.Abs(x-center[0]) > 0.001 || Math.Abs(y-center[1]) > 0.001) {
+                    Point3d origin = view.GetDrawingReferencePoint();
+                    view.MoveView(new Point3d(origin.X+x-center[0], origin.Y+y-center[1], 0));
+                    view.Update();
+                }
+            }
+            """,
+        )
+    )
 
 
 def gb_command(kit, job, prt, env, command, label, *extra):
@@ -137,7 +206,7 @@ def gb_command(kit, job, prt, env, command, label, *extra):
     return result.returncode, response
 
 
-def certified_case(job, prt, code, scan):
+def native_inventory(job, prt, scan):
     path = job / "drawing-types/single/representative-inventory.json"
     if not path.is_file():
         raise RuntimeError(scan.get("reason") or "NX native inventory was not produced")
@@ -147,11 +216,18 @@ def certified_case(job, prt, code, scan):
     ) != sha(prt):
         raise RuntimeError("NX inventory does not match the imported PRT")
     solids, occurrences = len(inventory["instances"]), len(inventory["occurrences"])
+    if solids == 1 and occurrences > 1 and not inventory["issues"]:
+        raise WrappedSolid("One NX solid in a multi-level assembly")
     if solids != 1 or occurrences != 1 or inventory["issues"]:
         raise Rejected(
             f"Expected one fully loaded NX solid in one part. Native inventory found "
             f"{solids} solids, {occurrences} occurrences, issues={inventory['issues']}"
         )
+    return inventory
+
+
+def certified_case(job, prt, code, scan):
+    native_inventory(job, prt, scan)
     if code or scan["status"] != "preflight_ready":
         raise Rejected(
             f"GB could not certify the solid: {scan.get('blocked') or scan.get('reason') or scan}"
@@ -168,6 +244,60 @@ def certified_case(job, prt, code, scan):
             f"GB certification incomplete: {drawing.get('blocked') or drawing.get('reason')}"
         )
     return drawing
+
+
+def plan_part(kit, prt, env, source, digest, step, receipt):
+    job = kit / "j"
+    code, scan = gb_command(kit, job, prt, env, "scan-and-plan", "01-scan")
+    if not (
+        scan.get("status") == "needs_input"
+        and not scan.get("issues")
+        and list(scan.get("blocked", {}).values()) == [INCIDENCE]
+    ):
+        drawing = certified_case(job, prt, code, scan)
+        check_step_import(receipt)
+        return job, drawing, None
+
+    # Preserve the raw scan, PRT and initial refusal. Retry only for proven
+    # periodic boundaries, through the same GB certificate and both audits.
+    inventory = native_inventory(job, prt, scan)
+    check_step_import(receipt)
+    if step is None:
+        path = kit.parent / "step.json"
+        subprocess.run(
+            [
+                REPO / ".venv/Scripts/python.exe",
+                Path(__file__).with_name("measure.py"),
+                path,
+                source,
+            ],
+            env=env,
+            check=True,
+            timeout=150,
+            creationflags=subprocess.CREATE_NO_WINDOW,
+        )
+        step = read(path)
+    if step["source_sha256"] != digest:
+        raise Rejected("STEP measurements belong to another source")
+    key = inventory["instances"][0]["geometry_key"]
+    if set(inventory["geometry"]) != {key}:
+        raise Rejected("Expected a single native geometry record")
+    raw = inventory["geometry"][key]
+    try:
+        boundary, matches = planning_brep(raw, step)
+    except ValueError as error:
+        raise Rejected(f"GB could not certify the solid: {error}") from error
+    copy = kit.parent / "planning-inventory.json"
+    save(copy, dict(inventory, geometry={key: boundary}))
+    job = kit / "periodic"
+    drawing = certified_case(
+        job,
+        prt,
+        *gb_command(
+            kit, job, prt, env, "scan-and-plan", "01-periodic", "--inventory", copy
+        ),
+    )
+    return job, drawing, {"raw_brep": raw, "matches": matches}
 
 
 def audit_case(job, drawing, code, response, *, final=False):
@@ -297,7 +427,7 @@ def publish(staging, out):
         raise
 
 
-def convert(work, source, out, title="part"):
+def convert(work, source, out, title="part", *, step=None):
     work = work.resolve(strict=True)
     source = source.resolve(strict=True)
     out = out.resolve()
@@ -324,11 +454,9 @@ def convert(work, source, out, title="part"):
     prt, import_receipt = import_step(source, scratch, env, digest, title)
     local_kit = scratch / "gb"
     stage_kit(kit, local_kit)
-    job = local_kit / "j"
-    drawing = certified_case(
-        job, prt, *gb_command(local_kit, job, prt, env, "scan-and-plan", "01-scan")
+    job, drawing, seam_proof = plan_part(
+        local_kit, prt, env, source, digest, step, import_receipt
     )
-    check_step_import(import_receipt)
     audit_case(
         job, drawing, *gb_command(local_kit, job, prt, env, "audit", "02-plan-audit")
     )
@@ -365,6 +493,8 @@ def convert(work, source, out, title="part"):
         raise Rejected(f"GB standalone drawing failed: {reason}")
     case = audit_case(job, drawing, code_audit, audit, final=True)
     artifacts, evidence = verified_delivery(job, prt, drawing, case)
+    if seam_proof:
+        evidence["seam_proof"] = seam_proof
     if sha(source) != digest:
         raise RuntimeError("Original STEP changed during conversion")
     evidence.update(

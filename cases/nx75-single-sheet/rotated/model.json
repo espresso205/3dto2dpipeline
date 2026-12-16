@@ -1,0 +1,26 @@
+{
+  "part_name": "rotated",
+  "source_sha256": "e59ca8da389decda17278fc5c21fc1ec9be0ba290f6ff203e2a2096c642459b6",
+  "bounds_mm": [
+    2.7938436,
+    -5.6114856,
+    -1.7664667,
+    53.6115155,
+    37.4149607,
+    21.7623635
+  ],
+  "solids": 1,
+  "documents": [
+    {
+      "number": "R02",
+      "part_name": "rotated",
+      "pages": [
+        "sheet-1.png"
+      ],
+      "preview": "sheet-1.png",
+      "pdf": "sheet-1.pdf",
+      "svg": "sheet-1.svg",
+      "dxf": "sheet-1.dxf"
+    }
+  ]
+}

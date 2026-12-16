@@ -2,9 +2,11 @@
 
 import json
 from itertools import combinations
-from math import isclose
+from math import dist, isclose, sumprod
 
+from case_tools.nx75_demo import block, clamp_sheet, envelope
 from case_tools.nx75_demo.prepare import KP08_SHA
+from case_tools.nx75_demo.seams import planning_brep
 
 GROUPS = {
     "外形及轴线": "TOTAL_LENGTH TOTAL_HEIGHT TOTAL_WIDTH SHAFT_BORE SHAFT_CENTER_HEIGHT",
@@ -125,51 +127,77 @@ def kp08_features(step, q):
 
 
 def plate_expectations(step, q, native):
-    """Match straight bores by centre and direction, independent of hole numbering."""
+    """Project STEP evidence into the actual reopened front view's U, V, N frame."""
     front = next((v for v in native["views"] if v["id"] == "IX75_FRONT"), None)
     if not front or native["certificate_kind"] != "plate":
         return {}
-    m = front["matrix"]
-    axes = []
-    for offset in (0, 3, 6):
-        direction = m[offset : offset + 3]
-        i = max(range(3), key=lambda j: abs(direction[j]))
-        if abs(direction[i]) < 0.99999999:
-            return {}  # global bbox cannot prove a rotated profile
-        axes.append(i)
-    box = step["bbox_mm"]
-    u, v, n = axes
+    matrix = front["matrix"]
+    axes = [matrix[k : k + 3] for k in (0, 3, 6)]
+    require(
+        len(matrix) == 9
+        and all(abs(sumprod(a, a) - 1) < 1e-8 for a in axes)
+        and all(abs(sumprod(a, b)) < 1e-8 for a, b in combinations(axes, 2)),
+        "Invalid plate view basis",
+    )
+
+    # Snap numerical noise on principal axes to preserve the original receipts.
+    def project(p):
+        return [sumprod(a, p) for a in axes]
+
+    points = step.get("support_vertices_mm")
+    if not points:
+        if any(max(map(abs, a)) < 1 - 1e-12 for a in axes):
+            return {}  # A rotated world bounding box cannot prove a dimension.
+        axes = [[round(x) for x in a] for a in axes]
+        points = [step["bbox_mm"][:3], step["bbox_mm"][3:]]
+    spans = [(min(c), max(c)) for c in zip(*map(project, points), strict=True)]
     expected = {
-        k: box[i + 3] - box[i]
-        for k, i in zip(("OVERALL_U", "OVERALL_V", "THICKNESS"), axes, strict=True)
+        key: high - low
+        for key, (low, high) in zip(
+            ("OVERALL_U", "OVERALL_V", "THICKNESS"), spans, strict=True
+        )
     }
     dimensions = {d["id"]: d for d in native["dimensions"]}
     matched = set()
     for h in q["solids"][0]["holes"]:
+        direction = project(h["axis"])[2]
         if (
             any(h.get(t) for t in ("cbore", "csink", "spotface"))
-            or abs(h["axis"][n]) < 0.999999
+            or abs(direction) < 0.999999
         ):
             continue
+        location = project(h["location"])
 
-        def at_center(p, location=h["location"]):
-            return all(close(p[j], location[j]) for j in (u, v))
+        def at_center(p, uv=location[:2]):
+            return dist(project(p)[:2], uv) <= 0.001
 
         walls = [
             c
             for c in step["cylinders"]
             if at_center(c["center"])
             and close(c["diameter_mm"], h["diameter"])
-            and abs(c["axis"][n]) > 0.999999
+            and abs(project(c["axis"])[2]) > 0.999999
+            and c.get("inward", True)
         ]
         require(walls, "Quiddity hole not found in OCCT geometry")
-        depth = max(c["bounds_mm"][n + 3] for c in walls) - min(
-            c["bounds_mm"][n] for c in walls
-        )
+        ends = []
+        for wall in walls:
+            if "rim_centers_mm" in wall:
+                ends.extend(project(p)[2] for p in wall["rim_centers_mm"])
+            else:
+                box = wall["bounds_mm"]
+                ends.extend([project(box[:3])[2], project(box[3:])[2]])
+        low, high = min(ends), max(ends)
+        depth = high - low
         through = close(expected["THICKNESS"], depth)
         require(
             close(h["depth"], depth) and (h["bottom"] == "through") == through,
             "Through or blind hole depth disagrees",
+        )
+        mouth = low if direction > 0 else high
+        require(
+            close(location[2], mouth) and close(mouth, spans[2][int(direction < 0)]),
+            "Hole opening or direction disagrees with STEP",
         )
         ids = [
             key[:-2]
@@ -185,19 +213,39 @@ def plate_expectations(step, q, native):
         prefix = ids[0]
         matched.add(prefix)
         expected[prefix + "_D"] = walls[0]["diameter_mm"]
-        for suffix, j in (("_U", u), ("_V", v)):
+        for j, suffix in enumerate(("_U", "_V")):
             name = prefix + suffix
             require(name in dimensions, "Missing hole coordinate " + name)
             picks = [a["pick_mm"] for a in dimensions[name]["association_witnesses"]]
             require(
                 len(picks) == 2
                 and at_center(picks[-1])
-                and any(close(picks[0][j], box[i]) for i in (j, j + 3)),
+                and any(close(project(picks[0])[j], v) for v in spans[j]),
                 "Unexpected hole datum " + name,
             )
-            expected[name] = abs(walls[0]["center"][j] - picks[0][j])
-        if not through:
-            expected[prefix + "_DEPTH"] = depth
+            expected[name] = abs(project(walls[0]["center"])[j] - project(picks[0])[j])
+        name = prefix + "_DEPTH"
+        if through:
+            require(name not in dimensions, "Unexpected blind depth on through hole")
+        else:
+            witnesses = dimensions.get(name, {}).get("association_witnesses", [])
+            require(
+                len(witnesses) == 2
+                and all(
+                    w["view"] == "IX75_SEC_" + prefix and at_center(w["pick_mm"])
+                    for w in witnesses
+                )
+                and all(
+                    close(a, b)
+                    for a, b in zip(
+                        sorted(project(w["pick_mm"])[2] for w in witnesses),
+                        (low, high),
+                        strict=True,
+                    )
+                ),
+                "Missing or misplaced blind depth " + name,
+            )
+            expected[name] = depth
     return expected
 
 
@@ -236,8 +284,198 @@ def expected_values(step, q, native):
         "Feature source or solid count mismatch",
     )
     if step["source_sha256"] == KP08_SHA:
+        screen = step["interference"]
+        if "pairs" in screen:
+            require(
+                screen["pairs"]
+                == screen["separated"] + screen["boolean_checks"]
+                == step["solids"] * (step["solids"] - 1) // 2
+                and {tuple(x["solid_indices"]) for x in screen["overlaps"]}
+                >= {(31, 32), (31, 33)},
+                "Incomplete KP08 interference screen",
+            )
         resolved = kp08_features(step, q)
         return step["expected_mm"], resolved
+    if (
+        step["source_sha256"] == clamp_sheet.SOURCE
+        or "clamp" in step
+        or native["certificate_kind"] == "spline-clamp"
+    ):
+        profile = step["clamp"]
+        direct = "min_x" in profile
+        rebuild = profile["reconstruction"]
+        # The earliest file-bound receipt pre-dates the family prefilter.
+        original_receipt = (
+            step["source_sha256"] == clamp_sheet.SOURCE
+            and "start_x" not in profile
+            and "body_bounds_mm" not in step
+            and len(profile["stations"]) == 10
+            and profile["control_points"] == [349, 350, 350, 349]
+        )
+        require(
+            profile["source_sha256"] == step["source_sha256"]
+            and (original_receipt or clamp_sheet.candidate(step))
+            and clamp_sheet.fits(profile)
+            and step["solids"] == 2
+            and native["certificate_kind"] == "spline-clamp"
+            and len(native["sheets"]) == 1
+            and len(native["views"]) == (6 if direct else 5)
+            and rebuild["closed_solids"] == 2
+            and rebuild["samples"] == 8 * 4097
+            and 0 <= rebuild["max_deviation_mm"] <= 0.001
+            and isclose(
+                rebuild["rebuilt_volume_mm3"],
+                rebuild["source_volume_mm3"],
+                rel_tol=1e-5,
+            )
+            and isclose(
+                native["native_volume_mm3"], rebuild["source_volume_mm3"], rel_tol=1e-5
+            ),
+            "Incomplete clamp reconstruction",
+        )
+        notes = {n["id"]: n["text"] for n in native["notes"]}
+        if direct:
+            expected = clamp_sheet.direct_values(profile)
+            require(
+                set(expected) == {d["id"] for d in native["dimensions"]}
+                and {v["id"] for v in native["views"]}
+                == {
+                    "IX75_" + k
+                    for k in ("FRONT", "TOP", "LEFT", "SEAT", "END", "CLEAR")
+                }
+                and not any(n.startswith("R02_P1_") or n == "R02_TABLE" for n in notes),
+                "Missing direct clamp dimensions or detail views",
+            )
+            for d in native["dimensions"]:
+                key = d["id"]
+                view = {
+                    "INNER": "SEAT",
+                    "HEIGHT": "LEFT",
+                    "MIN_CLEAR": "CLEAR",
+                    "THICKNESS": "END",
+                    "GAP": "END",
+                    "WIDTH": "TOP",
+                }.get(key, "FRONT")
+                require(
+                    len(d["associations"]) == 2
+                    and all(
+                        a["view"] == "IX75_" + view for a in d["association_witnesses"]
+                    )
+                    and close(
+                        round(d["actual_mm"], d["decimal_places"]), expected[key]
+                    ),
+                    "Incorrect clamp view or precision",
+                )
+            return expected, {}
+        for i, row in enumerate(profile["stations"], 1):
+            require(
+                len(row) == 4
+                and all(
+                    notes.get(f"R02_P{i}_{j}") == [f"{v:.3f}"]
+                    for j, v in enumerate(row, 1)
+                ),
+                "Missing or wrong clamp station",
+            )
+        return clamp_sheet.values(profile), {}
+    if native["certificate_kind"] == block.KIND:
+        spec = block.feature_spec(step, q)
+        require(spec and block.scale(spec), "Unsupported plate profiles")
+        vals, _, groups, cuts = block.layout(spec)
+        dims = {d["id"]: d for d in native["dimensions"]}
+        proof = native["reconstruction"]
+        sections = {
+            v["section_letter"]: v
+            for v in native["views"]
+            if v["native_type"] == "SectionView"
+        }
+        require(
+            dims.keys() == vals.keys()
+            and len(cuts) == len(sections)
+            and all(
+                v["section_hatches"]
+                and v["has_view_label"]
+                and v["section_solids"] == 1
+                for v in sections.values()
+            ),
+            "Incomplete plate dimensions or section",
+        )
+        for i, positions in enumerate(groups.values(), 1):
+            prefix = [str(len(positions)) + "X "] if len(positions) > 1 else []
+            for key in (f"H{i}_D", f"H{i}_CB"):
+                if key in dims:
+                    require(
+                        dims[key]["before_text"] == prefix,
+                        "Incorrect hole repeat count",
+                    )
+        for j, indices in enumerate(cuts.values()):
+            for i in indices:
+                require(
+                    all(
+                        d["association_witnesses"]
+                        and all(
+                            a["view"] == "IX75_" + chr(65 + j)
+                            for a in d["association_witnesses"]
+                        )
+                        for k, d in dims.items()
+                        if k in (f"H{i}_DEPTH", f"H{i}_STEP")
+                    ),
+                    "Wrong section depth",
+                )
+        require(
+            proof["displayed"] == block.decode(spec, native["dimensions"])
+            and 0 <= proof["symmetric_difference_mm3"] <= 1e-4
+            and abs(proof["source_volume_mm3"] - proof["rebuilt_volume_mm3"]) <= 1e-4
+            and abs(step["volume_sum_mm3"] - proof["source_volume_mm3"]) <= 1e-4,
+            "Unproven plate reconstruction",
+        )
+        return vals, {}
+    if native["certificate_kind"] == envelope.KIND:
+        require(
+            native.get("limited_scope")
+            and len(native["views"]) == 3
+            and (
+                step.get("closed_solid")
+                or len(step.get("body_bounds_mm", [])) == step["solids"]
+            ),
+            "Invalid envelope review",
+        )
+        if "bore_schedule" in native:
+            schedule = envelope.bore_schedule(step, q)
+            notes = {n["id"]: n["text"] for n in native["notes"]}
+            require(
+                schedule == native["bore_schedule"]
+                and all(
+                    notes.get(f"R02_BORE_{i}_{j}") == [text]
+                    for i, row in enumerate(schedule, 1)
+                    for j, text in enumerate(envelope.cells(row))
+                ),
+                "Invalid cylindrical segment schedule",
+            )
+        values = envelope.values(step)
+        if "bore_segments" in native:
+            segments = envelope.bore_schedule(step, q)
+            values.update(envelope.face_values(step,segments))
+            require(segments == native["bore_segments"], "Mismatched bore segments")
+            keys = list(
+                dict.fromkeys(
+                    (r["axis"], r["diameter"], r["depth"])
+                    for r in segments
+                    if r["axis"] in ("-X", "-Z", "+Y")
+                )
+            )
+            values.update({f"BORE_{i}": k[1] for i, k in enumerate(keys, 1)})
+        return {d["id"]: values[d["id"]] for d in native["dimensions"]}, {}
+    require(step.get("closed_solid", True) is True, "Invalid or open STEP solid")
+    if "seam_proof" in native:
+        proof = native["seam_proof"]
+        _, matches = planning_brep(proof["raw_brep"], step)
+        require(matches == proof["matches"], "Inconsistent NX periodic seam evidence")
+    if native["certificate_kind"] == "circular_disk" and "round_stock" in step:
+        stock = step["round_stock"]
+        return {
+            "DIAMETER_OUTER": stock["diameter_mm"],
+            "THICKNESS": stock["length_mm"],
+        }, {}
     return plate_expectations(step, q, native), {}
 
 
@@ -279,6 +517,11 @@ def reconcile(step, q, native):
 
 def validate_package(directory, manifest, sha):
     """Recompute the coverage from the published evidence even when the CLI has no NX."""
+    native_file = (
+        "drawing-prt.zip"
+        if sha == KP08_SHA or "drawing-prt.zip" in manifest["files"]
+        else "drawing.prt"
+    )
     required = {
         "feature-graph.json",
         "nx-check.json",
@@ -287,7 +530,7 @@ def validate_package(directory, manifest, sha):
         "draftwright.json",
         "drawing-dxf.zip",
         "upstream-review.json",
-        "drawing-prt.zip" if sha == KP08_SHA else "drawing.prt",
+        native_file,
     }
     require(required <= manifest["files"].keys(), "Missing NX evidence")
     native, model, review, graph, step, q, plan = [
@@ -315,7 +558,47 @@ def validate_package(directory, manifest, sha):
         and review["complete_review_passed"] is False,
         "Incorrect NX review state",
     )
+    from . import NX_RECIPE
+
+    if manifest["recipe"] == NX_RECIPE:
+        require(
+            manifest["template"] == native["certificate_kind"]
+            and not native.get("bore_schedule")
+            and not graph.get("bore_schedule")
+            and not any(
+                n["id"].startswith(("R02_BORE_", "R02_TABLE"))
+                for n in native.get("notes", [])
+            )
+            and ("clamp" not in step or "min_x" in step["clamp"]),
+            "R4 requires direct dimensions",
+        )
     rows, resolved = reconcile(step, q, native)
+    if native["certificate_kind"] == block.KIND:
+        required.add("rebuilt.step")
+        require(
+            native["reconstruction"] == graph["reconstruction"]
+            and native["reconstruction"]["rebuilt_sha256"]
+            == manifest["files"]["rebuilt.step"]["sha256"],
+            "Missing reconstructed plate",
+        )
+    if native.get("limited_scope"):
+        require(
+            graph.get("limited_scope") == native["limited_scope"]
+            and graph.get("bore_schedule", []) == native.get("bore_schedule", [])
+            and any(i["code"] == "envelope_only" for i in review["issues"])
+            and review["mechanical_checks_passed"] is False,
+            "Missing scope warning",
+        )
+    if "clamp" in step:
+        require(graph["clamp"] == step["clamp"], "Mismatched clamp evidence")
+        if "start_x" in step["clamp"]:
+            required.add("with-profile.pdf")
+        for name in ("profile.dxf", "rebuilt.step"):
+            required.add(name)
+            require(
+                manifest["files"][name]["sha256"] == step["clamp"]["artifacts"][name],
+                "Missing clamp reconstruction file",
+            )
     require(
         graph["proposal_checks"] == proposal_checks(step, plan)
         and review["dimension_count"] == len(rows)
@@ -333,13 +616,15 @@ def validate_package(directory, manifest, sha):
         "Incomplete paper verification",
     )
     require(
-        {"drawing.pdf", "drawing-prt.zip" if sha == KP08_SHA else "drawing.prt"}
-        <= native["artifacts"].keys(),
+        {"drawing.pdf", native_file} <= native["artifacts"].keys(),
         "Missing native delivery hashes",
     )
     require(
         graph["dimensions"] == rows
         and graph["hole_check"] == resolved
+        and graph.get("periodic_seams", [])
+        == native.get("seam_proof", {}).get("matches", [])
+        and graph.get("interference") == step.get("interference")
         and graph["view_checks"] == layout(native["sheets"]),
         "Incorrect NX feature coverage",
     )

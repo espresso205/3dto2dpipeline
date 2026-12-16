@@ -14,7 +14,7 @@ from zipfile import ZipFile
 
 import pymupdf
 
-from case_tools.nx75_demo import generic
+from case_tools.nx75_demo import block, clamp_sheet, envelope, generic, native_sheet
 from case_tools.nx75_demo.exchange.plot import export_plot
 from case_tools.nx75_demo.prepare import ARCHIVE_SHA, KP08_SHA, REPO, nx_environment
 
@@ -65,18 +65,19 @@ def run_tool(args, log, env, stdout=None, timeout=300):
         raise RuntimeError(f"Tool exit {result.returncode}, see {log}\n{detail}")
 
 
-def analyse(source, job, env):
+def analyse(source, job, env, step=None):
     # Keep content hashes out of candidate title blocks. The immutable binding
     # remains the STEP digest, never this human-readable name.
     drawing_source = job / ("KP08.step" if digest(source) == KP08_SHA else "model.step")
     shutil.copyfile(source, drawing_source)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        occt = pool.submit(
-            run_tool,
-            [OCCT, SCRIPTS / "measure.py", job / "step.json", source],
-            job / "occt.log",
-            env,
-        )
+        if step is None:
+            occt = pool.submit(
+                run_tool,
+                [OCCT, SCRIPTS / "measure.py", job / "step.json", source],
+                job / "occt.log",
+                env,
+            )
         q = pool.submit(
             run_tool,
             [
@@ -104,8 +105,9 @@ def analyse(source, job, env):
                 env,
                 stream,
             )
-            occt.result()
-            step = read(job / "step.json")
+            if step is None:
+                occt.result()
+                step = read(job / "step.json")
             q.result()
             draft.result()
     plan = read(job / "proposal.json")
@@ -189,10 +191,80 @@ def draw_kp08(source, job, out, env):
     }
 
 
-def draw_part(source, job, out, title):
+def draw_part(source, job, out, title, step, q):
     native = job / "native"
-    evidence = generic.convert(HOME, source, native, title)
-    for name in ("drawing.pdf", "drawing.prt"):
+
+    def overview(reason):
+        rows = envelope.bore_schedule(step, q)
+        evidence = native_sheet.convert(
+            HOME,
+            source,
+            native,
+            step,
+            lambda bodies: envelope.plan(step, bodies, rows),
+            envelope.KIND,
+        )
+        evidence["bore_segments"] = rows
+        evidence["limited_scope"] = (
+            "仅核对图示外形及孔径"
+            if any(d["id"].startswith("BORE_") for d in evidence["dimensions"])
+            else reason
+        )
+        return evidence
+
+    spec = block.feature_spec(step, q)
+    if "clamp" in step:
+        evidence = native_sheet.convert(
+            HOME,
+            source,
+            native,
+            step,
+            lambda bodies: clamp_sheet.plan(step["clamp"], bodies),
+            "spline-clamp",
+        )
+        for name in step["clamp"]["artifacts"]:
+            shutil.copyfile(job / name, out / name)
+    elif spec and block.scale(spec):
+        evidence = native_sheet.convert(
+            HOME,
+            source,
+            native,
+            step,
+            lambda bodies: block.plan(step, spec, bodies),
+            block.KIND,
+        )
+        decoded = block.decode(spec, evidence["dimensions"])
+        atomic_json(job / "displayed.json", decoded)
+        run_tool(
+            [OCCT, "-m", "case_tools.nx75_demo.block_proof", source, job],
+            job / "rebuild.log",
+            nx_environment(),
+        )
+        shutil.copyfile(job / "rebuilt.step", out / "rebuilt.step")
+        evidence["reconstruction"] = dict(
+            read(job / "rebuild.json"),
+            displayed=decoded,
+            rebuilt_sha256=digest(out / "rebuilt.step"),
+        )
+    elif step["solids"] > 1:
+        evidence = overview("多实体，仅核对整体外形")
+    else:
+        try:
+            evidence = generic.convert(HOME, source, native, title, step=step)
+        except generic.WrappedSolid:
+            evidence = overview("装配内单实体，仅核对整体外形")
+        except generic.Rejected as exc:
+            if not any(
+                code in str(exc)
+                for code in (
+                    "unsupported_curve_or_surface",
+                    "unproven_prism",
+                    "unproven_axial",
+                )
+            ):
+                raise
+            evidence = overview("完整特征认证未通过，仅核对整体外形")
+    for name in evidence["artifacts"]:
         shutil.copyfile(native / name, out / name)
     # Absolute job paths belong only to the private NX receipt.
     return {
@@ -200,6 +272,29 @@ def draw_part(source, job, out, title):
         for k, v in evidence.items()
         if k not in {"native_receipt", "source", "step214_receipt", "audit"}
     }
+
+
+def attach_profile(pdf, profile, output):
+    """Deliver the full-size construction curves without modifying the NX plot."""
+    data = profile.read_bytes()
+    with pymupdf.open(pdf) as source:
+        require(len(source) == 1 and not source.embfile_count(), "Unexpected NX PDF")
+        original = source[0].get_pixmap(dpi=180).digest
+        source.embfile_add(
+            "profile.dxf",
+            data,
+            filename="profile.dxf",
+            desc="Full-scale XZ section, millimetres. Extrude to the dimensioned width.",
+        )
+        source.save(output, deflate=True)
+    with pymupdf.open(output) as check:
+        require(
+            len(check) == 1
+            and check[0].get_pixmap(dpi=180).digest == original
+            and check.embfile_names() == ["profile.dxf"]
+            and check.embfile_get("profile.dxf") == data,
+            "Profile attachment or NX plot changed",
+        )
 
 
 def export_sheets(out, name, native):
@@ -216,7 +311,13 @@ def export_sheets(out, name, native):
         with ZipFile(archive, "x", compression=8) as z:
             for path in sorted(out.glob("sheet-*.dxf")):
                 z.write(path, path.name)
+            if (out / "profile.dxf").exists():
+                z.write(out / "profile.dxf", "profile.dxf")
     shutil.copyfile(out / "sheet-1.dxf", out / "drawing.dxf")
+    if (out / "profile.dxf").is_file():
+        attach_profile(
+            out / "drawing.pdf", out / "profile.dxf", out / "with-profile.pdf"
+        )
     with pymupdf.open(out / "drawing.pdf") as document:
         require(len(document) == len(native["sheets"]) > 0, "Missing PDF page")
         for i, page in enumerate(document, 1):
@@ -265,6 +366,11 @@ def feature_graph(step, q, draft, native):
             "values_units",
             "diameter_radius",
             "same_dimension",
+            "dimension_line",
+            "extension",
+            "radial_leader",
+            "no_line_through_digits",
+            "small_dimension",
             "scale_series",
             "repeat_group",
             "limit_deviation",
@@ -314,6 +420,10 @@ def feature_graph(step, q, draft, native):
         "standards": clauses,
         "policy_sha256": digest(rules / "gb-policy.json"),
         "hole_check": hole_check,
+        "periodic_seams": native.get("seam_proof", {}).get("matches", []),
+        "clamp": step.get("clamp"),
+        "limited_scope": native.get("limited_scope"),
+        "reconstruction": native.get("reconstruction"),
         "view_checks": layout(sheets),
         "proposal_checks": proposals,
         "design_confirmation": ["材料、配合、公差与表面要求", "紧定螺钉螺纹和内圈孔形"]
@@ -323,7 +433,13 @@ def feature_graph(step, q, draft, native):
         "layout": {
             "strategy": "KP08 两页专用布局"
             if hole_check
-            else "GB 规划器自动选幅、布置和局部剖视",
+            else "管夹单页总图、实测峰距尺寸链和三处放大"
+            if "clamp" in step
+            else "孔槽板主视图、关联孔径与深度剖视"
+            if native["certificate_kind"] == block.KIND
+            else "单页外形审阅"
+            if native.get("limited_scope")
+            else "GB 规划器优先同页布置投影和局部剖视",
             "proposal_risks": risks,
             "pages": len(sheets),
             "native_views": len(native["views"]),
@@ -334,6 +450,13 @@ def feature_graph(step, q, draft, native):
 def review(step, draft, graph):
     sha = step["source_sha256"]
     issues = []
+    if graph.get("limited_scope"):
+        issues.append(
+            {
+                "code": "envelope_only",
+                "message": graph["limited_scope"] + "。特征未完整标注，不能据此复建。",
+            }
+        )
     if any(p["status"] == "review" for p in graph["proposal_checks"]):
         issues.append(
             {
@@ -341,11 +464,15 @@ def review(step, draft, graph):
                 "message": "候选投影外形尺寸与 STEP 轴向包围盒不同，请确认基准。",
             }
         )
-    if step.get("interference", {}).get("overlaps"):
+    screening = step.get("interference", {})
+    if screening.get("overlaps"):
+        count = len(screening["overlaps"])
+        details = "、".join(f"{r['volume_mm3']:.6f}" for r in screening["overlaps"])
         issues.append(
             {
                 "code": "solid_overlap",
-                "message": "两颗紧定螺钉与内圈存在实体交叠，须核实螺纹和装配意图。",
+                "message": f"检查 {screening['pairs']} 对实体，发现 {count} 处交叠"
+                f"（{details} mm³）。请核实紧定螺钉螺纹与内圈孔形。",
             }
         )
     missing = draft["completeness"]["unplanned_features"]
@@ -378,7 +505,9 @@ def review(step, draft, graph):
         "dimensions_verified": count,
         "dimension_count": len(rows),
         "questions": [{"prompt": s} for s in graph["design_confirmation"]],
-        "scope": "名义几何与安装接口，保留设计确认。DXF、SVG 是图面轮廓，关联标注在 PRT 内。",
+        "scope": "精确复建依赖原大轮廓 profile.dxf 和图示宽度。可从随附轮廓的单页 PDF 提取 DXF。"
+        if "clamp" in step
+        else "名义几何与安装接口，保留设计确认。图面 DXF、SVG 为矢量轮廓，关联标注在 PRT 内。",
         "uncovered_checks": [
             "完整制造特征覆盖",
             "公差、材料、粗糙度和签审",
@@ -402,27 +531,45 @@ def convert(args, env):
     require(source.stem == sha, "Source changed in cache")
     job = (args.upstream_job or HOME / "jobs" / os.urandom(12).hex()).resolve()
     job.mkdir(parents=True, exist_ok=False)
+    step = None
     if sha != KP08_SHA:
         # Do not run a costly assembly proposal for an unsupported product.
         run_tool(
-            [OCCT, SCRIPTS / "measure.py", job / "input.json", source],
+            [OCCT, SCRIPTS / "measure.py", job / "step.json", source],
             job / "occt.log",
             env,
         )
-        if read(job / "input.json")["solids"] != 1:
-            raise generic.Rejected(
-                "NX 7.5 仅支持已验证的 KP08 装配和可认证的单实体，未生成图纸。"
+        step = read(job / "step.json")
+        if clamp_sheet.candidate(step):
+            run_tool(
+                [
+                    OCCT,
+                    "-c",
+                    "from case_tools.nx75_demo.profiles import probe, Path; import sys; probe(*map(Path,sys.argv[1:]))",
+                    source,
+                    job,
+                ],
+                job / "profiles.log",
+                env,
             )
-    step, q, draft = analyse(source, job, env)
+        if (job / "profiles.json").is_file():
+            step["clamp"] = read(job / "profiles.json")
+            step["volume_sum_mm3"] = step["clamp"]["reconstruction"][
+                "source_volume_mm3"
+            ]
+            atomic_json(job / "step.json", step)
+        elif not step["closed_solid"] and not step.get("body_bounds_mm"):
+            raise generic.Rejected("无法确认 STEP 中的实体全部闭合且有效，未生成图纸。")
+    step, q, draft = analyse(source, job, env, step)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.output.parent) as root:
         out = Path(root) / "out"
         out.mkdir()
-        with writer(HOME / "session"):
+        with writer(HOME / "session", wait_seconds=300):
             native = (
                 draw_kp08(source, job, out, env)
                 if sha == KP08_SHA
-                else draw_part(source, job, out, args.part_name)
+                else draw_part(source, job, out, args.part_name, step, q)
             )
         graph = feature_graph(step, q, draft, native)
         report = review(step, draft, graph)

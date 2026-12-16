@@ -14,8 +14,17 @@ from unittest.mock import patch
 import ezdxf
 from fastapi.testclient import TestClient
 
+from cad_pipeline import ENGINE, RECIPE
 from cad_pipeline.auto_review import audit_one, review_batch, revision_id
-from cad_pipeline.storage import atomic_json, connect, digest, drawing_path, model_path, now, writer
+from cad_pipeline.storage import (
+    atomic_json,
+    connect,
+    digest,
+    drawing_path,
+    model_path,
+    now,
+    writer,
+)
 from cad_pipeline.workbench import edited, repair
 from cad_pipeline.workbench.api import create_app
 from cad_pipeline.workbench.inspection import inspect
@@ -212,13 +221,14 @@ class RepairLifecycle(unittest.TestCase):
             self.assertEqual((latest["id"], latest["state"]), (job["id"], "verifying"))
         with patch("cad_pipeline.visual_review.codex_json", side_effect=ValueError("test agent unavailable")):
             latest = func(*args)
-        self.assertEqual(latest["state"], "failed")
+        self.assertEqual(latest["state"], "needs_input" if ENGINE == "nx75" else "failed")
         self.assertIn("第 1 页图幅有误", latest["issues"])
         receipt = self.client.get(f"/v1/repair-tasks/{job['id']}/files/drawing/upstream-review.json").json()
         self.assertEqual(latest["upstream_status"], receipt["status"])
         self.assertFalse(receipt["complete_review_passed"])
         self.assertTrue(latest["unresolved"])
-        for path in ("drawing/draw/receipt.json", "drawing/drawing.pdf", "drawing/sheet-1.png"):
+        proof = "drawing/nx-check.json" if ENGINE == "nx75" else "drawing/draw/receipt.json"
+        for path in (proof, "drawing/drawing.pdf", "drawing/sheet-1.png"):
             result = self.client.get(f"/v1/repair-tasks/{job['id']}/files/{path}")
             self.assertEqual(result.status_code, 200, result.text[:80] if result.status_code != 200 else "")
 
@@ -236,7 +246,8 @@ class RepairLifecycle(unittest.TestCase):
             patch("cad_pipeline.auto_review.review_revision", return_value={"state": "approved"}),
         ):
             result = repair.run(self.lib, job["id"])
-        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["state"], "needs_input" if ENGINE == "nx75" else "failed")
+        self.assertFalse(self.lib.resolve(result["upstream_revision"]).upstream_report()["complete_review_passed"])
         self.assertNotIn("revision", result)
         self.assertTrue(result["attempt_files"])
 
@@ -247,7 +258,13 @@ class RepairLifecycle(unittest.TestCase):
         child = self.lib.resolve(fresh["id"])
         facts = read(child.facts)
         self.assertEqual(facts["part_name"], parent.name)
-        self.assertEqual(read(child.manifest)["template"], "interx-step")
+        self.assertEqual(read(child.manifest)["recipe"], RECIPE)
+        if ENGINE == "nx75":
+            self.assertEqual(read(child.manifest)["template"], "nx75-envelope-review")
+            self.assertEqual(len(facts["documents"]), 1)
+            self.assertIn("envelope_only", {i["code"] for i in child.upstream_report()["issues"]})
+        else:
+            self.assertEqual(read(child.manifest)["template"], "interx-step")
         self.assertEqual(child.upstream_report()["source_sha256"], parent.sha)
         self.assertTrue(all((child.dxf.parent / d["dxf"]).is_file() for d in facts["documents"]))
         documents = read(parent.facts)["documents"]

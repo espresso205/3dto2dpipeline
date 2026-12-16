@@ -96,7 +96,7 @@ def generate_upstream(lib, parent, folder, version):
         atomic_bytes(source, parent.step.read_bytes())
     if digest(source) != parent.sha:
         raise Conflict("原始 STEP 摘要已变化")
-    recipe = (parent.upstream_manifest or {}).get("recipe", RECIPE)
+    recipe = RECIPE
     if not (folder / "manifest.json").is_file():
         result = worker([source, folder, 0, parent.name, version, parent.id],
                         900 if recipe == NX_RECIPE else 240, recipe=recipe)
@@ -124,7 +124,11 @@ def regenerate(lib, parent, version, note):
 
 
 def derive(lib, parent, request):
-    if parent.upstream_manifest:
+    from .. import NX_RECIPE, NX_RECIPES, RECIPE
+
+    if parent.upstream_manifest and (
+        request.dxf or RECIPE != NX_RECIPE or parent.upstream_manifest["recipe"] not in NX_RECIPES
+    ):
         raise Conflict("此图版的修订需要通过上游制图流程发布")
     if request.binding != inspect(parent)["binding"]:
         raise Conflict("父图版或依据摘要已变化")

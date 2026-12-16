@@ -1,17 +1,19 @@
 # STEP 批量制图与审图工作台
 
-**NX 7.5 出图与验收**　[KP08 新图集](cases/kp08-nx75-r2/drawing/drawing.pdf) · [设计待确认项和尺寸对照](cases/kp08-nx75-r2/README.md) · [通孔与盲孔板](cases/nx75-plate-demo/README.md) · [下一位 agent 的交接文档](docs/nx75-pipeline-handoff.md)
+**默认使用 NX 7.5 R4**　[复合孔槽板单页图](cases/nx75-direct/flange/drawing.pdf) · [自建 STEP](cases/nx75-direct/flange.step) · [复建证据和制图依据](cases/nx75-direct/README.md) · [部署和排查](docs/nx75-pipeline-handoff.md)
 
-在已配置 NX 7.5 的 Windows 工作区执行以下命令。设置当前进程的 `CAD_DRAWING_ENGINE` 为 `nx75` 后，批处理、工作台、审图与归档都使用独立的 NX 配方。也可在子命令后指定 `--engine nx75`。新图版进入待确认队列，历史图版保留。
+工作台上传 STEP/STP、批处理、重新出图与新计划任务默认使用 `nx75-gb-20261214-r4`。尺寸标在相应视图、剖视或放大图上。优先单页，保留必要分图。复杂模型可能只生成注明范围的审阅图，证据不足时拒绝出图。所有 NX 图纸保留设计确认状态。
+
+在已按[交接文档](docs/nx75-pipeline-handoff.md#新机器准备)配置 NX 的 Windows 工作区执行。打开[本机工作台](http://127.0.0.1:8776/#parts)，在“采集与转换”上传模型，在审图页下载 PDF、原生 PRT 和全部 DXF。管夹精确复建需同时使用 PDF 附件里的原大曲线和图示宽度。
 
 ```powershell
-$env:CAD_DRAWING_ENGINE = "nx75"
-& .\.venv\Scripts\python.exe pipeline.py run --work-dir .pipeline/nx-proof --local-file cases/kp08-interx-demo/KP08.step
-& .\.venv\Scripts\python.exe pipeline.py verify --work-dir .pipeline/nx-proof
-& .\.venv\Scripts\python.exe pipeline.py serve --work-dir .pipeline/nx-proof
+$py = ".\.venv\Scripts\python.exe"
+& $py pipeline.py run --work-dir .pipeline/nx-r4/platform --local-file cases/nx75-direct/flange.step --convert-count 1
+& $py pipeline.py verify --work-dir .pipeline/nx-r4/platform
+& $py pipeline.py serve --work-dir .pipeline/nx-r4/platform --port 8776
 ```
 
-未选择引擎时保留 interX。原有 Git 子模块 `cad-drafting-3d-2-2d` 中的 STEP 桥与审图器生成 3 页 KP08 图集，上游字高检查返回 `needs_revision`。[原版交接](docs/kp08-interx-handoff.md) · [原版图集](cases/kp08-interx-demo/drawing/drawing_set.pdf)
+历史图版均保留。子命令后可传 `--engine interx` 或将进程变量 `CAD_DRAWING_ENGINE` 设为 `interx` 以使用旧版。[interX 对照](docs/kp08-interx-handoff.md) · [KP08 两页装配图](cases/kp08-nx75-r2/drawing/drawing.pdf) · [KP08 设计待确认项](cases/kp08-nx75-r2/README.md)
 
 历史工作台另存有管夹图纸、KP08 的 17 页合订图和 GitLab 下载样件。[历史图版与验收记录](docs/drawing-workbench-delivery.md)
 
@@ -19,7 +21,7 @@ $env:CAD_DRAWING_ENGINE = "nx75"
 
 ## 打开工作台
 
-在仓库根目录用 Windows PowerShell 安装 64 位 Python 3.12 环境和制图依赖。
+在仓库根目录用 Windows PowerShell 安装 64 位 Python 3.12 环境和制图依赖。首次出图还需完成 [NX 7.5 工具包配置](docs/nx75-pipeline-handoff.md#新机器准备)。
 
 ```powershell
 git submodule update --init --recursive

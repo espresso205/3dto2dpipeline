@@ -1,0 +1,359 @@
+{
+  "schema": "nx75-feature-graph/1",
+  "source_sha256": "e17e8779e6a968091e54ba4c4ee06ca6dd6c58a4a0470da1cc3f764a10b550bb",
+  "dimensions": [
+    {
+      "id": "OVERALL_U",
+      "feature": "OVERALL",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 26.000000000000004,
+      "actual_mm": 26,
+      "status": "matched"
+    },
+    {
+      "id": "OVERALL_V",
+      "feature": "OVERALL",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 44.0,
+      "actual_mm": 44,
+      "status": "matched"
+    },
+    {
+      "id": "THICKNESS",
+      "feature": "THICKNESS",
+      "views": [
+        "IX75_TOP"
+      ],
+      "expected_mm": 8.0,
+      "actual_mm": 8,
+      "status": "matched"
+    },
+    {
+      "id": "H01_U",
+      "feature": "H01",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 8.0,
+      "actual_mm": 8,
+      "status": "matched"
+    },
+    {
+      "id": "H01_V",
+      "feature": "H01",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 10.0,
+      "actual_mm": 10,
+      "status": "matched"
+    },
+    {
+      "id": "H01_D",
+      "feature": "H01",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 5.0,
+      "actual_mm": 5,
+      "status": "matched"
+    },
+    {
+      "id": "H02_U",
+      "feature": "H02",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 18.000000000000004,
+      "actual_mm": 18,
+      "status": "matched"
+    },
+    {
+      "id": "H02_V",
+      "feature": "H02",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 32.0,
+      "actual_mm": 32,
+      "status": "matched"
+    },
+    {
+      "id": "H02_D",
+      "feature": "H02",
+      "views": [
+        "IX75_FRONT"
+      ],
+      "expected_mm": 4.0,
+      "actual_mm": 4,
+      "status": "matched"
+    },
+    {
+      "id": "H02_DEPTH",
+      "feature": "H02",
+      "views": [
+        "IX75_SEC_H02"
+      ],
+      "expected_mm": 5.0,
+      "actual_mm": 5,
+      "status": "matched"
+    }
+  ],
+  "relations": [
+    [
+      "OVERALL",
+      "requires",
+      "OVERALL_U"
+    ],
+    [
+      "OVERALL_U",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "OVERALL_U",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "OVERALL",
+      "requires",
+      "OVERALL_V"
+    ],
+    [
+      "OVERALL_V",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "OVERALL_V",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "THICKNESS",
+      "requires",
+      "THICKNESS"
+    ],
+    [
+      "THICKNESS",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "THICKNESS",
+      "placed_in",
+      "IX75_TOP"
+    ],
+    [
+      "H01",
+      "requires",
+      "H01_U"
+    ],
+    [
+      "H01_U",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H01_U",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "H01",
+      "requires",
+      "H01_V"
+    ],
+    [
+      "H01_V",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H01_V",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "H01",
+      "requires",
+      "H01_D"
+    ],
+    [
+      "H01_D",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H01_D",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "H02",
+      "requires",
+      "H02_U"
+    ],
+    [
+      "H02_U",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H02_U",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "H02",
+      "requires",
+      "H02_V"
+    ],
+    [
+      "H02_V",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H02_V",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "H02",
+      "requires",
+      "H02_D"
+    ],
+    [
+      "H02_D",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H02_D",
+      "placed_in",
+      "IX75_FRONT"
+    ],
+    [
+      "H02",
+      "requires",
+      "H02_DEPTH"
+    ],
+    [
+      "H02_DEPTH",
+      "checked_against",
+      "values_units"
+    ],
+    [
+      "H02_DEPTH",
+      "placed_in",
+      "IX75_SEC_H02"
+    ]
+  ],
+  "standards": {
+    "sheet_size": {
+      "standard": "GB/T 14689-2008",
+      "clause": "3.1、3.2，表1—3"
+    },
+    "scale_series": {
+      "standard": "GB/T 14690-1993",
+      "clause": "4.1、4.2，表1、表2"
+    },
+    "values_units": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "3.1—3.3"
+    },
+    "same_dimension": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "3.4"
+    },
+    "diameter_radius": {
+      "standard": "GB/T 4458.4-2003",
+      "clause": "5.2、5.7"
+    },
+    "cut_name": {
+      "standard": "GB/T 4458.6-2002",
+      "clause": "6.1—6.3"
+    },
+    "repeat_group": {
+      "standard": "GB/T 16675.2-2012",
+      "clause": "4.1.1、4.2.2"
+    },
+    "limit_deviation": {
+      "standard": "GB/T 4458.5-2003",
+      "clause": "4.1.1—4.1.6"
+    }
+  },
+  "policy_sha256": "dee02a44a50d9de2865e0ccdae62cf5bc6457139390c9effbe14d97ee5d29543",
+  "hole_check": {},
+  "periodic_seams": [
+    {
+      "nx_edge": 0,
+      "nx_face": 6,
+      "step_cylinder": 0
+    },
+    {
+      "nx_edge": 1,
+      "nx_face": 7,
+      "step_cylinder": 1
+    }
+  ],
+  "view_checks": [
+    {
+      "sheet": "R02",
+      "views": [
+        "IX75_FRONT",
+        "IX75_TOP"
+      ],
+      "separating_gap_mm": 22.3
+    },
+    {
+      "sheet": "R02_H02",
+      "views": [
+        "IX75_SEC_PARENT_H02",
+        "IX75_SEC_H02"
+      ],
+      "separating_gap_mm": 103.3
+    }
+  ],
+  "proposal_checks": [
+    {
+      "candidate": "d:envelope/width.length",
+      "check": "width.length",
+      "value": 44.0,
+      "occt_mm": 44.0,
+      "status": "matched"
+    },
+    {
+      "candidate": "d:envelope/depth.length",
+      "check": "depth.length",
+      "value": 26.0,
+      "occt_mm": 26.0,
+      "status": "matched"
+    },
+    {
+      "candidate": "d:envelope/height.length",
+      "check": "height.length",
+      "value": 8.0,
+      "occt_mm": 8.0,
+      "status": "matched"
+    }
+  ],
+  "design_confirmation": [
+    "材料、配合、公差与表面要求"
+  ],
+  "interference": null,
+  "layout": {
+    "strategy": "GB 规划器自动选幅、布置和局部剖视",
+    "proposal_risks": {
+      "label_crowded": 1
+    },
+    "pages": 2,
+    "native_views": 4
+  }
+}

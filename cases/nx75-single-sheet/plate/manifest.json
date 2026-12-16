@@ -1,0 +1,78 @@
+{
+  "schema": "step-drawing/1",
+  "recipe": "nx75-gb-20261214-r3",
+  "repository": "https://github.com/espresso205/3dto2dpipeline",
+  "source_sha256": "1d621061687935985f2b888328164e7b50876040c7d23436aeafa05197ad71c6",
+  "template": "plate",
+  "review": "needs_input",
+  "files": {
+    "draftwright.json": {
+      "sha256": "25509b9e271bf05bec73c79fbe7a2eb7cd0215a4426f470fe5cc9436eeae0ca1",
+      "bytes": 17142
+    },
+    "drawing-dxf.zip": {
+      "sha256": "25db6d1877fb58a3dc5bf3407a14970d2de98546cee3ad1106d1394e32f05be6",
+      "bytes": 38593
+    },
+    "drawing.dxf": {
+      "sha256": "e339506a365fdf7bea696dff9bc3a4a84aee2e32a4dd47b65771746211631cae",
+      "bytes": 359992
+    },
+    "drawing.pdf": {
+      "sha256": "76f440a09e7069435484fb59f221a2926da83fd7cc21f5aa7791cc584d1b8bb8",
+      "bytes": 19295
+    },
+    "drawing.prt": {
+      "sha256": "3f519224600a483290c04ca63c91297404442cc107db3b3d582387b3ab0ddac5",
+      "bytes": 180224
+    },
+    "feature-graph.json": {
+      "sha256": "8dba352b26b90bd68ce6c4686a0f33b9bebb2f7bba7ee6128a9d798f043e2ce1",
+      "bytes": 6416
+    },
+    "model.json": {
+      "sha256": "fb712a678bd9d807b8deb7f94c5a176d155d8fb2eb29c4e79c232b5282acc042",
+      "bytes": 464
+    },
+    "nx-check.json": {
+      "sha256": "5d15db9346b66b36cc8b4a03d1f9cb4412891e96748ad844ee39bd34a1fc5278",
+      "bytes": 22882
+    },
+    "quiddity.json": {
+      "sha256": "4a1c7bafcc842e48fe2aaa96a2aef2bfd3bd2f306bc5ee2f2a72ff377e9ab6ad",
+      "bytes": 969
+    },
+    "sheet-1.dxf": {
+      "sha256": "e339506a365fdf7bea696dff9bc3a4a84aee2e32a4dd47b65771746211631cae",
+      "bytes": 359992
+    },
+    "sheet-1.pdf": {
+      "sha256": "fca322137435b14ff3c9607eb20b3221be7d5565cb2ffb8d93fed96cca2348b4",
+      "bytes": 20237
+    },
+    "sheet-1.png": {
+      "sha256": "a59f9b1f8b748ef1ed8799406499ece032cb87b56a27ad980621eed810e32ec5",
+      "bytes": 115090
+    },
+    "sheet-1.svg": {
+      "sha256": "da2869d90b5cf3bb6101b5947ab2195e1ddbbded17767ac9d5825160eca8dff3",
+      "bytes": 48494
+    },
+    "step.json": {
+      "sha256": "2cba1a5af4b7a55e45c5bbb49b633f4b325cbc9f98419f6b57e9ca4bc65aae21",
+      "bytes": 2135
+    },
+    "upstream-review.json": {
+      "sha256": "511567443edd18cf7c075adbc9d56fa2f22e29f78c818fd2325b6ced1cd8a41d",
+      "bytes": 1273
+    }
+  },
+  "tools": {
+    "nx": "7.5.0.32",
+    "quiddity": "0.3.12",
+    "draftwright": "haecceity via draftwright 0.6.0-alpha.2",
+    "kit_sha256": "98d8a2d613dad5f419645b904ba5ace515616873597263e056e5a0d8f57bb46b"
+  },
+  "version": "01",
+  "parent": ""
+}

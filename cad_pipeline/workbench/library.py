@@ -7,7 +7,7 @@ from contextlib import closing, contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-from .. import NX_RECIPE, UPSTREAM_PREFIXES
+from .. import NX_RECIPES, UPSTREAM_PREFIXES
 from ..storage import catalog, connect, digest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -82,9 +82,12 @@ class Revision:
             files["model-preview.png"] = self.dxf.parent/"model-preview.png"
         if self.upstream_manifest:
             files["upstream-review.json"] = self.dxf.parent / "upstream-review.json"
-            if self.upstream_manifest["recipe"] == NX_RECIPE:
+            if self.upstream_manifest["recipe"] in NX_RECIPES:
                 for name in self.upstream_manifest["files"]:
-                    if Path(name).name == name and name.endswith((".svg", ".prt", ".zip", ".json")):
+                    if Path(name).name == name and (
+                        name.endswith((".svg", ".prt", ".zip", ".json"))
+                        or name in ("profile.dxf", "rebuilt.step", "with-profile.pdf")
+                    ):
                         files[name] = self.dxf.parent / name
         return files
 

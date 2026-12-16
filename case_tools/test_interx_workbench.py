@@ -18,6 +18,9 @@ from cad_pipeline.workbench.library import ROOT, read
 
 class InterxWorkbench(unittest.TestCase):
     def setUp(self):
+        legacy = patch("cad_pipeline.RECIPE", "interx-step-915595c")
+        legacy.start()
+        self.addCleanup(legacy.stop)
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.work = Path(tmp.name)

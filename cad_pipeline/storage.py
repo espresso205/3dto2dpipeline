@@ -1,14 +1,16 @@
 """One local writer, a SQLite catalog, and immutable content-addressed files."""
-from contextlib import contextmanager
-from datetime import datetime, timezone
+import errno
 import hashlib
 import json
 import os
-from pathlib import Path, PureWindowsPath
 import sqlite3
+import time
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path, PureWindowsPath
 from tempfile import NamedTemporaryFile
 
-from . import INTERX_RECIPE, NX_RECIPE, RECIPE
+from . import INTERX_RECIPE, NX_RECIPES, RECIPE
 
 
 def now():
@@ -49,20 +51,28 @@ def drawing_path(sha):
 
 
 @contextmanager
-def writer(root):
+def writer(root, *, wait_seconds=0):
     root.mkdir(parents=True, exist_ok=True)
     # OS releases this lock on process exit, including an unclean exit.
     with (root / "writer.lock").open("a+b") as lock:
-        lock.seek(0)
-        try:
-            if os.name == "nt":
-                import msvcrt
-                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-            else:
-                import fcntl
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError as error:
-            raise ValueError(f"Another pipeline is writing to {root}") from error
+        deadline = time.monotonic() + wait_seconds
+        while True:
+            lock.seek(0)
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except OSError as error:
+                if error.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                    raise
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise ValueError(f"Another pipeline is writing to {root}") from error
+                time.sleep(min(0.25, remaining))
         yield
 
 
@@ -134,7 +144,7 @@ def check_drawing(directory, sha, recipe=RECIPE):
         required.update(("model-preview.png","numeric-review.json"))
         for drawing in facts["documents"]:
             required.update([drawing["pdf"],drawing["dxf"],*drawing["pages"]])
-    if recipe == NX_RECIPE:
+    if recipe in NX_RECIPES:
         from .nx_audit import validate_package
         required.update(validate_package(directory, manifest, sha))
     if recipe == INTERX_RECIPE:
@@ -158,7 +168,7 @@ def check_drawing(directory, sha, recipe=RECIPE):
     for name, metadata in files.items():
         relative = PureWindowsPath(name)
         if (relative.anchor or not relative.parts or ".." in relative.parts or relative.as_posix() != name
-                or (recipe not in (INTERX_RECIPE, NX_RECIPE) and relative.name != name)):
+                or (recipe not in (INTERX_RECIPE, *NX_RECIPES) and relative.name != name)):
             raise ValueError(f"Invalid artifact name {name!r}")
         path = directory / name
         if not path.resolve().is_relative_to(root):

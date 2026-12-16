@@ -378,6 +378,9 @@ def create_app(work):
                 updated=max(v["updated"] for v in ordered),
             )
         for m in stock["models"]:
+            if scope == "processing" and m["sha"] in parts:
+                part=parts[m["sha"]]
+                part.update(active_recipe=stock["recipe"], active_status=m["status"], active_detail=m["detail"])
             if scope == "processing" and m["sha"] not in parts and m["status"] != "converted":
                 s = sources[m["sha"]]
                 parts[m["sha"]] = dict(

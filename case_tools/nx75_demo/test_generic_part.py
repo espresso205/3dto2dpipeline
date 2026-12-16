@@ -71,6 +71,25 @@ def cli(source, out):
 
 
 @NATIVE
+def test_native_periodic_plate_delivery(tmp_path):
+    source = WORK.parents[1] / "cases/nx75-occt-plate/plate-occt.step"
+    out = tmp_path / "delivery"
+    result = cli(source, out)
+    assert result.returncode == 0, result.stderr
+    check = generic.read(out / "nx-check.json")
+    assert len(check["seam_proof"]["matches"]) == 2
+    assert len(check["dimensions"]) == 10
+    assert len(check["sheets"]) == 1
+    assert {v["id"] for v in check["views"]} == {
+        "IX75_FRONT",
+        "IX75_TOP",
+        "IX75_SEC_H02",
+    }
+    assert all(d["associations"] for d in check["dimensions"])
+    assert not check["manufacturing_release"]
+
+
+@NATIVE
 def test_native_bracket_delivery(tmp_path):
     import pymupdf
 
@@ -91,12 +110,12 @@ def test_native_bracket_delivery(tmp_path):
         "H01_D"
     ] == pytest.approx(4)
     assert len(check["dimensions"]) == 10
-    assert len(check["views"]) == 4
+    assert len(check["views"]) == 3
     assert not check["issues"] and not check["paper_gate"]["issues"]
     for filename, digest in check["artifacts"].items():
         assert generic.sha(out / filename) == digest
     with pymupdf.open(out / "drawing.pdf") as pdf:
-        assert len(pdf) == len(check["paper_gate"]["pages"]) == 2
+        assert len(pdf) == len(check["paper_gate"]["pages"]) == 1
 
     existing = cli(source, out)
     assert existing.returncode == 1

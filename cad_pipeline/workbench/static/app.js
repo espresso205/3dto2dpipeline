@@ -201,13 +201,13 @@ async function reviewPage(key, t, initialTab) {
   const pages = r.documents.flatMap((d) =>
     d.pages.map((_, i) => upstream ? d.number : d.number + "　" + (i + 1) + " / " + d.pages.length),
   );
-  const pdfUrl = r.policy === "benchmark-a4" ? `/v1/drawings/${encodeURIComponent(key)}/print.pdf` : base + "drawing.pdf";
+  const pdfUrl = r.policy === "benchmark-a4" ? `/v1/drawings/${encodeURIComponent(key)}/print.pdf` : base + (r.files.includes("with-profile.pdf") ? "with-profile.pdf" : "drawing.pdf");
   const meta = `<span>${esc(r.family)}</span><span>${r.pages} 页工程图</span>${statusBadge(r.status)}`;
   $("#app").innerHTML =
     hero(
       r.name,
       meta,
-      revisionSelect + (upstream ? "" :
+      revisionSelect + (upstream ? (nativeFile ? button("new-rev", "从 STEP 重新出图") : "") :
         (r.files.includes("drawing.pdf") ? button("rerun-ai", reviewLabel(r.ai_task, !!r.ai_review), r.status === "pending" ? "primary" : "") : "") +
         button("new-rev", "新建修订") +
         button("decision", "人工抽检")),
@@ -338,10 +338,10 @@ async function reviewPage(key, t, initialTab) {
                 true,
               )
             : ""
-        }${field("", "替换 DXF（可选）", '<input type="file" name="drawing" accept=".dxf">', true)}${field("", "修订说明", '<textarea required name="note" rows="3"></textarea>', true)}</div><p class="muted">留空时使用上游制图流程从源 STEP 重新出图。</p>`,
+        }${upstream ? "" : field("", "替换 DXF（可选）", '<input type="file" name="drawing" accept=".dxf">', true)}${field("", "修订说明", '<textarea required name="note" rows="3"></textarea>', true)}</div><p class="muted">${upstream ? "通过 NX 7.5 从原始 STEP 生成新图版，保留当前图版和全部历史。" : "留空时使用上游制图流程从源 STEP 重新出图。"}</p>`,
         "生成修订",
         async (v, f) => {
-          const file = f.elements.drawing.files[0];
+          const file = f.elements.drawing?.files[0];
           let dxf = null;
           if (file) {
             dxf = await new Promise((res, rej) => {
@@ -443,6 +443,9 @@ async function reviewPage(key, t, initialTab) {
         <p>${upstream.needs_human_review ? "需要人工复核。 " : ""}完整特征覆盖率未知。</p>
         ${nativeFile ? `<p>NX 7.5 重开后独立核对了 <b>${esc(upstream.dimensions_verified)} / ${esc(upstream.dimension_count)}</b> 项图示尺寸。</p>
           <p><a href="${base}${nativeFile}" download>下载原生 PRT${nativeFile.endsWith(".zip") ? " 包" : ""}</a>　<a href="${base}drawing-dxf.zip" download>全部 DXF</a></p>
+          ${r.files.includes("with-profile.pdf") ? `<p><a href="${base}with-profile.pdf" download>下载单页 PDF（含原大轮廓附件）</a></p>` : ""}
+          ${r.files.includes("rebuilt.step") && !r.files.includes("profile.dxf") ? `<p>已按图示尺寸复建并对比实体。　<a href="${base}rebuilt.step" download>复建 STEP</a></p>` : ""}
+          ${r.files.includes("profile.dxf") ? `<p>精确复建请使用原大样条轮廓和图示宽度。</p><p><a href="${base}profile.dxf" download>原大轮廓 DXF</a>　<a href="${base}rebuilt.step" download>复建 STEP</a></p>` : ""}
           <p><a href="${base}feature-graph.json" target="_blank">特征与尺寸对照</a>　<a href="${base}nx-check.json" target="_blank">NX 回读</a></p>` : ""}
         <a href="${base}upstream-review.json" target="_blank">打开原始上游审查回执 ↗</a></div>
         ${upstream.issues.length ? '<div class="record"><b>审查发现</b><ul>' + list(upstream.issues.map(i =>

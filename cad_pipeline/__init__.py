@@ -4,9 +4,12 @@ import os
 
 # Recipe selection is process-wide so CLI, scheduler, catalogue and child jobs agree.
 INTERX_RECIPE = "interx-step-915595c"
-NX_RECIPE = "nx75-gb-20261214-r2"
+NX_R2 = "nx75-gb-20261214-r2"
+NX_R3 = "nx75-gb-20261214-r3"
+NX_RECIPE = "nx75-gb-20261214-r4"
+NX_RECIPES = (NX_R2, NX_R3, NX_RECIPE)
 ENGINES = {"interx": INTERX_RECIPE, "nx75": NX_RECIPE}
-ENGINE = os.environ.get("CAD_DRAWING_ENGINE", "interx")
+ENGINE = os.environ.get("CAD_DRAWING_ENGINE", "nx75")
 if ENGINE not in ENGINES:
     raise ValueError(f"Unknown CAD_DRAWING_ENGINE {ENGINE!r}")
 RECIPE = ENGINES[ENGINE]

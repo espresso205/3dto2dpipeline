@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import quote
 from uuid import uuid4
 
-from . import NX_RECIPE, PROJECT_URL, RECIPE
+from . import INTERX_RECIPE, NX_RECIPE, PROJECT_URL, RECIPE
 from .sources import DEFAULT_PREFIX, DEFAULT_REPO, GitHub, RateLimited, local_bytes, local_files
 from .storage import (
     atomic_bytes,
@@ -275,6 +275,8 @@ def fetch(db, root, args, report):
 
 
 def worker(args, timeout, recipe=RECIPE):
+    if recipe not in (INTERX_RECIPE, NX_RECIPE):
+        raise ValueError(f"历史配方仅供复核，不能用于生成新图版 {recipe}")
     isolated = ROOT / ".pipeline/interx-python" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     module = "cad_pipeline.worker"
     if recipe == NX_RECIPE:
@@ -321,6 +323,15 @@ def convert_one(root, sha, timeout, part_name=None, version=None, parent=None):
         return "failed", str(error)
 
 
+def part_names(db):
+    # Prefer a name for the actual source bytes over a rotated duplicate.
+    rows = db.execute("""
+        SELECT sha,path FROM sources WHERE sha IS NOT NULL
+        ORDER BY status='duplicate' DESC,updated,path
+    """)
+    return {row["sha"]: Path(row["path"]).stem for row in rows}
+
+
 def convert(db, root, args, report):
     if hasattr(args, "input_shas"):
         queue = []
@@ -344,8 +355,7 @@ def convert(db, root, args, report):
     offset = 0
 
     # Resolve titles on the inventory connection before submitting geometry workers.
-    names = {row["sha"]: Path(row["path"]).stem for row in
-             db.execute("SELECT sha,path FROM sources WHERE sha IS NOT NULL ORDER BY updated,path")}
+    names = part_names(db)
     names.update(getattr(args, "input_names", {}))
     from .workbench.library import Library
 

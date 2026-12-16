@@ -1,0 +1,20 @@
+{
+  "plate": {
+    "source_sha256": "1d621061687935985f2b888328164e7b50876040c7d23436aeafa05197ad71c6",
+    "dimension_count": 10,
+    "rebuilt_volume_mm3": 8932.088514248713,
+    "symmetric_difference_mm3": 1.9281287677586079e-10
+  },
+  "rotated": {
+    "source_sha256": "e59ca8da389decda17278fc5c21fc1ec9be0ba290f6ff203e2a2096c642459b6",
+    "dimension_count": 10,
+    "rebuilt_volume_mm3": 8932.088514248717,
+    "symmetric_difference_mm3": 4.001776687800884e-11
+  },
+  "reverse": {
+    "source_sha256": "e17e8779e6a968091e54ba4c4ee06ca6dd6c58a4a0470da1cc3f764a10b550bb",
+    "dimension_count": 10,
+    "rebuilt_volume_mm3": 8932.088514248713,
+    "symmetric_difference_mm3": 1.964508555829525e-10
+  }
+}

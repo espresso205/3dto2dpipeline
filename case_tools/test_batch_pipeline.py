@@ -1,19 +1,21 @@
 """Batch CLI regression checks for independent quotas, retry, geometry and export."""
-from contextlib import redirect_stderr, redirect_stdout
 import hashlib
-from io import StringIO
 import json
-from pathlib import Path
+import os
 import shutil
+import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from simplecadapi._cpp._native import _occt as occ
 
 from cad_pipeline import batch
-from cad_pipeline.drafting import length_scale, RejectedModel
+from cad_pipeline.drafting import RejectedModel, length_scale
 from cad_pipeline.sources import Candidate, GitHub, RateLimited
 from cad_pipeline.storage import connect, digest, drawing_path, model_path
 from pipeline import main
@@ -78,6 +80,16 @@ class BatchPipeline(unittest.TestCase):
         self.assertEqual(read(revision.facts)["documents"][0]["part_name"], revision.name)
 
     def test_fill_successful_drawings_and_detect_tampering(self):
+        if batch.RECIPE != "interx-step-915595c":
+            # The byte-for-byte expectations below belong to the legacy engine.
+            result = subprocess.run(
+                [sys.executable, "-X", "utf8", "-m", "unittest",
+                 "case_tools.test_batch_pipeline.BatchPipeline.test_fill_successful_drawings_and_detect_tampering"],
+                cwd=batch.ROOT, env=dict(os.environ,CAD_DRAWING_ENGINE="interx"),
+                capture_output=True, timeout=300, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", errors="replace"))
+            return
         self.assertEqual(batch.RECIPE, "interx-step-915595c")
         (self.inputs/"a.step").write_bytes(b"ISO-10303-21;\ninvalid geometry")
         # Thin enough for the stock rulepack to select its second, hole-detail sheet.

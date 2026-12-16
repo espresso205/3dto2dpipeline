@@ -1,0 +1,13 @@
+{
+  "source_sha256": "ce968b5a0747f918d5e24ad5c49751d2e16c308e0243c0ff3f477d6ea461d938",
+  "version": "0.3.12",
+  "solids": [
+    {
+      "index": 0,
+      "volume_mm3": 4071.504079052372,
+      "errors": [],
+      "holes": [],
+      "chamfers": []
+    }
+  ]
+}

@@ -6,7 +6,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .. import NX_RECIPE, batch
+from .. import NX_RECIPES, batch
 from ..storage import atomic_json, connect, digest, writer
 from .library import Library, fingerprint, read
 
@@ -64,7 +64,7 @@ def _backup_ignore(directory, names):
     # These ZIPs are manifest-bound NX deliverables, including in derived drawings.
     if "manifest.json" in names and ignored.intersection({"drawing-prt.zip", "drawing-dxf.zip"}):
         manifest = read(Path(directory) / "manifest.json")
-        if manifest.get("recipe") == NX_RECIPE:
+        if manifest.get("recipe") in NX_RECIPES:
             ignored.difference_update({"drawing-prt.zip", "drawing-dxf.zip"} & manifest["files"].keys())
     return ignored
 

@@ -76,6 +76,7 @@ def measure(shape):
     length = float(np.mean([p["poles"][-1][0] for p in curves]))
     return {
         "curves": curves,
+        "start_x": root,
         "length": length,
         "width": widths[0],
         "thickness": first[-1][1] - first[-2][1],
