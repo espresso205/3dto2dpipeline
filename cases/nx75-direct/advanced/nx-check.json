@@ -1,0 +1,3799 @@
+{
+  "status": "passed",
+  "issues": [],
+  "host_version": "7.5.0.32",
+  "source_sha256": "6959fa4957ab05abb555d7a5d3351793a4b2e4e2213e706f75c0964598adec86",
+  "certificate_kind": "nx75-machined-plate",
+  "sheets": [
+    {
+      "name": "PLATE",
+      "views": [
+        {
+          "id": "IX75_FRONT",
+          "bounds_mm": [
+            101.65,
+            367.65,
+            354.35,
+            540.35
+          ],
+          "out_of_date": false,
+          "matrix": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": 0.417179929375052,
+          "native_type": "BaseView",
+          "journal_id": "IX75_FRONT"
+        },
+        {
+          "id": "IX75_BACK",
+          "bounds_mm": [
+            101.65,
+            83.65,
+            354.35,
+            256.35
+          ],
+          "out_of_date": false,
+          "matrix": [
+            1,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            -1
+          ],
+          "scale": 0.417179929375052,
+          "native_type": "BaseView",
+          "journal_id": "IX75_BACK"
+        },
+        {
+          "id": "IX75_A",
+          "bounds_mm": [
+            101.65,
+            319.65,
+            354.35,
+            352.35
+          ],
+          "out_of_date": false,
+          "matrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            -1,
+            0
+          ],
+          "scale": 0.417179929375052,
+          "native_type": "SectionView",
+          "journal_id": "IX75_A",
+          "section_tag": "16090",
+          "section_source_tag": "16064",
+          "section_solids": 1,
+          "section_hatches": [
+            "16089"
+          ],
+          "has_view_label": true,
+          "section_letter": "A",
+          "section_line_type": "SimpleSxline",
+          "section_line_tag": "16088",
+          "section_parent": "IX75_FRONT",
+          "cut_direction": [
+            1,
+            0,
+            0
+          ],
+          "arrow_direction": [
+            0,
+            1,
+            0
+          ],
+          "section_status": "ValidSxline",
+          "cut_association": "HANDLE R-2385"
+        },
+        {
+          "id": "IX75_B",
+          "bounds_mm": [
+            101.65,
+            271.65,
+            354.35,
+            304.35
+          ],
+          "out_of_date": false,
+          "matrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            -1,
+            0
+          ],
+          "scale": 0.417179929375052,
+          "native_type": "SectionView",
+          "journal_id": "IX75_B",
+          "section_tag": "16094",
+          "section_source_tag": "16064",
+          "section_solids": 1,
+          "section_hatches": [
+            "16092"
+          ],
+          "has_view_label": true,
+          "section_letter": "B",
+          "section_line_type": "SimpleSxline",
+          "section_line_tag": "16091",
+          "section_parent": "IX75_FRONT",
+          "cut_direction": [
+            1,
+            0,
+            0
+          ],
+          "arrow_direction": [
+            0,
+            1,
+            0
+          ],
+          "section_status": "ValidSxline",
+          "cut_association": "HANDLE R-2800"
+        }
+      ],
+      "width_mm": 420,
+      "height_mm": 594
+    }
+  ],
+  "views": [
+    {
+      "id": "IX75_FRONT",
+      "bounds_mm": [
+        101.65,
+        367.65,
+        354.35,
+        540.35
+      ],
+      "out_of_date": false,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": 0.417179929375052,
+      "native_type": "BaseView",
+      "journal_id": "IX75_FRONT",
+      "sheet": "PLATE"
+    },
+    {
+      "id": "IX75_BACK",
+      "bounds_mm": [
+        101.65,
+        83.65,
+        354.35,
+        256.35
+      ],
+      "out_of_date": false,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "scale": 0.417179929375052,
+      "native_type": "BaseView",
+      "journal_id": "IX75_BACK",
+      "sheet": "PLATE"
+    },
+    {
+      "id": "IX75_A",
+      "bounds_mm": [
+        101.65,
+        319.65,
+        354.35,
+        352.35
+      ],
+      "out_of_date": false,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1,
+        0
+      ],
+      "scale": 0.417179929375052,
+      "native_type": "SectionView",
+      "journal_id": "IX75_A",
+      "section_tag": "16090",
+      "section_source_tag": "16064",
+      "section_solids": 1,
+      "section_hatches": [
+        "16089"
+      ],
+      "has_view_label": true,
+      "section_letter": "A",
+      "section_line_type": "SimpleSxline",
+      "section_line_tag": "16088",
+      "section_parent": "IX75_FRONT",
+      "cut_direction": [
+        1,
+        0,
+        0
+      ],
+      "arrow_direction": [
+        0,
+        1,
+        0
+      ],
+      "section_status": "ValidSxline",
+      "cut_association": "HANDLE R-2385",
+      "sheet": "PLATE"
+    },
+    {
+      "id": "IX75_B",
+      "bounds_mm": [
+        101.65,
+        271.65,
+        354.35,
+        304.35
+      ],
+      "out_of_date": false,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1,
+        0
+      ],
+      "scale": 0.417179929375052,
+      "native_type": "SectionView",
+      "journal_id": "IX75_B",
+      "section_tag": "16094",
+      "section_source_tag": "16064",
+      "section_solids": 1,
+      "section_hatches": [
+        "16092"
+      ],
+      "has_view_label": true,
+      "section_letter": "B",
+      "section_line_type": "SimpleSxline",
+      "section_line_tag": "16091",
+      "section_parent": "IX75_FRONT",
+      "cut_direction": [
+        1,
+        0,
+        0
+      ],
+      "arrow_direction": [
+        0,
+        1,
+        0
+      ],
+      "section_status": "ValidSxline",
+      "cut_association": "HANDLE R-2800",
+      "sheet": "PLATE"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "LENGTH",
+      "journal_id": "HANDLE R-3154",
+      "actual_mm": 240,
+      "x_mm": 228,
+      "y_mm": 574,
+      "text_box_mm": [
+        222.4,
+        575.75,
+        11.2,
+        3.5
+      ],
+      "dimension_type": "HorizontalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2334",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            0,
+            160,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2331",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            240,
+            160,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2334",
+        "HANDLE R-2331"
+      ]
+    },
+    {
+      "id": "WIDTH",
+      "journal_id": "HANDLE R-3174",
+      "actual_mm": 160,
+      "x_mm": 74,
+      "y_mm": 454,
+      "text_box_mm": [
+        72.25,
+        448.4,
+        11.2,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-3921",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2334",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            0,
+            160,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-3921",
+        "HANDLE R-2334"
+      ]
+    },
+    {
+      "id": "X_1",
+      "journal_id": "HANDLE R-3194",
+      "actual_mm": 24,
+      "x_mm": 120,
+      "y_mm": 552,
+      "text_box_mm": [
+        116.325,
+        553.75,
+        7.34999999999999,
+        3.5
+      ],
+      "dimension_type": "HorizontalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2334",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            0,
+            160,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2295",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            24,
+            136,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2334",
+        "HANDLE R-2295"
+      ]
+    },
+    {
+      "id": "X_2",
+      "journal_id": "HANDLE R-3213",
+      "actual_mm": 40,
+      "x_mm": 152,
+      "y_mm": 552,
+      "text_box_mm": [
+        148.325,
+        553.75,
+        7.34999999999999,
+        3.5
+      ],
+      "dimension_type": "HorizontalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2295",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            24,
+            136,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2318",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            64,
+            80,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2295",
+        "HANDLE R-2318"
+      ]
+    },
+    {
+      "id": "X_3",
+      "journal_id": "HANDLE R-3231",
+      "actual_mm": 32,
+      "x_mm": 188,
+      "y_mm": 552,
+      "text_box_mm": [
+        184.325,
+        553.75,
+        7.34999999999999,
+        3.5
+      ],
+      "dimension_type": "HorizontalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2318",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            64,
+            80,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2321",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            96,
+            80,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2318",
+        "HANDLE R-2321"
+      ]
+    },
+    {
+      "id": "X_4",
+      "journal_id": "HANDLE R-3249",
+      "actual_mm": 24,
+      "x_mm": 216,
+      "y_mm": 552,
+      "text_box_mm": [
+        212.325,
+        553.75,
+        7.34999999999999,
+        3.5
+      ],
+      "dimension_type": "HorizontalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2321",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            96,
+            80,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2313",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            120,
+            80,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2321",
+        "HANDLE R-2313"
+      ]
+    },
+    {
+      "id": "X_5",
+      "journal_id": "HANDLE R-3267",
+      "actual_mm": 24,
+      "x_mm": 240,
+      "y_mm": 552,
+      "text_box_mm": [
+        236.325,
+        553.75,
+        7.34999999999999,
+        3.5
+      ],
+      "dimension_type": "HorizontalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2313",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            120,
+            80,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2306",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            144,
+            80,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2313",
+        "HANDLE R-2306"
+      ]
+    },
+    {
+      "id": "X_6",
+      "journal_id": "HANDLE R-3285",
+      "actual_mm": 32,
+      "x_mm": 268,
+      "y_mm": 552,
+      "text_box_mm": [
+        264.325,
+        553.75,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "HorizontalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2306",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            144,
+            80,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2310",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            176,
+            80,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2306",
+        "HANDLE R-2310"
+      ]
+    },
+    {
+      "id": "X_7",
+      "journal_id": "HANDLE R-3303",
+      "actual_mm": 40,
+      "x_mm": 304,
+      "y_mm": 552,
+      "text_box_mm": [
+        300.325,
+        553.75,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "HorizontalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2310",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            176,
+            80,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-3918",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            216,
+            136,
+            0
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2310",
+        "HANDLE R-3918"
+      ]
+    },
+    {
+      "id": "Y_1",
+      "journal_id": "HANDLE R-3321",
+      "actual_mm": 24,
+      "x_mm": 88,
+      "y_mm": 386,
+      "text_box_mm": [
+        86.25,
+        382.325,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-3921",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2329",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            24,
+            24,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-3921",
+        "HANDLE R-2329"
+      ]
+    },
+    {
+      "id": "Y_2",
+      "journal_id": "HANDLE R-3340",
+      "actual_mm": 36,
+      "x_mm": 88,
+      "y_mm": 416,
+      "text_box_mm": [
+        86.25,
+        412.325,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2329",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            24,
+            24,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2324",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            24,
+            60,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2329",
+        "HANDLE R-2324"
+      ]
+    },
+    {
+      "id": "Y_3",
+      "journal_id": "HANDLE R-3358",
+      "actual_mm": 20,
+      "x_mm": 88,
+      "y_mm": 444,
+      "text_box_mm": [
+        86.25,
+        440.325,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2324",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            24,
+            60,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2318",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            64,
+            80,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2324",
+        "HANDLE R-2318"
+      ]
+    },
+    {
+      "id": "Y_4",
+      "journal_id": "HANDLE R-3376",
+      "actual_mm": 20,
+      "x_mm": 88,
+      "y_mm": 464,
+      "text_box_mm": [
+        86.25,
+        460.325,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2318",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            64,
+            80,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2327",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            24,
+            100,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2318",
+        "HANDLE R-2327"
+      ]
+    },
+    {
+      "id": "Y_5",
+      "journal_id": "HANDLE R-3394",
+      "actual_mm": 36,
+      "x_mm": 88,
+      "y_mm": 492,
+      "text_box_mm": [
+        86.25,
+        488.325,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2327",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            24,
+            100,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2295",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            24,
+            136,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2327",
+        "HANDLE R-2295"
+      ]
+    },
+    {
+      "id": "THICKNESS",
+      "journal_id": "HANDLE R-3412",
+      "actual_mm": 20,
+      "x_mm": 371,
+      "y_mm": 336,
+      "text_box_mm": [
+        369.25,
+        332.325,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "EDGE * 2 * 5 {(0,0,0)(120,0,0)(240,0,0) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_A",
+          "pick_mm": [
+            240,
+            0,
+            0
+          ]
+        },
+        {
+          "object": "EDGE * 2 * 3 {(0,0,20)(120,0,20)(240,0,20) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_A",
+          "pick_mm": [
+            240,
+            0,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "EDGE * 2 * 5 {(0,0,0)(120,0,0)(240,0,0) UNPARAMETERIZED_FEATURE(1)}",
+        "EDGE * 2 * 3 {(0,0,20)(120,0,20)(240,0,20) UNPARAMETERIZED_FEATURE(1)}"
+      ]
+    },
+    {
+      "id": "H1_D",
+      "journal_id": "HANDLE R-3432",
+      "actual_mm": 10,
+      "x_mm": 156,
+      "y_mm": 212,
+      "text_box_mm": [
+        152.112148076622,
+        218.576918535446,
+        14.35,
+        5.24999999999998
+      ],
+      "dimension_type": "HoleDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2381",
+          "view": "IX75_BACK",
+          "pick_mm": [
+            24,
+            24,
+            7
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2381"
+      ]
+    },
+    {
+      "id": "H1_CB",
+      "journal_id": "HANDLE R-3446",
+      "actual_mm": 18,
+      "x_mm": 163,
+      "y_mm": 256,
+      "text_box_mm": [
+        155.739818797872,
+        253.620710418578,
+        14.35,
+        5.24999999999998
+      ],
+      "dimension_type": "HoleDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2374",
+          "view": "IX75_BACK",
+          "pick_mm": [
+            24,
+            24,
+            0
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2374"
+      ]
+    },
+    {
+      "id": "H1_STEP",
+      "journal_id": "HANDLE R-3460",
+      "actual_mm": 7,
+      "x_mm": 94,
+      "y_mm": 329.5,
+      "text_box_mm": [
+        92.25,
+        327.75,
+        3.5,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "EDGE * 27 * 30 {(19.5,31.79422863406,7)(33,24,7)(19.5,16.2057713659401,7) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_A",
+          "pick_mm": [
+            24,
+            24,
+            7
+          ]
+        },
+        {
+          "object": "EDGE * 27 * 5 {(19.5,31.79422863406,0)(33,24,0)(19.5,16.2057713659401,0) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_A",
+          "pick_mm": [
+            24,
+            24,
+            0
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "EDGE * 27 * 30 {(19.5,31.79422863406,7)(33,24,7)(19.5,16.2057713659401,7) UNPARAMETERIZED_FEATURE(1)}",
+        "EDGE * 27 * 5 {(19.5,31.79422863406,0)(33,24,0)(19.5,16.2057713659401,0) UNPARAMETERIZED_FEATURE(1)}"
+      ]
+    },
+    {
+      "id": "H2_D",
+      "journal_id": "HANDLE R-3502",
+      "actual_mm": 12,
+      "x_mm": 300,
+      "y_mm": 385,
+      "text_box_mm": [
+        292.716363599697,
+        382.69351115585,
+        14.35,
+        5.25000000000002
+      ],
+      "dimension_type": "HoleDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2315",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            216,
+            24,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2315"
+      ]
+    },
+    {
+      "id": "H2_DEPTH",
+      "journal_id": "HANDLE R-3516",
+      "actual_mm": 11,
+      "x_mm": 362,
+      "y_mm": 340.5,
+      "text_box_mm": [
+        360.25,
+        336.825,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "EDGE * 16 * 31 {(219,29.1961524227066,9)(210,24,9)(219,18.8038475772934,9) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_A",
+          "pick_mm": [
+            216,
+            24,
+            9
+          ]
+        },
+        {
+          "object": "EDGE * 16 * 3 {(219,29.1961524227066,20)(210,24,20)(219,18.8038475772934,20) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_A",
+          "pick_mm": [
+            216,
+            24,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "EDGE * 16 * 31 {(219,29.1961524227066,9)(210,24,9)(219,18.8038475772934,9) UNPARAMETERIZED_FEATURE(1)}",
+        "EDGE * 16 * 3 {(219,29.1961524227066,20)(210,24,20)(219,18.8038475772934,20) UNPARAMETERIZED_FEATURE(1)}"
+      ]
+    },
+    {
+      "id": "H3_D",
+      "journal_id": "HANDLE R-3558",
+      "actual_mm": 24,
+      "x_mm": 204,
+      "y_mm": 427,
+      "text_box_mm": [
+        197.759022436455,
+        422.593022685408,
+        14.35,
+        5.24999999999999
+      ],
+      "dimension_type": "HoleDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2313",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            120,
+            80,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2313"
+      ]
+    },
+    {
+      "id": "H4_D",
+      "journal_id": "HANDLE R-3572",
+      "actual_mm": 10,
+      "x_mm": 156,
+      "y_mm": 496,
+      "text_box_mm": [
+        152.112148076622,
+        502.576918535446,
+        14.35,
+        5.25000000000008
+      ],
+      "dimension_type": "HoleDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2335",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            24,
+            136,
+            13
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2335"
+      ]
+    },
+    {
+      "id": "H4_CB",
+      "journal_id": "HANDLE R-3586",
+      "actual_mm": 18,
+      "x_mm": 163,
+      "y_mm": 540,
+      "text_box_mm": [
+        155.739818797872,
+        537.620710418577,
+        14.3500000000001,
+        5.25
+      ],
+      "dimension_type": "HoleDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2295",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            24,
+            136,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2295"
+      ]
+    },
+    {
+      "id": "H4_STEP",
+      "journal_id": "HANDLE R-3600",
+      "actual_mm": 7,
+      "x_mm": 94,
+      "y_mm": 294.5,
+      "text_box_mm": [
+        92.25,
+        292.75,
+        3.5,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "EDGE * 26 * 32 {(28.5,143.79422863406,13)(15,136,13)(28.5,128.2057713659401,13) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_B",
+          "pick_mm": [
+            24,
+            136,
+            13
+          ]
+        },
+        {
+          "object": "EDGE * 26 * 3 {(28.5,143.79422863406,20)(15,136,20)(28.5,128.2057713659401,20) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_B",
+          "pick_mm": [
+            24,
+            136,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "EDGE * 26 * 32 {(28.5,143.79422863406,13)(15,136,13)(28.5,128.2057713659401,13) UNPARAMETERIZED_FEATURE(1)}",
+        "EDGE * 26 * 3 {(28.5,143.79422863406,20)(15,136,20)(28.5,128.2057713659401,20) UNPARAMETERIZED_FEATURE(1)}"
+      ]
+    },
+    {
+      "id": "H5_D",
+      "journal_id": "HANDLE R-3642",
+      "actual_mm": 12,
+      "x_mm": 300,
+      "y_mm": 101,
+      "text_box_mm": [
+        292.716363599697,
+        98.6935111558504,
+        14.35,
+        5.25000000000001
+      ],
+      "dimension_type": "HoleDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2344",
+          "view": "IX75_BACK",
+          "pick_mm": [
+            216,
+            136,
+            0
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2344"
+      ]
+    },
+    {
+      "id": "H5_DEPTH",
+      "journal_id": "HANDLE R-3656",
+      "actual_mm": 11,
+      "x_mm": 362,
+      "y_mm": 283.5,
+      "text_box_mm": [
+        360.25,
+        279.825,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "EDGE * 29 * 33 {(213,141.1961524227066,11)(222,136,11)(213,130.8038475772934,11) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_B",
+          "pick_mm": [
+            216,
+            136,
+            11
+          ]
+        },
+        {
+          "object": "EDGE * 29 * 5 {(213,141.1961524227066,0)(222,136,0)(213,130.8038475772934,0) UNPARAMETERIZED_FEATURE(1)}",
+          "view": "IX75_B",
+          "pick_mm": [
+            216,
+            136,
+            0
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "EDGE * 29 * 33 {(213,141.1961524227066,11)(222,136,11)(213,130.8038475772934,11) UNPARAMETERIZED_FEATURE(1)}",
+        "EDGE * 29 * 5 {(213,141.1961524227066,0)(222,136,0)(213,130.8038475772934,0) UNPARAMETERIZED_FEATURE(1)}"
+      ]
+    },
+    {
+      "id": "S1_WIDTH",
+      "journal_id": "HANDLE R-3698",
+      "actual_mm": 12,
+      "x_mm": 132,
+      "y_mm": 492,
+      "text_box_mm": [
+        128.325,
+        493.75,
+        7.34999999999999,
+        3.5
+      ],
+      "dimension_type": "HorizontalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-2323",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            18,
+            100,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-2326",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            30,
+            100,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-2323",
+        "HANDLE R-2326"
+      ]
+    },
+    {
+      "id": "S2_WIDTH",
+      "journal_id": "HANDLE R-3718",
+      "actual_mm": 12,
+      "x_mm": 324,
+      "y_mm": 492,
+      "text_box_mm": [
+        320.325,
+        493.75,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "HorizontalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-3922",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            210,
+            100,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-3923",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            222,
+            100,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-3922",
+        "HANDLE R-3923"
+      ]
+    },
+    {
+      "id": "S3_WIDTH",
+      "journal_id": "HANDLE R-3738",
+      "actual_mm": 12,
+      "x_mm": 178,
+      "y_mm": 454,
+      "text_box_mm": [
+        176.25,
+        450.325,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-3916",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            64,
+            74,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-3920",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            64,
+            86,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-3916",
+        "HANDLE R-3920"
+      ]
+    },
+    {
+      "id": "S4_WIDTH",
+      "journal_id": "HANDLE R-3758",
+      "actual_mm": 12,
+      "x_mm": 302,
+      "y_mm": 454,
+      "text_box_mm": [
+        300.25,
+        450.325,
+        7.35000000000002,
+        3.5
+      ],
+      "dimension_type": "VerticalDimension",
+      "tolerance_type": "None",
+      "reference": false,
+      "decimal_places": 0,
+      "text_orientation": "OverDimensionLine",
+      "association_witnesses": [
+        {
+          "object": "HANDLE R-3915",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            176,
+            74,
+            20
+          ]
+        },
+        {
+          "object": "HANDLE R-3917",
+          "view": "IX75_FRONT",
+          "pick_mm": [
+            176,
+            86,
+            20
+          ]
+        }
+      ],
+      "before_text": [],
+      "after_text": [],
+      "below_text": [],
+      "associations": [
+        "HANDLE R-3915",
+        "HANDLE R-3917"
+      ]
+    }
+  ],
+  "placement": {
+    "constraints": {
+      "bounds": [
+        25,
+        68,
+        415,
+        589
+      ],
+      "notes": [
+        [
+          220,
+          76.5,
+          234.0,
+          83.5
+        ]
+      ],
+      "leaders": {
+        "H1_D": [
+          132.0,
+          226.0
+        ],
+        "H1_CB": [
+          132.0,
+          226.0
+        ],
+        "H2_D": [
+          324.0,
+          398.0
+        ],
+        "H3_D": [
+          228.0,
+          454.0
+        ],
+        "H4_D": [
+          132.0,
+          510.0
+        ],
+        "H4_CB": [
+          132.0,
+          510.0
+        ],
+        "H5_D": [
+          324.0,
+          114.0
+        ]
+      },
+      "strokes": [
+        [
+          [
+            318.0,
+            474.0
+          ],
+          [
+            318.0,
+            490.5
+          ]
+        ],
+        [
+          [
+            330.0,
+            474.0
+          ],
+          [
+            330.0,
+            490.5
+          ]
+        ],
+        [
+          [
+            181.5,
+            448.0
+          ],
+          [
+            181.5,
+            460.0
+          ]
+        ],
+        [
+          [
+            284.0,
+            448.0
+          ],
+          [
+            307.5,
+            448.0
+          ]
+        ],
+        [
+          [
+            284.0,
+            460.0
+          ],
+          [
+            307.5,
+            460.0
+          ]
+        ],
+        [
+          [
+            305.5,
+            448.0
+          ],
+          [
+            305.5,
+            460.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            326.0
+          ],
+          [
+            108.0,
+            346.0
+          ]
+        ],
+        [
+          [
+            123.0,
+            326.0
+          ],
+          [
+            108.0,
+            326.0
+          ]
+        ],
+        [
+          [
+            127.0,
+            346.0
+          ],
+          [
+            127.0,
+            333.0
+          ]
+        ],
+        [
+          [
+            127.0,
+            346.0
+          ],
+          [
+            108.0,
+            346.0
+          ]
+        ],
+        [
+          [
+            348.0,
+            326.0
+          ],
+          [
+            141.0,
+            326.0
+          ]
+        ],
+        [
+          [
+            348.0,
+            326.0
+          ],
+          [
+            348.0,
+            346.0
+          ]
+        ],
+        [
+          [
+            348.0,
+            346.0
+          ],
+          [
+            330.0,
+            346.0
+          ]
+        ],
+        [
+          [
+            318.0,
+            346.0
+          ],
+          [
+            137.0,
+            346.0
+          ]
+        ],
+        [
+          [
+            137.0,
+            333.0
+          ],
+          [
+            137.0,
+            346.0
+          ]
+        ],
+        [
+          [
+            334.274,
+            326.0
+          ],
+          [
+            348.0,
+            339.726
+          ]
+        ],
+        [
+          [
+            327.203,
+            326.0
+          ],
+          [
+            347.203,
+            346.0
+          ]
+        ],
+        [
+          [
+            320.132,
+            326.0
+          ],
+          [
+            329.132,
+            335.0
+          ]
+        ],
+        [
+          [
+            330.0,
+            335.868
+          ],
+          [
+            340.132,
+            346.0
+          ]
+        ],
+        [
+          [
+            313.061,
+            326.0
+          ],
+          [
+            322.061,
+            335.0
+          ]
+        ],
+        [
+          [
+            305.99,
+            326.0
+          ],
+          [
+            318.0,
+            338.01
+          ]
+        ],
+        [
+          [
+            298.919,
+            326.0
+          ],
+          [
+            318.0,
+            345.081
+          ]
+        ],
+        [
+          [
+            291.848,
+            326.0
+          ],
+          [
+            311.848,
+            346.0
+          ]
+        ],
+        [
+          [
+            284.777,
+            326.0
+          ],
+          [
+            304.777,
+            346.0
+          ]
+        ],
+        [
+          [
+            277.706,
+            326.0
+          ],
+          [
+            297.706,
+            346.0
+          ]
+        ],
+        [
+          [
+            270.634,
+            326.0
+          ],
+          [
+            290.635,
+            346.0
+          ]
+        ],
+        [
+          [
+            263.563,
+            326.0
+          ],
+          [
+            283.563,
+            346.0
+          ]
+        ],
+        [
+          [
+            256.492,
+            326.0
+          ],
+          [
+            276.492,
+            346.0
+          ]
+        ],
+        [
+          [
+            249.421,
+            326.0
+          ],
+          [
+            269.421,
+            346.0
+          ]
+        ],
+        [
+          [
+            242.35,
+            326.0
+          ],
+          [
+            262.35,
+            346.0
+          ]
+        ],
+        [
+          [
+            235.279,
+            326.0
+          ],
+          [
+            255.279,
+            346.0
+          ]
+        ],
+        [
+          [
+            228.208,
+            326.0
+          ],
+          [
+            248.208,
+            346.0
+          ]
+        ],
+        [
+          [
+            221.137,
+            326.0
+          ],
+          [
+            241.137,
+            346.0
+          ]
+        ],
+        [
+          [
+            214.066,
+            326.0
+          ],
+          [
+            234.066,
+            346.0
+          ]
+        ],
+        [
+          [
+            206.995,
+            326.0
+          ],
+          [
+            226.995,
+            346.0
+          ]
+        ],
+        [
+          [
+            199.924,
+            326.0
+          ],
+          [
+            219.924,
+            346.0
+          ]
+        ],
+        [
+          [
+            192.853,
+            326.0
+          ],
+          [
+            212.853,
+            346.0
+          ]
+        ],
+        [
+          [
+            185.782,
+            326.0
+          ],
+          [
+            205.782,
+            346.0
+          ]
+        ],
+        [
+          [
+            178.711,
+            326.0
+          ],
+          [
+            198.711,
+            346.0
+          ]
+        ],
+        [
+          [
+            171.64,
+            326.0
+          ],
+          [
+            191.64,
+            346.0
+          ]
+        ],
+        [
+          [
+            164.569,
+            326.0
+          ],
+          [
+            184.568,
+            346.0
+          ]
+        ],
+        [
+          [
+            157.497,
+            326.0
+          ],
+          [
+            177.497,
+            346.0
+          ]
+        ],
+        [
+          [
+            150.426,
+            326.0
+          ],
+          [
+            170.426,
+            346.0
+          ]
+        ],
+        [
+          [
+            143.355,
+            326.0
+          ],
+          [
+            163.355,
+            346.0
+          ]
+        ],
+        [
+          [
+            141.0,
+            330.716
+          ],
+          [
+            156.284,
+            346.0
+          ]
+        ],
+        [
+          [
+            137.0,
+            333.787
+          ],
+          [
+            149.213,
+            346.0
+          ]
+        ],
+        [
+          [
+            115.071,
+            326.0
+          ],
+          [
+            127.0,
+            337.929
+          ]
+        ],
+        [
+          [
+            108.0,
+            326.0
+          ],
+          [
+            127.0,
+            345.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            333.071
+          ],
+          [
+            120.929,
+            346.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            278.0
+          ],
+          [
+            108.0,
+            298.0
+          ]
+        ],
+        [
+          [
+            127.0,
+            278.0
+          ],
+          [
+            108.0,
+            278.0
+          ]
+        ],
+        [
+          [
+            127.0,
+            291.0
+          ],
+          [
+            127.0,
+            278.0
+          ]
+        ],
+        [
+          [
+            123.0,
+            298.0
+          ],
+          [
+            108.0,
+            298.0
+          ]
+        ],
+        [
+          [
+            137.0,
+            278.0
+          ],
+          [
+            137.0,
+            291.0
+          ]
+        ],
+        [
+          [
+            318.0,
+            278.0
+          ],
+          [
+            137.0,
+            278.0
+          ]
+        ],
+        [
+          [
+            348.0,
+            278.0
+          ],
+          [
+            330.0,
+            278.0
+          ]
+        ],
+        [
+          [
+            348.0,
+            278.0
+          ],
+          [
+            348.0,
+            298.0
+          ]
+        ],
+        [
+          [
+            348.0,
+            298.0
+          ],
+          [
+            141.0,
+            298.0
+          ]
+        ],
+        [
+          [
+            334.274,
+            278.0
+          ],
+          [
+            348.0,
+            291.726
+          ]
+        ],
+        [
+          [
+            330.0,
+            280.797
+          ],
+          [
+            347.203,
+            298.0
+          ]
+        ],
+        [
+          [
+            330.0,
+            287.868
+          ],
+          [
+            340.132,
+            298.0
+          ]
+        ],
+        [
+          [
+            324.061,
+            289.0
+          ],
+          [
+            333.061,
+            298.0
+          ]
+        ],
+        [
+          [
+            305.99,
+            278.0
+          ],
+          [
+            325.99,
+            298.0
+          ]
+        ],
+        [
+          [
+            298.919,
+            278.0
+          ],
+          [
+            318.919,
+            298.0
+          ]
+        ],
+        [
+          [
+            291.848,
+            278.0
+          ],
+          [
+            311.848,
+            298.0
+          ]
+        ],
+        [
+          [
+            284.777,
+            278.0
+          ],
+          [
+            304.777,
+            298.0
+          ]
+        ],
+        [
+          [
+            277.706,
+            278.0
+          ],
+          [
+            297.706,
+            298.0
+          ]
+        ],
+        [
+          [
+            270.634,
+            278.0
+          ],
+          [
+            290.635,
+            298.0
+          ]
+        ],
+        [
+          [
+            263.563,
+            278.0
+          ],
+          [
+            283.563,
+            298.0
+          ]
+        ],
+        [
+          [
+            256.492,
+            278.0
+          ],
+          [
+            276.492,
+            298.0
+          ]
+        ],
+        [
+          [
+            249.421,
+            278.0
+          ],
+          [
+            269.421,
+            298.0
+          ]
+        ],
+        [
+          [
+            242.35,
+            278.0
+          ],
+          [
+            262.35,
+            298.0
+          ]
+        ],
+        [
+          [
+            235.279,
+            278.0
+          ],
+          [
+            255.279,
+            298.0
+          ]
+        ],
+        [
+          [
+            228.208,
+            278.0
+          ],
+          [
+            248.208,
+            298.0
+          ]
+        ],
+        [
+          [
+            221.137,
+            278.0
+          ],
+          [
+            241.137,
+            298.0
+          ]
+        ],
+        [
+          [
+            214.066,
+            278.0
+          ],
+          [
+            234.066,
+            298.0
+          ]
+        ],
+        [
+          [
+            206.995,
+            278.0
+          ],
+          [
+            226.995,
+            298.0
+          ]
+        ],
+        [
+          [
+            199.924,
+            278.0
+          ],
+          [
+            219.924,
+            298.0
+          ]
+        ],
+        [
+          [
+            192.853,
+            278.0
+          ],
+          [
+            212.853,
+            298.0
+          ]
+        ],
+        [
+          [
+            185.782,
+            278.0
+          ],
+          [
+            205.782,
+            298.0
+          ]
+        ],
+        [
+          [
+            178.711,
+            278.0
+          ],
+          [
+            198.711,
+            298.0
+          ]
+        ],
+        [
+          [
+            171.64,
+            278.0
+          ],
+          [
+            191.64,
+            298.0
+          ]
+        ],
+        [
+          [
+            164.569,
+            278.0
+          ],
+          [
+            184.568,
+            298.0
+          ]
+        ],
+        [
+          [
+            157.497,
+            278.0
+          ],
+          [
+            177.497,
+            298.0
+          ]
+        ],
+        [
+          [
+            150.426,
+            278.0
+          ],
+          [
+            170.426,
+            298.0
+          ]
+        ],
+        [
+          [
+            143.355,
+            278.0
+          ],
+          [
+            163.355,
+            298.0
+          ]
+        ],
+        [
+          [
+            137.0,
+            278.716
+          ],
+          [
+            156.284,
+            298.0
+          ]
+        ],
+        [
+          [
+            137.0,
+            285.787
+          ],
+          [
+            149.213,
+            298.0
+          ]
+        ],
+        [
+          [
+            115.071,
+            278.0
+          ],
+          [
+            127.0,
+            289.929
+          ]
+        ],
+        [
+          [
+            108.0,
+            278.0
+          ],
+          [
+            123.0,
+            293.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            285.071
+          ],
+          [
+            120.929,
+            298.0
+          ]
+        ],
+        [
+          [
+            330.0,
+            335.0
+          ],
+          [
+            367.5,
+            335.0
+          ]
+        ],
+        [
+          [
+            330.0,
+            346.0
+          ],
+          [
+            367.5,
+            346.0
+          ]
+        ],
+        [
+          [
+            221.173,
+            444.132
+          ],
+          [
+            203.516,
+            418.61
+          ]
+        ],
+        [
+          [
+            135.868,
+            506.832
+          ],
+          [
+            158.779,
+            488.069
+          ]
+        ],
+        [
+          [
+            139.069,
+            515.571
+          ],
+          [
+            171.343,
+            541.005
+          ]
+        ],
+        [
+          [
+            123.0,
+            291.0
+          ],
+          [
+            95.5,
+            291.0
+          ]
+        ],
+        [
+          [
+            123.0,
+            298.0
+          ],
+          [
+            95.5,
+            298.0
+          ]
+        ],
+        [
+          [
+            319.251,
+            110.334
+          ],
+          [
+            296.994,
+            93.152
+          ]
+        ],
+        [
+          [
+            330.0,
+            289.0
+          ],
+          [
+            367.5,
+            289.0
+          ]
+        ],
+        [
+          [
+            330.0,
+            278.0
+          ],
+          [
+            367.5,
+            278.0
+          ]
+        ],
+        [
+          [
+            126.0,
+            474.0
+          ],
+          [
+            126.0,
+            490.5
+          ]
+        ],
+        [
+          [
+            138.0,
+            474.0
+          ],
+          [
+            138.0,
+            490.5
+          ]
+        ],
+        [
+          [
+            172.0,
+            454.0
+          ],
+          [
+            89.5,
+            454.0
+          ]
+        ],
+        [
+          [
+            132.0,
+            474.0
+          ],
+          [
+            89.5,
+            474.0
+          ]
+        ],
+        [
+          [
+            91.5,
+            454.0
+          ],
+          [
+            91.5,
+            474.0
+          ]
+        ],
+        [
+          [
+            132.0,
+            474.0
+          ],
+          [
+            89.5,
+            474.0
+          ]
+        ],
+        [
+          [
+            132.0,
+            510.0
+          ],
+          [
+            89.5,
+            510.0
+          ]
+        ],
+        [
+          [
+            91.5,
+            474.0
+          ],
+          [
+            91.5,
+            510.0
+          ]
+        ],
+        [
+          [
+            348.0,
+            326.0
+          ],
+          [
+            376.5,
+            326.0
+          ]
+        ],
+        [
+          [
+            348.0,
+            346.0
+          ],
+          [
+            376.5,
+            346.0
+          ]
+        ],
+        [
+          [
+            374.5,
+            326.0
+          ],
+          [
+            374.5,
+            346.0
+          ]
+        ],
+        [
+          [
+            135.868,
+            222.832
+          ],
+          [
+            158.779,
+            204.069
+          ]
+        ],
+        [
+          [
+            139.069,
+            231.571
+          ],
+          [
+            171.343,
+            257.005
+          ]
+        ],
+        [
+          [
+            123.0,
+            333.0
+          ],
+          [
+            95.5,
+            333.0
+          ]
+        ],
+        [
+          [
+            123.0,
+            326.0
+          ],
+          [
+            95.5,
+            326.0
+          ]
+        ],
+        [
+          [
+            319.251,
+            394.334
+          ],
+          [
+            296.994,
+            377.152
+          ]
+        ],
+        [
+          [
+            228.0,
+            454.0
+          ],
+          [
+            228.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            252.0,
+            454.0
+          ],
+          [
+            252.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            228.0,
+            548.5
+          ],
+          [
+            252.0,
+            548.5
+          ]
+        ],
+        [
+          [
+            252.0,
+            454.0
+          ],
+          [
+            252.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            284.0,
+            454.0
+          ],
+          [
+            284.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            252.0,
+            548.5
+          ],
+          [
+            284.0,
+            548.5
+          ]
+        ],
+        [
+          [
+            284.0,
+            454.0
+          ],
+          [
+            284.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            324.0,
+            510.0
+          ],
+          [
+            324.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            284.0,
+            548.5
+          ],
+          [
+            324.0,
+            548.5
+          ]
+        ],
+        [
+          [
+            108.0,
+            374.0
+          ],
+          [
+            89.5,
+            374.0
+          ]
+        ],
+        [
+          [
+            132.0,
+            398.0
+          ],
+          [
+            89.5,
+            398.0
+          ]
+        ],
+        [
+          [
+            91.5,
+            374.0
+          ],
+          [
+            91.5,
+            398.0
+          ]
+        ],
+        [
+          [
+            132.0,
+            398.0
+          ],
+          [
+            89.5,
+            398.0
+          ]
+        ],
+        [
+          [
+            132.0,
+            434.0
+          ],
+          [
+            89.5,
+            434.0
+          ]
+        ],
+        [
+          [
+            91.5,
+            398.0
+          ],
+          [
+            91.5,
+            434.0
+          ]
+        ],
+        [
+          [
+            132.0,
+            434.0
+          ],
+          [
+            89.5,
+            434.0
+          ]
+        ],
+        [
+          [
+            172.0,
+            454.0
+          ],
+          [
+            89.5,
+            454.0
+          ]
+        ],
+        [
+          [
+            91.5,
+            434.0
+          ],
+          [
+            91.5,
+            454.0
+          ]
+        ],
+        [
+          [
+            348.0,
+            534.0
+          ],
+          [
+            348.0,
+            572.5
+          ]
+        ],
+        [
+          [
+            108.0,
+            570.5
+          ],
+          [
+            348.0,
+            570.5
+          ]
+        ],
+        [
+          [
+            108.0,
+            374.0
+          ],
+          [
+            75.5,
+            374.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            534.0
+          ],
+          [
+            75.5,
+            534.0
+          ]
+        ],
+        [
+          [
+            77.5,
+            374.0
+          ],
+          [
+            77.5,
+            534.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            534.0
+          ],
+          [
+            108.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            132.0,
+            510.0
+          ],
+          [
+            132.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            108.0,
+            548.5
+          ],
+          [
+            132.0,
+            548.5
+          ]
+        ],
+        [
+          [
+            132.0,
+            510.0
+          ],
+          [
+            132.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            172.0,
+            454.0
+          ],
+          [
+            172.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            132.0,
+            548.5
+          ],
+          [
+            172.0,
+            548.5
+          ]
+        ],
+        [
+          [
+            172.0,
+            454.0
+          ],
+          [
+            172.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            204.0,
+            454.0
+          ],
+          [
+            204.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            172.0,
+            548.5
+          ],
+          [
+            204.0,
+            548.5
+          ]
+        ],
+        [
+          [
+            204.0,
+            454.0
+          ],
+          [
+            204.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            228.0,
+            454.0
+          ],
+          [
+            228.0,
+            550.5
+          ]
+        ],
+        [
+          [
+            204.0,
+            548.5
+          ],
+          [
+            228.0,
+            548.5
+          ]
+        ],
+        [
+          [
+            108.0,
+            534.0
+          ],
+          [
+            108.0,
+            572.5
+          ]
+        ],
+        [
+          [
+            98.0,
+            418.0
+          ],
+          [
+            98.0,
+            398.0
+          ]
+        ],
+        [
+          [
+            358.0,
+            418.0
+          ],
+          [
+            358.0,
+            398.0
+          ]
+        ],
+        [
+          [
+            98.0,
+            530.0
+          ],
+          [
+            98.0,
+            510.0
+          ]
+        ],
+        [
+          [
+            358.0,
+            530.0
+          ],
+          [
+            358.0,
+            510.0
+          ]
+        ],
+        [
+          [
+            25.0,
+            68.0
+          ],
+          [
+            415.0,
+            68.0
+          ]
+        ],
+        [
+          [
+            258.0,
+            5.0
+          ],
+          [
+            258.0,
+            68.0
+          ]
+        ],
+        [
+          [
+            258.0,
+            45.0
+          ],
+          [
+            415.0,
+            45.0
+          ]
+        ],
+        [
+          [
+            258.0,
+            28.0
+          ],
+          [
+            415.0,
+            28.0
+          ]
+        ],
+        [
+          [
+            25.0,
+            5.0
+          ],
+          [
+            415.0,
+            5.0
+          ]
+        ],
+        [
+          [
+            415.0,
+            5.0
+          ],
+          [
+            415.0,
+            589.0
+          ]
+        ],
+        [
+          [
+            415.0,
+            589.0
+          ],
+          [
+            25.0,
+            589.0
+          ]
+        ],
+        [
+          [
+            25.0,
+            589.0
+          ],
+          [
+            25.0,
+            5.0
+          ]
+        ],
+        [
+          [
+            318.0,
+            434.0
+          ],
+          [
+            318.0,
+            474.0
+          ]
+        ],
+        [
+          [
+            330.0,
+            474.0
+          ],
+          [
+            330.0,
+            434.0
+          ]
+        ],
+        [
+          [
+            252.0,
+            460.0
+          ],
+          [
+            284.0,
+            460.0
+          ]
+        ],
+        [
+          [
+            284.0,
+            448.0
+          ],
+          [
+            252.0,
+            448.0
+          ]
+        ],
+        [
+          [
+            172.0,
+            460.0
+          ],
+          [
+            204.0,
+            460.0
+          ]
+        ],
+        [
+          [
+            204.0,
+            448.0
+          ],
+          [
+            172.0,
+            448.0
+          ]
+        ],
+        [
+          [
+            126.0,
+            434.0
+          ],
+          [
+            126.0,
+            474.0
+          ]
+        ],
+        [
+          [
+            138.0,
+            474.0
+          ],
+          [
+            138.0,
+            434.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            534.0
+          ],
+          [
+            348.0,
+            534.0
+          ]
+        ],
+        [
+          [
+            348.0,
+            374.0
+          ],
+          [
+            348.0,
+            534.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            374.0
+          ],
+          [
+            348.0,
+            374.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            374.0
+          ],
+          [
+            108.0,
+            534.0
+          ]
+        ],
+        [
+          [
+            330.0,
+            150.0
+          ],
+          [
+            330.0,
+            190.0
+          ]
+        ],
+        [
+          [
+            318.0,
+            190.0
+          ],
+          [
+            318.0,
+            150.0
+          ]
+        ],
+        [
+          [
+            284.0,
+            176.0
+          ],
+          [
+            252.0,
+            176.0
+          ]
+        ],
+        [
+          [
+            204.0,
+            176.0
+          ],
+          [
+            172.0,
+            176.0
+          ]
+        ],
+        [
+          [
+            172.0,
+            164.0
+          ],
+          [
+            204.0,
+            164.0
+          ]
+        ],
+        [
+          [
+            138.0,
+            150.0
+          ],
+          [
+            138.0,
+            190.0
+          ]
+        ],
+        [
+          [
+            126.0,
+            190.0
+          ],
+          [
+            126.0,
+            150.0
+          ]
+        ],
+        [
+          [
+            348.0,
+            250.0
+          ],
+          [
+            348.0,
+            90.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            90.0
+          ],
+          [
+            348.0,
+            90.0
+          ]
+        ],
+        [
+          [
+            252.0,
+            164.0
+          ],
+          [
+            284.0,
+            164.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            250.0
+          ],
+          [
+            348.0,
+            250.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            250.0
+          ],
+          [
+            108.0,
+            90.0
+          ]
+        ]
+      ]
+    },
+    "selected": 1,
+    "attempts": [
+      {
+        "conflicts": [
+          [
+            "line_text",
+            "H1_CB"
+          ],
+          [
+            "line_text",
+            "H2_D"
+          ],
+          [
+            "line_text",
+            "H4_CB"
+          ],
+          [
+            "line_text",
+            "H5_D"
+          ],
+          [
+            "line_text",
+            "S3_WIDTH"
+          ]
+        ],
+        "moves": {
+          "H1_CB": [
+            0,
+            8
+          ],
+          "H2_D": [
+            0,
+            8
+          ],
+          "H4_CB": [
+            0,
+            8
+          ],
+          "H5_D": [
+            0,
+            8
+          ],
+          "S3_WIDTH": [
+            24,
+            0
+          ]
+        }
+      },
+      {
+        "conflicts": [],
+        "moves": {}
+      }
+    ]
+  },
+  "notes": [
+    {
+      "id": "R02_TITLE",
+      "text": [
+        "安装板    零件图"
+      ],
+      "x_mm": 269,
+      "y_mm": 58,
+      "height_mm": 5
+    },
+    {
+      "id": "R02_BACK",
+      "text": [
+        "反面视图"
+      ],
+      "x_mm": 220,
+      "y_mm": 80,
+      "height_mm": 3.5
+    },
+    {
+      "id": "R02_ID",
+      "text": [
+        "6959fa4957ab"
+      ],
+      "x_mm": 269,
+      "y_mm": 38,
+      "height_mm": 3.5
+    },
+    {
+      "id": "R02_SCALE",
+      "text": [
+        "A2    比例 1:1   共 1 张"
+      ],
+      "x_mm": 269,
+      "y_mm": 22,
+      "height_mm": 3.5
+    },
+    {
+      "id": "R02_RULE",
+      "text": [
+        "技术要求"
+      ],
+      "x_mm": 35,
+      "y_mm": 57,
+      "height_mm": 4
+    },
+    {
+      "id": "R02_THRU",
+      "text": [
+        "1. 未注深度的圆孔及长圆槽均贯穿，长圆槽两端为半圆。"
+      ],
+      "x_mm": 35,
+      "y_mm": 43,
+      "height_mm": 3.5
+    },
+    {
+      "id": "R02_CONFIRM",
+      "text": [
+        "2. 材料、配合及公差待确认。几何审阅稿，未放行制造。"
+      ],
+      "x_mm": 35,
+      "y_mm": 31,
+      "height_mm": 3.5
+    },
+    {
+      "id": "R02_UNIT",
+      "text": [
+        "第一角法    单位 mm"
+      ],
+      "x_mm": 35,
+      "y_mm": 18,
+      "height_mm": 3.5
+    }
+  ],
+  "artifacts": {
+    "drawing.pdf": "10c74e0c75a02ac7120ee088ccba5a5c2426590e780e42aa60d7b4bad9a2d85f",
+    "drawing.prt": "1b3bec00c1ed50fae2c06aee40eda2659f03abbffd0bf0bc993ac2e5d85b97d7"
+  },
+  "paper_gate": {
+    "pages": [
+      {
+        "page": 1,
+        "size_mm": [
+          419.9996005588107,
+          594.000177001953
+        ],
+        "frame_left_top_right_bottom_mm": [
+          25.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "frame_widths_mm": {
+          "left": 0.499992,
+          "right": 0.499992,
+          "top": 0.499992,
+          "bottom": 0.499992
+        },
+        "stroke_widths_mm": {
+          "0.250014": 8,
+          "0.499992": 1
+        },
+        "text_mode": "outlined_with_hidden_search_text",
+        "actual_frame_clearance_mm": 9.500019327799464,
+        "hidden_text_runs": 63,
+        "images": 0,
+        "issues": []
+      }
+    ],
+    "issues": []
+  },
+  "manufacturing_release": false,
+  "native_receipt_sha256": "3c1e3a7f8ca07b2fbdae2168f24850f1dab719a092a367f3770e73f7dc61d825",
+  "native_volume_mm3": 707251.683639675,
+  "reconstruction": {
+    "symmetric_difference_mm3": 0.0,
+    "source_volume_mm3": 707251.6836396741,
+    "rebuilt_volume_mm3": 707251.6836396748,
+    "displayed": {
+      "size": [
+        240,
+        160,
+        20
+      ],
+      "holes": [
+        {
+          "x": 24,
+          "y": 24,
+          "diameter": 10,
+          "depth": 20,
+          "side": "bottom",
+          "cbore": {
+            "diameter": 18,
+            "depth": 7
+          }
+        },
+        {
+          "x": 216,
+          "y": 24,
+          "diameter": 12,
+          "depth": 11,
+          "side": "top"
+        },
+        {
+          "x": 120,
+          "y": 80,
+          "diameter": 24,
+          "depth": 20,
+          "side": "top"
+        },
+        {
+          "x": 24,
+          "y": 136,
+          "diameter": 10,
+          "depth": 20,
+          "side": "top",
+          "cbore": {
+            "diameter": 18,
+            "depth": 7
+          }
+        },
+        {
+          "x": 216,
+          "y": 136,
+          "diameter": 12,
+          "depth": 11,
+          "side": "bottom"
+        }
+      ],
+      "slots": [
+        {
+          "a": [
+            24,
+            60
+          ],
+          "b": [
+            24,
+            100
+          ],
+          "width": 12
+        },
+        {
+          "a": [
+            216,
+            60
+          ],
+          "b": [
+            216,
+            100
+          ],
+          "width": 12
+        },
+        {
+          "a": [
+            64,
+            80
+          ],
+          "b": [
+            96,
+            80
+          ],
+          "width": 12
+        },
+        {
+          "a": [
+            144,
+            80
+          ],
+          "b": [
+            176,
+            80
+          ],
+          "width": 12
+        }
+      ]
+    },
+    "rebuilt_sha256": "9f56610d779c5742e9eb844d519a360d4331abd328d48ae539b2bc1fe8c3a20e"
+  }
+}

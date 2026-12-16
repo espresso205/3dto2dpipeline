@@ -2,7 +2,7 @@
 
 ## 单页优先的 NX 7.5 管线
 
-工作区 `E:\3dto2dpipeline`，分支 `codex/nx75-drawing-workflow`。默认引擎已切换为 `nx75`，当前配方 `nx75-gb-20261214-r4`。CLI、平台导入、重新出图、审核、库存统计、归档和新计划任务都沿用此选择。显式指定 `--engine interx` 或设置 `CAD_DRAWING_ENGINE=interx` 可运行旧引擎。已创建的计划任务保留各自参数，既有 interX、NX r2、r3 和历史手工图版保留。
+工作区 `E:\3dto2dpipeline`，分支 `codex/nx75-drawing-workflow`。默认引擎已切换为 `nx75`，当前配方 `nx75-gb-20261214-r5`。CLI、平台导入、重新出图、审核、库存统计、归档和新计划任务都沿用此选择。显式指定 `--engine interx` 或设置 `CAD_DRAWING_ENGINE=interx` 可运行旧引擎。已创建的计划任务保留各自参数，既有 interX、NX r2、r3、r4 和历史手工图版保留。
 
 [复合孔槽板与制图依据](../cases/nx75-direct/README.md) · [复合孔槽板图纸](../cases/nx75-direct/flange/drawing.pdf) · [KP08 装配图](../cases/kp08-nx75-r2/drawing/drawing.pdf)
 
@@ -12,17 +12,28 @@
 - 其他模型按证据分级。完整认证失败的部分闭合实体、装配中的单个实体和多实体可以生成一页 A3 外形审阅图。满足视向与间距要求的圆柱孔可直接标孔径和侧面定位尺寸。槽、螺纹、未证实的底形等不能据此复建。外形图明确标出范围并保留 `envelope_only`。几何不完整、缺少可用原生锚点或校验失败的输入可能被拒绝。
 - `converted` 表示图纸已生成。每份 NX 结果保留 `needs_input` 与 `manufacturing_release=false`。独立数值检查通过不能替代材料、公差、工艺和签审。
 
+## R5 特征图谱与复核
+
+[回归件及复建结果](../cases/nx75-direct/README.md) · [工作台](http://127.0.0.1:8777/#parts) · [双面板](http://127.0.0.1:8777/#review/P-6959fa4957ab-164599574d09) · [空间异形板](http://127.0.0.1:8777/#review/P-01e5ad2341fc-d42baec072c4) · [阶梯轴](http://127.0.0.1:8777/#review/P-75d5f66229ff-6b0100c6d679) · [管夹](http://127.0.0.1:8777/#review/P-851e647fc4f8-f65ca73a4d8f) · [NEMA‑17](http://127.0.0.1:8777/#review/P-ee28ab7d424d-cc0fd3942ccf)
+
+1. [OCCT 拓扑](../case_tools/nx75_demo/topology.py) 记录实体、面类型、解析参数与共享边邻接。面编号在同一输入和导入条件下可复核。修改 STEP 后需重建编号。
+2. [出图前特征清单](../cad_pipeline/nx_features.py) 绑定源文件、Quiddity 和 Draftwright，先写 intent.json，再分派 NX。逐组列出直接尺寸、由尺寸链推导的要素、需附件和未覆盖的要素。分组数量不能解释为全部制造特征的覆盖百分比。
+3. [双面板](../case_tools/nx75_demo/block.py) 处理轴对齐矩形板与横纵长圆槽，按孔口方向、孔径和深度分组，共用剖切位置。[异形板](../case_tools/nx75_demo/prism.py) 对等厚多边形拉伸体使用局部正交坐标，要求轮廓直边、整圆贯通孔和可读间距。[阶梯轴](../case_tools/nx75_demo/turning.py) 支持端面可见的同轴轴段和可选直通内孔。三条路径均需复建双向布尔差和交集核验。管夹仍需原大轮廓。
+4. [GB/T 条款筛查](../cad_pipeline/nx_rules.py) 对基本图幅、实际显示值、关联投影、重复标注、孔径、文字干涉及剖视等逐项记录结果。尺寸核对限差 0.001 mm、复建体积差 0.0001 mm³、字间净距 1.5 mm 是本项目参数。筛查不代表整套标准认证。
+5. [排版](../case_tools/nx75_demo/reflow.py) 对自建单页方案用 NX UF 取得文字框，并筛查 PDF 中长于 12 mm 的直线及近似引线。每次只移动尺寸原点，最多生成三版。采用已重开且冲突分数最低的结果，有冲突则提示复核。通用 GB 规划器沿用自身同页剖视和校验，KP08 使用专用装配布局。
+6. [离线审核](../cad_pipeline/nx_audit.py) 重算特征与已标尺寸的映射、GB/T 检查和重排结果。NEMA‑17 目前能直接标 18 项，斜面、弧形过渡与加强筋轮廓仍缺充分定义。任意自由曲面、螺纹等级、配合、公差及生产要求无法仅凭名义 STEP 保证。保留 needs_input，未放行制造。
+
 ## 本机复核
 
-[单页工作台](http://127.0.0.1:8776/#parts) · [管夹 03 版](http://127.0.0.1:8776/#review/P-851e647fc4f8-fd132161be7c) · [沉孔板](http://127.0.0.1:8776/#review/P-284743899c4f-15153552fbc1) · [NEMA‑17](http://127.0.0.1:8776/#review/P-ee28ab7d424d-eca0f037e834)。本机 `.pipeline/nx75` 已完成预检，交付库存是 `.pipeline/nx-r4/platform`，8765、8775 为先前的独立库存。服务已运行时无需再次启动。
+本机 R5 使用独立库存 `.pipeline/nx-r5/platform`，由 R4 的备份恢复。R4 在端口 8776 保留。若服务已启动，无需再次执行 serve。
 
 ~~~powershell
 $py = ".\.venv\Scripts\python.exe"
-$stock = ".pipeline/nx-r4/platform"
+$stock = ".pipeline/nx-r5/platform"
 & $py pipeline.py status --work-dir $stock --details
 & $py pipeline.py verify --work-dir $stock
 & $py pipeline.py review --work-dir $stock
-& $py pipeline.py serve --work-dir $stock --port 8776
+& $py pipeline.py serve --work-dir $stock --port 8777
 ~~~
 
 在“采集与转换”上传 STEP 或 STP。相同来源重复导入会复用已有图版，旋转平移的等形模型可能去重。要单独测试旋转姿态，用独立库存。NX 审图页可从 STEP 重新出图，新版记录父图版和源文件摘要。PRT 保留关联标注，图面 DXF 和 SVG 保留矢量轮廓。

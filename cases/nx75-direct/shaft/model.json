@@ -1,0 +1,26 @@
+{
+  "part_name": "shaft",
+  "source_sha256": "75d5f66229fff5f373beec5bdea2bc4bcc662d57939d9312f69c2fc3ca64f014",
+  "bounds_mm": [
+    -9.0,
+    -33.0,
+    -38.0,
+    39.0,
+    15.0,
+    72.0
+  ],
+  "solids": 1,
+  "documents": [
+    {
+      "number": "SHAFT",
+      "part_name": "shaft",
+      "pages": [
+        "sheet-1.png"
+      ],
+      "preview": "sheet-1.png",
+      "pdf": "sheet-1.pdf",
+      "svg": "sheet-1.svg",
+      "dxf": "sheet-1.dxf"
+    }
+  ]
+}

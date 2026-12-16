@@ -1,4 +1,24 @@
-# NX 7.5 R4 单页直接标注
+# NX 7.5 单页直接标注
+
+## R5 复建回归件
+
+| 自建 STEP | 直接标注 | 纸面 | 复建证据 |
+|---|---|---|---|
+| [双面孔槽板](advanced.step) | 双面沉孔、盲孔、通孔、两横两纵贯通槽，30 项 | [一张 A2](advanced/drawing.pdf) | [复建 STEP](advanced/rebuilt.step) · [图谱](advanced/feature-graph.json) |
+| [空间异形板](prism.step) | 九边轮廓、台阶、斜边、四个通孔，14 项 | [一张 A3](prism/drawing.pdf) | [复建 STEP](prism/rebuilt.step) · [图谱](prism/feature-graph.json) |
+| [五段空心轴](shaft.step) | 五个轴向长度、五个外径与贯穿内孔，11 项 | [一张 A3](shaft/drawing.pdf) | [复建 STEP](shaft/rebuilt.step) · [图谱](shaft/feature-graph.json) |
+
+三件均在 NX 7.5 保存、关闭并重开，按显示精度还原名义尺寸，OCCT 双向布尔差均为 0 mm³。复建使用经核对的轮廓连接次序、孔的方向、同轴关系及坐标系。没有验证只凭 PDF 图像自动推断全部拓扑。异形板的 Draftwright 原候选仍保留一项未规划提示，最终图通过了尺寸和复建核对。
+
+双面板与异形板的第一次排版分别发现 5 处和 4 处冲突。移动标注并重开后，本次筛查剩余 0 处。检查限于 NX 文字框、长矢量线段、直引线和视图范围，短线、曲线、剖面线及标注语义仍需人工核对。图面不含尺寸数据表。
+
+每个子目录保留原生 drawing.prt、图面 DXF、SVG、PDF、移交清单和 JSON 证据。[出图前的特征清单](advanced/intent.json) 可对照 [NX 重开结果](advanced/nx-check.json) 查看。运行以下命令离线重算关键证据，包含错面、漏标、同心孔、冲突误报和旋转复建测试。
+
+~~~powershell
+& .\.venv\Scripts\python.exe -X utf8 -m unittest case_tools.test_nx_r5 case_tools.test_advanced_plate case_tools.test_nx_turning case_tools.test_nx_prism case_tools.test_nx_reflow case_tools.test_nx_topology
+~~~
+
+## R4 单页直接标注
 
 [源 STEP](flange.step) · [A2 PDF](flange/drawing.pdf) · [原生 PRT](flange/drawing.prt) · [复建 STEP](flange/rebuilt.step) · [NX 回读记录](flange/nx-check.json) · [几何比对](flange/feature-graph.json)
 

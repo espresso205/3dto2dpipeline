@@ -1,0 +1,110 @@
+{
+  "source_sha256": "6959fa4957ab05abb555d7a5d3351793a4b2e4e2213e706f75c0964598adec86",
+  "version": "0.3.12",
+  "solids": [
+    {
+      "index": 0,
+      "volume_mm3": 707251.683639675,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "location": [
+            24.0,
+            24.0,
+            0.0
+          ],
+          "diameter": 10.0,
+          "depth": 13.0,
+          "bottom": "through",
+          "cbore": {
+            "diameter": 18.0,
+            "depth": 7.0
+          },
+          "spotface": null,
+          "csink": null
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "location": [
+            216.0,
+            24.0,
+            20.0
+          ],
+          "diameter": 12.0,
+          "depth": 11.0,
+          "bottom": "flat",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "location": [
+            120.0,
+            80.0,
+            20.0
+          ],
+          "diameter": 24.0,
+          "depth": 20.0,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "location": [
+            24.0,
+            136.0,
+            20.0
+          ],
+          "diameter": 10.0,
+          "depth": 13.0,
+          "bottom": "through",
+          "cbore": {
+            "diameter": 18.0,
+            "depth": 7.0
+          },
+          "spotface": null,
+          "csink": null
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "location": [
+            216.0,
+            136.0,
+            0.0
+          ],
+          "diameter": 12.0,
+          "depth": 11.0,
+          "bottom": "flat",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    }
+  ]
+}

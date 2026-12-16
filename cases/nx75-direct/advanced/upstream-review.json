@@ -1,0 +1,734 @@
+{
+  "source_sha256": "6959fa4957ab05abb555d7a5d3351793a4b2e4e2213e706f75c0964598adec86",
+  "expected_source_sha256": "6959fa4957ab05abb555d7a5d3351793a4b2e4e2213e706f75c0964598adec86",
+  "status": "needs_input",
+  "mechanical_checks_passed": true,
+  "manufacturing_release": false,
+  "complete_review_passed": false,
+  "native_validation_passed": true,
+  "needs_human_review": true,
+  "issues": [],
+  "dimensions_verified": 30,
+  "dimension_count": 30,
+  "feature_coverage": {
+    "features": [
+      {
+        "id": "HOLE1.1",
+        "label": "阶梯沉孔",
+        "status": "direct",
+        "dimensions": [
+          "X_1",
+          "Y_1",
+          "H1_D",
+          "H1_CB",
+          "H1_STEP"
+        ],
+        "missing": [],
+        "face_count": 2
+      },
+      {
+        "id": "HOLE2.1",
+        "label": "盲孔",
+        "status": "direct",
+        "dimensions": [
+          "X_1",
+          "X_2",
+          "X_3",
+          "X_4",
+          "X_5",
+          "X_6",
+          "X_7",
+          "Y_1",
+          "H2_D",
+          "H2_DEPTH"
+        ],
+        "missing": [],
+        "face_count": 1
+      },
+      {
+        "id": "HOLE3.1",
+        "label": "通孔",
+        "status": "direct",
+        "dimensions": [
+          "X_1",
+          "X_2",
+          "X_3",
+          "X_4",
+          "Y_1",
+          "Y_2",
+          "Y_3",
+          "H3_D"
+        ],
+        "missing": [],
+        "face_count": 1
+      },
+      {
+        "id": "HOLE4.1",
+        "label": "阶梯沉孔",
+        "status": "direct",
+        "dimensions": [
+          "X_1",
+          "Y_1",
+          "Y_2",
+          "Y_3",
+          "Y_4",
+          "Y_5",
+          "H4_D",
+          "H4_CB",
+          "H4_STEP"
+        ],
+        "missing": [],
+        "face_count": 2
+      },
+      {
+        "id": "HOLE5.1",
+        "label": "盲孔",
+        "status": "direct",
+        "dimensions": [
+          "X_1",
+          "X_2",
+          "X_3",
+          "X_4",
+          "X_5",
+          "X_6",
+          "X_7",
+          "Y_1",
+          "Y_2",
+          "Y_3",
+          "Y_4",
+          "Y_5",
+          "H5_D",
+          "H5_DEPTH"
+        ],
+        "missing": [],
+        "face_count": 1
+      },
+      {
+        "id": "SLOT1",
+        "label": "贯通长圆槽",
+        "status": "direct",
+        "dimensions": [
+          "S1_WIDTH",
+          "X_1",
+          "Y_1",
+          "Y_2",
+          "Y_3",
+          "Y_4"
+        ],
+        "missing": [],
+        "face_count": 4
+      },
+      {
+        "id": "SLOT2",
+        "label": "贯通长圆槽",
+        "status": "direct",
+        "dimensions": [
+          "S2_WIDTH",
+          "X_1",
+          "X_2",
+          "X_3",
+          "X_4",
+          "X_5",
+          "X_6",
+          "X_7",
+          "Y_1",
+          "Y_2",
+          "Y_3",
+          "Y_4"
+        ],
+        "missing": [],
+        "face_count": 4
+      },
+      {
+        "id": "SLOT3",
+        "label": "贯通长圆槽",
+        "status": "direct",
+        "dimensions": [
+          "S3_WIDTH",
+          "X_1",
+          "X_2",
+          "Y_1",
+          "Y_2",
+          "Y_3",
+          "X_3"
+        ],
+        "missing": [],
+        "face_count": 4
+      },
+      {
+        "id": "SLOT4",
+        "label": "贯通长圆槽",
+        "status": "direct",
+        "dimensions": [
+          "S4_WIDTH",
+          "X_1",
+          "X_2",
+          "X_3",
+          "X_4",
+          "X_5",
+          "Y_1",
+          "Y_2",
+          "Y_3",
+          "X_6"
+        ],
+        "missing": [],
+        "face_count": 4
+      },
+      {
+        "id": "STOCK",
+        "label": "板厚、外形与切除边界",
+        "status": "derived",
+        "dimensions": [
+          "LENGTH",
+          "WIDTH",
+          "THICKNESS"
+        ],
+        "missing": [],
+        "face_count": 10
+      }
+    ],
+    "relations": [
+      [
+        "HOLE1.1",
+        "verified_by",
+        "X_1"
+      ],
+      [
+        "HOLE1.1",
+        "verified_by",
+        "Y_1"
+      ],
+      [
+        "HOLE1.1",
+        "verified_by",
+        "H1_D"
+      ],
+      [
+        "HOLE1.1",
+        "verified_by",
+        "H1_CB"
+      ],
+      [
+        "HOLE1.1",
+        "verified_by",
+        "H1_STEP"
+      ],
+      [
+        "HOLE2.1",
+        "verified_by",
+        "X_1"
+      ],
+      [
+        "HOLE2.1",
+        "verified_by",
+        "X_2"
+      ],
+      [
+        "HOLE2.1",
+        "verified_by",
+        "X_3"
+      ],
+      [
+        "HOLE2.1",
+        "verified_by",
+        "X_4"
+      ],
+      [
+        "HOLE2.1",
+        "verified_by",
+        "X_5"
+      ],
+      [
+        "HOLE2.1",
+        "verified_by",
+        "X_6"
+      ],
+      [
+        "HOLE2.1",
+        "verified_by",
+        "X_7"
+      ],
+      [
+        "HOLE2.1",
+        "verified_by",
+        "Y_1"
+      ],
+      [
+        "HOLE2.1",
+        "verified_by",
+        "H2_D"
+      ],
+      [
+        "HOLE2.1",
+        "verified_by",
+        "H2_DEPTH"
+      ],
+      [
+        "HOLE3.1",
+        "verified_by",
+        "X_1"
+      ],
+      [
+        "HOLE3.1",
+        "verified_by",
+        "X_2"
+      ],
+      [
+        "HOLE3.1",
+        "verified_by",
+        "X_3"
+      ],
+      [
+        "HOLE3.1",
+        "verified_by",
+        "X_4"
+      ],
+      [
+        "HOLE3.1",
+        "verified_by",
+        "Y_1"
+      ],
+      [
+        "HOLE3.1",
+        "verified_by",
+        "Y_2"
+      ],
+      [
+        "HOLE3.1",
+        "verified_by",
+        "Y_3"
+      ],
+      [
+        "HOLE3.1",
+        "verified_by",
+        "H3_D"
+      ],
+      [
+        "HOLE4.1",
+        "verified_by",
+        "X_1"
+      ],
+      [
+        "HOLE4.1",
+        "verified_by",
+        "Y_1"
+      ],
+      [
+        "HOLE4.1",
+        "verified_by",
+        "Y_2"
+      ],
+      [
+        "HOLE4.1",
+        "verified_by",
+        "Y_3"
+      ],
+      [
+        "HOLE4.1",
+        "verified_by",
+        "Y_4"
+      ],
+      [
+        "HOLE4.1",
+        "verified_by",
+        "Y_5"
+      ],
+      [
+        "HOLE4.1",
+        "verified_by",
+        "H4_D"
+      ],
+      [
+        "HOLE4.1",
+        "verified_by",
+        "H4_CB"
+      ],
+      [
+        "HOLE4.1",
+        "verified_by",
+        "H4_STEP"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "X_1"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "X_2"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "X_3"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "X_4"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "X_5"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "X_6"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "X_7"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "Y_1"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "Y_2"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "Y_3"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "Y_4"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "Y_5"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "H5_D"
+      ],
+      [
+        "HOLE5.1",
+        "verified_by",
+        "H5_DEPTH"
+      ],
+      [
+        "SLOT1",
+        "verified_by",
+        "S1_WIDTH"
+      ],
+      [
+        "SLOT1",
+        "verified_by",
+        "X_1"
+      ],
+      [
+        "SLOT1",
+        "verified_by",
+        "Y_1"
+      ],
+      [
+        "SLOT1",
+        "verified_by",
+        "Y_2"
+      ],
+      [
+        "SLOT1",
+        "verified_by",
+        "Y_3"
+      ],
+      [
+        "SLOT1",
+        "verified_by",
+        "Y_4"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "S2_WIDTH"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "X_1"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "X_2"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "X_3"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "X_4"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "X_5"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "X_6"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "X_7"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "Y_1"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "Y_2"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "Y_3"
+      ],
+      [
+        "SLOT2",
+        "verified_by",
+        "Y_4"
+      ],
+      [
+        "SLOT3",
+        "verified_by",
+        "S3_WIDTH"
+      ],
+      [
+        "SLOT3",
+        "verified_by",
+        "X_1"
+      ],
+      [
+        "SLOT3",
+        "verified_by",
+        "X_2"
+      ],
+      [
+        "SLOT3",
+        "verified_by",
+        "Y_1"
+      ],
+      [
+        "SLOT3",
+        "verified_by",
+        "Y_2"
+      ],
+      [
+        "SLOT3",
+        "verified_by",
+        "Y_3"
+      ],
+      [
+        "SLOT3",
+        "verified_by",
+        "X_3"
+      ],
+      [
+        "SLOT4",
+        "verified_by",
+        "S4_WIDTH"
+      ],
+      [
+        "SLOT4",
+        "verified_by",
+        "X_1"
+      ],
+      [
+        "SLOT4",
+        "verified_by",
+        "X_2"
+      ],
+      [
+        "SLOT4",
+        "verified_by",
+        "X_3"
+      ],
+      [
+        "SLOT4",
+        "verified_by",
+        "X_4"
+      ],
+      [
+        "SLOT4",
+        "verified_by",
+        "X_5"
+      ],
+      [
+        "SLOT4",
+        "verified_by",
+        "Y_1"
+      ],
+      [
+        "SLOT4",
+        "verified_by",
+        "Y_2"
+      ],
+      [
+        "SLOT4",
+        "verified_by",
+        "Y_3"
+      ],
+      [
+        "SLOT4",
+        "verified_by",
+        "X_6"
+      ],
+      [
+        "STOCK",
+        "verified_by",
+        "LENGTH"
+      ],
+      [
+        "STOCK",
+        "verified_by",
+        "WIDTH"
+      ],
+      [
+        "STOCK",
+        "verified_by",
+        "THICKNESS"
+      ]
+    ],
+    "mode": "solid_verified",
+    "face_count": 33,
+    "total": 10,
+    "unresolved": 0,
+    "resolved": 10
+  },
+  "rule_checks": {
+    "schema": "nx75-gb/1",
+    "rules": [
+      {
+        "id": "sheet",
+        "standard": "GB/T 14689—2008",
+        "clause": "3.1、3.2",
+        "label": "基本图幅",
+        "status": "passed"
+      },
+      {
+        "id": "values",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "3.1–3.3",
+        "label": "名义值与显示精度",
+        "status": "passed"
+      },
+      {
+        "id": "unique",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "3.4",
+        "label": "同一尺寸要素重复标注筛查",
+        "status": "passed"
+      },
+      {
+        "id": "extension",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "4.1.1",
+        "label": "标注关联与投影测距",
+        "status": "passed"
+      },
+      {
+        "id": "diameter",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "5.2",
+        "label": "原生直径标注",
+        "status": "passed"
+      },
+      {
+        "id": "lettering",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "4.3.4",
+        "label": "尺寸数字与长线段干涉筛查",
+        "status": "passed"
+      },
+      {
+        "id": "repeat",
+        "standard": "GB/T 16675.2—2012",
+        "clause": "4.2.2",
+        "label": "相同结构数量",
+        "status": "not_applicable"
+      },
+      {
+        "id": "section",
+        "standard": "GB/T 4458.6—2002",
+        "clause": "6.1",
+        "label": "剖视标识与剖面线",
+        "status": "passed"
+      },
+      {
+        "id": "design",
+        "standard": "GB/T 4458.5—2003",
+        "clause": "4.1",
+        "label": "极限偏差待设计确认",
+        "status": "review"
+      }
+    ],
+    "scope": "solid_verified"
+  },
+  "layout_check": {
+    "method": "NX UF + PDF",
+    "attempts": 2,
+    "selected": 2,
+    "initial": 5,
+    "remaining": 0,
+    "moved": [
+      "H1_CB",
+      "H2_D",
+      "H4_CB",
+      "H5_D",
+      "S3_WIDTH"
+    ]
+  },
+  "questions": [
+    {
+      "prompt": "材料、配合、公差与表面要求"
+    }
+  ],
+  "scope": "名义几何与安装接口，保留设计确认。图面 DXF、SVG 为矢量轮廓，关联标注在 PRT 内。",
+  "uncovered_checks": [
+    "完整制造特征覆盖",
+    "公差、材料、粗糙度和签审",
+    "标注引线与文字的全页人工复核"
+  ],
+  "checks": [
+    {
+      "check": "NX 重开与关联",
+      "file": "nx-check.json",
+      "status": "passed"
+    },
+    {
+      "check": "图框及矢量线宽",
+      "file": "drawing.pdf",
+      "status": "passed"
+    },
+    {
+      "check": "视图边界与间距",
+      "file": "feature-graph.json",
+      "status": "passed"
+    },
+    {
+      "check": "独立尺寸校验 30/30",
+      "file": "step.json",
+      "status": "passed"
+    }
+  ]
+}

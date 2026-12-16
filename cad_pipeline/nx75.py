@@ -14,11 +14,20 @@ from zipfile import ZipFile
 
 import pymupdf
 
-from case_tools.nx75_demo import block, clamp_sheet, envelope, generic, native_sheet
+from case_tools.nx75_demo import (
+    block,
+    clamp_sheet,
+    details,
+    envelope,
+    generic,
+    native_sheet,
+    prism,
+    turning,
+)
 from case_tools.nx75_demo.exchange.plot import export_plot
 from case_tools.nx75_demo.prepare import ARCHIVE_SHA, KP08_SHA, REPO, nx_environment
 
-from . import NX_RECIPE, PROJECT_URL
+from . import NX_RECIPE, PROJECT_URL, nx_features, nx_rules
 from .nx_audit import layout, proposal_checks, read, reconcile, require
 from .storage import atomic_json, digest, writer
 
@@ -191,28 +200,34 @@ def draw_kp08(source, job, out, env):
     }
 
 
-def draw_part(source, job, out, title, step, q):
+def draw_part(source, job, out, title, step, q, intent):
     native = job / "native"
 
     def overview(reason):
         rows = envelope.bore_schedule(step, q)
+
+        def plan(bodies):
+            sheet = envelope.plan(step, bodies, rows)
+            details.annotate(sheet, step, bodies, intent["details"])
+            return sheet
+
         evidence = native_sheet.convert(
             HOME,
             source,
             native,
             step,
-            lambda bodies: envelope.plan(step, bodies, rows),
+            plan,
             envelope.KIND,
         )
         evidence["bore_segments"] = rows
         evidence["limited_scope"] = (
-            "仅核对图示外形及孔径"
+            "仅核对已标出的外形与局部特征"
             if any(d["id"].startswith("BORE_") for d in evidence["dimensions"])
             else reason
         )
         return evidence
 
-    spec = block.feature_spec(step, q)
+    spec = intent["spec"]
     if "clamp" in step:
         evidence = native_sheet.convert(
             HOME,
@@ -224,19 +239,20 @@ def draw_part(source, job, out, title, step, q):
         )
         for name in step["clamp"]["artifacts"]:
             shutil.copyfile(job / name, out / name)
-    elif spec and block.scale(spec):
+    elif intent["route"] in (block.KIND, prism.KIND, turning.KIND):
+        family = {part.KIND: part for part in (block, turning, prism)}[intent["route"]]
         evidence = native_sheet.convert(
             HOME,
             source,
             native,
             step,
-            lambda bodies: block.plan(step, spec, bodies),
-            block.KIND,
+            lambda bodies: family.plan(step, spec, bodies),
+            family.KIND,
         )
-        decoded = block.decode(spec, evidence["dimensions"])
+        decoded = family.decode(spec, evidence["dimensions"])
         atomic_json(job / "displayed.json", decoded)
         run_tool(
-            [OCCT, "-m", "case_tools.nx75_demo.block_proof", source, job],
+            [OCCT, "-m", family.__name__ + "_proof", source, job],
             job / "rebuild.log",
             nx_environment(),
         )
@@ -345,7 +361,7 @@ def export_sheets(out, name, native):
     return pages
 
 
-def feature_graph(step, q, draft, native):
+def feature_graph(step, q, draft, native, intent):
     rules = HOME / "gb/references"
     policy = read(rules / "gb-policy.json")
     matrix = read(rules / "clause-matrix.json")
@@ -377,6 +393,8 @@ def feature_graph(step, q, draft, native):
         }
     }
     rows, hole_check = reconcile(step, q, native)
+    coverage = nx_features.coverage(step, intent, native, rows)
+    checks = nx_rules.evaluate(step, intent, native, rows, coverage)
     sheets = native["sheets"]
     issues = draft["problems"]
     risks = {
@@ -413,10 +431,12 @@ def feature_graph(step, q, draft, native):
                 [proposal["candidate"], "resolved_by", k] for k in proposal["require"]
             )
     return {
-        "schema": "nx75-feature-graph/1",
+        "schema": "nx75-feature-graph/2",
+        "coverage": coverage,
+        "rule_checks": checks,
         "source_sha256": step["source_sha256"],
         "dimensions": rows,
-        "relations": links,
+        "relations": links + intent["relations"] + coverage["relations"],
         "standards": clauses,
         "policy_sha256": digest(rules / "gb-policy.json"),
         "hole_check": hole_check,
@@ -433,6 +453,10 @@ def feature_graph(step, q, draft, native):
         "layout": {
             "strategy": "KP08 两页专用布局"
             if hole_check
+            else "异形板局部坐标与正投影视图"
+            if native["certificate_kind"] == prism.KIND
+            else "阶梯轴主视与两端投影"
+            if native["certificate_kind"] == turning.KIND
             else "管夹单页总图、实测峰距尺寸链和三处放大"
             if "clamp" in step
             else "孔槽板主视图、关联孔径与深度剖视"
@@ -443,6 +467,7 @@ def feature_graph(step, q, draft, native):
             "proposal_risks": risks,
             "pages": len(sheets),
             "native_views": len(native["views"]),
+            "reflow": nx_rules.placement(native),
         },
     }
 
@@ -450,6 +475,22 @@ def feature_graph(step, q, draft, native):
 def review(step, draft, graph):
     sha = step["source_sha256"]
     issues = []
+    coverage = graph["coverage"]
+    layout = graph["layout"]["reflow"]
+    if coverage["mode"] == "partial":
+        issues.append(
+            {
+                "code": "feature_gap",
+                "message": f"有 {coverage['unresolved']} 组几何特征缺少充分标注或独立证据。",
+            }
+        )
+    if layout.get("remaining"):
+        issues.append(
+            {
+                "code": "layout_conflict",
+                "message": f"重排后仍有 {layout['remaining']} 处图面冲突需复核。",
+            }
+        )
     if graph.get("limited_scope"):
         issues.append(
             {
@@ -504,6 +545,9 @@ def review(step, draft, graph):
         "issues": issues,
         "dimensions_verified": count,
         "dimension_count": len(rows),
+        "feature_coverage": coverage,
+        "rule_checks": graph["rule_checks"],
+        "layout_check": layout,
         "questions": [{"prompt": s} for s in graph["design_confirmation"]],
         "scope": "精确复建依赖原大轮廓 profile.dxf 和图示宽度。可从随附轮廓的单页 PDF 提取 DXF。"
         if "clamp" in step
@@ -561,6 +605,8 @@ def convert(args, env):
         elif not step["closed_solid"] and not step.get("body_bounds_mm"):
             raise generic.Rejected("无法确认 STEP 中的实体全部闭合且有效，未生成图纸。")
     step, q, draft = analyse(source, job, env, step)
+    intent = nx_features.inventory(step, q, draft)
+    atomic_json(job / "intent.json", intent)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.output.parent) as root:
         out = Path(root) / "out"
@@ -569,9 +615,9 @@ def convert(args, env):
             native = (
                 draw_kp08(source, job, out, env)
                 if sha == KP08_SHA
-                else draw_part(source, job, out, args.part_name, step, q)
+                else draw_part(source, job, out, args.part_name, step, q, intent)
             )
-        graph = feature_graph(step, q, draft, native)
+        graph = feature_graph(step, q, draft, native, intent)
         report = review(step, draft, graph)
         documents = export_sheets(out, args.part_name, native)
         facts = {
@@ -583,6 +629,7 @@ def convert(args, env):
         }
         for name, data in (
             ("model", facts),
+            ("intent", intent),
             ("step", step),
             ("quiddity", q),
             ("draftwright", draft),

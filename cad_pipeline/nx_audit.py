@@ -4,7 +4,7 @@ import json
 from itertools import combinations
 from math import dist, isclose, sumprod
 
-from case_tools.nx75_demo import block, clamp_sheet, envelope
+from case_tools.nx75_demo import block, clamp_sheet, details, envelope, prism, turning
 from case_tools.nx75_demo.prepare import KP08_SHA
 from case_tools.nx75_demo.seams import planning_brep
 
@@ -377,6 +377,27 @@ def expected_values(step, q, native):
                 "Missing or wrong clamp station",
             )
         return clamp_sheet.values(profile), {}
+    if native["certificate_kind"] in (turning.KIND, prism.KIND):
+        family = turning if native["certificate_kind"] == turning.KIND else prism
+        spec = family.recognize(step)
+        proof = native["reconstruction"]
+        require(
+            spec
+            and len(native["views"]) == (3 if family is turning else 2)
+            and proof["displayed"] == family.decode(spec, native["dimensions"])
+            and 0 <= proof["symmetric_difference_mm3"] <= 1e-4
+            and abs(step["volume_sum_mm3"] - proof["source_volume_mm3"]) <= 1e-4
+            and abs(proof["source_volume_mm3"] - proof["rebuilt_volume_mm3"]) <= 1e-4
+            and (
+                not spec.get("bore")
+                or any(
+                    r["id"] == "AXIAL_BORE" and r["after_text"] == ["THRU"]
+                    for r in native["dimensions"]
+                )
+            ),
+            "Unproven reconstructed geometry",
+        )
+        return family.values(spec), {}
     if native["certificate_kind"] == block.KIND:
         spec = block.feature_spec(step, q)
         require(spec and block.scale(spec), "Unsupported plate profiles")
@@ -452,9 +473,11 @@ def expected_values(step, q, native):
                 "Invalid cylindrical segment schedule",
             )
         values = envelope.values(step)
+        if "topology" in step:
+            values.update({e["id"]: e["value"] for e in details.candidates(step)})
         if "bore_segments" in native:
             segments = envelope.bore_schedule(step, q)
-            values.update(envelope.face_values(step,segments))
+            values.update(envelope.face_values(step, segments))
             require(segments == native["bore_segments"], "Mismatched bore segments")
             keys = list(
                 dict.fromkeys(
@@ -558,9 +581,9 @@ def validate_package(directory, manifest, sha):
         and review["complete_review_passed"] is False,
         "Incorrect NX review state",
     )
-    from . import NX_RECIPE
+    from . import NX_R4, NX_RECIPE
 
-    if manifest["recipe"] == NX_RECIPE:
+    if manifest["recipe"] in (NX_R4, NX_RECIPE):
         require(
             manifest["template"] == native["certificate_kind"]
             and not native.get("bore_schedule")
@@ -573,13 +596,42 @@ def validate_package(directory, manifest, sha):
             "R4 requires direct dimensions",
         )
     rows, resolved = reconcile(step, q, native)
-    if native["certificate_kind"] == block.KIND:
+    if manifest["recipe"] == NX_RECIPE:
+        from . import nx_features, nx_rules
+
+        required.add("intent.json")
+        intent = nx_features.inventory(step, q, plan)
+        require(
+            read(directory / "intent.json") == intent,
+            "Modified source feature requirements",
+        )
+        coverage = nx_features.coverage(step, intent, native, rows)
+        checks = nx_rules.evaluate(step, intent, native, rows, coverage)
+        place = nx_rules.placement(native)
+        require(
+            graph["schema"] == "nx75-feature-graph/2"
+            and graph["coverage"] == coverage == review["feature_coverage"]
+            and graph["rule_checks"] == checks == review["rule_checks"]
+            and graph["layout"]["reflow"] == place == review["layout_check"]
+            and set(map(tuple, intent["relations"] + coverage["relations"]))
+            <= set(map(tuple, graph["relations"]))
+            and (
+                coverage["mode"] != "partial"
+                or any(i["code"] == "feature_gap" for i in review["issues"])
+            )
+            and (
+                not place["remaining"]
+                or any(i["code"] == "layout_conflict" for i in review["issues"])
+            ),
+            "Incomplete R5 drawing evidence",
+        )
+    if native["certificate_kind"] in (block.KIND, prism.KIND, turning.KIND):
         required.add("rebuilt.step")
         require(
             native["reconstruction"] == graph["reconstruction"]
             and native["reconstruction"]["rebuilt_sha256"]
             == manifest["files"]["rebuilt.step"]["sha256"],
-            "Missing reconstructed plate",
+            "Missing reconstructed solid",
         )
     if native.get("limited_scope"):
         require(

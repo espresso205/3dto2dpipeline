@@ -7,11 +7,9 @@ from itertools import combinations
 from math import dist, isclose, isfinite, pi, sumprod, tau
 from pathlib import Path
 
-from OCP.Bnd import Bnd_Box
 from OCP.BRep import BRep_Tool
 from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
 from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
-from OCP.BRepBndLib import BRepBndLib
 from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.BRepGProp import BRepGProp
 from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Cylinder, GeomAbs_Line, GeomAbs_Plane
@@ -34,21 +32,10 @@ from OCP.TopoDS import TopoDS, TopoDS_Iterator
 
 if __package__:
     from .prepare import KP08_SHA, SOURCE, save, sha
+    from .topology import bounds, explore, extract_topology
 else:
     from prepare import KP08_SHA, SOURCE, save, sha
-
-
-def explore(shape, kind):
-    it = TopExp_Explorer(shape, kind)
-    while it.More():
-        yield it.Current()
-        it.Next()
-
-
-def bounds(shape):
-    box = Bnd_Box()
-    BRepBndLib.AddOptimal_s(shape, box, False, False)
-    return [round(x, 7) for x in box.Get()]
+    from topology import bounds, explore, extract_topology
 
 
 def closed_solid(root):
@@ -145,26 +132,28 @@ def measure(source=SOURCE):
     root = reader.OneShape()
     box = bounds(root)
     solids = list(explore(root, TopAbs_SOLID))
-    props = GProp_GProps()
-    BRepGProp.VolumeProperties_s(root, props, 1e-8)
+    # Integrating a loose face can add a spurious signed volume. Keep the
+    # original whole-shape integration for parts and all-solid assemblies.
+    loose_faces = TopExp_Explorer(root, TopAbs_FACE, TopAbs_SOLID).More()
+    volume = 0.0
+    for shape in solids if loose_faces else (root,):
+        props = GProp_GProps()
+        BRepGProp.VolumeProperties_s(shape, props, 1e-8)
+        volume += props.Mass()
+    if not isfinite(volume):
+        raise ValueError("Non-finite STEP volume")
     result = {
         "source_sha256": digest,
         "reader": "OCCT STEPControl",
         "solids": len(solids),
         "bbox_mm": box,
-        "volume_sum_mm3": props.Mass(),
+        "volume_sum_mm3": volume,
+        "topology": extract_topology(root),
     }
     if digest != KP08_SHA:
         # Independent envelope and cylinder evidence for the generic planner.
         closed = len(solids) == 1 and closed_solid(root)
-        if (
-            len(solids) > 1
-            and all(closed_solid(s) for s in solids)
-            and (
-                sum(1 for _ in explore(root, TopAbs_FACE))
-                == sum(1 for s in solids for _ in explore(s, TopAbs_FACE))
-            )
-        ):
+        if len(solids) > 1 and not loose_faces and all(closed_solid(s) for s in solids):
             result["body_bounds_mm"] = [bounds(s) for s in solids]
         walls, planes = [], []
         polygonal = closed
@@ -219,9 +208,7 @@ def measure(source=SOURCE):
                     for point, n in planes
                 )
                 for center, normal in zip(ends, normals, strict=True)
-            ) and isclose(
-                props.Mass(), pi * (diameter / 2) ** 2 * length, rel_tol=1e-8
-            ):
+            ) and isclose(volume, pi * (diameter / 2) ** 2 * length, rel_tol=1e-8):
                 result["round_stock"] = {
                     "length_mm": length,
                     "diameter_mm": diameter,

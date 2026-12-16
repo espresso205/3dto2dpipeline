@@ -8,8 +8,26 @@ from math import dist, isclose
 from pathlib import Path
 from zipfile import ZipFile
 
-from . import generic
+from . import generic, reflow
 from .prepare import nx_environment, sha
+
+
+def instrument(source):
+    """Ask NX for the actual text boxes on the job copy, including after reopen."""
+    source = generic.calibrate_views(source.encode("utf8")).decode("utf8")
+    marker = 'row["x_mm"]=d.AnnotationOrigin.X;row["y_mm"]=d.AnnotationOrigin.Y;'
+    if source.count(marker) != 1:
+        raise ValueError("Unexpected NXOpen dimension receipt format")
+    return source.replace(
+        marker,
+        marker
+        + """
+            double[] corner=new double[3]; double width,height;
+            UFSession.GetUFSession().Drf.AskAnnotationTextBox(d.Tag,corner,out width,out height);
+            row["text_box_mm"]=new double[]{corner[0],corner[1],width,height};
+            row["dimension_type"]=d.GetType().Name;
+    """,
+    )
 
 
 def invoke(folder, prt, kit, env, sheet=None):
@@ -21,7 +39,10 @@ def invoke(folder, prt, kit, env, sheet=None):
     folder.mkdir()
     base = Path(env["UGII_BASE_DIR"])
     src = folder / "Sheet.cs"
-    src.write_text(runtime.journal_source(), encoding="utf-8-sig")
+    src.write_text(
+        instrument(runtime.journal_source()) if sheet else runtime.journal_source(),
+        encoding="utf-8-sig",
+    )
     request = {
         "request_id": "DrawingModel",
         "action": "draw" if sheet else "scan",
@@ -72,8 +93,12 @@ def convert(work, source, out, step, planner, kind):
     if len(bodies) != step["solids"]:
         raise generic.Rejected("NX solid count differs from STEP")
     sheet = planner(bodies)
-    job = folder / "draw"
-    receipt = invoke(job, prt, kit, env, sheet)
+
+    def render(candidate, iteration):
+        job = folder / ("draw" if not iteration else f"reflow-{iteration}")
+        return job, invoke(job, prt, kit, env, candidate)
+
+    job, receipt, sheet, placement = reflow.fit(sheet, render)
     for rows in (receipt["geometry_before"], receipt["geometry_reopen"]):
         if len(rows) != len(bodies) or any(
             a["faces"] != b["faces"]
@@ -168,6 +193,7 @@ def convert(work, source, out, step, planner, kind):
         "sheets": [reopened],
         "views": [dict(v, sheet=sheet["name"]) for v in reopened["views"]],
         "dimensions": dims,
+        "placement": placement,
         "notes": sheet["notes"],
         "artifacts": files,
         "paper_gate": paper,

@@ -434,13 +434,30 @@ async function reviewPage(key, t, initialTab) {
     const content = $("#tab-content");
     if (tab === "上游审查") {
       const list = entries => entries.map(v => `<li>${esc(v)}</li>`).join("");
+      const coverage = upstream.feature_coverage;
+      const rules = upstream.rule_checks?.rules || [];
+      const placement = upstream.layout_check;
+      const featureState = {direct:"直接标注", derived:"尺寸链推导", attachment:"需附件", missing:"待补充"};
+      const result = {solid_verified:"按图示尺寸复建，已比对实体", profile_required:"复建需原大轮廓", dimensions_checked:"已核对图示尺寸", partial:"局部标注，不能据此完整复建"};
+      const featureReview = coverage ? `<div class="record">
+        <b>${esc(result[coverage.mode])}</b>
+        <p>源模型共 ${esc(coverage.face_count)} 个面。已核对 ${esc(coverage.resolved)} / ${esc(coverage.total)} 组特征。</p>
+        ${coverage.unresolved ? `<p>待补充</p><ul>${list(coverage.features.filter(f => f.status === "missing").map(f =>
+           f.label + "　" + f.id + (f.face_count ? "　" + f.face_count + " 个面" : "")))}</ul>` : ""}
+        <details><summary>特征与标注</summary><ul>${list(coverage.features.map(f =>
+          [f.label, f.id, featureState[f.status], f.dimensions.join("、")].filter(Boolean).join("　")))}</ul></details>
+        <p><a target="_blank" href="${base}intent.json">出图前特征清单</a>　<a target="_blank" href="${base}step.json">面与邻接关系</a></p>
+        ${placement?.method === "NX UF + PDF" ? `<p>检查了 ${esc(placement.attempts)} 版排版，选用第 ${esc(placement.selected)} 版。初始冲突 ${esc(placement.initial)} 处，剩余 ${esc(placement.remaining)} 处。</p>` : ""}
+        <details><summary>GB/T 条款筛查 · ${rules.filter(r => r.status==="passed").length} 项通过</summary>
+          <ul>${list(rules.map(r => [r.label, r.standard, r.clause, ({passed:"通过", review:"需复核", not_applicable:"未应用"})[r.status]].join("　")))}</ul>
+          <p>仅检查所列项目，仍需人工签审。</p></details></div>` : "";
       const verdicts = [
         ["机械检查", upstream.mechanical_checks_passed], ["完整审查", upstream.complete_review_passed],
         ["原生 CAD 验证", upstream.native_validation_passed], ["制造放行", upstream.manufacturing_release],
       ];
       content.innerHTML = `<div class="record"><b>${statusBadge(upstream.status)}　<code>${esc(upstream.status)}</code></b>
         <p>${verdicts.map(([label, passed]) => label + "　" + (passed ? "是" : "否")).join("　·　")}</p>
-        <p>${upstream.needs_human_review ? "需要人工复核。 " : ""}完整特征覆盖率未知。</p>
+        <p>${upstream.needs_human_review ? "需要人工复核。 " : ""}${coverage ? "" : "完整特征覆盖率未知。"}</p>
         ${nativeFile ? `<p>NX 7.5 重开后独立核对了 <b>${esc(upstream.dimensions_verified)} / ${esc(upstream.dimension_count)}</b> 项图示尺寸。</p>
           <p><a href="${base}${nativeFile}" download>下载原生 PRT${nativeFile.endsWith(".zip") ? " 包" : ""}</a>　<a href="${base}drawing-dxf.zip" download>全部 DXF</a></p>
           ${r.files.includes("with-profile.pdf") ? `<p><a href="${base}with-profile.pdf" download>下载单页 PDF（含原大轮廓附件）</a></p>` : ""}
@@ -448,6 +465,7 @@ async function reviewPage(key, t, initialTab) {
           ${r.files.includes("profile.dxf") ? `<p>精确复建请使用原大样条轮廓和图示宽度。</p><p><a href="${base}profile.dxf" download>原大轮廓 DXF</a>　<a href="${base}rebuilt.step" download>复建 STEP</a></p>` : ""}
           <p><a href="${base}feature-graph.json" target="_blank">特征与尺寸对照</a>　<a href="${base}nx-check.json" target="_blank">NX 回读</a></p>` : ""}
         <a href="${base}upstream-review.json" target="_blank">打开原始上游审查回执 ↗</a></div>
+        ${featureReview}
         ${upstream.issues.length ? '<div class="record"><b>审查发现</b><ul>' + list(upstream.issues.map(i =>
           [i.code, i.file, i.message].filter(Boolean).join("　"))) + '</ul></div>' : ""}
         ${upstream.questions.length ? '<div class="record"><b>待确认</b><ul>' + list(upstream.questions.map(q => q.prompt)) + '</ul></div>' : ""}
