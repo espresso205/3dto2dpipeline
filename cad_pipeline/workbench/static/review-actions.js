@@ -1,4 +1,4 @@
-import { $, api, button, dialog, esc, field, input, route, select, statusBadge, toast } from "./app.js";
+import { $, api, button, dialog, esc, field, input, messageForUser, route, select, statusBadge, toast } from "./app.js";
 
 export const reviewActive = task => ["queued", "running"].includes(task?.state);
 
@@ -29,7 +29,7 @@ export function repairPanel(target, revision, active) {
     ...(revision.ai_review?.pages || []).flatMap(p => (p.issues || []).map(i => p.number + " 第 " + p.page + " 页　" + i)),
     ...revision.issues, ...revision.rows.flatMap(r => r.issues.map(i => r.label + "　" + i))].filter(Boolean))];
   const busy = task => ["queued", "repairing", "verifying"].includes(task.state);
-  const readable = v => esc(String(v).replace(/\s+[·•]\s+/g, "，"));
+  const readable = v => esc(messageForUser(v, "请核对图纸后重试"));
   const list = rows => rows.map(v => `<p>${readable(v)}</p>`).join("");
   const fileLink = (job, name) => "/v1/repair-tasks/" + encodeURIComponent(job.id) + "/files/" +
     name.split("/").map(encodeURIComponent).join("/");
@@ -44,14 +44,12 @@ export function repairPanel(target, revision, active) {
       ${revision.status === "returned" && !task?.revision && (!task?.upstream_revision || task.state === "failed") ? button("repair-now", busy(task || {}) ? "刷新修图进度" : task?.state === "failed" ? "重试上游出图" : "上游重新出图", "primary") : ""}
       ${connection ? `<p role="status">${esc(connection)}</p>` : ""}
       ${tasks.map(job => `<div class="record">${statusBadge(job.state)}　${esc(job.stage)}
-        ${job.agent ? `<details><summary>Agent 修图回执</summary><p>${esc(job.agent.transport)}　${esc(job.agent.engine)}</p>${list(job.agent.response?.issues || [])}
-          ${job.agent.error ? `<p>${readable(job.agent.error)}</p>` : ""}</details>` : ""}
-        ${job.geometry ? `<p>尺寸回读 ${esc(job.geometry.covered)} / ${esc(job.geometry.total)} 项　候选图纸 ${esc(job.geometry.pages)} 页</p>` : ""}
+        ${job.agent?.error ? `<p>${readable(job.agent.error)}</p>` : ""}
         ${job.visual ? `<p>逐页视觉复核　${esc(({approved:"通过",returned:"退回",pending:"等待有效回执",skipped:"几何核验未通过"})[job.visual.state] || job.visual.state)}</p>` : ""}
         ${job.failure_reason ? `<p class="reasons">${readable(job.failure_reason)}</p>` : ""}
         ${job.unresolved?.length ? `<details><summary>未解决项</summary>${list(job.unresolved)}</details>` : ""}
         ${job.revision ? `<a href="#review/${encodeURIComponent(job.revision)}">打开已复核子图版</a>` : ""}
-        ${job.attempt_files ? `<details><summary>尝试文件</summary>${Object.keys(job.attempt_files).map(n => `<p><a href="${fileLink(job,n)}" target="_blank" rel="noopener">${esc(n)}</a></p>`).join("")}</details>` : ""}</div>`).join("")}</details>`;
+        ${job.attempt_files ? `<details><summary>尝试文件</summary>${Object.keys(job.attempt_files).filter(n => /\.(pdf|png|dxf|step)$/i.test(n)).map(n => `<p><a href="${fileLink(job,n)}" target="_blank" rel="noopener">${esc(n)}</a></p>`).join("")}</details>` : ""}</div>`).join("")}</details>`;
     const start = target.querySelector("#repair-now");
     if (start) start.onclick = async () => {
       start.disabled = true;
@@ -147,11 +145,10 @@ export async function samplingPanel(target, active) {
       "抽取盲审图页",
       '<div class="form-grid">' +
         field("", "图页数", input("count", 20, "number", 'min="1" max="100" required')) +
-        field("", "随机种子", input("seed", 42, "number", "required")) +
         "</div>",
       "生成盲审包",
       async (v) => {
-        await api("blind-reviews", { count: +v.count, seed: +v.seed });
+        await api("blind-reviews", { count: +v.count });
         await samplingPanel(target, active);
       },
     );

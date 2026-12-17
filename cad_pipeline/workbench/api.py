@@ -19,8 +19,9 @@ from pydantic import BaseModel, Field, SecretStr
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ..storage import digest, now
-from . import archive, fusion, nx, sampling, schedules, packs, catalogue, trash
+from . import archive, fusion, nx, sampling, schedules, packs, catalogue, trash, purge
 from .inspection import geometry_issues, inspect, triangulation
+from . import design, bore_review
 from .library import ROOT, Library, read
 from .metrics import weekly
 from .releases import Conflict, status
@@ -73,6 +74,14 @@ class Decision(BaseModel):
     note: str = Field("", max_length=2000)
     feature: str = ""
     page: int = Field(1, gt=0)
+
+
+class GeometryDecision(BaseModel):
+    binding: str
+    action: Literal["geometry_confirmed", "geometry_change"]
+    author: str = Field(min_length=1, max_length=80)
+    feature: str = Field(min_length=1, max_length=100)
+    note: str = Field(min_length=1, max_length=1000)
 
 
 class Build(BaseModel):
@@ -132,7 +141,7 @@ def create_app(work):
     from . import repair, review_jobs
     from ..auto_review import interrupted, review_batch
 
-    app.include_router(routes(lib, ThreadPoolExecutor(max_workers=2, thread_name_prefix="step-score")))
+    app.include_router(routes(lib, ThreadPoolExecutor(max_workers=2, thread_name_prefix="step-score"), lock))
     repair.recover(lib, queue)
     review_jobs.recover(lib, queue)
     pending = interrupted(lib)
@@ -152,7 +161,11 @@ def create_app(work):
             and urlsplit(origin).netloc != request.headers["host"]
         ):
             return JSONResponse({"detail": "工作台仅接受同源操作"}, 403)
-        return await call_next(request)
+        response = await call_next(request)
+        # Older running workbenches may serve the same static files.
+        if request.url.path.startswith("/v1/"):
+            response.headers["X-Workbench-Purge"] = "1"
+        return response
 
     @app.exception_handler(KeyError)
     async def missing(request, error):
@@ -323,6 +336,11 @@ def create_app(work):
                 )
             )
             schedules.job_results(result[-1], batch)
+        available = {r.sha for r in lib.revisions().values()} | {m["sha"] for m in lib.inventory()["models"]}
+        for job in result:
+            for output in job.get("outputs", []):
+                if output["sha"] not in available:
+                    output["removed"] = True
         return sorted(trash.visible(lib, "jobs", result), key=lambda j: j["created"], reverse=True)
 
     @app.get("/v1/library")
@@ -442,12 +460,17 @@ def create_app(work):
         revisions = lib.revisions()
         rev = revisions[key]
         audit = inspect(rev)
+        from .inspection import geometry_review, linked_nx
+
+        if linked_nx(rev):
+            audit = dict(audit, **geometry_review(rev))
         if rev.benchmark and audit["facts"].get("assembly"):
             from .assembly_faces import map_faces
 
             audit = dict(audit, rows=map_faces(lib, rev, audit["facts"], audit["rows"]))
         return dict(
             **audit,
+            design=design.state(lib,rev),
             documents=catalogue.documents(rev),
             ai_review=None if rev.upstream_manifest else next((r for r in lib.records("ai-review") if r["revision"] == key), None),
             ai_task=None if rev.upstream_manifest else review_jobs.latest(lib, key),
@@ -483,6 +506,50 @@ def create_app(work):
                 for s in lib.records("release") + lib.records("pack")
             ),
         )
+
+    @app.post("/v1/drawings/{key}/geometry-review", status_code=201)
+    def decide_geometry(key: str, req: GeometryDecision):
+        """Append a design observation. It cannot override the checked NX report."""
+        from .inspection import geometry_review, linked_nx, review_targets
+
+        with lock:
+            rev = lib.revisions()[key]
+            if not linked_nx(rev) or inspect(rev)["binding"] != req.binding:
+                raise Conflict("图版已更新，请重新核对")
+            reverse = geometry_review(rev)["reverse"]
+            if req.feature not in review_targets(reverse):
+                raise ValueError("图版中未找到对应几何")
+            if not req.note.strip() or not req.author.strip():
+                raise ValueError("请填写复核人和几何依据")
+            with lib.db() as db:
+                db.execute(
+                    "INSERT INTO reviews(rev,binding,action,page,feature,note,author,created) VALUES (?,?,?,?,?,?,?,?)",
+                    (key,req.binding,req.action,1,req.feature,req.note.strip(),req.author.strip(),now()),
+                )
+            return lib.decisions(key)[0]
+
+    @app.post("/v1/drawings/{key}/design")
+    def save_design(key: str, req: design.Requirements):
+        with lock:
+            return design.save(lib,lib.revisions()[key],req)
+
+    @app.post("/v1/drawings/{key}/design/sign")
+    def sign_design(key: str, req: design.Signoff):
+        with lock:
+            return design.sign(lib,lib.revisions()[key],req)
+
+    @app.get("/v1/drawings/{key}/bore-review.pdf")
+    def bore_review_pdf(key: str):
+        rev = lib.revisions()[key]
+        if not rev.upstream_manifest or "intent.json" not in rev.upstream_manifest["files"]:
+            raise KeyError(key)
+        return Response(bore_review.pdf(rev),media_type="application/pdf")
+
+    @app.get("/v1/drawings/{key}/design.pdf")
+    def design_pdf(key: str, token: str):
+        with lock:
+            return Response(design.pdf(lib,lib.revisions()[key],token),
+                            media_type="application/pdf",headers={"Cache-Control":"no-store"})
 
     @app.get("/v1/drawings/{key}/print.pdf")
     def print_drawing(key: str):
@@ -543,7 +610,8 @@ def create_app(work):
 
     @app.post("/v1/drawings/{key}/auto-review", status_code=202)
     def retry_review(key: str):
-        return review_jobs.request(lib, lib.resolve(key), queue)
+        with lock:
+            return review_jobs.request(lib, lib.resolve(key), queue)
 
     @app.get("/v1/drawings/{key}/auto-review")
     def review_progress(key: str):
@@ -590,7 +658,8 @@ def create_app(work):
 
     @app.post("/v1/dataset-builds/preview")
     def plan(req: Build):
-        return packs.preview(lib, req.model_dump())
+        with lock:
+            return packs.preview(lib, req.model_dump())
 
     @app.get("/v1/dataset-builds/{key}/{case}/task")
     def task_preview(key: str, case: str):
@@ -661,6 +730,11 @@ def create_app(work):
     def deleted_records(section: Literal["releases", "evaluations", "jobs"]):
         return lib.records("trash-" + section)
 
+    @app.delete("/v1/{section}/{key}/permanent")
+    def delete_permanently(section: Literal["parts", "jobs", "releases", "evaluations"], key: str):
+        with lock:
+            return purge.permanent(lib, section, key)
+
     @app.post("/v1/trash/{section}/{key}/restore")
     def restore_record(section: Literal["releases", "evaluations", "jobs"], key: str):
         with lock:
@@ -715,11 +789,11 @@ def create_app(work):
 
     @app.post("/v1/evaluations", status_code=202)
     def start_evaluation(req: Evaluation):
-        trash.require_visible(lib, "releases", req.release)
-        if any(s["id"] == req.release for s in lib.records("pack")):
-            raise Conflict("此题包使用 STEP 配对评分合同，请提交候选 STEP。Fusion 需要带私有探针标注的历史快照")
-        release = lib.record("release", req.release)
         with lock:
+            trash.require_visible(lib, "releases", req.release)
+            if any(s["id"] == req.release for s in lib.records("pack")):
+                raise Conflict("此题包使用 STEP 配对评分合同，请提交候选 STEP。Fusion 需要带私有探针标注的历史快照")
+            release = lib.record("release", req.release)
             run = dict(
                 id="eval-" + uuid4().hex[:16],
                 created=now(),
@@ -754,6 +828,10 @@ def create_app(work):
 
     @app.get("/v1/evaluations/{key}")
     def evaluation(key: str):
+        with lock:
+            return refresh_evaluation(key)
+
+    def refresh_evaluation(key):
         run = next((r for r in runs() if r["id"] == key), None)
         if not run:
             raise KeyError(key)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import sys
 from itertools import combinations
-from math import dist, isclose, isfinite, pi, sumprod, tau
+from math import atan2, dist, hypot, isclose, isfinite, pi, remainder, sumprod, tau
 from pathlib import Path
 
 from OCP.BRep import BRep_Tool
@@ -12,6 +12,7 @@ from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
 from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
 from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.BRepGProp import BRepGProp
+from OCP.BRepTools import BRepTools
 from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Cylinder, GeomAbs_Line, GeomAbs_Plane
 from OCP.gp import gp_Vec
 from OCP.GProp import GProp_GProps
@@ -36,6 +37,72 @@ if __package__:
 else:
     from prepare import KP08_SHA, SOURCE, save, sha
     from topology import bounds, explore, extract_topology
+
+
+def coil_dimensions(root, topology, box):
+    """Measure a constant-radius X-axis coil from opposed circular half sweeps."""
+    if sorted(f["kind"] for f in topology["faces"]) != [
+        "bspline",
+        "bspline",
+        "plane",
+        "plane",
+    ]:
+        return None
+    surfaces = []
+    for item in explore(root, TopAbs_FACE):
+        face = TopoDS.Face_s(item)
+        surf = BRepAdaptor_Surface(face)
+        if surf.GetType() != GeomAbs_Plane:
+            surfaces.append((surf, BRepTools.UVBounds_s(face)))
+    cy, cz = [(box[j] + box[j + 3]) / 2 for j in (1, 2)]
+    trace = []
+    prev = None
+    angle = 0
+    for i in range(513):
+        points = []
+        for surf, (u, U, v, V) in surfaces:
+            for part in (0, 0.25, 0.5, 0.75, 1):
+                x, y, z = surf.Value(u + part * (U - u), v + (V - v) * i / 512).Coord()
+                points.append((x, y - cy, z - cz))
+        x, y, z = points[2]
+        if not i:
+            wire = dist(points[2], points[7])
+            radius = hypot(y, z) - wire / 2
+            if wire < 0.001 or radius <= wire / 2:
+                return None
+        theta = atan2(z, y)
+        if prev is not None:
+            angle += remainder(theta - prev, tau)
+        prev = theta
+        if any(
+            abs(hypot(a - x, hypot(b, c) - radius) - wire / 2) > 0.001
+            or abs(remainder(theta - atan2(c, b), tau)) > 1e-5
+            for a, b, c in points
+        ):
+            return None
+        trace.append((x, angle / tau))
+    span = trace[-1][0] - trace[0][0]
+    turns = trace[-1][1]
+    if (
+        abs(turns) < 1
+        or abs(turns) > 60
+        or abs(span) <= wire
+        or abs(abs(span) + wire - box[3] + box[0]) > 0.001
+    ):
+        return None
+    pitch = span / turns
+    residual = max(abs(x - trace[0][0] - n * pitch) for x, n in trace)
+    if residual > 0.001 or abs(pitch) <= wire:
+        return None
+    return {
+        "diameter": round(2 * radius, 5),
+        "wire": round(wire, 5),
+        "pitch": round(abs(pitch), 6),
+        "turns": round(abs(turns), 6),
+        "hand": "左旋" if pitch < 0 else "右旋",
+        "samples": len(trace),
+        "max_axial_residual_mm": residual,
+    }
 
 
 def closed_solid(root):
@@ -93,7 +160,7 @@ def cylinder_seam(face, surf):
 def interference(solids):
     """Screen every unordered pair. Tangency alone has zero common volume."""
     boxes = [bounds(s) for s in solids]
-    separated, checks, overlaps = 0, 0, []
+    separated, checks, overlaps, results = 0, 0, [], []
     for i, j in combinations(range(len(solids)), 2):
         a, b = boxes[i], boxes[j]
         if any(max(a[k], b[k]) - min(a[k + 3], b[k + 3]) > 1e-6 for k in range(3)):
@@ -108,6 +175,7 @@ def interference(solids):
         volume = props.Mass()
         if not isfinite(volume) or volume < -1e-6:
             raise ValueError(f"Invalid common volume for {i}, {j}")
+        results.append({"solid_indices": [i, j], "volume_mm3": volume})
         if volume > 1e-6:
             overlaps.append({"solid_indices": [i, j], "volume_mm3": round(volume, 6)})
     return {
@@ -115,6 +183,7 @@ def interference(solids):
         "pairs": separated + checks,
         "separated": separated,
         "boolean_checks": checks,
+        "results": results,
         "volume_threshold_mm3": 1e-6,
         "overlaps": overlaps,
     }
@@ -143,6 +212,7 @@ def measure(source=SOURCE):
     if not isfinite(volume):
         raise ValueError("Non-finite STEP volume")
     result = {
+        "measurement_version": 6,
         "source_sha256": digest,
         "reader": "OCCT STEPControl",
         "solids": len(solids),
@@ -153,8 +223,11 @@ def measure(source=SOURCE):
     if digest != KP08_SHA:
         # Independent envelope and cylinder evidence for the generic planner.
         closed = len(solids) == 1 and closed_solid(root)
+        if closed and (coil := coil_dimensions(root, result["topology"], box)):
+            result["coil"] = coil
         if len(solids) > 1 and not loose_faces and all(closed_solid(s) for s in solids):
             result["body_bounds_mm"] = [bounds(s) for s in solids]
+            result["interference"] = interference(solids)
         walls, planes = [], []
         polygonal = closed
         for item in explore(root, TopAbs_FACE) if closed else ():

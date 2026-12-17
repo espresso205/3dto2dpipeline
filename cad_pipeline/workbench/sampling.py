@@ -121,8 +121,6 @@ def routes(lib, lock):
 
     @router.post("/v1/blind-reviews/{key}/responses", status_code=201)
     def submit(key: str, req: ReviewForm):
-        sample = lib.record("sample", key)
-        allowed = {s["sheet"]: s for s in sample["sheets"]}
         if (
             req.pack != key
             or len({o.sheet for o in req.observations}) != len(req.observations)
@@ -132,6 +130,8 @@ def routes(lib, lock):
         body = req.model_dump()
         token = fingerprint(body)
         with lock:
+            sample = lib.record("sample", key)
+            allowed = {s["sheet"]: s for s in sample["sheets"]}
             prior = lib.records("observations")
             if any(r["id"] == token for r in prior):
                 return lib.record("observations", token)

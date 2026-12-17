@@ -3,7 +3,17 @@
 from collections import defaultdict
 from math import dist, pi, sumprod
 
-from case_tools.nx75_demo import block, clamp_sheet, details, envelope, prism, turning
+from case_tools.nx75_demo import (
+    axial,
+    block,
+    clamp_sheet,
+    contour,
+    details,
+    envelope,
+    on_view,
+    prism,
+    turning,
+)
 from case_tools.nx75_demo.prepare import KP08_SHA
 
 
@@ -72,6 +82,47 @@ def inventory(step, q, draft):
             clamp_sheet.direct_values(step["clamp"]),
         )
         add("PROFILE", "原大截面样条", remaining, ["WIDTH"], attachment="profile.dxf")
+    elif step.get("on_view"):
+        spec = step["coordinate_spec"]
+        route = contour.KIND
+        add("SHAPE", "三向外形", remaining, contour.KEYS, derived=True)
+        plan = on_view.requirements(spec, revision=step.get("view_annotations", 1))
+        for span in plan["spans"]:
+            add(span["id"] + "_F", "定位尺寸", [], [span["id"]])
+        for bore in plan["bores"]:
+            add(bore["id"] + "_F", "孔径与深度", [], [bore["id"]])
+        for label in plan["calls"]:
+            add(label["id"] + "_F", label["kind"], [], [label["id"]], derived=True)
+    elif spec := step.get("coordinate_spec"):
+        route = contour.KIND
+        add("SHAPE", "外形与投影轮廓", remaining, contour.KEYS, derived=True)
+        for i, row in enumerate(contour.rows(spec)):
+            label = (
+                "相切圆角"
+                if row[0].startswith("F")
+                else "回转段"
+                if row[0].startswith("T")
+                else "孔位与孔段"
+                if row[0].startswith("H")
+                else "窗口轮廓"
+                if row[0].startswith("W")
+                else "外形坐标"
+            )
+            add(f"ROW{i}", label, [], [f"CELL_{i}_{j}" for j in range(len(row))])
+    elif profile := axial.recognize(step):
+        route = axial.KIND
+        spec = profile
+        internal = [k for k, f in faces.items() if f.get("inward")]
+        if "DEPTH" in spec["values"]:
+            add("DRILL", "轴向盲孔与钻尖", internal, ["BORE_D", "DEPTH"])
+        else:
+            add("SINK", "通孔与锥形沉孔", internal, ["BORE_D", "MOUTH_D"])
+        add(
+            "TURNED",
+            "外圆、端面与两端倒角",
+            remaining,
+            ["OUTER_D", "LENGTH", "CHAMFER"],
+        )
     elif stock := turning.recognize(step):
         route = turning.KIND
         spec = stock
@@ -101,6 +152,11 @@ def inventory(step, q, draft):
         vals, coords, groups, _ = block.layout(plate)
         ox, oy = step["bbox_mm"][:2]
 
+        def in_plane(p):
+            if "frame" in plate:
+                return block.plate_frame.local(plate["frame"], p)[:2]
+            return [p[0] - ox, p[1] - oy]
+
         def chain(x, y):
             return [
                 f"{axis}_{j + 1}"
@@ -112,8 +168,9 @@ def inventory(step, q, draft):
             for j, (x, y) in enumerate(positions, 1):
                 ids = [
                     f["id"]
-                    for f in cylinders
-                    if dist(f["location_mm"][:2], [ox + x, oy + y]) < 1e-5
+                    for f in faces.values()
+                    if f["kind"] in ("cylinder", "cone")
+                    and dist(in_plane(f["location_mm"]), [x, y]) < 1e-5
                 ]
                 label = (
                     "阶梯沉孔"
@@ -141,14 +198,19 @@ def inventory(step, q, draft):
             add(
                 f"SLOT{i}",
                 "贯通长圆槽",
-                ids,
+                slot.get("faces", ids),
                 [f"S{i}_WIDTH", *chain(*slot["a"]), *chain(*slot["b"])],
             )
         add(
             "STOCK",
             "板厚、外形与切除边界",
             remaining,
-            ["LENGTH", "WIDTH", "THICKNESS"],
+            [
+                "LENGTH",
+                "WIDTH",
+                "THICKNESS",
+                *[k for k in vals if k.startswith(("U_", "V_"))],
+            ],
             derived=True,
         )
     elif profile := prism.recognize(step):
@@ -284,6 +346,18 @@ def coverage(step, intent, native, rows):
     if intent["route"] not in ("generic", kind):
         raise ValueError("Plan and drawing disagree")
     matched = {r["id"] for r in rows if r["status"] == "matched"}
+    if kind == contour.KIND:
+        if step.get("on_view"):
+            matched.update(
+                n["id"].removeprefix("R02_")
+                for n in native["notes"]
+                if n["id"].startswith("R02_TIP_")
+            )
+        matched.update(
+            n["id"].removeprefix("R02_")
+            for n in native["notes"]
+            if n["id"].startswith("R02_CELL_")
+        )
     states = []
     links = []
     for n in intent["features"]:
@@ -338,8 +412,14 @@ def coverage(step, intent, native, rows):
         links.extend([n["id"], "verified_by", k] for k in keys if k in matched)
     missing = [n for n in states if n["status"] == "missing"]
     mode = "partial"
-    if not missing and len(matched) == len(rows) and not native.get("limited_scope"):
-        if kind in (block.KIND, prism.KIND, turning.KIND):
+    if (
+        not missing
+        and all(r["status"] == "matched" for r in rows)
+        and not native.get("limited_scope")
+    ):
+        if kind == contour.KIND and native["reconstruction"].get("pending"):
+            mode = "reconstruction_pending"
+        elif kind in (block.KIND, prism.KIND, turning.KIND, axial.KIND, contour.KIND):
             mode = "solid_verified"
         elif kind == "spline-clamp":
             mode = "profile_required"

@@ -221,7 +221,8 @@ class RepairLifecycle(unittest.TestCase):
             self.assertEqual((latest["id"], latest["state"]), (job["id"], "verifying"))
         with patch("cad_pipeline.visual_review.codex_json", side_effect=ValueError("test agent unavailable")):
             latest = func(*args)
-        self.assertEqual(latest["state"], "needs_input" if ENGINE == "nx75" else "failed")
+        self.assertEqual(latest["state"], "failed")
+        self.assertEqual(latest["upstream_status"], "needs_revision")
         self.assertIn("第 1 页图幅有误", latest["issues"])
         receipt = self.client.get(f"/v1/repair-tasks/{job['id']}/files/drawing/upstream-review.json").json()
         self.assertEqual(latest["upstream_status"], receipt["status"])
@@ -246,7 +247,8 @@ class RepairLifecycle(unittest.TestCase):
             patch("cad_pipeline.auto_review.review_revision", return_value={"state": "approved"}),
         ):
             result = repair.run(self.lib, job["id"])
-        self.assertEqual(result["state"], "needs_input" if ENGINE == "nx75" else "failed")
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["upstream_status"], "needs_revision")
         self.assertFalse(self.lib.resolve(result["upstream_revision"]).upstream_report()["complete_review_passed"])
         self.assertNotIn("revision", result)
         self.assertTrue(result["attempt_files"])

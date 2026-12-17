@@ -15,6 +15,95 @@ from .prepare import nx_environment, sha
 def instrument(source):
     """Ask NX for the actual text boxes on the job copy, including after reopen."""
     source = generic.calibrate_views(source.encode("utf8")).decode("utf8")
+    # Preserve the actual endpoints of the drawing lines, not just their names.
+    source = (
+        source.replace(
+            'string prefix="R02_"+sh.Name+"_";',
+            'string prefix="R02_"+sh.Name+"_";D tipLines=new D();',
+        )
+        .replace(
+            "lines.Add(name);",
+            """{
+                lines.Add(name);
+                Line tip = curve as Line;
+                if(tip!=null && name.EndsWith("_LEADER", StringComparison.Ordinal)) {
+                    tipLines[name] = new double[][] {
+                        new double[]{tip.StartPoint.X,tip.StartPoint.Y},
+                        new double[]{tip.EndPoint.X,tip.EndPoint.Y}
+                    };
+                }
+            }""",
+        )
+        .replace(
+            'row["view_dependent_lines"]=lines;',
+            'row["view_dependent_lines"]=lines;row["tip_lines"]=tipLines;',
+        )
+    )
+    source = source.replace(
+        "prefs.SetDimensionText(text);dimension.SetLetteringPreferences(prefs);",
+        """prefs.SetDimensionText(text);
+        if(spec.ContainsKey("after_text"))prefs.SetAppendedText(text);
+        dimension.SetLetteringPreferences(prefs);""",
+    )
+    hidden = "gbView.Style.HiddenLines.HiddenlineWidth=NXOpen.Preferences.Width.Thin;"
+    visible = (
+        "b.Style.ViewStyleVisibleLines.VisibleWidth=NXOpen.Preferences.Width.Thick;"
+    )
+    source = source.replace(
+        visible,
+        visible
+        + """
+                if(Flag(spec,"show_hidden")) {
+                    b.Style.ViewStyleHiddenLines.HiddenLine=true;
+                    b.Style.ViewStyleHiddenLines.SelfHidden=true;
+                    b.Style.ViewStyleHiddenLines.ReferenceEdgesOnly=false;
+                    b.Style.ViewStyleHiddenLines.Width=NXOpen.Preferences.Width.Thin;
+                    b.Style.ViewStyleHiddenLines.Font=NXOpen.Preferences.Font.Dashed;
+                }
+        """,
+    )
+    source = source.replace(
+        hidden,
+        hidden
+        + """
+                            if(Flag(sp,"show_hidden") && !gbView.Name.EndsWith("_ISO") && !(gbView is SectionView)) {
+                                gbView.Style.HiddenLines.Hiddenline=true;
+                            }
+        """,
+    )
+    # STEP214UG imports component construction geometry at the model origin.
+    # As on KP08, use solids-only reference sets on the cloned components.
+    marker = (
+        "foreach(CartesianCoordinateSystem csys in part.CoordinateSystems)csys.Blank();"
+    )
+    source = source.replace(
+        marker,
+        marker
+        + """
+                    part.WCS.Visibility = false;
+                    if (Flag(sp,"solid_references") && part.ComponentAssembly.RootComponent != null) {
+                        List<Component> children = new List<Component>(part.ComponentAssembly.RootComponent.GetChildren());
+                        for(int i=0;i<children.Count;++i) children.AddRange(children[i].GetChildren());
+                        var prepared = new HashSet<Part>();
+                        for(int i=children.Count-1;i>=0;--i) {
+                            Component child=children[i];
+                            Part proto = (Part)child.Prototype;
+                            if(prepared.Add(proto)) {
+                                CheckPart(proto,root);
+                                var members = new List<NXObject>();
+                                foreach(Body body in proto.Bodies) if(body.IsSolidBody) members.Add(body);
+                                if(proto.ComponentAssembly.RootComponent != null)
+                                    members.AddRange(proto.ComponentAssembly.RootComponent.GetChildren());
+                                ReferenceSet geometry = proto.CreateReferenceSet();
+                                geometry.SetName("REVIEW_SOLIDS");
+                                geometry.AddObjectsToReferenceSet(members.ToArray());
+                                proto.Save(BasePart.SaveComponents.False, BasePart.CloseAfterSave.False).Dispose();
+                            }
+                            part.ComponentAssembly.ReplaceReferenceSetInOwners("REVIEW_SOLIDS",new[] {child});
+                        }
+                    }
+    """,
+    )
     marker = 'row["x_mm"]=d.AnnotationOrigin.X;row["y_mm"]=d.AnnotationOrigin.Y;'
     if source.count(marker) != 1:
         raise ValueError("Unexpected NXOpen dimension receipt format")
@@ -122,6 +211,15 @@ def convert(work, source, out, step, planner, kind):
             or dist(n["position_mm"], [note["x_mm"], note["y_mm"]]) > 0.02
         ):
             raise ValueError("Native note changed: " + note["id"])
+        if "leader_paper_mm" in note:
+            key = "R02_" + sheet["name"] + "_" + note["id"] + "_LEADER"
+            actual = receipt["r02_reopen"][0]["tip_lines"][key]
+            if any(
+                dist(a, b) > 0.02
+                for a, b in zip(actual, note["leader_paper_mm"], strict=True)
+            ):
+                raise ValueError("Native leader changed: " + note["id"])
+            note["leader_paper_mm"] = actual
     dims = receipt["dimensions_reopen"]
     expected = {d["id"]: d for d in sheet["dimensions"]}
     if len(expected) != len(dims) or expected.keys() != {d["id"] for d in dims}:

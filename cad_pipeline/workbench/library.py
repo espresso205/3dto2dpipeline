@@ -133,7 +133,10 @@ class Library:
             """)
             bundle = ROOT/"data/benchmark-v1"
             if (bundle/"collection.json").is_file():
+                omitted = {r[0] for r in db.execute("SELECT id FROM records WHERE kind='omitted-parts'")}
                 for entry in read(bundle/"collection.json")["members"]:
+                    if entry["sha"] in omitted:
+                        continue
                     receipt = bundle/entry["folder"]/"review.json"
                     if db.execute("SELECT 1 FROM records WHERE kind='ai-review' AND id=?", (entry["revision"],)).fetchone():
                         continue
@@ -169,6 +172,9 @@ class Library:
             sql = "INSERT OR REPLACE" if replace else "INSERT"
             db.execute(f"{sql} INTO records VALUES (?,?,?)", (kind, key, json.dumps(value, ensure_ascii=False)))
 
+    def omitted(self, section):
+        return {r["id"] for r in self.records("omitted-" + section)}
+
     def decisions(self, rev):
         with self.db() as db:
             return [dict(r) for r in db.execute("SELECT * FROM reviews WHERE rev=? ORDER BY seq DESC", (rev,))]
@@ -187,7 +193,8 @@ class Library:
         members = read(sample / "dataset.json")["members"]
         nema_src = next(m["sources"][0] for m in members if m["sha256"] == NEMA)
         output = {}
-        for number in ("03", "02", "01"):
+        omitted = self.omitted("parts")
+        for number in (() if NEMA in omitted else ("03", "02", "01")):
             case = ROOT / "cases" / ("nema17-r" + ("03" if number == "01" else number))
             evi, public = case / "evidence", case / "public/Q01"
             if number == "01":
@@ -285,6 +292,8 @@ class Library:
                     entry.family = "装配体"
 
         for m in members:
+            if m["sha256"] in omitted:
+                continue
             append(
                 m["sha256"],
                 (sample / m["drawing"]).parent,
@@ -296,6 +305,8 @@ class Library:
         if (calibration / "dataset.json").exists():
             for m in read(calibration / "dataset.json")["members"]:
                 sha = m["sha256"]
+                if sha in omitted:
+                    continue
                 credits.setdefault(sha, m["attribution"])
                 folder = (calibration / m["drawing"]).parent
                 append(sha, folder, calibration / m["step"], m["sources"][0], m["drawing_manifest_sha256"])
@@ -305,6 +316,7 @@ class Library:
                 rev.calibrated = m["checks"]["passed"]
         bundle=ROOT/"data/benchmark-v1"
         collection=read(bundle/"collection.json")["members"] if (bundle/"collection.json").is_file() else []
+        collection = [entry for entry in collection if entry["sha"] not in omitted]
         folders={}
         for entry in collection:
             sha=entry["sha"]

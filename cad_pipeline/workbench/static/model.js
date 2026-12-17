@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.js";
 
-export function viewModel(host, data, onPick) {
+export function viewModel(host, data, onPick, linked = false) {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-label", "三维 STEP 预览。拖动旋转，滚轮缩放，单击选择面");
   host.prepend(canvas);
@@ -30,11 +30,13 @@ export function viewModel(host, data, onPick) {
     });
     const object = new THREE.Mesh(geom, paint);
     object.userData.id = face.id;
+    object.userData.keys = linked ? face.source_faces || [] : [face.id];
     faces.push(object);
     materials.push(paint);
     assembly.add(object);
     const edges = new THREE.EdgesGeometry(geom, 24);
     const ink = new THREE.LineBasicMaterial({ color: 0x324f58, transparent: true, opacity: 0.7 });
+    object.userData.ink = ink;
     materials.push(ink);
     assembly.add(new THREE.LineSegments(edges, ink));
   }
@@ -42,6 +44,8 @@ export function viewModel(host, data, onPick) {
   const center = box.getCenter(new THREE.Vector3()),
     size = box.getSize(new THREE.Vector3());
   const radius = Math.max(size.length() / 2, 0.01);
+  const pivot = center.clone();
+  let focused = false;
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.001 * radius, 20 * radius);
   camera.up.set(0, 0, 1);
   let azimuth = -2.48,
@@ -53,7 +57,7 @@ export function viewModel(host, data, onPick) {
       h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    const half = ((radius * 0.91) / zoom) * Math.max(1, h / w);
+    const half = ((radius * 1.08) / zoom) * Math.max(1, h / w);
     camera.left = (-half * w) / h;
     camera.right = -camera.left;
     camera.top = half;
@@ -65,8 +69,8 @@ export function viewModel(host, data, onPick) {
         Math.sin(elevation),
       )
       .multiplyScalar(4 * radius)
-      .add(center);
-    camera.lookAt(center);
+      .add(pivot);
+    camera.lookAt(pivot);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   }
@@ -98,7 +102,8 @@ export function viewModel(host, data, onPick) {
       const hit = ray
         .intersectObjects(faces)
         .find((h) => !cutting || plane.distanceToPoint(h.point) >= 0);
-      if (hit) onPick(hit.object.userData.id);
+      if (hit) onPick(linked ? hit.object.userData.keys : hit.object.userData.id);
+      else if (linked) onPick([]);
     }
     drag = null;
   };
@@ -109,7 +114,7 @@ export function viewModel(host, data, onPick) {
     "wheel",
     (e) => {
       e.preventDefault();
-      zoom = Math.max(0.35, Math.min(5, zoom * Math.exp(-e.deltaY * 0.001)));
+      zoom = Math.max(0.35, Math.min(linked ? 20 : 5, zoom * Math.exp(-e.deltaY * 0.001)));
       render();
     },
     { passive: false },
@@ -118,8 +123,31 @@ export function viewModel(host, data, onPick) {
   ro.observe(host);
   render();
   return {
-    highlight(ids) {
-      for (const f of faces) f.material.color.setHex(ids.includes(f.userData.id) ? 0x2476b8 : 0x82979f);
+    highlight(ids, second = [], focus = false) {
+      const main = new Set(ids), end = new Set(second);
+      const activeBox = new THREE.Box3();
+      for (const f of faces) {
+        const active = f.userData.keys.some(k => main.has(k));
+        const other = f.userData.keys.some(k => end.has(k));
+        if (focus && (active || other)) activeBox.expandByObject(f);
+        const dim = linked && ids.length > 0 && !active && !other;
+        f.material.color.setHex(other ? 0xf18a25 : active ? 0x1285eb : 0x82979f);
+        f.material.emissive.setHex(other ? 0x5a2400 : active ? 0x003159 : 0);
+        f.material.transparent = dim;
+        f.material.depthWrite = !dim;
+        f.material.opacity = dim ? 0.14 : 1;
+        f.userData.ink.opacity = dim ? 0.14 : 0.7;
+      }
+      if (focus && !activeBox.isEmpty()) {
+        activeBox.getCenter(pivot);
+        zoom = Math.min(14, Math.max(1, radius / activeBox.getSize(new THREE.Vector3()).length()));
+        focused = true;
+      } else if (focused) {
+        focused = false;
+        pivot.copy(center);
+        zoom = 1;
+      }
+      canvas.dataset.selectedFaces = String(ids.length);
       render();
     },
     section(enabled, percent = 50) {
@@ -129,12 +157,16 @@ export function viewModel(host, data, onPick) {
       render();
     },
     reset() {
+      pivot.copy(center);
+      focused = false;
       azimuth = -2.48;
       elevation = 0.52;
       zoom = 1;
       render();
     },
     front() {
+      pivot.copy(center);
+      focused = false;
       azimuth = -Math.PI / 2;
       elevation = 0;
       zoom = 1;

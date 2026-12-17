@@ -10,12 +10,20 @@ from ..storage import atomic_json, digest
 from .library import ROOT, fingerprint, read
 
 
+def sample_keys():
+    yield read(ROOT / "data/acceptance-2026-12-11/mechanical-v1.json")["id"]
+    bundle = ROOT / "data/benchmark-v1"
+    if (bundle / "distribution.json").exists():
+        for checks in read(bundle / "distribution.json")["packs"]:
+            yield read(bundle / checks["snapshot"])["id"]
+
+
 def install(lib):
     install_benchmark(lib)
     archive = ROOT / "data/acceptance-2026-12-11"
     snap = read(archive / "mechanical-v1.json")
     key = snap["id"]
-    if any(s["id"] == key for s in lib.records("release")):
+    if key in lib.omitted("releases") or any(s["id"] == key for s in lib.records("release")):
         return
     zipfile = archive / "mechanical-v1-public.zip"
     summary = read(archive / "summary.json")
@@ -109,7 +117,7 @@ def install_benchmark(lib):
 def install_paired_pack(lib,bundle,checks):
     snap=read(bundle/checks["snapshot"])
     key=snap["id"]
-    if any(r["id"]==key for r in lib.records("pack")):
+    if key in lib.omitted("releases") or any(r["id"]==key for r in lib.records("pack")):
         return
     archive=bundle/checks["zip"]
     if digest(archive)!=checks["zip_sha256"] or digest(bundle/checks["snapshot"])!=checks["snapshot_sha256"]:

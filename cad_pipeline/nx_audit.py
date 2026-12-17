@@ -4,7 +4,18 @@ import json
 from itertools import combinations
 from math import dist, isclose, sumprod
 
-from case_tools.nx75_demo import block, clamp_sheet, details, envelope, prism, turning
+from case_tools.nx75_demo import (
+    axial,
+    block,
+    clamp_sheet,
+    contour,
+    details,
+    envelope,
+    on_view,
+    plate_frame,
+    prism,
+    turning,
+)
 from case_tools.nx75_demo.prepare import KP08_SHA
 from case_tools.nx75_demo.seams import planning_brep
 
@@ -377,6 +388,93 @@ def expected_values(step, q, native):
                 "Missing or wrong clamp station",
             )
         return clamp_sheet.values(profile), {}
+    if native["certificate_kind"] == contour.KIND:
+        spec = step["coordinate_spec"]
+        proof = native["reconstruction"]
+        if step.get("on_view"):
+            decoded, view_values = on_view.readback(step, native)
+        else:
+            decoded = contour.readback(spec, native["dimensions"], native["notes"])
+            view_values = dict(zip(contour.KEYS, spec["size"], strict=True))
+        delta = abs(proof["rebuilt_volume_mm3"] - proof["source_volume_mm3"])
+        if proof.get("pending"):
+            require(
+                step.get("coordinate_pending")
+                and 1e-4 < delta
+                and (delta < 0.001 or proof.get("empty_cuts") is True)
+                and "symmetric_difference_mm3" not in proof,
+                "Invalid pending proof",
+            )
+        else:
+            require(
+                not step.get("coordinate_pending")
+                and 0 <= proof["symmetric_difference_mm3"] <= 1e-4
+                and delta <= 1e-4
+                and 0 <= proof["tip_bound_mm3"] <= proof["symmetric_difference_mm3"]
+                and proof["tip_bound_mm3"] + proof["complement_difference_mm3"]
+                == proof["symmetric_difference_mm3"],
+                "Invalid coordinate proof",
+            )
+        require(
+            proof["displayed"] == decoded
+            and abs(step["volume_sum_mm3"] - proof["source_volume_mm3"]) <= 1e-4
+            and {v["id"] for v in native["views"]}
+            in (
+                {"IX75_FRONT", "IX75_TOP", "IX75_LEFT", "IX75_A"},
+                {"IX75_FRONT", "IX75_TOP", "IX75_LEFT", "IX75_ISO"},
+            ),
+            "Incomplete coordinate reconstruction",
+        )
+        for j, key in enumerate(contour.KEYS):
+            dim = next(d for d in native["dimensions"] if d["id"] == key)
+            require(
+                len(dim["association_witnesses"]) == 2
+                and all(
+                    abs(
+                        plate_frame.local(contour.reference(step, spec), w["pick_mm"])[
+                            j
+                        ]
+                        - k * spec["size"][j]
+                    )
+                    < 0.001
+                    and w["view"] == ("IX75_TOP" if j == 1 else "IX75_FRONT")
+                    for k, w in enumerate(dim["association_witnesses"])
+                ),
+                "Wrong stock extent",
+            )
+        return view_values, {}
+    if native["certificate_kind"] == axial.KIND:
+        spec = axial.recognize(step)
+        proof = native["reconstruction"]
+        require(
+            spec
+            and len(native["views"]) == 2
+            and any(
+                v.get("section_letter") == "A"
+                and v["section_hatches"]
+                and v["has_view_label"]
+                and v["section_solids"] == 1
+                for v in native["views"]
+            )
+            and proof["displayed"]
+            == axial.decode(spec, native["dimensions"], native["notes"])
+            and 0 <= proof["symmetric_difference_mm3"] <= 1e-4
+            and abs(step["volume_sum_mm3"] - proof["source_volume_mm3"]) <= 1e-4
+            and abs(proof["source_volume_mm3"] - proof["rebuilt_volume_mm3"]) <= 1e-4,
+            "Incomplete axial section or reconstruction",
+        )
+        if "DEPTH" in spec["values"]:
+            from math import pi
+
+            require(
+                proof["difference_is_upper_bound"] is True
+                and proof["tip_bound_mm3"] == pi * 0.005**2 * 0.02
+                and proof["complement_difference_mm3"] >= 0
+                and proof["symmetric_difference_mm3"]
+                == proof["complement_difference_mm3"] + proof["tip_bound_mm3"],
+                "Incorrect drill-point bound",
+            )
+        return spec["values"], {}
     if native["certificate_kind"] in (turning.KIND, prism.KIND):
         family = turning if native["certificate_kind"] == turning.KIND else prism
         spec = family.recognize(step)
@@ -443,7 +541,8 @@ def expected_values(step, q, native):
                     "Wrong section depth",
                 )
         require(
-            proof["displayed"] == block.decode(spec, native["dimensions"])
+            proof["displayed"]
+            == block.decode(spec, native["dimensions"], native.get("notes", []))
             and 0 <= proof["symmetric_difference_mm3"] <= 1e-4
             and abs(proof["source_volume_mm3"] - proof["rebuilt_volume_mm3"]) <= 1e-4
             and abs(step["volume_sum_mm3"] - proof["source_volume_mm3"]) <= 1e-4,
@@ -451,9 +550,26 @@ def expected_values(step, q, native):
         )
         return vals, {}
     if native["certificate_kind"] == envelope.KIND:
+        if step.get("partial_bores"):
+            partial = on_view.local_bores(step, q)
+            require(
+                partial == step["partial_bores"]
+                and native.get("limited_scope")
+                and len(native["views"]) == 4,
+                "Unverified local bore layout",
+            )
+            return on_view.readback(dict(step, coordinate_spec=partial), native)[1], {}
         require(
             native.get("limited_scope")
-            and len(native["views"]) == 3
+            and (
+                len(native["views"]) == 3
+                or (
+                    step["solids"] > 1
+                    and len(native["views"]) == 4
+                    and {v["id"] for v in native["views"]}
+                    == {"IX75_FRONT", "IX75_TOP", "IX75_LEFT", "IX75_ISO"}
+                )
+            )
             and (
                 step.get("closed_solid")
                 or len(step.get("body_bounds_mm", [])) == step["solids"]
@@ -473,6 +589,27 @@ def expected_values(step, q, native):
                 "Invalid cylindrical segment schedule",
             )
         values = envelope.values(step)
+        if "review_table" in native:
+            table = envelope.review_table(step, q)
+            notes = {n["id"]: n["text"] for n in native["notes"]}
+            require(
+                table
+                and table == native["review_table"]
+                and all(
+                    notes.get(f"R02_WALL_{i}_{j}") == [value]
+                    for i, row in enumerate(table, 1)
+                    for j, value in enumerate(row)
+                ),
+                "Incorrect partial bore table",
+            )
+        if step.get("coil"):
+            lines = [
+                n["text"] for n in native["notes"] if n["id"].startswith("R02_COIL")
+            ]
+            require(
+                not lines or lines == [[s] for s in envelope.coil_text(step["coil"])],
+                "Incorrect coil geometry",
+            )
         if "topology" in step:
             values.update({e["id"]: e["value"] for e in details.candidates(step)})
         if "bore_segments" in native:
@@ -576,14 +713,66 @@ def validate_package(directory, manifest, sha):
     require(
         native["status"] == "passed"
         and not native["issues"]
-        and review["status"] == manifest["review"] == "needs_input"
+        and review["status"] == manifest["review"]
         and review["manufacturing_release"] is False
         and review["complete_review_passed"] is False,
         "Incorrect NX review state",
     )
-    from . import NX_R4, NX_RECIPE
+    from . import NX_R4, NX_R5, NX_R6, NX_R7, NX_R8, NX_R9, NX_RECIPE
 
-    if manifest["recipe"] in (NX_R4, NX_RECIPE):
+    if manifest["recipe"] in (NX_R7, NX_R8, NX_R9, NX_RECIPE):
+        if manifest["recipe"] in (NX_R8, NX_R9, NX_RECIPE):
+            require(
+                bool(step.get("on_view"))
+                == bool(step.get("coordinate_spec"))
+                == review.get("on_view"),
+                "Missing on-view dimension evidence",
+            )
+            require(
+                not native.get("review_table")
+                and not review["coordinate_rows"]
+                and not any(
+                    n["id"].startswith(("R02_CELL_", "R02_WALL_", "R02_TABLE"))
+                    for n in native.get("notes", [])
+                ),
+                "R8 requires dimensions in drawing views",
+            )
+        ok = review["mechanical_checks_passed"]
+        require(
+            step.get("geometry_only") is True
+            and review.get("geometry_only") is True
+            and not review["questions"]
+            and not graph["design_confirmation"]
+            and review["status"]
+            == ("mechanical_checks_passed" if ok else "needs_revision")
+            and ok == (not review["issues"])
+            and review["coordinate_rows"]
+            == (
+                len(contour.rows(step["coordinate_spec"]))
+                if step.get("coordinate_spec") and not step.get("on_view")
+                else 0
+            )
+            and (
+                not ok
+                or (
+                    review["feature_coverage"]["mode"] == "solid_verified"
+                    and not review["feature_coverage"]["unresolved"]
+                    and not any(
+                        r["status"] == "review" for r in review["rule_checks"]["rules"]
+                    )
+                    and review["layout_check"]["remaining"] == 0
+                    and not step.get("interference", {}).get("overlaps")
+                )
+            ),
+            "Invalid geometry-only conclusion",
+        )
+    else:
+        require(
+            review["status"] == "needs_input" and not step.get("geometry_only"),
+            "Invalid historic review",
+        )
+
+    if manifest["recipe"] in (NX_R4, NX_R5, NX_R6, NX_R7, NX_R8, NX_R9, NX_RECIPE):
         require(
             manifest["template"] == native["certificate_kind"]
             and not native.get("bore_schedule")
@@ -596,11 +785,28 @@ def validate_package(directory, manifest, sha):
             "R4 requires direct dimensions",
         )
     rows, resolved = reconcile(step, q, native)
-    if manifest["recipe"] == NX_RECIPE:
+    if manifest["recipe"] in (NX_R6, NX_R7, NX_R8, NX_R9, NX_RECIPE):
+        require(step.get("measurement_version") == 6, "Missing R6 source evidence")
+    if manifest["recipe"] in (NX_R5, NX_R6, NX_R7, NX_R8, NX_R9, NX_RECIPE):
         from . import nx_features, nx_rules
 
         required.add("intent.json")
         intent = nx_features.inventory(step, q, plan)
+        if manifest["recipe"] in (NX_R9, NX_RECIPE):
+            from . import nx_links
+
+            links = graph.get("annotation_links")
+            nx_links.validate(step, native, intent, links)
+            if manifest["recipe"] == NX_RECIPE:
+                from . import nx_reverse
+
+                require(step.get("view_annotations") == 6, "Missing R10 view evidence")
+                nx_reverse.validate(step, q, intent, native, graph, review)
+            require(
+                bool(links["unresolved"])
+                == any(i["code"] == "geometry_link" for i in review["issues"]),
+                "Inconsistent geometry links warning",
+            )
         require(
             read(directory / "intent.json") == intent,
             "Modified source feature requirements",
@@ -625,7 +831,13 @@ def validate_package(directory, manifest, sha):
             ),
             "Incomplete R5 drawing evidence",
         )
-    if native["certificate_kind"] in (block.KIND, prism.KIND, turning.KIND):
+    if native["certificate_kind"] in (
+        block.KIND,
+        prism.KIND,
+        turning.KIND,
+        axial.KIND,
+        contour.KIND,
+    ):
         required.add("rebuilt.step")
         require(
             native["reconstruction"] == graph["reconstruction"]

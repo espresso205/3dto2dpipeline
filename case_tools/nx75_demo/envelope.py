@@ -1,6 +1,6 @@
 """Limited one-sheet review when an exact part certificate is unavailable."""
 
-from math import dist
+from math import dist, sqrt
 
 from . import block
 from .generic import Rejected
@@ -97,6 +97,83 @@ def face_values(step, segments):
     return spans
 
 
+def coil_text(c):
+    return [
+        f"螺旋线拟合    {c['hand']}    总圈数 {c['turns']:g}",
+        f"中径 {c['diameter']:g}    线径 {c['wire']:g}    螺距 {c['pitch']:.6f}",
+        "截面取轴向平面，端部及样条曲面待复核。",
+    ]
+
+
+def review_table(step, q):
+    from .bore_schedule import schedule
+
+    rows = schedule(step, q)
+    if not 1 <= len(rows) <= 25:
+        return []
+    result = []
+    for row in rows:
+        line = [row["axis"], *(str(float(x)).removesuffix(".0") for x in row["start"])]
+        line.extend(
+            f"{float(x):.3f}".rstrip("0").rstrip(".")
+            for pair in row["stages"]
+            for x in pair
+        )
+        if any(len(s) > 7 for s in line):
+            return []
+        result.append(line)
+    return result
+
+
+def append_table(sheet, table):
+    """Extend A3 to A2. Retain all original view/dimension paper positions."""
+    if sheet["width_mm"] != 420:
+        raise ValueError("Expected review sheet on A3")
+    sheet.update(width_mm=594, height_mm=420, show_hidden=True)
+    for view in sheet["views"]:
+        view["y_mm"] += 70
+    for group in ("dimensions", "notes"):
+        for entry in sheet[group]:
+            if entry["y_mm"] > 67:
+                entry["y_mm"] += 70
+    for note in sheet["notes"]:
+        if note["id"] == "R02_SCALE":
+            note["text"][0] = note["text"][0].replace("A3", "A2")
+        if note["id"] in ("R02_SCALE", "R02_TITLE"):
+            note["x_mm"] += 174
+    lines = sheet["frame"]["lines_mm"]
+    for line in lines:
+        for xy in line:
+            if xy[0] in (245, 415):
+                xy[0] += 174
+            if xy[1] == 292:
+                xy[1] = 415
+    sheet["frame"]["titleblock_mm"] = [419, 5, 589, 67]
+    lines.append([[373, 67], [373, 415]])
+
+    def add(key, text, x, y):
+        sheet["notes"].append(
+            {"id": "R02_" + key, "text": [text], "x_mm": x, "y_mm": y, "height_mm": 3.5}
+        )
+
+    add("WALL_TITLE", "已核对的圆柱孔段    单位 mm", 382, 400)
+    add("WALL_ORIGIN", "坐标以外形最小角为原点，指向为从入口至孔底。", 382, 387)
+    add(
+        "WALL_SCOPE", "各段深度分别计算，未含锥面及钻尖。仅列核对一致的孔段。", 382, 376
+    )
+    for i, row in enumerate(
+        [["方向", "X", "Y", "Z", "直径", "深度", "次径", "次深"], *table]
+    ):
+        for j, txt in enumerate(row):
+            add(
+                f"WALL_{i}_{j}",
+                txt,
+                382 + [0, 17, 44, 71, 98, 124, 150, 176][j],
+                358 - i * 11,
+            )
+        lines.append([[381, 351 - i * 11], [581, 351 - i * 11]])
+
+
 def plan(step, bodies, rows=()):
     """Fit three first-angle base views, with endpoint dimensions only at true extrema."""
     box = step["bbox_mm"]
@@ -117,6 +194,23 @@ def plan(step, bodies, rows=()):
         ),
         None,
     )
+    # A tall assembly can fit a larger common scale plus an isometric on A2.
+    # Bound the isometric by projecting the entire source bounding box.
+    assembly = len(bodies) > 1 and not rows
+    larger = next(
+        (
+            n
+            for n in (1, 2, 5, 10, 20, 50, 100, 200, 500)
+            if assembly
+            and (den is None or n < den)
+            and (dx + dy) / n <= 182
+            and (dz + dy) / n <= 271
+            and (dx + dy + 2 * dz) / (n * sqrt(6)) < 274
+        ),
+        None,
+    )
+    if larger:
+        den = larger
     if not den:
         raise Rejected("No supported common drawing scale")
     x, y, z = [s / den for s in sizes.values()]
@@ -124,6 +218,11 @@ def plan(step, bodies, rows=()):
     v = 181 + (y + 52) / 2
     top = v - (z + y) / 2 - 52
     left = u + (x + y) / 2 + 58
+    if larger:
+        u = 175 - (y + 62) / 2
+        v = 243 + (y + 32) / 2
+        top = v - (z + y) / 2 - 32
+        left = u + (x + y) / 2 + 62
     center = [(box[i] + box[i + 3]) / 2 for i in range(3)]
 
     def view(name, a, b, matrix):
@@ -142,10 +241,18 @@ def plan(step, bodies, rows=()):
         view("TOP", u, top, [1, 0, 0, 0, 1, 0, 0, 0, 1]),
         view("LEFT", left, v, [0, -1, 0, 0, 0, 1, -1, 0, 0]),
     ]
+    if larger:
+        a, b, c = 1 / sqrt(2), 1 / sqrt(6), 1 / sqrt(3)
+        views.append(view("ISO", 442, 245, [a, a, 0, -b, b, 2 * b, c, -c, c]))
     anchors = []
     for b in bodies:
         for edge in b["edges"]:
-            if edge["kind"] != "Linear":
+            if edge["kind"] != "Linear" and not (
+                step.get("geometry_only")
+                and edge["kind"] in ("Circular", "Spline")
+                and edge.get("a")
+                and edge.get("b")
+            ):
                 continue
             for key in ("a", "b"):
                 anchors.append(
@@ -202,6 +309,14 @@ def plan(step, bodies, rows=()):
     label("FRONT", "主视图", u - 6, v - z / 2 - 8)
     label("TOP", "俯视图", u - 6, top - y / 2 - 8)
     label("LEFT", "左视图", left - 6, v - z / 2 - 8)
+    if (
+        step.get("coil")
+        and left - y / 2 > u + x / 2 + 24
+        and top > 114
+        and v - z / 2 > 170
+    ):
+        for i, text in enumerate(coil_text(step["coil"])):
+            label(f"COIL{i}", text, left - 49, 143 - 13 * i)
     ratio = f"1:{den:g}" if den >= 1 else f"{1 / den:g}:1"
     marks = []
     # Place confirmed circular features on the projection normal to their axis.
@@ -302,22 +417,35 @@ def plan(step, bodies, rows=()):
                     dims[-1]["text_height_mm"] = 2.5
                 a = b
     label("SCOPE", "几何审阅    特征未完整标注，不能据此复建或制造", 34, 58)
-    label("RULE", "尺寸按图示读取。材料、公差及工艺要求待确认。", 34, 44)
+    label("RULE", "尺寸按图示读取。未标注特征须对照模型复核。", 34, 44)
     label("COUNT", f"实体数 {len(bodies)}    单位 mm    第一角法", 34, 29)
-    label("TITLE", "模型审阅图    " + step["source_sha256"][:12], 255, 50)
-    label("SCALE", "A3     比例 " + ratio + "     共 1 张", 255, 29)
+    if larger:
+        label("ISO", "轴测图", 436, 94)
+    width, height, size = (594, 420, "A2") if larger else (420, 297, "A3")
+    split = width - 175
+    label(
+        "TITLE",
+        ("多实体外形审阅图" if assembly else "模型审阅图")
+        + "    "
+        + step["source_sha256"][:12],
+        split + 10,
+        50,
+    )
+    label("SCALE", size + "     比例 " + ratio + "     共 1 张", split + 10, 29)
+    r, t = width - 5, height - 5
     lines = [
-        [[25, 5], [415, 5]],
-        [[415, 5], [415, 292]],
-        [[415, 292], [25, 292]],
-        [[25, 292], [25, 5]],
-        [[25, 67], [415, 67]],
-        [[245, 5], [245, 67]],
+        [[25, 5], [r, 5]],
+        [[r, 5], [r, t]],
+        [[r, t], [25, t]],
+        [[25, t], [25, 5]],
+        [[25, 67], [r, 67]],
+        [[split, 5], [split, 67]],
     ]
     return {
         "name": "REVIEW",
-        "width_mm": 420,
-        "height_mm": 297,
+        "solid_references": assembly,
+        "width_mm": width,
+        "height_mm": height,
         "scale_denominator": den,
         "projection": "first",
         "line_group_mm": [0.5, 0.25],
@@ -329,6 +457,6 @@ def plan(step, bodies, rows=()):
             "lines_mm": lines,
             "notes": [],
             "margins_mm": {"left": 25, "right": 5, "bottom": 5, "top": 5},
-            "titleblock_mm": [25, 5, 415, 67],
+            "titleblock_mm": [25, 5, r, 67],
         },
     }

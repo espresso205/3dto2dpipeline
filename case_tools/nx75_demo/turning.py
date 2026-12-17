@@ -211,7 +211,7 @@ def plan(step, spec, bodies):
     ratio = f"1:{den:g}" if den >= 1 else f"{1 / den:g}:1"
     for key, text, x, y in (
         ("RULE", "各轴段同轴，台肩端面垂直于轴线。", 35, 54),
-        ("CONFIRM", "材料、配合、公差及表面要求待确认。未放行制造。", 35, 38),
+        ("CONFIRM", "轴向长度按相邻端面间距标注。", 35, 38),
         ("UNIT", "第一角法    单位 mm", 35, 21),
         ("TITLE", "阶梯轴    零件图", 260, 54),
         ("ID", step["source_sha256"][:12], 260, 38),

@@ -191,7 +191,11 @@ def solve(rows, layout, kinds):
         else:
             options = options[:2]
         best = score(current)
-        for span in (8, 16, 24, 32):
+        for span in (
+            (8, 16, 24, 32, 40, 48, 56, 64)
+            if kind in ("diameter", "radius")
+            else (8, 16, 24, 32)
+        ):
             for dx, dy in options:
                 delta = [dx * span, dy * span]
                 trial = inspect(displaced(rows, {**moves, k: delta}), layout)

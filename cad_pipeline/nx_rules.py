@@ -2,7 +2,7 @@
 
 from math import dist, isfinite, sumprod
 
-from case_tools.nx75_demo import block, envelope, prism, reflow, turning
+from case_tools.nx75_demo import axial, block, contour, envelope, prism, reflow, turning
 
 DIM = "GB/T 4458.4—2003"
 RULES = {
@@ -78,7 +78,7 @@ def check_anchors(step, intent, native):
             dia = (
                 key.endswith(("_D", "_CB"))
                 or key == "AXIAL_BORE"
-                or key.startswith("BORE_")
+                or key.startswith(("BORE_", "DIA_"))
             )
             if dia:
                 if not (
@@ -94,21 +94,67 @@ def check_anchors(step, intent, native):
                     raise ValueError("Unverified diameter anchor " + key)
             elif len(a) != 2:
                 raise ValueError("Missing second anchor " + key)
+    if kind == axial.KIND:
+        spec = intent["spec"]
+        for key, stations in axial.anchors(spec).items():
+            d = dims[key]
+            diameter = key.endswith("_D")
+            if d["before_text"] != (["2X C"] if key == "CHAMFER" else []) or d[
+                "dimension_type"
+            ] not in (
+                ("DiameterDimension", "HoleDimension")
+                if diameter
+                else ("VerticalDimension",)
+            ):
+                raise ValueError("Incorrect axial dimension type or prefix " + key)
+            for (z, _), w in zip(stations, d["association_witnesses"], strict=True):
+                p = turning.offset(spec["origin"], spec["axis"], z)
+                if (
+                    w["view"] != ("IX75_FRONT" if diameter else "IX75_A")
+                    or dist(w["pick_mm"], p) > 0.001
+                ):
+                    raise ValueError("Unrelated axial rim " + key)
     if kind == block.KIND:
         spec = intent["spec"]
         vals, coords, groups, cuts = block.layout(spec)
         representatives, _ = block._section_dimensions(
             spec["size"][0], vals, groups, cuts
         )
+
+        def local(w):
+            if "frame" in spec:
+                return block.plate_frame.local(spec["frame"], w["pick_mm"])
+            return [
+                x - y for x, y in zip(w["pick_mm"], step["bbox_mm"][:3], strict=True)
+            ]
+
+        if "loop" in spec:
+            for j, arr in enumerate(block.outline_axes(spec)):
+                spans = [
+                    ("UV"[j] + "_" + str(i), arr[i - 1], arr[i])
+                    for i in range(1, len(arr) - 1)
+                ]
+                spans.append((("LENGTH", "WIDTH")[j], arr[0], arr[-1]))
+                for key, start, end in spans:
+                    for w, value in zip(
+                        dims[key]["association_witnesses"], (start, end), strict=True
+                    ):
+                        p = local(w)
+                        if (
+                            w["view"] != "IX75_FRONT"
+                            or abs(p[j] - value) > 0.001
+                            or not any(dist(p[:2], v) < 0.001 for v in spec["loop"])
+                        ):
+                            raise ValueError("Wrong outline vertex " + key)
         for axis, positions in enumerate(coords):
-            start = step["bbox_mm"][axis]
+            start = 0
             for i, value in enumerate(positions, 1):
                 key = "XY"[axis] + "_" + str(i)
                 a, b = dims[key]["association_witnesses"]
-                end = step["bbox_mm"][axis] + value
+                end = value
                 if (
-                    abs(a["pick_mm"][axis] - start) > 0.001
-                    or abs(b["pick_mm"][axis] - end) > 0.001
+                    abs(local(a)[axis] - start) > 0.001
+                    or abs(local(b)[axis] - end) > 0.001
                 ):
                     raise ValueError("Broken coordinate chain " + key)
                 start = end
@@ -121,8 +167,8 @@ def check_anchors(step, intent, native):
                 witnesses = dims[key]["association_witnesses"]
                 if any(
                     dist(
-                        w["pick_mm"][:2],
-                        [x + step["bbox_mm"][0], y + step["bbox_mm"][1]],
+                        local(w)[:2],
+                        [x, y],
                     )
                     > 0.001
                     for w in witnesses
@@ -132,6 +178,20 @@ def check_anchors(step, intent, native):
                     side = "IX75_FRONT" if depth > 0 else "IX75_BACK"
                     if witnesses[0]["view"] != side:
                         raise ValueError("Wrong hole entry view " + key)
+        for i, slot in enumerate(spec["slots"], 1):
+            if all(
+                abs(x - y) > 1e-5 for x, y in zip(slot["a"], slot["b"], strict=True)
+            ):
+                _, p, q, _ = block.slot_width(slot)
+                row = dims[f"S{i}_WIDTH"]
+                a, b = row["association_witnesses"]
+                if (
+                    row["dimension_type"] != "ParallelDimension"
+                    or any(w["view"] != "IX75_FRONT" for w in (a, b))
+                    or dist(local(a), [*p, spec["size"][2]]) > 0.001
+                    or dist(local(b), [*q, spec["size"][2]]) > 0.001
+                ):
+                    raise ValueError("Wrong oblique slot width anchors")
     elif kind == prism.KIND:
         spec = intent["spec"]
         for i, (x, y, d) in enumerate(spec["bores"], 1):
@@ -174,6 +234,8 @@ def evaluate(step, intent, native, rows, coverage):
     dims = native["dimensions"]
     data = {d["id"]: d for d in dims}
     direct = native["certificate_kind"] in (
+        contour.KIND,
+        axial.KIND,
         block.KIND,
         prism.KIND,
         turning.KIND,
@@ -231,7 +293,8 @@ def evaluate(step, intent, native, rows, coverage):
             result("lettering", place.get("remaining") == 0),
             result(
                 "repeat",
-                native["certificate_kind"] in (block.KIND, envelope.KIND)
+                native["certificate_kind"]
+                in (block.KIND, envelope.KIND, axial.KIND, contour.KIND)
                 if repeat
                 else None,
             ),
@@ -246,7 +309,7 @@ def evaluate(step, intent, native, rows, coverage):
                 if sections
                 else None,
             ),
-            result("design", False),
+            *([] if step.get("geometry_only") else [result("design", False)]),
         ],
         "scope": coverage["mode"],
     }

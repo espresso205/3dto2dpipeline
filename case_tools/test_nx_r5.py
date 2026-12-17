@@ -3,7 +3,7 @@
 import unittest
 from pathlib import Path
 
-from cad_pipeline import NX_RECIPE, nx_features, nx_rules
+from cad_pipeline import NX_R5, nx_features, nx_rules
 from cad_pipeline.nx_audit import read, reconcile
 from cad_pipeline.storage import check_drawing, digest
 from case_tools.nx75_demo import details
@@ -25,7 +25,7 @@ class SourceRequirements(unittest.TestCase):
         for name, count in (("advanced", 30), ("shaft", 11), ("prism", 14)):
             with self.subTest(name=name):
                 folder = CASES / name
-                check_drawing(folder, digest(CASES / (name + ".step")), NX_RECIPE)
+                check_drawing(folder, digest(CASES / (name + ".step")), NX_R5)
                 step, q, draft, native = inputs(name)
                 intent = nx_features.inventory(step, q, draft)
                 self.assertEqual(intent, read(folder / "intent.json"))

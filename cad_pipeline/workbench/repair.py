@@ -319,9 +319,9 @@ def _execute(lib, task, root):
         "mechanical_checks_passed": ("pending_review", "已出图，等待人工工程复核"),
         "needs_input": ("needs_input", "已出图，等待补充输入"),
     }[verdict]
-    _save(lib, task, state=state, stage=message + "　" + verdict,
+    _save(lib, task, state=state, stage=message,
           upstream_revision=key, upstream_status=verdict,
-          failure_reason="　".join([verdict, *findings]) if state == "failed" else "",
+          failure_reason="　".join([message, *[i["message"] for i in report["issues"]]]) if state == "failed" else "",
           unresolved=list(dict.fromkeys([*task["issues"], *findings])),
           attempt_files=_inventory(root))
 

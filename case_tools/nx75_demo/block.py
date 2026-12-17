@@ -1,6 +1,9 @@
 """Recognise, dimension and decode rectangular stock with stepped bores and slots."""
 
+from itertools import pairwise
 from math import dist, isclose, isfinite, pi
+
+from . import plate_frame
 
 KIND = "nx75-machined-plate"
 
@@ -86,7 +89,7 @@ def _hole(h, box, walls):
         hits = [
             w
             for w in walls
-            if w["seam_mm"]
+            if (w.get("full") or w.get("seam_mm"))
             and near(w["diameter_mm"], seg["diameter"])
             and dist(w["center"][:2], [x, y]) < 1e-5
             and near(w["bounds_mm"][start], z)
@@ -129,33 +132,56 @@ def feature_spec(step, q):
         not step.get("closed_solid")
         or len(q["solids"]) != 1
         or q["solids"][0]["errors"]
-        or q["solids"][0].get("chamfers")
+        or (q["solids"][0].get("chamfers") and step.get("measurement_version") != 6)
     ):
         return
-    box = step["bbox_mm"]
-    size = [round(b - a, 6) for a, b in zip(box[:3], box[3:], strict=True)]
+    frame = None
+    inputs = q["solids"][0]["holes"]
+    if step.get("measurement_version") == 6:
+        data = plate_frame.features(step, q["solids"][0])
+        if not data:
+            return
+        frame, size, walls, inputs, slots = data
+        box = [0, 0, 0, *size]
+    else:
+        box = step["bbox_mm"]
+        size = [round(b - a, 6) for a, b in zip(box[:3], box[3:], strict=True)]
+        walls = list(step["cylinders"])
     t = size[2]
     holes = []
-    walls = list(step["cylinders"])
-    if not walls or any(
-        not w["inward"]
-        or not near(abs(w["axis"][2]), 1)
-        or not all(near(c, 0) for c in w["axis"][:2])
-        or not w["diameter_mm"] > 0
-        for w in walls
+    if not frame and (
+        not walls
+        or any(
+            not w["inward"]
+            or not near(abs(w["axis"][2]), 1)
+            or not all(near(c, 0) for c in w["axis"][:2])
+            or not w["diameter_mm"] > 0
+            for w in walls
+        )
     ):
         return
-    for h in q["solids"][0]["holes"]:
+    for h in inputs:
         hole = _hole(h, box, walls)
         if hole is None:
             return
+        if h.get("bevel"):
+            hole["bevel"] = h["bevel"]
         holes.append(hole)
-    slots = _slots(walls, box)
+    if any(h.get("bevel") for h in holes) and (
+        not uniform_bevels(holes) or len(bevel_text(holes)) > 54
+    ):
+        return
+    if frame:
+        if walls:
+            return
+    else:
+        slots = _slots(walls, box)
     if slots is None:
         return
     holes.sort(key=lambda h: (h["y"], h["x"], h["side"] != "top"))
     if (
-        not slots
+        not frame
+        and not slots
         and not any(h.get("cbore") for h in holes)
         and not any(h["side"] == "bottom" and h["depth"] < t for h in holes)
         and sum(h["depth"] < t for h in holes) < 2
@@ -164,17 +190,65 @@ def feature_spec(step, q):
     # Stock volume is a quick rejection screen. The final Boolean proof also
     # rules out other cutouts, bosses, intersections and unrecognised edge relief.
     v = size[0] * size[1] * size[2]
+    loop = frame.pop("loop", None) if frame else None
+    if loop:
+        if not (slots or any(h.get("cbore") for h in holes)):
+            return
+        v = t * outline_area(loop)
     for hole in holes:
         v -= pi / 4 * hole["diameter"] ** 2 * hole["depth"]
         if cb := hole.get("cbore"):
             v -= pi / 4 * (cb["diameter"] ** 2 - hole["diameter"] ** 2) * cb["depth"]
+        for c in hole.get("bevel", {}).values():
+            r = hole.get("cbore", hole)["diameter"] / 2
+            v -= pi * c * c * (r + c / 3)
     for slot in slots:
         v -= t * (
             slot["width"] * dist(slot["a"], slot["b"]) + pi / 4 * slot["width"] ** 2
         )
     if not abs(v - step["volume_sum_mm3"]) <= 1e-4:
         return
-    return {"size": size, "holes": holes, "slots": slots}
+    return {
+        "size": size,
+        "holes": holes,
+        "slots": slots,
+        **({"frame": frame} if frame else {}),
+        **({"loop": loop} if loop else {}),
+    }
+
+
+def uniform_bevels(holes):
+    grouped = {}
+    for h in holes:
+        key = h.get("cbore", h)["diameter"]
+        if grouped.setdefault(key, h.get("bevel")) != h.get("bevel"):
+            return False
+    return True
+
+
+def bevel_text(holes):
+    items = []
+    for h in holes:
+        d = h.get("cbore", h)["diameter"]
+        ends = h.get("bevel", {})
+        if not ends:
+            continue
+        label = ("沉孔" if "cbore" in h else "孔") + f"直径{d:g}"
+        if len(ends) == 2 and ends["top"] == ends["bottom"]:
+            items.append(label + f"两端 C{ends['top']:g}")
+        else:
+            for key, name in (("top", "正面"), ("bottom", "反面")):
+                if key in ends:
+                    items.append(label + name + f" C{ends[key]:g}")
+    return "，".join(dict.fromkeys(items))
+
+
+def outline_area(loop):
+    return abs(sum(x * b - y * a for (x, y), (a, b) in pairwise(loop + [loop[0]]))) / 2
+
+
+def outline_axes(spec):
+    return [sorted({p[i] for p in spec["loop"]}) for i in (0, 1)]
 
 
 def _section_rows(groups, thickness):
@@ -222,7 +296,13 @@ def layout(spec):
     if not sections and spec["slots"]:
         # A through slot still needs a real section for the thickness dimension.
         sections[spec["slots"][0]["a"][1]] = []
+    if not sections and groups:
+        sections[next(iter(groups.values()))[0][1]] = [1]
     vals = {"LENGTH": w, "WIDTH": h, "THICKNESS": t}
+    if "loop" in spec:
+        for key, values in zip("UV", outline_axes(spec), strict=True):
+            for i, (a, b) in enumerate(pairwise(values[:-1]), 1):
+                vals[f"{key}_{i}"] = b - a
     for axis, arr in zip("XY", coords, strict=True):
         prev = 0
         for i, v in enumerate(arr, 1):
@@ -240,7 +320,7 @@ def layout(spec):
     return vals, coords, groups, sections
 
 
-def decode(spec, readback):
+def decode(spec, readback, notes=()):
     """Use topology only to index the labelled axes, not to supply any lengths."""
     vals, coords, groups, _ = layout(spec)
     measures = {}
@@ -255,6 +335,15 @@ def decode(spec, readback):
             f"Missing or unexpected dimensions: {measures.keys() ^ vals.keys()}"
         )
     size = [measures[k] for k in ("LENGTH", "WIDTH", "THICKNESS")]
+    outline = {}
+    if "loop" in spec:
+        maps = []
+        for key, values, lim in zip("UV", outline_axes(spec), size[:2], strict=True):
+            chain = {0: 0, values[-1]: lim}
+            for i, (a, b) in enumerate(pairwise(values[:-1]), 1):
+                chain[b] = round(chain[a] + measures[f"{key}_{i}"], 6)
+            maps.append(chain)
+        outline["loop"] = [[maps[0][x], maps[1][y]] for x, y in spec["loop"]]
     xy = []
     for axis, arr in zip("XY", coords, strict=True):
         prev = 0
@@ -278,7 +367,19 @@ def decode(spec, readback):
                     "diameter": measures[f"H{i}_CB"],
                     "depth": measures[f"H{i}_STEP"],
                 }
+            source = next(
+                h
+                for h in spec["holes"]
+                if (h["x"], h["y"], h.get("side", "top")) == (x, y, hole["side"])
+            )
+            if "bevel" in source:
+                hole["bevel"] = source["bevel"]
             holes.append(hole)
+    bevel = bevel_text(spec["holes"])
+    if bevel and [n["text"] for n in notes if n["id"] == "R02_BEVEL"] != [
+        [bevel + "。倒角均为 45 度。"]
+    ]:
+        raise ValueError("Missing chamfer instruction")
     for i, slot in enumerate(spec["slots"], 1):
 
         def point(p):
@@ -291,7 +392,13 @@ def decode(spec, readback):
                 "width": measures[f"S{i}_WIDTH"],
             }
         )
-    return {"size": size, "holes": holes, "slots": slots}
+    return {
+        "size": size,
+        "holes": holes,
+        "slots": slots,
+        **({"frame": spec["frame"]} if "frame" in spec else {}),
+        **outline,
+    }
 
 
 def _section_dimensions(width, vals, groups, cuts):
@@ -329,6 +436,25 @@ def _fit(spec, vals, groups, cuts, offsets):
     back = any(k[1] < 0 for k in groups)
     pitch = min(v for k, v in vals.items() if k.startswith(("X_", "Y_")))
     diameters = [k[0] for k in groups] + [s["width"] for s in spec["slots"]]
+    if "loop" in spec:
+        if back or len(cuts) > 2:
+            return
+        spacing = min(
+            pitch, *(b - a for arr in outline_axes(spec) for a, b in pairwise(arr))
+        )
+        return next(
+            (
+                den
+                for den in (0.1, 0.2, 0.5, 1, 2, 5, 10)
+                if w / den <= 420
+                and h / den <= 392
+                and t / den <= 64
+                and spacing / den >= 8
+                and min(diameters) / den >= 3
+                and max(map(abs, offsets.values())) <= 60
+            ),
+            None,
+        )
     for den in (0.2, 0.5, 1, 2, 5, 10):
         # Two opposed base views occupy [90, 534] on the A2 sheet.
         # Leave clearance for each section label between adjacent views.
@@ -397,6 +523,14 @@ def dimension(key, view, kind, nominal, a, x, y, b=None, **style):
     return dim
 
 
+def slot_width(slot):
+    a, b = slot["a"], slot["b"]
+    u, v = [(y - x) / dist(a, b) for x, y in zip(a, b, strict=True)]
+    x, y = b
+    r = slot["width"] / 2
+    return b, [x - r * v, y + r * u], [x + r * v, y - r * u], (u, v)
+
+
 def plan(step, spec, bodies):
     vals, coords, groups, cuts = layout(spec)
     w, h, t = spec["size"]
@@ -404,20 +538,27 @@ def plan(step, spec, bodies):
     den = _fit(spec, vals, groups, cuts, offsets)
     if den is None:
         raise ValueError("Plate dimensions or sections do not fit the sheet")
-    ox, oy, oz = step["bbox_mm"][:3]
+    frame = spec.get(
+        "frame",
+        {"origin": step["bbox_mm"][:3], "axes": [[1, 0, 0], [0, 1, 0], [0, 0, 1]]},
+    )
+    ux, uy, uz = frame["axes"]
     back = any(k[1] < 0 for k in groups)
     cx, cy = 228, 534 - h / (2 * den) if back else 416
+    outline = spec.get("loop")
+    if outline:
+        cx, cy = 307, 566
     l, r = cx - w / (2 * den), cx + w / (2 * den)
     bottom, top = cy - h / (2 * den), cy + h / (2 * den)
     views = [
         {
             "id": "FRONT",
             "kind": "base",
-            "matrix": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+            "matrix": [*ux, *uy, *uz],
             "x_mm": cx,
             "y_mm": cy,
             "scale_denominator": den,
-            "calibration_model_mm": [ox + w / 2, oy + h / 2, oz + t / 2],
+            "calibration_model_mm": plate_frame.world(frame, w / 2, h / 2, t / 2),
         }
     ]
     if back:
@@ -427,20 +568,25 @@ def plan(step, spec, bodies):
             dict(
                 views[0],
                 id="BACK",
-                matrix=[1, 0, 0, 0, -1, 0, 0, 0, -1],
+                matrix=[*ux, *[-v for v in uy + uz]],
                 y_mm=90 + h / (2 * den),
             )
         )
 
     def edge(x, y, z=t, d=None):
-        return bind(bodies, [ox + x, oy + y, oz + z], d / 2 if d else None)
+        return bind(bodies, plate_frame.world(frame, x, y, z), d / 2 if d else None)
 
     dims, axes = [], []
     centers, radii = {}, {}
+    bevels = {
+        (h["x"], h["y"]): h["bevel"].get("top", 0)
+        for h in spec["holes"]
+        if h.get("bevel")
+    }
     for (d, depth, bore, _), positions in groups.items():
         for x, y in positions:
             if depth > 0:
-                centers[x, y] = edge(x, y, t, bore or d)
+                centers[x, y] = edge(x, y, t, (bore or d) + 2 * bevels.get((x, y), 0))
             elif (x, y) not in centers:
                 centers[x, y] = (
                     edge(x, y, t, d) if near(-depth, t) else edge(x, y, 0, bore or d)
@@ -466,11 +612,52 @@ def plan(step, spec, bodies):
             )
         )
 
-    linear("LENGTH", edge(0, h), edge(w, h), cx, top + 40)
-    linear("WIDTH", edge(0, 0), edge(0, h), l - 34, cy, True)
+    corner = (w, 0)
+    if outline:
+        # Separate chains: locate hole centres at the top and left, outline at
+        # the bottom and right. Reserve the last interval for the overall size.
+        vertices = outline_axes(spec)
+        for j, (axis, arr) in enumerate(zip("UV", vertices, strict=True)):
+            points = [
+                (max if j else min)(
+                    (p for p in outline if p[j] == v), key=lambda p: p[1 - j]
+                )
+                for v in arr
+            ]
+            for i, (a, b) in enumerate(pairwise(points[:-1]), 1):
+                mid = (a[j] + b[j]) / (2 * den)
+                linear(
+                    f"{axis}_{i}",
+                    edge(*a),
+                    edge(*b),
+                    r + 21 if j else l + mid,
+                    bottom + mid if j else bottom - 19,
+                    bool(j),
+                )
+            linear(
+                "WIDTH" if j else "LENGTH",
+                edge(*points[0]),
+                edge(*points[-1]),
+                r + 42 if j else cx,
+                cy if j else bottom - 40,
+                bool(j),
+            )
+        corner = max(outline)
+    else:
+        linear("LENGTH", edge(0, h), edge(w, h), cx, top + 40)
+        linear("WIDTH", edge(0, 0), edge(0, h), l - 34, cy, True)
     for axis, arr in zip("XY", coords, strict=True):
         prev = 0
-        start = edge(0, h if axis == "X" else 0)
+        if outline:
+            start = edge(
+                *(
+                    min(outline, key=lambda p: (p[0], -p[1]))
+                    if axis == "X"
+                    else min(outline, key=lambda p: (p[1], p[0]))
+                )
+            )
+        else:
+            start = edge(0, h if axis == "X" else 0)
         for i, v in enumerate(arr, 1):
             vertical = axis == "Y"
             keys = sorted([k for k in centers if k[int(vertical)] == v])
@@ -497,7 +684,9 @@ def plan(step, spec, bodies):
     gap = (bottom - lower - len(cuts) * t / den) / (len(cuts) + 1)
     for j, indices in enumerate(cuts.values()):
         name = chr(65 + j)
-        if back or len(cuts) > 2:
+        if outline:
+            y = 255 - j * 115 if len(cuts) == 2 else 194
+        elif back or len(cuts) > 2:
             y = bottom - (j + 1) * gap - (j + 0.5) * t / den
         else:
             y = 228 - j * 101 if len(cuts) == 2 else 185
@@ -511,6 +700,7 @@ def plan(step, spec, bodies):
                 id=name,
                 kind="section",
                 parent="FRONT",
+                # UF_DRAW_create_simple_sxview uses the parent drawing plane.
                 cut_direction=[1, 0, 0],
                 arrow_direction=[0, 1, 0],
                 section_caption=True,
@@ -525,8 +715,8 @@ def plan(step, spec, bodies):
         if not j:
             linear(
                 "THICKNESS",
-                edge(w, 0, 0),
-                edge(w, 0),
+                edge(*corner, 0),
+                edge(*corner),
                 r + offsets["THICKNESS"],
                 y,
                 True,
@@ -534,6 +724,7 @@ def plan(step, spec, bodies):
             )
     for i, ((dia, signed, bore, cbdepth), positions) in enumerate(groups.items(), 1):
         x, y = representatives[i]
+        chamfer = bevels.get((x, y), 0)
         sign = 1 if signed > 0 else -1
         entry = t if sign > 0 else 0
         view = "FRONT" if sign > 0 else "BACK"
@@ -546,13 +737,15 @@ def plan(step, spec, bodies):
             (
                 "D",
                 dia,
-                entry - sign * (cbdepth or 0),
+                entry - sign * (cbdepth or chamfer),
                 24 * direction,
                 -(dia / den / 2 + (9 if bore else 15)),
             )
         ]
         if bore:
-            diameters.append(("CB", bore, entry, 31 * direction, bore / den / 2 + 13))
+            diameters.append(
+                ("CB", bore, entry - chamfer, 31 * direction, bore / den / 2 + 13)
+            )
         for suffix, d, z, sx, sy in diameters:
             dims.append(
                 dimension(
@@ -563,7 +756,7 @@ def plan(step, spec, bodies):
                     edge(x, y, z, d),
                     u + sx,
                     v + sy,
-                    target_model_mm=[ox + x + d / 2, oy + y, oz + z],
+                    target_model_mm=plate_frame.world(frame, x + d / 2, y, z),
                     single_leader=True,
                     **prefix,
                 )
@@ -579,7 +772,7 @@ def plan(step, spec, bodies):
             linear(
                 key,
                 edge(x, y, z, d),
-                edge(x, y, entry, bore or dia),
+                edge(x, y, entry, (bore or dia) + 2 * chamfer),
                 sx,
                 sv + (entry + z - t) / (2 * den),
                 True,
@@ -589,7 +782,21 @@ def plan(step, spec, bodies):
         a, b = slot["a"], slot["b"]
         horizontal = near(a[1], b[1])
         if not horizontal and not near(a[0], b[0]):
-            raise ValueError("Expected an axis-aligned slot")
+            (x, y), p, q, unit = slot_width(slot)
+            offset = slot["width"] / 2 / den + 15
+            dims.append(
+                dimension(
+                    f"S{i}_WIDTH",
+                    "FRONT",
+                    "parallel",
+                    slot["width"],
+                    edge(*p),
+                    l + x / den + unit[0] * offset,
+                    bottom + y / den + unit[1] * offset,
+                    edge(*q),
+                )
+            )
+            continue
         rad = slot["width"] / 2
         dx, dy = (0, rad) if horizontal else (rad, 0)
         single = horizontal and len(spec["slots"]) == 1
@@ -618,12 +825,17 @@ def plan(step, spec, bodies):
             }
         )
 
-    note("TITLE", "安装板    零件图", 269, 58, 5)
+    note("TITLE", "异形板    零件图" if outline else "安装板    零件图", 269, 58, 5)
     if back:
         note("BACK", "反面视图", cx - 8, 80)
     note("ID", step["source_sha256"][:12], 269, 38)
     ratio = f"1:{den:g}" if den >= 1 else f"{1 / den:g}:1"
-    note("SCALE", "A2    比例 " + ratio + "   共 1 张", 269, 22)
+    note(
+        "SCALE",
+        ("A1" if outline else "A2") + "    比例 " + ratio + "   共 1 张",
+        269,
+        22,
+    )
     note("RULE", "技术要求", 35, 57, 4)
     note(
         "THRU",
@@ -633,8 +845,10 @@ def plan(step, spec, bodies):
         35,
         43,
     )
-    note("CONFIRM", "2. 材料、配合及公差待确认。几何审阅稿，未放行制造。", 35, 31)
+    note("CONFIRM", "2. 孔位标至中心，孔深自对应入口端面起算。", 35, 31)
     note("UNIT", "第一角法    单位 mm", 35, 18)
+    if text := bevel_text(spec["holes"]):
+        note("BEVEL", text + "。倒角均为 45 度。", 114, 18)
     frame = [
         [[25, 5], [415, 5]],
         [[415, 5], [415, 589]],
@@ -645,10 +859,20 @@ def plan(step, spec, bodies):
         [[258, 45], [415, 45]],
         [[258, 28], [415, 28]],
     ]
+    if outline:
+        for segment in frame:
+            for p in segment:
+                if p[0] in (258, 415):
+                    p[0] += 174
+                if p[1] == 589:
+                    p[1] = 836
+        for item in notes:
+            if item["x_mm"] == 269:
+                item["x_mm"] += 174
     return {
         "name": "PLATE",
-        "width_mm": 420,
-        "height_mm": 594,
+        "width_mm": 594 if outline else 420,
+        "height_mm": 841 if outline else 594,
         "scale_denominator": den,
         "projection": "first",
         "line_group_mm": [0.5, 0.25],
@@ -660,6 +884,6 @@ def plan(step, spec, bodies):
             "lines_mm": frame,
             "notes": [],
             "margins_mm": {"left": 25, "right": 5, "bottom": 5, "top": 5},
-            "titleblock_mm": [258, 5, 415, 68],
+            "titleblock_mm": [432, 5, 589, 68] if outline else [258, 5, 415, 68],
         },
     }

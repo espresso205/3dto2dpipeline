@@ -12,7 +12,7 @@ from .releases import Conflict
 from .trash import require_visible
 
 
-def routes(lib, queue):
+def routes(lib, queue, lock):
     router = APIRouter()
 
     def retain(p):
@@ -75,6 +75,10 @@ def routes(lib, queue):
 
     @router.post("/v1/step-submissions", status_code=202)
     def submit(release: str = Form(), case: str = Form(), candidate: UploadFile = File()):
+        with lock:
+            return start_submission(release, case, candidate)
+
+    def start_submission(release, case, candidate):
         require_visible(lib, "releases", release)
         snap = lib.record("pack", release)
         member = next((m for m in snap["members"] if m["case"] == case), None)

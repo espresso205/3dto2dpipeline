@@ -53,10 +53,10 @@ def routes(lib, lock):
 
     @router.post("/jobs", status_code=202)
     def enqueue(plan: Plan):
-        rev = lib.revisions()[plan.revision]
-        body = plan.model_dump() | dict(model_sha256=rev.sha)
-        key = "nx-" + fingerprint(body)[:32]
         with lock:
+            rev = lib.revisions()[plan.revision]
+            body = plan.model_dump() | dict(model_sha256=rev.sha)
+            key = "nx-" + fingerprint(body)[:32]
             try:
                 row = lib.record("nx", key)
             except KeyError:

@@ -45,6 +45,39 @@ class BatchPipeline(unittest.TestCase):
         writer.Transfer(occ.BRepPrimAPI_MakeBox(length,13,9).Shape(),occ.STEPControl_AsIs)
         writer.Write(str(self.inputs/name))
 
+    def test_unreliable_assembly_mass_is_not_a_duplicate_signature(self):
+        from cad_pipeline.identity import identify
+        from case_tools.compare_step import solid_properties
+
+        shape = occ.TopoDS_Compound()
+        builder = occ.BRep_Builder()
+        builder.MakeCompound(shape)
+        for length in (12, 23):
+            builder.Add(shape, occ.BRepPrimAPI_MakeBox(length, 13, 9).Shape())
+        path = self.inputs / "assembly.step"
+        writer = occ.STEPControl_Writer()
+        writer.Transfer(shape, occ.STEPControl_AsIs)
+        writer.Write(str(path))
+        self.work.mkdir()
+        connect(self.work).close()
+        # Reproduce the integration error reported for a trimmed T5 component.
+        # OCCT still computes mass and checks the actual B-rep of each body.
+        original = occ.BRepGProp.VolumeProperties_s
+        def uncertain(solid, props, *_):
+            original(solid, props, 1e-10, True)
+            return 7.88e-5
+
+        with patch.object(occ.BRepGProp, "VolumeProperties_s", uncertain), patch.object(
+            occ.BRepGProp, "VolumePropertiesGK_s", uncertain
+        ):
+            with self.assertRaisesRegex(ValueError, "unreliable solid volume"):
+                solid_properties(shape, "comparison")
+            self.assertEqual(identify(self.work, path, digest(path)), {})
+            self.assertFalse((self.work / "geometry-index.sqlite").exists())
+            self.box("single.step", 12)
+            with self.assertRaisesRegex(ValueError, "unreliable solid volume"):
+                identify(self.work, self.inputs / "single.step", "single")
+
     def test_exact_attempt_budgets_duplicates_and_resume(self):
         self.box("a.stp",19)
         shutil.copyfile(self.inputs/"a.stp",self.inputs/"b.STEP")

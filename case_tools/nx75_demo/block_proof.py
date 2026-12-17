@@ -1,4 +1,4 @@
-"""Independent OCCT reconstruction of world-aligned machined plates in mm."""
+"""Independent OCCT reconstruction of machined plates in mm."""
 
 from itertools import combinations
 from math import dist, hypot, isfinite, pi
@@ -12,12 +12,14 @@ from OCP.BRepBndLib import BRepBndLib
 from OCP.BRepBuilderAPI import (
     BRepBuilderAPI_MakeEdge,
     BRepBuilderAPI_MakeFace,
+    BRepBuilderAPI_MakePolygon,
     BRepBuilderAPI_MakeWire,
 )
 from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.BRepGProp import BRepGProp
 from OCP.BRepPrimAPI import (
     BRepPrimAPI_MakeBox,
+    BRepPrimAPI_MakeCone,
     BRepPrimAPI_MakeCylinder,
     BRepPrimAPI_MakePrism,
 )
@@ -240,6 +242,16 @@ def _rebuild(spec):
     # A partially overlapping tool can still make a valid solid. Check the
     # full removal of every displayed feature, including the annular step.
     expected = length * width * thickness
+    if "loop" in spec:
+        from .block import outline_area
+
+        wire = BRepBuilderAPI_MakePolygon()
+        for x, y in spec["loop"]:
+            wire.Add(gp_Pnt(x, y, 0))
+        wire.Close()
+        face = BRepBuilderAPI_MakeFace(wire.Wire()).Face()
+        body = BRepPrimAPI_MakePrism(face, gp_Vec(0, 0, thickness)).Shape()
+        expected = outline_area(spec["loop"]) * thickness
     for hole in spec["holes"]:
         top = hole["side"] == "top"
         start = gp_Pnt(hole["x"], hole["y"], thickness + 1 if top else -1)
@@ -256,6 +268,12 @@ def _rebuild(spec):
                 body = _cut(body, tool.Shape())
                 expected -= pi * (radius**2 - inner**2) * depth
                 inner = radius
+        for side, c in hole.get("bevel", {}).items():
+            z, sign = (thickness, -1) if side == "top" else (0, 1)
+            axis = gp_Ax2(gp_Pnt(hole["x"], hole["y"], z), gp_Dir(0, 0, sign))
+            tool = BRepPrimAPI_MakeCone(axis, inner + c, inner, c).Shape()
+            body = _cut(body, tool)
+            expected -= pi * c * c * (inner + c / 3)
     for slot in spec["slots"]:
         body = _cut(body, _slot_tool(slot["a"], slot["b"], slot["width"], thickness))
         span = slot["width"]
@@ -306,8 +324,8 @@ def _difference_volume(left, right):
 def verify(source: Path, spec: dict, output: Path | None = None) -> dict:
     """Rebuild from displayed mm dimensions and prove equality or raise ValueError.
 
-    The only placement datum is the source bounding box minimum. XY coordinates
-    are local to that corner. Both bore depths start at the nominated Z face.
+    XY coordinates use the stock frame or, for legacy plates, the bounding
+    box minimum. Both bore depths start at the nominated local Z face.
     On success, return volumes in mm³ and optionally write the aligned plate
     to the given STEP path (or rebuilt.step in an existing directory).
     """
@@ -316,7 +334,16 @@ def verify(source: Path, spec: dict, output: Path | None = None) -> dict:
     box = Bnd_Box()
     BRepBndLib.AddOptimal_s(original, box, False, False)
     translation = gp_Trsf()
-    translation.SetTranslation(gp_Vec(*box.Get()[:3]))
+    if frame := spec.get("frame"):
+        translation.SetValues(
+            *(
+                v
+                for row in zip(*frame["axes"], frame["origin"], strict=True)
+                for v in row
+            )
+        )
+    else:
+        translation.SetTranslation(gp_Vec(*box.Get()[:3]))
     rebuilt = rebuilt.Moved(TopLoc_Location(translation))
     if not all(BRepAlgoAPI_Check(s).IsValid() for s in (original, rebuilt)):
         raise ValueError("Invalid solid for Boolean comparison")
