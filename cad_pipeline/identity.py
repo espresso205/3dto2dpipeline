@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 import sys
 
-from case_tools.compare_step import read_step, describe
+from case_tools.compare_step import UncertainVolume, read_step, describe
 from .step_score import score
 from .storage import atomic_json, digest, model_path
 
@@ -33,7 +33,12 @@ def signature(path):
 
 
 def identify(root, path, sha):
-    sig = signature(path)
+    try:
+        sig = signature(path)
+    except UncertainVolume:
+        # Keep validated spline parts and assemblies under their byte hash only. Never use an
+        # uncertain mass as a geometry signature or as evidence of equivalence.
+        return {}
     existing = dict(bundled())
     with closing(sqlite3.connect(root / "catalog.sqlite")) as stock:
         for row in stock.execute("SELECT sha FROM models"):

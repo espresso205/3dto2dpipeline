@@ -135,7 +135,10 @@ def stage_kit(kit, copy):
     # Calibrate after NX has computed the actual view border. Dimensions,
     # section lines and all view-dependent geometry are created afterwards.
     native = copy / "runtime/native/Native.cs"
-    content = native.read_bytes()
+    native.write_bytes(calibrate_views(native.read_bytes()))
+
+
+def calibrate_views(content):
     # The imported model origin can otherwise plot as an isolated cross
     # outside the part. Hide only standalone points at the global origin.
     marker = b"foreach(CartesianCoordinateSystem csys in part.CoordinateSystems)csys.Blank();"
@@ -153,11 +156,10 @@ def stage_kit(kit, copy):
     old = b'view.SetName("IX75_"+Text(spec,"id","VIEW"));view.Update();'
     if content.count(old) != 1:
         raise ValueError("Unrecognised NX base view placement rule")
-    native.write_bytes(
-        content.replace(
-            old,
-            old
-            + b"""
+    return content.replace(
+        old,
+        old
+        + b"""
             if (r02 && spec.ContainsKey("calibration_model_mm")) {
                 double[] center = Paper(view, spec["calibration_model_mm"]);
                 double x = Number(spec,"x_mm",80), y = Number(spec,"y_mm",80);
@@ -168,7 +170,6 @@ def stage_kit(kit, copy):
                 }
             }
             """,
-        )
     )
 
 

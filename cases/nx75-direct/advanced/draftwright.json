@@ -1,0 +1,1470 @@
+{
+  "schema": "draftwright.plan/1",
+  "binding": {
+    "face_count": 33,
+    "loader": "haecceity via draftwright 0.6.0-alpha.2",
+    "part": "model",
+    "source_sha256": "6959fa4957ab05abb555d7a5d3351793a4b2e4e2213e706f75c0964598adec86"
+  },
+  "status": "needs_attention",
+  "completeness": {
+    "claimed_faces": 31,
+    "faces": 33,
+    "unplanned_features": 0
+  },
+  "feature_dispositions": [
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:0"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:1"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:2"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "step_level_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:3"
+    }
+  ],
+  "sheet_basis": "selected A3 1:10 fill 5.4% (3 annotation conflicts); smallest fit A3 at 1:10; at most one larger sheet only with enlargement; drawn-item fill 5.5%, target 60–85% (validity and completeness first); first estimate A2 at 1:2 (not valid and complete); candidates: A4 10:1 (principal ink exceeds usable paper; not a fit candidate); A4 5:1 (principal ink exceeds usable paper; not a fit candidate); A4 2:1 (principal ink exceeds usable paper; not a fit candidate); A4 1:1 fill 80.9% (14 hard layout findings [annotation_off_sheet: 12, finished_items_do_not_fit: 1, page_fit_uncertain: 1], 8 hole locations too close to read, 4 hole items dropped for want of room, 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); A4 1:2 fill 56.5% (8 hard layout findings [annotation_ink_overlap: 1, annotation_off_sheet: 5, finished_items_do_not_fit: 1, page_fit_uncertain: 1], 1 hole location too close to read, 1 hole item dropped for want of room, 0 additional view conflicts, 0 additional material crossings, 1 annotation conflicts, 0 unreadable step spans, columns); A4 1:5 fill 23.3% (2 hard layout findings [annotation_ink_overlap: 2], 0 additional view conflicts, 0 additional material crossings, 4 annotation conflicts, 0 unreadable step spans, columns); A4 1:10 fill 11.8% (1 hard layout finding [annotation_ink_overlap: 1], 0 additional view conflicts, 0 additional material crossings, 11 annotation conflicts, 0 unreadable step spans, columns); A3 10:1 (principal ink exceeds usable paper; not a fit candidate); A3 5:1 (principal ink exceeds usable paper; not a fit candidate); A3 2:1 (principal ink exceeds usable paper; not a fit candidate); A3 1:1 fill 67.5% (9 hard layout findings [annotation_off_sheet: 7, finished_items_do_not_fit: 1, page_fit_uncertain: 1], 1 hole location too close to read, 1 hole item dropped for want of room, 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); A3 1:2 fill 44.1% (1 hard layout finding [annotation_ink_overlap: 1], 0 additional view conflicts, 0 additional material crossings, 1 annotation conflicts, 0 unreadable step spans, columns); A3 1:5 fill 10.5% (2 hard layout findings [annotation_ink_overlap: 2], 0 additional view conflicts, 0 additional material crossings, 4 annotation conflicts, 0 unreadable step spans, columns); A3 1:10 fill 5.5% (valid and complete, 0 additional view conflicts, 1 additional material crossings, 3 annotation conflicts, 0 unreadable step spans, columns); A2 and larger (a complete legible drawing already fits practical paper); initial paper search preferred scale trials: A4 at 10:1: not planned: the front view with its annotation bands needs at least 2440 × 229 mm at 10:1; A4 drawable area is 271 × 184 mm; A4 at 5:1: not planned: the front view with its annotation bands needs at least 1240 × 129 mm at 5:1; A4 drawable area is 271 × 184 mm; A4 at 2:1: not planned: the front view with its annotation bands needs at least 520 × 69 mm at 2:1; A4 drawable area is 271 × 184 mm; A4 at 1:1: not planned: the front view with its annotation bands needs at least 280 × 49 mm at 1:1; A4 drawable area is 271 × 184 mm; A4 at 1:2 (Normal): hard rejected: view geometry or annotation ink leaves the drawable frame at 1:2; A4 at 1:2 (Compact): hard rejected: view geometry or annotation ink leaves the drawable frame at 1:2; A4 at 1:5 (Normal): refused at 1:5: unreadable ink, required losses or unreadable scale: new annotation_ink_overlap, leader_on_extension (2 hard, 0 drops; annotation_ink_overlap, annotation_leader_crossing, extension_through_feature, leader_hidden_crossing, leader_on_extension); A4 at 1:5 (Compact): not planned: compact lanes cannot cure the frame shortfall; A3 at 10:1: not planned: the front view with its annotation bands needs at least 2440 × 229 mm at 10:1; A3 drawable area is 394 × 271 mm; A3 at 5:1: not planned: the front view with its annotation bands needs at least 1240 × 129 mm at 5:1; A3 drawable area is 394 × 271 mm; A3 at 2:1: not planned: the front view with its annotation bands needs at least 520 × 69 mm at 2:1; A3 drawable area is 394 × 271 mm; A3 at 1:1: not planned: aligned front and side views need at least 446 mm across at 1:1; A3 drawable area is 394 × 271 mm; A3 at 1:10 (Normal): valid and complete; usable; 3 final annotation conflicts; sheet/preferred_max_size A3, sheet/preferred_max_sheets 2; sheet choice: A3: usable at 1:10 (1 sheet(s)); nothing clipped, readable scale, no unreadable ink or required losses; A4 up to 1 sheet(s), scales [1:2, 1:5]: refused at 1:5: unreadable ink, required losses or unreadable scale: new annotation_ink_overlap, leader_on_extension (2 hard, 0 drops; annotation_ink_overlap, annotation_leader_crossing, extension_through_feature, leader_hidden_crossing, leader_on_extension); A3 up to 1 sheet(s), scales [1:10]: A3: usable at 1:10 (1 sheet(s)); nothing clipped, readable scale, no unreadable ink or required losses; largest-clean-scale search preferred scale trials: A4 at 10:1: not planned: the front view with its annotation bands needs at least 2434 × 223 mm at 10:1; A4 drawable area is 271 × 184 mm; A4 at 5:1: not planned: the front view with its annotation bands needs at least 1234 × 123 mm at 5:1; A4 drawable area is 271 × 184 mm; A4 at 2:1: not planned: the front view with its annotation bands needs at least 514 × 63 mm at 2:1; A4 drawable area is 271 × 184 mm; A4 at 1:1: not planned: the front view with its annotation bands needs at least 274 × 43 mm at 1:1; A4 drawable area is 271 × 184 mm; A4 at 1:2 (Normal): hard rejected: view geometry or annotation ink leaves the drawable frame at 1:2; A4 at 1:2 (Compact): hard rejected: view geometry or annotation ink leaves the drawable frame at 1:2; A4 at 1:5 (Normal): rejected before final repair: hard findings {\"annotation_ink_overlap\": 2}; 0 space drops; 0 undrawn GD&T; A4 at 1:5 (Compact): not planned: compact lanes cannot cure the frame shortfall; A4 at 1:10 (Normal): refused at 1:10: a callout grows more than 2 paper mm beyond the displaced drawing (0 hard, 0 drops; annotation_leader_crossing, annotation_outside_area, extension_through_feature, leader_ink_run, leader_on_extension); cosmetic exception refused: label_crowded increases 2 to 3; A4 at 1:10 (Compact): not planned: the normal-spacing refusal is not a shortage of lane space; A3 at 10:1: not planned: the front view with its annotation bands needs at least 2434 × 223 mm at 10:1; A3 drawable area is 394 × 271 mm; A3 at 5:1: not planned: the front view with its annotation bands needs at least 1234 × 123 mm at 5:1; A3 drawable area is 394 × 271 mm; A3 at 2:1: not planned: the front view with its annotation bands needs at least 514 × 63 mm at 2:1; A3 drawable area is 394 × 271 mm; A3 at 1:1: not planned: aligned front and side views need at least 440 mm across at 1:1; A3 drawable area is 394 × 271 mm; A3 at 1:2 (Normal): hard rejected: view geometry or annotation ink leaves the drawable frame at 1:2; A3 at 1:2 (Compact): hard rejected: view geometry or annotation ink leaves the drawable frame at 1:2; A3 at 1:5 (Normal): rejected before final repair: hard findings {\"annotation_ink_overlap\": 2}; 0 space drops; 0 undrawn GD&T; A3 at 1:5 (Compact): not planned: compact lanes cannot cure the frame shortfall; A3 at 1:10 (Normal): base retained without a replacement; initial automatic reference A3 at 1:10; base retained without changing its findings; Spec: part; Frame changes require reanalysis (#309); Spec: sheet keys [size, scale, preferred_max_size, preferred_max_sheets, view_gutter, dimension_spacing, projection]; sheets; views/<view> keys [sheet, place]; iso_scale_factor; Captions state actual scale; caption placement unavailable (#309); Spec: hole_table; sheet keys [table_columns, title]; notes; tables; Automatic tag order and block placement unavailable (#309); Spec: precision; features/<feature>/callouts/style; sheet/callouts/style; Keep measured values; wrap width unavailable (#309); Spec: feature_declarations; features/<feature> keys [reclassify, suppress, split, pattern]; Unrelated GD&T moves report gdt_position_changed; named support overrides unavailable (#309)",
+  "problems": {
+    "general_tolerance_missing": 1,
+    "annotation_outside_area": 3,
+    "leader_through_feature": 1,
+    "extension_through_feature": 2,
+    "unclaimed_geometry": 1,
+    "label_section_furniture_overlap": 3,
+    "label_crowded": 2,
+    "leader_to_hidden_edge": 1
+  },
+  "dimensions": [
+    {
+      "id": "d:envelope/width.length",
+      "label": "240",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "envelope",
+          "parameter": "width.length",
+          "value": 240.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              75.70201,
+              91.0
+            ],
+            [
+              78.40200999999999,
+              91.0
+            ]
+          ],
+          [
+            [
+              99.70201,
+              91.0
+            ],
+            [
+              97.00200999999998,
+              91.0
+            ]
+          ]
+        ],
+        "label_at": [
+          84.98850999999999,
+          92.0
+        ],
+        "label_box": [
+          85.18350999999998,
+          91.964,
+          90.22050999999999,
+          94.13
+        ],
+        "lines": [
+          [
+            [
+              75.70201,
+              100.0
+            ],
+            [
+              75.70201,
+              89.0
+            ]
+          ],
+          [
+            [
+              99.70201,
+              100.0
+            ],
+            [
+              99.70201,
+              89.0
+            ]
+          ],
+          [
+            [
+              75.70201,
+              91.0
+            ],
+            [
+              99.70201,
+              91.0
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:envelope/depth.length",
+      "label": "160",
+      "view": "v:side",
+      "measurements": [
+        {
+          "feature": "envelope",
+          "parameter": "depth.length",
+          "value": 160.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              144.70201,
+              91.0
+            ],
+            [
+              147.40201,
+              91.0
+            ]
+          ],
+          [
+            [
+              160.70201,
+              91.0
+            ],
+            [
+              158.00200999999998,
+              91.0
+            ]
+          ]
+        ],
+        "label_at": [
+          150.00651,
+          92.0
+        ],
+        "label_box": [
+          150.16550999999998,
+          91.964,
+          155.23851,
+          94.13
+        ],
+        "lines": [
+          [
+            [
+              144.70201,
+              100.0
+            ],
+            [
+              144.70201,
+              89.0
+            ]
+          ],
+          [
+            [
+              160.70201,
+              100.0
+            ],
+            [
+              160.70201,
+              89.0
+            ]
+          ],
+          [
+            [
+              144.70201,
+              91.0
+            ],
+            [
+              160.70201,
+              91.0
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:envelope/height.length",
+      "label": "20",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "envelope",
+          "parameter": "height.length",
+          "value": 20.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              109.70201,
+              101.0
+            ],
+            [
+              109.70201,
+              98.3
+            ]
+          ],
+          [
+            [
+              109.70201,
+              103.0
+            ],
+            [
+              109.70201,
+              105.69999999999999
+            ]
+          ]
+        ],
+        "label_at": [
+          108.70201,
+          106.505
+        ],
+        "label_box": [
+          106.57201,
+          106.69999999999999,
+          108.73801,
+          109.93699999999998
+        ],
+        "lines": [
+          [
+            [
+              100.70201,
+              101.0
+            ],
+            [
+              111.70201,
+              101.0
+            ]
+          ],
+          [
+            [
+              100.70201,
+              103.0
+            ],
+            [
+              111.70201,
+              103.0
+            ]
+          ],
+          [
+            [
+              109.70201,
+              97.8
+            ],
+            [
+              109.70201,
+              106.19999999999999
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f6/bore.diameter",
+      "label": "⌀10 THRU ⌴ ⌀18 ↧ 7",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f6",
+          "parameter": "bore.diameter",
+          "value": 10.0
+        },
+        {
+          "feature": "f:hole:f6",
+          "parameter": "counterbore.diameter",
+          "value": 18.0
+        },
+        {
+          "feature": "f:hole:f6",
+          "parameter": "counterbore.depth",
+          "value": 7.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              78.51376380050513,
+              160.05334738187423
+            ],
+            [
+              80.73723432323277,
+              158.52162324399518
+            ]
+          ]
+        ],
+        "label_at": [
+          97.11101000000001,
+          146.88699999999997
+        ],
+        "label_box": [
+          97.85201,
+          146.76699999999997,
+          134.55401,
+          149.01699999999997
+        ],
+        "lines": [
+          [
+            [
+              78.51376380050513,
+              160.05334738187423
+            ],
+            [
+              96.10201,
+              147.93699999999998
+            ]
+          ],
+          [
+            [
+              96.10201,
+              147.93699999999998
+            ],
+            [
+              96.85201,
+              147.93699999999998
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f15/bore.diameter",
+      "label": "⌀12 ↧ 11",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f15",
+          "parameter": "bore.diameter",
+          "value": 12.0
+        },
+        {
+          "feature": "f:hole:f15",
+          "parameter": "bore.depth",
+          "value": 11.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              97.38259839822604,
+              160.93156329357888
+            ],
+            [
+              97.74524619024328,
+              163.60709811468382
+            ]
+          ]
+        ],
+        "label_at": [
+          100.56100999999998,
+          175.88699999999997
+        ],
+        "label_box": [
+          101.30201,
+          175.76699999999997,
+          117.67000999999999,
+          178.01699999999997
+        ],
+        "lines": [
+          [
+            [
+              97.38259839822604,
+              160.93156329357888
+            ],
+            [
+              99.55201,
+              176.93699999999998
+            ]
+          ],
+          [
+            [
+              99.55201,
+              176.93699999999998
+            ],
+            [
+              100.30201,
+              176.93699999999998
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f16/bore.diameter",
+      "label": "⌀24 THRU",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f16",
+          "parameter": "bore.diameter",
+          "value": 24.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              88.30949859296226,
+              164.90212918225473
+            ],
+            [
+              89.67634792712734,
+              162.5736698423279
+            ]
+          ]
+        ],
+        "label_at": [
+          97.2035025255404,
+          150.41984327242096
+        ],
+        "label_box": [
+          97.9445025255404,
+          150.29984327242096,
+          113.4635025255404,
+          152.54984327242096
+        ],
+        "lines": [
+          [
+            [
+              88.30949859296226,
+              164.90212918225473
+            ],
+            [
+              96.1945025255404,
+              151.46984327242097
+            ]
+          ],
+          [
+            [
+              96.1945025255404,
+              151.46984327242097
+            ],
+            [
+              96.9445025255404,
+              151.46984327242097
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f25/bore.diameter",
+      "label": "⌀10 THRU ⌴ ⌀18 ↧ 7",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f25",
+          "parameter": "bore.diameter",
+          "value": 10.0
+        },
+        {
+          "feature": "f:hole:f25",
+          "parameter": "counterbore.diameter",
+          "value": 18.0
+        },
+        {
+          "feature": "f:hole:f25",
+          "parameter": "counterbore.depth",
+          "value": 7.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              77.62477001098249,
+              171.68613749656794
+            ],
+            [
+              75.04767407028791,
+              172.491479978035
+            ]
+          ]
+        ],
+        "label_at": [
+          32.50900999999999,
+          172.48699999999997
+        ],
+        "label_box": [
+          33.25000999999999,
+          172.36699999999996,
+          69.95201,
+          174.61699999999996
+        ],
+        "lines": [
+          [
+            [
+              77.62477001098249,
+              171.68613749656794
+            ],
+            [
+              71.70201,
+              173.53699999999998
+            ]
+          ],
+          [
+            [
+              71.70201,
+              173.53699999999998
+            ],
+            [
+              70.95201,
+              173.53699999999998
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f28/bore.diameter",
+      "label": "⌀12 ↧ 11",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f28",
+          "parameter": "bore.diameter",
+          "value": 12.0
+        },
+        {
+          "feature": "f:hole:f28",
+          "parameter": "bore.depth",
+          "value": 11.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              97.30201,
+              172.13699999999997
+            ],
+            [
+              97.30201,
+              174.83699999999996
+            ]
+          ]
+        ],
+        "label_at": [
+          98.31101,
+          179.38699999999997
+        ],
+        "label_box": [
+          99.05201,
+          179.26699999999997,
+          115.42000999999999,
+          181.51699999999997
+        ],
+        "lines": [
+          [
+            [
+              97.30201,
+              172.13699999999997
+            ],
+            [
+              97.30201,
+              180.43699999999998
+            ]
+          ],
+          [
+            [
+              97.30201,
+              180.43699999999998
+            ],
+            [
+              98.05201,
+              180.43699999999998
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f6/location.length.x",
+      "label": "24",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f6",
+          "parameter": "location.length.x",
+          "value": 24.0
+        },
+        {
+          "feature": "f:hole:f25",
+          "parameter": "location.length.x",
+          "value": 24.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              75.70201,
+              147.93699999999998
+            ],
+            [
+              73.00200999999998,
+              147.93699999999998
+            ]
+          ],
+          [
+            [
+              78.10201,
+              147.93699999999998
+            ],
+            [
+              80.80201,
+              147.93699999999998
+            ]
+          ]
+        ],
+        "label_at": [
+          81.60701,
+          148.93699999999998
+        ],
+        "label_box": [
+          81.80201,
+          148.93699999999998,
+          85.09301000000002,
+          151.06699999999998
+        ],
+        "lines": [
+          [
+            [
+              75.70201,
+              156.93699999999998
+            ],
+            [
+              75.70201,
+              145.93699999999998
+            ]
+          ],
+          [
+            [
+              78.10201,
+              159.337
+            ],
+            [
+              78.10201,
+              145.93699999999998
+            ]
+          ],
+          [
+            [
+              72.50200999999998,
+              147.93699999999998
+            ],
+            [
+              81.30201,
+              147.93699999999998
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f16/location.length.x",
+      "label": "120",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f16",
+          "parameter": "location.length.x",
+          "value": 120.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              75.70201,
+              190.93699999999998
+            ],
+            [
+              73.00200999999998,
+              190.93699999999998
+            ]
+          ],
+          [
+            [
+              87.70201,
+              190.93699999999998
+            ],
+            [
+              90.40200999999999,
+              190.93699999999998
+            ]
+          ]
+        ],
+        "label_at": [
+          79.00650999999999,
+          192.43699999999998
+        ],
+        "label_box": [
+          79.16551000000001,
+          192.40099999999998,
+          84.23850999999999,
+          194.56699999999998
+        ],
+        "lines": [
+          [
+            [
+              75.70201,
+              174.93699999999998
+            ],
+            [
+              75.70201,
+              192.93699999999998
+            ]
+          ],
+          [
+            [
+              87.70201,
+              166.93699999999998
+            ],
+            [
+              87.70201,
+              192.93699999999998
+            ]
+          ],
+          [
+            [
+              72.50200999999998,
+              190.93699999999998
+            ],
+            [
+              90.90200999999999,
+              190.93699999999998
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f15/location.length.x",
+      "label": "216",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f15",
+          "parameter": "location.length.x",
+          "value": 216.0
+        },
+        {
+          "feature": "f:hole:f28",
+          "parameter": "location.length.x",
+          "value": 216.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              75.70201,
+              140.93699999999998
+            ],
+            [
+              78.40200999999999,
+              140.93699999999998
+            ]
+          ],
+          [
+            [
+              97.30201,
+              140.93699999999998
+            ],
+            [
+              94.60200999999998,
+              140.93699999999998
+            ]
+          ]
+        ],
+        "label_at": [
+          83.80051,
+          141.93699999999998
+        ],
+        "label_box": [
+          83.99551,
+          141.90099999999998,
+          89.00851,
+          144.06699999999998
+        ],
+        "lines": [
+          [
+            [
+              75.70201,
+              156.93699999999998
+            ],
+            [
+              75.70201,
+              138.93699999999998
+            ]
+          ],
+          [
+            [
+              97.30201,
+              159.337
+            ],
+            [
+              97.30201,
+              138.93699999999998
+            ]
+          ],
+          [
+            [
+              75.70201,
+              140.93699999999998
+            ],
+            [
+              97.30201,
+              140.93699999999998
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f6/location.length.y",
+      "label": "24",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f6",
+          "parameter": "location.length.y",
+          "value": 24.0
+        },
+        {
+          "feature": "f:hole:f15",
+          "parameter": "location.length.y",
+          "value": 24.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              65.70201,
+              157.93699999999998
+            ],
+            [
+              65.70201,
+              155.237
+            ]
+          ],
+          [
+            [
+              65.70201,
+              160.337
+            ],
+            [
+              65.70201,
+              163.03699999999998
+            ]
+          ]
+        ],
+        "label_at": [
+          64.70201,
+          150.751
+        ],
+        "label_box": [
+          62.57200999999999,
+          150.946,
+          64.70201,
+          154.237
+        ],
+        "lines": [
+          [
+            [
+              74.70201,
+              157.93699999999998
+            ],
+            [
+              63.702009999999994,
+              157.93699999999998
+            ]
+          ],
+          [
+            [
+              77.10201,
+              160.337
+            ],
+            [
+              63.702009999999994,
+              160.337
+            ]
+          ],
+          [
+            [
+              65.70201,
+              154.737
+            ],
+            [
+              65.70201,
+              163.53699999999998
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f16/location.length.y",
+      "label": "80",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f16",
+          "parameter": "location.length.y",
+          "value": 80.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              58.702009999999994,
+              157.93699999999998
+            ],
+            [
+              58.702009999999994,
+              155.237
+            ]
+          ],
+          [
+            [
+              58.702009999999994,
+              165.93699999999998
+            ],
+            [
+              58.702009999999994,
+              168.63699999999997
+            ]
+          ]
+        ],
+        "label_at": [
+          57.202009999999994,
+          160.1385
+        ],
+        "label_box": [
+          55.07200999999999,
+          160.30349999999999,
+          57.238009999999996,
+          163.57049999999998
+        ],
+        "lines": [
+          [
+            [
+              74.70201,
+              157.93699999999998
+            ],
+            [
+              56.702009999999994,
+              157.93699999999998
+            ]
+          ],
+          [
+            [
+              86.70201,
+              165.93699999999998
+            ],
+            [
+              56.702009999999994,
+              165.93699999999998
+            ]
+          ],
+          [
+            [
+              58.702009999999994,
+              154.737
+            ],
+            [
+              58.702009999999994,
+              169.13699999999997
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f25/location.length.y",
+      "label": "136",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f25",
+          "parameter": "location.length.y",
+          "value": 136.0
+        },
+        {
+          "feature": "f:hole:f28",
+          "parameter": "location.length.y",
+          "value": 136.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              51.702009999999994,
+              157.93699999999998
+            ],
+            [
+              51.702009999999994,
+              160.63699999999997
+            ]
+          ],
+          [
+            [
+              51.702009999999994,
+              171.53699999999998
+            ],
+            [
+              51.702009999999994,
+              168.837
+            ]
+          ]
+        ],
+        "label_at": [
+          50.702009999999994,
+          162.0535
+        ],
+        "label_box": [
+          48.57200999999999,
+          162.2125,
+          50.738009999999996,
+          167.2615
+        ],
+        "lines": [
+          [
+            [
+              74.70201,
+              157.93699999999998
+            ],
+            [
+              49.702009999999994,
+              157.93699999999998
+            ]
+          ],
+          [
+            [
+              77.10201,
+              171.53699999999998
+            ],
+            [
+              49.702009999999994,
+              171.53699999999998
+            ]
+          ],
+          [
+            [
+              51.702009999999994,
+              157.93699999999998
+            ],
+            [
+              51.702009999999994,
+              171.53699999999998
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:slot:f7/slot_width.length",
+      "label": "2× SLOT 12 × 52",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:slot:f7",
+          "parameter": "slot_width.length",
+          "value": 12.0
+        },
+        {
+          "feature": "f:slot:f21",
+          "parameter": "slot_width.length",
+          "value": 12.0
+        },
+        {
+          "feature": "f:slot:f7",
+          "parameter": "slot_length.length",
+          "value": 52.0
+        },
+        {
+          "feature": "f:slot:f21",
+          "parameter": "slot_length.length",
+          "value": 52.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              97.85633771950677,
+              163.70738994058092
+            ],
+            [
+              100.35081245728725,
+              162.67414467319517
+            ]
+          ]
+        ],
+        "label_at": [
+          109.97416672757902,
+          159.2141034237489
+        ],
+        "label_box": [
+          110.16916672757901,
+          159.1781034237489,
+          134.985166727579,
+          161.3441034237489
+        ],
+        "lines": [
+          [
+            [
+              97.85633771950677,
+              163.70738994058092
+            ],
+            [
+              106.16916672757901,
+              160.2641034237489
+            ]
+          ],
+          [
+            [
+              106.16916672757901,
+              160.2641034237489
+            ],
+            [
+              109.16916672757901,
+              160.2641034237489
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:slot:f11/slot_width.length",
+      "label": "2× SLOT 12 × 44",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:slot:f11",
+          "parameter": "slot_width.length",
+          "value": 12.0
+        },
+        {
+          "feature": "f:slot:f17",
+          "parameter": "slot_width.length",
+          "value": 12.0
+        },
+        {
+          "feature": "f:slot:f11",
+          "parameter": "slot_length.length",
+          "value": 44.0
+        },
+        {
+          "feature": "f:slot:f17",
+          "parameter": "slot_length.length",
+          "value": 44.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              81.94413955652473,
+              166.51585829274262
+            ],
+            [
+              81.23372256088604,
+              169.1207206100845
+            ]
+          ]
+        ],
+        "label_at": [
+          50.016009999999994,
+          175.88699999999997
+        ],
+        "label_box": [
+          50.211009999999995,
+          175.85099999999997,
+          75.10201,
+          178.01699999999997
+        ],
+        "lines": [
+          [
+            [
+              81.94413955652473,
+              166.51585829274262
+            ],
+            [
+              79.10201,
+              176.93699999999998
+            ]
+          ],
+          [
+            [
+              79.10201,
+              176.93699999999998
+            ],
+            [
+              76.10201,
+              176.93699999999998
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:slot:f11/location_slot.length",
+      "label": "80",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:slot:f11",
+          "parameter": "location_slot.length",
+          "value": 80.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              75.70201,
+              183.93699999999998
+            ],
+            [
+              73.00200999999998,
+              183.93699999999998
+            ]
+          ],
+          [
+            [
+              83.70201,
+              183.93699999999998
+            ],
+            [
+              86.40200999999999,
+              183.93699999999998
+            ]
+          ]
+        ],
+        "label_at": [
+          77.90350999999998,
+          185.43699999999998
+        ],
+        "label_box": [
+          78.06851,
+          185.40099999999998,
+          81.33551,
+          187.56699999999998
+        ],
+        "lines": [
+          [
+            [
+              75.70201,
+              174.93699999999998
+            ],
+            [
+              75.70201,
+              185.93699999999998
+            ]
+          ],
+          [
+            [
+              83.70201,
+              166.93699999999998
+            ],
+            [
+              83.70201,
+              185.93699999999998
+            ]
+          ],
+          [
+            [
+              72.50200999999998,
+              183.93699999999998
+            ],
+            [
+              86.90200999999999,
+              183.93699999999998
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:slot:f17/location_slot.length",
+      "label": "160",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:slot:f17",
+          "parameter": "location_slot.length",
+          "value": 160.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              75.70201,
+              197.93699999999998
+            ],
+            [
+              78.40200999999999,
+              197.93699999999998
+            ]
+          ],
+          [
+            [
+              91.70201,
+              197.93699999999998
+            ],
+            [
+              89.00200999999998,
+              197.93699999999998
+            ]
+          ]
+        ],
+        "label_at": [
+          81.00650999999999,
+          198.93699999999998
+        ],
+        "label_box": [
+          81.16550999999998,
+          198.90099999999998,
+          86.23850999999999,
+          201.06699999999998
+        ],
+        "lines": [
+          [
+            [
+              75.70201,
+              174.93699999999998
+            ],
+            [
+              75.70201,
+              199.93699999999998
+            ]
+          ],
+          [
+            [
+              91.70201,
+              166.93699999999998
+            ],
+            [
+              91.70201,
+              199.93699999999998
+            ]
+          ],
+          [
+            [
+              75.70201,
+              197.93699999999998
+            ],
+            [
+              91.70201,
+              197.93699999999998
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    }
+  ]
+}

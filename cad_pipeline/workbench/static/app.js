@@ -1,4 +1,6 @@
 import { viewModel } from "./model.js";
+import { designPanel } from "./design.js";
+import { reversePanel } from "./reverse.js";
 import { pickDrawing } from "./catalogue.js";
 import { editCredit, repairPanel, reviewActive, reviewLabel, startReview } from "./review-actions.js";
 import { libraryPage, sourcePage, datasetPage, evaluationPage } from "./pages.js";
@@ -16,6 +18,7 @@ const featureLabel = name => ({
   bore:"孔径与位置", "outer cylinder":"外圆", plane:"台阶", slot:"长圆槽", radius:"轮廓圆弧",
   sphere:"球面", "Bore depth":"孔深",
 })[name] || name.replace(/^BOM /, "零件明细 ");
+export let canPurge = false;
 export async function api(path, body, method = body === undefined ? "GET" : "POST") {
   const response = await fetch(
     "/v1/" + path,
@@ -23,9 +26,11 @@ export async function api(path, body, method = body === undefined ? "GET" : "POS
       ? { method }
       : { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) },
   );
+  canPurge = response.headers.get("X-Workbench-Purge") === "1";
   const data = await response.json();
   if (!response.ok)
-    throw Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail ?? data));
+    throw Error(response.status === 404 ? "记录已不存在，请刷新页面" :
+      messageForUser(data.detail, "操作未完成，请检查输入后重试"));
   return data;
 }
 export const states = {
@@ -38,7 +43,9 @@ export const states = {
   fetch_disabled: "已跳过抓取",
   approved: "审图通过",
   pending: "待审图",
-  mechanical_checks_passed: "机械检查通过",
+  mechanical_checks_passed: "几何检查通过",
+  geometry_confirmed: "已核对设计依据",
+  geometry_change: "建议修订",
   needs_revision: "需修订",
   needs_input: "需补充输入",
   review_unavailable: "审查回执不可用",
@@ -57,13 +64,14 @@ export const states = {
   starting: "启动中", cancelled: "已取消", canceled: "已取消", preparing: "准备中", ready: "就绪",
   modeling: "建模中", scoring: "评分中", pending_review: "待审图", fetched: "已抓取",
   reused: "已复用", duplicate: "几何重复", skipped: "已跳过", deferred: "待重试",
+  idle: "空闲", pending_conversion: "待转换", evaluation_complete: "评分完成", passed: "通过", complete: "完成",
   candidate_frozen: "候选已冻结", exported: "已导出", reconciliation_required: "待现场核对",
 
 };
 export const badge = (label, kind = "") => `<span class="badge ${kind}">${esc(label)}</span>`;
 export const statusBadge = (state) =>
   badge(
-    states[state] ?? state,
+    states[state] ?? "待确认",
     ["approved", "completed", "converted"].includes(state)
       ? "good"
       : ["failed", "blocked", "withdrawn", "rejected"].includes(state)
@@ -83,18 +91,18 @@ export const options = (rows, chosen) =>
     .map(([v, l]) => `<option value="${esc(v)}" ${v === chosen ? "selected" : ""}>${esc(l)}</option>`)
     .join("");
 export const select = (name, rows, chosen) => `<select name="${name}">${options(rows, chosen)}</select>`;
-export const detail = (v) => `<pre class="detail">${esc(JSON.stringify(v, null, 2))}</pre>`;
+export function messageForUser(value, fallback) {
+  if (typeof value !== "string") return fallback;
+  if (/quota exceeded|用量不足/i.test(value)) return "本机 AI 用量暂不可用";
+  if (/timed out|TimeoutExpired|调用超时/i.test(value)) return "处理超时，请重试";
+  if (/Another pipeline is writing/.test(value)) return "正在处理其他批次，请稍后重试";
+  if (/无有效闭合实体/.test(value)) return "未找到有效的闭合实体，请检查 STEP 文件。";
+  const technical = /(?:[a-z]:[\\/]|Traceback|Command ['"]|\.py\b|https?:\/\/|\b[a-f0-9]{12,}\b|[a-z]+_[a-z]+|#[A-F\d]{2,}\b)/i;
+  return value.trim().split(/[\n；]/).find(line =>
+    line.length <= 120 && /[\u3400-\u9fff]/.test(line) && !technical.test(line)) || fallback;
+}
 export function feedback(value, fallback = "处理未完成") {
-  const message = String(value || "").trim();
-  if (!message) return "";
-  const technical = /(?:[a-z]:[\\/]|Traceback|Command ['"]|quota exceeded|^\[(?:stage|fetch|review|convert)\]|#[A-F\d]{2,}\b)/im;
-  if (message.length <= 110 && !technical.test(message)) return `<p>${esc(message)}</p>`;
-  const issue = message.split(/[；\n]/).find(line =>
-    line.length < 78 && /[\u3400-\u9fff]/.test(line) && !technical.test(line));
-  const summary = /quota exceeded|用量不足/i.test(message)
-    ? "本机 AI 用量暂不可用，审图尚未完成"
-    : /timed out|TimeoutExpired|调用超时/i.test(message) ? "本机 Agent 响应超时" : issue || fallback;
-  return `<p>${esc(summary)}</p><details class="feedback-detail"><summary>查看详细原因</summary><pre class="detail">${esc(message)}</pre></details>`;
+  return value ? '<p>' + esc(messageForUser(value, fallback)) + '</p>' : "";
 }
 export const table = (headers, body) =>
   `<div class="tablewrap"><table><thead><tr>${headers.map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
@@ -160,13 +168,21 @@ export async function route(preferredTab) {
   $("#nav").innerHTML = nav
     .map(
       ([id, label, icon]) =>
-        `<a class="nav-item ${id === page ? "active" : ""}" href="#${id}${id === "review" ? "/" + (sessionStorage.lastDrawing || "Q01-r03") : ""}"><span class="glyph">${icon}</span>${label}</a>`,
+        `<a class="nav-item ${id === page ? "active" : ""}" href="#${id}${id === "review" && sessionStorage.lastDrawing ? "/" + encodeURIComponent(sessionStorage.lastDrawing) : ""}"><span class="glyph">${icon}</span>${label}</a>`,
     )
     .join("");
   $("#breadcrumb").innerHTML = `工作区 &nbsp; / &nbsp; <b>${title}</b>`;
   try {
-    if (page === "review") await reviewPage(key || "Q01-r03", t,
-      typeof preferredTab === "string" ? preferredTab : ({ ai: "AI 审图", runs: "复原评测" }[section] || "图纸核验"));
+    if (page === "review" && !key) {
+      const lib = await api("library");
+      if (!current(t)) return;
+      const first = lib.parts.find(p => p.current);
+      if (first) location.replace("#review/" + encodeURIComponent(first.current.id));
+      else location.replace("#parts/processing");
+      return;
+    }
+    if (page === "review") await reviewPage(key, t,
+      typeof preferredTab === "string" ? preferredTab : ({ ai: "AI 审图", runs: "复原评测" }[section] || "图纸核验"), section);
     else
       await (
         { parts: libraryPage, sources: sourcePage, datasets: datasetPage, runs: evaluationPage }[page] ??
@@ -175,31 +191,33 @@ export async function route(preferredTab) {
   } catch (e) {
     if (current(t))
       $("#app").innerHTML =
-        `<div class="empty error">${esc(e.message)}　<a href="#review/Q01-r03">返回工作台</a></div>`;
+        `<div class="empty error">${esc(messageForUser(e.message, "加载失败，请刷新页面"))}　<a href="#parts">返回零件库</a></div>`;
   }
 }
-async function reviewPage(key, t, initialTab) {
+async function reviewPage(key, t, initialTab, initialMark) {
   const r = await api(`drawings/${encodeURIComponent(key)}/review`);
   if (!current(t)) return;
   const upstream = r.upstream_review;
   sessionStorage.lastDrawing = key;
+  $("#nav .active").href = "#review/" + encodeURIComponent(key);
   const base = `/v1/drawings/${encodeURIComponent(key)}/assets/`;
-  let selected = r.rows.find((v) => v.id === "bore_d") || r.rows[0],
+  const linked = !!upstream && r.rows.some(v => v.targets);
+  let selected = linked ? null : r.rows.find((v) => v.id === "bore_d") || r.rows[0],
     page = 1,
-    tab = upstream && !["修订历史", "来源与许可"].includes(initialTab) ? "上游审查" : initialTab,
+    tab = upstream && !["修订历史", "来源与许可"].includes(initialTab) ? "审图结果" : initialTab,
     expanded = false,
     zoom = 1,
     pan = [0, 0],
     cut = false,
     refMode = false;
-  const revisionSelect = `<select id="revision" aria-label="切换图版">${options(
+  const revisionSelect = `<select id="revision" aria-label="切换图版" ${r.versions.length < 2 ? "hidden" : ""}>${options(
     r.versions.sort((a, b) => Number(b.version) - Number(a.version)).map((v) => [v.id, "图版 " + v.version]),
     key,
   )}</select>`;
   const facts = r.facts;
   const nativeFile = ["drawing-prt.zip", "drawing.prt"].find(name => r.files.includes(name));
   const pages = r.documents.flatMap((d) =>
-    d.pages.map((_, i) => upstream ? d.number : d.number + "　" + (i + 1) + " / " + d.pages.length),
+    d.pages.map((_, i) => upstream ? "第 " + (r.documents.indexOf(d) + 1) + " 页" : d.number + "　" + (i + 1) + " / " + d.pages.length),
   );
   const pdfUrl = r.policy === "benchmark-a4" ? `/v1/drawings/${encodeURIComponent(key)}/print.pdf` : base + (r.files.includes("with-profile.pdf") ? "with-profile.pdf" : "drawing.pdf");
   const meta = `<span>${esc(r.family)}</span><span>${r.pages} 页工程图</span>${statusBadge(r.status)}`;
@@ -215,7 +233,7 @@ async function reviewPage(key, t, initialTab) {
     `<div class="body"><section id="review-progress" class="review-progress" aria-live="polite" hidden></section><div id="repair-panel"></div><div class="panels"><article class="panel"><div class="panel-head"><h2>三维模型</h2><small>毫米</small></div>
   <div class="stage model" id="mesh"><span class="stage-message">正在读取实体网格…</span><span class="axis-key">X　Y　Z</span><div class="overlay">${button("front", "正视")}${button("slice", "剖切")}${button("reset", "复位")}</div><input class="slice" id="plane" aria-label="剖切位置" type="range" min="0" max="100" value="50" hidden></div>
   <div class="panel-foot"><span>${[["个实体", facts.solids ?? facts.solid_count], ["个面", facts.faces ?? facts.face_count]].filter(([, n]) => n != null).map(([unit, n]) => esc(n) + " " + unit).join("　")}</span><b id="face-label"></b></div></article>
-  <article class="panel"><div class="panel-head"><h2>二维图纸</h2><div class="paper-actions">${upstream ? "" : button("ref", "参考投影")}<select id="page" aria-label="选择图页">${options(
+  <article class="panel"><div class="panel-head"><h2>二维图纸</h2><div class="paper-actions">${upstream ? "" : button("ref", "参考投影")}<select id="page" aria-label="选择图页" ${r.pages < 2 ? "hidden" : ""}>${options(
     Array.from({ length: r.pages }, (_, i) => [i + 1, pages[i] || "第 " + (i + 1) + " 页"]),
     1,
   )}</select></div></div>
@@ -360,28 +378,123 @@ async function reviewPage(key, t, initialTab) {
           location.hash = "review/" + out.id;
         },
       );
-  function highlight(row, changePage = true) {
+  let member = -1, related = [], picked = [], reverse, focus;
+  const controls = document.createElement("div");
+  if (linked) {
+    controls.className = "geometry-controls";
+    $(".panels").after(controls);
+    if (r.reverse) {
+      const host = document.createElement("div");
+      controls.after(host);
+      reverse = reversePanel(host, r, showEvidence);
+    }
+    $("#paper-stage").classList.add("linked-sheet");
+    $("#paper-stage").parentElement.querySelector(".panel-head .paper-actions")
+      .insertAdjacentHTML("afterbegin", '<button id="show-marks" aria-pressed="false">显示标注位置</button>');
+    $("#show-marks").onclick = e => {
+      const visible = $("#paper-stage").classList.toggle("show-marks");
+      e.currentTarget.setAttribute("aria-pressed", visible);
+      e.currentTarget.textContent = visible ? "隐藏标注位置" : "显示标注位置";
+    };
+  }
+  function markLabel(row) {
+    return row.label.replace(/^(孔径|沉孔直径)\s+(?:(\d+)X )?/, (_, name, count) =>
+      name + " " + (count ? count + " × " : "") + "⌀");
+  }
+  function paintAnchors() {
+    $("#paper .model-points")?.remove();
+    if (!selected?.linked || !selected.anchors?.length || !selected.marks.some(m => m.page === page)) return;
+    const points = selected.anchors.map(([x, y, diameter], i) => {
+      if (member >= 0 && member !== i) return "";
+      const size = diameter ? `max(5px, ${diameter * 100}%)` : `max(1.8px, ${8/zoom}px)`;
+      return `<i class="${i === 1 && selected.kind === "span" ? "last" : ""}" style="left:${100*x}%;top:${100*y}%;width:${size}"></i>`;
+    }).join("");
+    $("#paper").insertAdjacentHTML("beforeend", `<div class="model-points" aria-hidden="true">${points}</div>`);
+  }
+  function fitPaper() {
+    zoom = 1;
+    pan = [0, 0];
+    drawSheet();
+  }
+  function paintSelection() {
+    if (!linked) return model?.highlight(selected?.faces || []);
+    const row = selected;
+    const targets = row?.targets || [];
+    const span = row?.linked && row.kind === "span" && targets.length === 2;
+    const group = row?.linked && !span && targets.length > 1;
+    const faces = member >= 0 ? targets[member].faces : row?.faces || picked;
+    if (focus) model?.highlight(picked, focus.second || [], true);
+    else model?.highlight(faces, span ? targets[1].faces : [], member >= 0);
+    $("#face-label").textContent = focus ? (focus.second ? "蓝色与橙色为交叠实体" : "选中几何") : span ? "蓝色起点　橙色终点" : "";
+    const message = row ? (row.linked ? markLabel(row) : "此标注的关联面待核对") :
+      focus?.reason || (picked.length ? "选中面暂无直接关联的标注" : "点选图纸标注或模型表面，查看对应几何");
+    controls.innerHTML = `<span role="status">${esc(message)}</span>
+      ${group && !focus ? `<select id="member" aria-label="选择重复特征"><option value="-1">全部 ${targets.length} 处</option>
+        ${targets.map((t,i) => `<option value="${i}" ${member === i ? "selected" : ""}>第 ${i+1} 处</option>`).join("")}</select>` : ""}
+      ${related.length > 1 ? `<select id="related" aria-label="此面的关联标注">${related.map(v =>
+        `<option value="${esc(v.id)}" ${v.id === row.id ? "selected" : ""}>${esc(markLabel(v))}</option>`).join("")}</select>` : ""}
+      <select id="find-mark" aria-label="按名称查找标注"><option value="">查找标注</option>${r.rows.map(v =>
+        `<option value="${esc(v.id)}">${esc(markLabel(v))}</option>`).join("")}</select>
+      ${row || picked.length || focus ? button("clear-mark", "取消选择") : ""}`;
+    if ($("#member")) $("#member").onchange = e => {
+      member = +e.target.value;
+      paintSelection();
+      if (row.anchors?.length && member >= 0) {
+        const [x, y] = row.anchors[member];
+        const paper = $("#paper");
+        zoom = Math.max(zoom, 5);
+        pan = [(0.5-x)*paper.clientWidth*zoom, (0.5-y)*paper.clientHeight*zoom];
+        drawSheet();
+      } else fitPaper();
+    };
+    if ($("#related")) $("#related").onchange = e => highlight(related.find(v => v.id === e.target.value), true, picked, focus);
+    if ($("#clear-mark")) $("#clear-mark").onclick = () => { highlight(null, false); fitPaper(); };
+    $("#find-mark").onchange = e => highlight(r.rows.find(v => v.id === e.target.value));
+  }
+  function showEvidence(item) {
+    if (!item) { highlight(null, false); fitPaper(); return; }
+    const candidates = r.rows.filter(row => item.annotations.includes(row.id));
+    const row = candidates.find(v => v.kind === "pattern") || candidates.find(v => v.kind === "note") || candidates[0];
+    highlight(row, true, item.faces || [item.id], item);
+    if (!row) fitPaper();
+  }
+  function highlight(row, changePage = true, faceIds = [], evidence = null) {
     selected = row;
-    model?.highlight(row?.faces || []);
+    focus = evidence;
+    reverse?.sync(evidence);
+    picked = faceIds;
+    related = evidence ? r.rows.filter(v => evidence.annotations.includes(v.id)) :
+      faceIds.length ? r.rows.filter(v => v.faces.some(id => faceIds.includes(id))) : [];
+    member = row?.linked && row.kind !== "span" && row.targets.length > 1 ?
+      row.targets.findIndex(t => t.faces.some(id => picked.includes(id))) : -1;
     if (changePage && row?.marks?.length) {
       page = row.marks[0].page;
       $("#page").value = String(page);
     }
-    $("#face-label").textContent = row?.faces.length ? row.faces.map((id) => "F" + id).join("　") : "";
+    if (!linked) $("#face-label").textContent = row?.faces.length ? featureLabel(row.label) : "";
+    paintSelection();
+    if (linked && row?.marks.length && (changePage || zoom === 1)) {
+      const [x,y,w,h] = row.marks[0].rect;
+      const sheet = $("#paper");
+      zoom = Math.min(7, Math.max(3, 0.38 / Math.max(w,h)));
+      pan = [(0.5-x-w/2)*sheet.clientWidth*zoom, (0.5-y-h/2)*sheet.clientHeight*zoom];
+    }
     drawSheet();
-    drawTab();
+    if (!linked || !$("#tabs").children.length) drawTab();
   }
   function drawSheet() {
+    if (!current(t)) return;
     const img = $("#sheet");
     const doc = r.documents.find((d) => d.pages.includes(`sheet-${page}.png`));
     if (doc?.svg && $("#sheet-svg")) $("#sheet-svg").href = base + encodeURIComponent(doc.svg);
     if (doc?.dxf) {
       $("#drawing-dxf").href = base + doc.dxf.split("/").map(encodeURIComponent).join("/");
-      $("#drawing-dxf").textContent = doc.number + " DXF ↓";
+      $("#drawing-dxf").textContent = "DXF ↓";
     }
     img.src = base + (refMode ? `reference-${page}.png` : `sheet-${page}.png`);
     if (upstream) $("#sheet-png").href = img.src;
     const paint = () => {
+      if (!current(t) || !img.isConnected) return;
       const stage = $("#paper-stage"),
         paper = $("#paper");
       const ratio = (img.naturalWidth || 297) / (img.naturalHeight || 210);
@@ -389,9 +502,11 @@ async function reviewPage(key, t, initialTab) {
       paper.style.width = w + "px";
       paper.style.height = w / ratio + "px";
       paper.style.transform = `translate(${pan[0]}px,${pan[1]}px) scale(${zoom})`;
+      paper.style.setProperty("--mark-width", (1.5 / zoom) + "px");
     };
     img.onload = paint;
     paint();
+    if (linked) paintAnchors();
     $("#marks").innerHTML = refMode
       ? ""
       : r.rows
@@ -400,7 +515,7 @@ async function reviewPage(key, t, initialTab) {
               .filter((m) => m.page === page)
               .map((m) => {
                 const [x, y, w, h] = m.rect;
-                return `<button class="hot ${m.kind === "CIRCLE" ? "circle" : "dim"} ${row.id === selected?.id ? "sel" : ""}" data-feature="${esc(row.id)}" title="${esc(row.label)} #${esc(m.handle)}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%"></button>`;
+                return `<button class="hot ${m.kind === "CIRCLE" ? "circle" : "dim"} ${row.id === selected?.id ? "sel" : related.includes(row) ? "related" : ""}" data-feature="${esc(row.id)}" aria-label="${esc(featureLabel(row.label))}" title="${esc(featureLabel(row.label))}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%"></button>`;
               }),
           )
           .join("");
@@ -412,7 +527,7 @@ async function reviewPage(key, t, initialTab) {
         );
   }
   function drawTab() {
-    const tabs = upstream ? ["上游审查", "修订历史", "来源与许可"] : [
+    const tabs = upstream ? ["审图结果", "修订历史", "来源与许可"] : [
       ...(r.files.includes("drawing.pdf") || r.ai_review ? ["AI 审图"] : []),
       "图纸核验",
       "图框与打印",
@@ -432,28 +547,42 @@ async function reviewPage(key, t, initialTab) {
         drawTab();
       };
     const content = $("#tab-content");
-    if (tab === "上游审查") {
-      const list = entries => entries.map(v => `<li>${esc(v)}</li>`).join("");
-      const verdicts = [
-        ["机械检查", upstream.mechanical_checks_passed], ["完整审查", upstream.complete_review_passed],
-        ["原生 CAD 验证", upstream.native_validation_passed], ["制造放行", upstream.manufacturing_release],
-      ];
-      content.innerHTML = `<div class="record"><b>${statusBadge(upstream.status)}　<code>${esc(upstream.status)}</code></b>
-        <p>${verdicts.map(([label, passed]) => label + "　" + (passed ? "是" : "否")).join("　·　")}</p>
-        <p>${upstream.needs_human_review ? "需要人工复核。 " : ""}完整特征覆盖率未知。</p>
-        ${nativeFile ? `<p>NX 7.5 重开后独立核对了 <b>${esc(upstream.dimensions_verified)} / ${esc(upstream.dimension_count)}</b> 项图示尺寸。</p>
-          <p><a href="${base}${nativeFile}" download>下载原生 PRT${nativeFile.endsWith(".zip") ? " 包" : ""}</a>　<a href="${base}drawing-dxf.zip" download>全部 DXF</a></p>
-          ${r.files.includes("with-profile.pdf") ? `<p><a href="${base}with-profile.pdf" download>下载单页 PDF（含原大轮廓附件）</a></p>` : ""}
-          ${r.files.includes("rebuilt.step") && !r.files.includes("profile.dxf") ? `<p>已按图示尺寸复建并对比实体。　<a href="${base}rebuilt.step" download>复建 STEP</a></p>` : ""}
-          ${r.files.includes("profile.dxf") ? `<p>精确复建请使用原大样条轮廓和图示宽度。</p><p><a href="${base}profile.dxf" download>原大轮廓 DXF</a>　<a href="${base}rebuilt.step" download>复建 STEP</a></p>` : ""}
-          <p><a href="${base}feature-graph.json" target="_blank">特征与尺寸对照</a>　<a href="${base}nx-check.json" target="_blank">NX 回读</a></p>` : ""}
-        <a href="${base}upstream-review.json" target="_blank">打开原始上游审查回执 ↗</a></div>
-        ${upstream.issues.length ? '<div class="record"><b>审查发现</b><ul>' + list(upstream.issues.map(i =>
-          [i.code, i.file, i.message].filter(Boolean).join("　"))) + '</ul></div>' : ""}
-        ${upstream.questions.length ? '<div class="record"><b>待确认</b><ul>' + list(upstream.questions.map(q => q.prompt)) + '</ul></div>' : ""}
-        <div class="record"><b>未覆盖的检查</b><ul>${list(upstream.uncovered_checks)}</ul></div>
-        <details class="record"><summary>检查明细</summary><ul>${list(upstream.checks.map(c =>
-          [c.check, c.file, c.status].filter(Boolean).join("　")))}</ul><p>${esc(upstream.scope)}</p></details>`;
+    if (tab === "审图结果") {
+      const coverage = upstream.feature_coverage;
+      const result = {solid_verified: upstream.on_view ? "图示尺寸与源模型复建结果一致" : "几何复建通过", profile_required: "复建需附带原大轮廓",
+        reconstruction_pending: "几何复建待复核",
+        dimensions_checked: "已核对图示尺寸", partial: "仅标注部分特征，无法据此完整复建"};
+      const bounds = facts.bounds_mm;
+      const size = upstream.drawing_size_mm?.length === 3 ? upstream.drawing_size_mm.map(v => fmt(v)).join(" × ") :
+        bounds?.length === 6 ? [0,1,2].map(i => fmt(bounds[i+3] - bounds[i])).join(" × ") : "";
+      const gaps = [...new Set((coverage?.features || []).filter(f => f.status === "missing").map(f => f.label))];
+      const issues = (upstream.issues || []).filter(i => !(i.code === "feature_gap" && gaps.length)
+          && !(i.code === "envelope_only" && coverage?.mode === "partial"))
+        .map(i => messageForUser(i.message, "有未确认的图纸信息，请人工复核。"));
+      const prompts = r.design && !r.design.blockers.length ? [] : (upstream.questions || []).map(q => q.prompt).filter(Boolean);
+      const geometry = upstream.geometry_only;
+      const passed = (upstream.rule_checks?.rules || []).filter(rule => rule.status === "passed");
+      const todo = [...new Set([...issues, ...(geometry ? [] : prompts)])];
+      const details = [
+        gaps.length ? `<p>待补标　${esc(gaps.slice(0, 6).join("、"))}${gaps.length > 6 ? "等" : ""}</p>` : "",
+        todo.length ? `<ul>${todo.map(text => `<li>${esc(text)}</li>`).join("")}</ul>` : "",
+        r.design ? '<div id="design-panel"></div>' : "",
+      ].join("");
+      const downloads = [
+        [nativeFile, nativeFile?.endsWith(".zip") ? "NX 装配包" : "NX 图纸"],
+        [r.pages > 1 && "drawing-dxf.zip", "全部 DXF"], ["profile.dxf", "原大轮廓 DXF"],
+        ["rebuilt.step", "复建 STEP"], ["source.step", "源 STEP"],
+      ].filter(([name]) => name === "source.step" || r.files.includes(name));
+      content.innerHTML = `<div class="review-summary"><section><h3>图纸核验</h3>
+        ${size ? `<p>外形尺寸　${esc(size)} mm</p>` : ""}
+        ${nativeFile ? `<p>NX 7.5 重开核对　${esc(upstream.dimensions_verified)} / ${esc(upstream.dimension_count)} 项${upstream.on_view ? "图上关联尺寸" : "尺寸"}</p>` : ""}
+        ${upstream.coordinate_rows ? `<p>轮廓与孔位表　已核对 ${esc(upstream.coordinate_rows)} 行</p>` : ""}
+        <p>${esc(result[coverage?.mode] || "请人工核对图纸")}${geometry || upstream.manufacturing_release ? "" : "。尚未放行制造。"}</p>
+        ${geometry && passed.length ? `<details><summary>通过 ${passed.length} 项制图检查</summary><ul>${passed.map(rule => `<li>${esc(rule.label)}</li>`).join("")}</ul></details>` : ""}
+        <div class="drawing-links">${downloads.map(([name, label]) =>
+          `<a class="btn" href="${base}${name}" download>${label} ↓</a>`).join("")}</div>
+        </section>${details ? `<section><h3>${geometry ? "需要复核" : r.design && !r.design.blockers.length ? "加工要求" : "待确认"}</h3>${details}</section>` : ""}</div>`;
+      if (r.design) designPanel($("#design-panel"), r);
     } else if (tab === "AI 审图") {
       const a = r.ai_review;
       const job = r.ai_task;
@@ -467,8 +596,7 @@ async function reviewPage(key, t, initialTab) {
       if (reviewActive(job)) return;
       content.innerHTML +=
         '<div class="record"><b>' +
-        (a.engine === "openai-api" ? "OpenAI API" : "Codex CLI") +
-        "　自动审图</b>　" +
+        "自动审图</b>　" +
         statusBadge(a.state) +
         "<small>" +
         date(a.finished || a.started) +
@@ -504,7 +632,7 @@ async function reviewPage(key, t, initialTab) {
             )
             .join(""),
         ) +
-        `<div class="cardfoot spread">${selected ? '<details><summary>所选项依据</summary><p>' + esc(selected.view) + '　' + esc(selected.handles.map(h => "#" + h).join("、")) + '</p>' + esc(selected.issues.join("　")) + '</details>' : ""}${rows.length > 6 ? button("expand", expanded ? "收起" : "显示全部 " + rows.length + " 项", "link") : ""}</div>`;
+        `<div class="cardfoot spread">${selected ? '<details><summary>所选项依据</summary><p>' + esc(selected.view) + '</p>' + esc(selected.issues.join("　")) + '</details>' : ""}${rows.length > 6 ? button("expand", expanded ? "收起" : "显示全部 " + rows.length + " 项", "link") : ""}</div>`;
       for (const tr of content.querySelectorAll("tr[data-row]"))
         tr.onclick = () => highlight(r.rows.find((v) => v.id === tr.dataset.row));
       if ($("#expand"))
@@ -514,7 +642,6 @@ async function reviewPage(key, t, initialTab) {
         };
     } else if (tab === "图框与打印") {
       content.innerHTML =
-        `<div class="toolbar">DXF　<code>${r.dxf_sha256.slice(0, 20)}…</code></div>` +
         table(
           ["布局", "幅面", "比例", "设计说明"],
           r.format_report.pages
@@ -524,7 +651,7 @@ async function reviewPage(key, t, initialTab) {
             )
             .join(""),
         ) +
-        `<div class="cardfoot">${esc(r.issues.join("　") || "摘要与当前图纸一致")}</div>`;
+        `<div class="cardfoot">${esc(r.issues.join("　") || "图框检查通过")}</div>`;
     } else if (tab === "修订历史") {
       content.innerHTML =
         r.versions
@@ -536,18 +663,14 @@ async function reviewPage(key, t, initialTab) {
         r.decisions
           .map(
             (d) =>
-              `<div class="record">${statusBadge(d.action)}　${esc(d.author)}　${esc(d.note)}<small>${date(d.created)}　第 ${d.page} 页</small></div>`,
+              `<div class="record">${statusBadge(d.action)}　${esc(d.author)}　${esc(d.note)}<small>${date(d.created)}　${d.action.startsWith("geometry_") ? esc(reverse?.find(d.feature)?.label || reverse?.find(d.feature)?.reason || "本图版") : "第 " + d.page + " 页"}</small></div>`,
           )
           .join("");
     } else if (tab === "来源与许可") {
       content.innerHTML =
         '<div class="record"><b>' +
-        esc(r.source_path) +
-        "</b><small>" +
-        esc(r.source) +
-        "　" +
-        esc(r.commit) +
-        "</small><p>" +
+        esc(r.source_path.split(/[\\/]/).pop()) +
+        "</b><p>" +
         esc(r.credit?.author || "作者待核") +
         "　" +
         esc(r.credit?.license || "许可待核") +
@@ -564,7 +687,7 @@ async function reviewPage(key, t, initialTab) {
         ? r.runs
             .map(
               (v) =>
-                `<a class="record" href="#runs/${esc(v.id)}">${esc(v.title)}　${statusBadge(v.state)}　${v.kind === "drawing_trial" ? esc(v.sampled_geometry.rays) + " 条采样射线" : v.score == null ? "" : fmt(v.score) + " / 100"}</a>`,
+                `<a class="record" href="#runs/${esc(v.id)}">${esc(v.title)}　${statusBadge(v.state)}　${v.score == null ? "" : fmt(v.score) + " / 100"}</a>`,
             )
             .join("")
         : '<div class="empty">本图版待评测。<a href="#runs">查看评测记录 →</a></div>';
@@ -572,6 +695,7 @@ async function reviewPage(key, t, initialTab) {
   $("#page").onchange = (e) => {
     page = +e.target.value;
     pan = [0, 0];
+    if (linked) highlight(null, false);
     drawSheet();
   };
   if ($("#ref")) $("#ref").onclick = () => {
@@ -580,7 +704,7 @@ async function reviewPage(key, t, initialTab) {
     drawSheet();
   };
   $("#zoom-in").onclick = () => {
-    zoom = Math.min(4, zoom * 1.35);
+    zoom = Math.min(linked ? 9 : 4, zoom * 1.35);
     drawSheet();
   };
   $("#zoom-out").onclick = () => {
@@ -588,13 +712,20 @@ async function reviewPage(key, t, initialTab) {
     if (zoom === 1) pan = [0, 0];
     drawSheet();
   };
-  $("#fit").onclick = () => {
-    zoom = 1;
-    pan = [0, 0];
-    drawSheet();
-  };
+  $("#fit").onclick = fitPaper;
   let dragging;
   const paperStage = $("#paper-stage");
+  if (linked) {
+    paperStage.addEventListener("wheel", e => {
+      e.preventDefault();
+      const rect = paperStage.getBoundingClientRect();
+      const next = Math.min(9, Math.max(1, zoom * Math.exp(-0.0015 * e.deltaY)));
+      const pointer = [e.clientX-rect.left-rect.width/2, e.clientY-rect.top-rect.height/2];
+      pan = next === 1 ? [0,0] : pointer.map((p,i) => p - (p-pan[i]) * next / zoom);
+      zoom = next;
+      drawSheet();
+    }, { passive: false });
+  }
   paperStage.onpointerdown = (e) => {
     if (zoom > 1 && !e.target.closest("button")) {
       dragging = [e.clientX - pan[0], e.clientY - pan[1]];
@@ -607,7 +738,7 @@ async function reviewPage(key, t, initialTab) {
       drawSheet();
     }
   };
-  paperStage.onpointerup = () => (dragging = null);
+  paperStage.onpointercancel = paperStage.onpointerup = () => (dragging = null);
   observer = new ResizeObserver(drawSheet);
   observer.observe(paperStage);
   $("#reset").onclick = () => {
@@ -626,21 +757,43 @@ async function reviewPage(key, t, initialTab) {
   };
   $("#plane").oninput = (e) => model?.section(true, +e.target.value);
   highlight(selected, false);
+  if (linked && initialMark) {
+    const row = r.rows.find(v => v.id === initialMark);
+    const item = reverse?.find(initialMark);
+    const img = $("#sheet");
+    if (row || item) {
+      const reveal = () => { if (current(t)) item ? showEvidence(item) : highlight(row); };
+      if (img.complete && img.naturalWidth) reveal();
+      else img.addEventListener("load", reveal, {once:true});
+    }
+  }
   try {
     const mesh = await api(`drawings/${key}/assets/mesh.json`);
     if (!current(t)) return;
     model = viewModel($("#mesh"), mesh, (id) => {
+      if (linked) {
+        const evidence = id.map(k => reverse?.find(k)).find(Boolean);
+        if (evidence && evidence.status !== "direct") {
+          showEvidence(evidence);
+          return;
+        }
+        const matches = r.rows.filter(v => v.faces.some(k => id.includes(k)));
+        const row = matches.find(v => v.kind === "pattern") || matches.find(v => v.kind === "note") || matches[0];
+        highlight(row, true, id);
+        if (evidence) reverse.sync(evidence);
+        return;
+      }
       const row =
         r.rows.find((v) => v.id === "bore_d" && v.faces.includes(id)) ||
         r.rows.find((v) => v.faces.includes(id));
       if (row) highlight(row);
       else {
         model.highlight([id]);
-        $("#face-label").textContent = "F" + id;
+        $("#face-label").textContent = "已选中面";
       }
-    });
+    }, linked);
     $(".stage-message").remove();
-    model.highlight(selected?.faces || []);
+    paintSelection();
   } catch (err) {
     if (current(t)) $(".stage-message").textContent = "三维预览暂不可用。";
     console.error(err);

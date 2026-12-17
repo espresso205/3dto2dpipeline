@@ -20,6 +20,10 @@ LENGTH_TOL_MM = 1e-4
 INTEGRATION_EPS = 1e-10
 
 
+class UncertainVolume(ValueError):
+    """All bodies passed topology checks, but mass is unsuitable for matching."""
+
+
 def subshapes(shape, kind):
     indexed = occ.TopTools_IndexedMapOfShape()
     occ.TopExp.MapShapes_s(shape, kind, indexed)
@@ -52,6 +56,7 @@ def solid_properties(shape, label, allow_empty=False):
     if not solids and not (allow_empty and shape.ShapeType() == occ.TopAbs_COMPOUND):
         raise ValueError(f"{label}: expected a solid")
     properties = []
+    uncertain = None
     for solid in solids:
         shells = subshapes(solid, occ.TopAbs_SHELL)
         if not shells or not all(occ.BRep_Tool.IsClosed_s(s) for s in shells):
@@ -73,9 +78,21 @@ def solid_properties(shape, label, allow_empty=False):
                 )
                 if 0 <= error <= 1e-7:
                     break
-        if not (0 <= error <= 1e-7 and math.isfinite(props.Mass()) and props.Mass() > 0):
+        if not (math.isfinite(error) and error >= 0 and math.isfinite(props.Mass()) and props.Mass() > 0):
             raise ValueError(f"{label}: unreliable solid volume {props.Mass()} (error {error})")
+        if error > 1e-7:
+            if len(solids) == 1 and not any(
+                occ.BRepAdaptor_Surface(occ.TopoDS.Face_s(face)).GetType() == occ.GeomAbs_BSplineSurface
+                for face in subshapes(solid, occ.TopAbs_FACE)
+            ):
+                raise ValueError(f"{label}: unreliable solid volume {props.Mass()} (error {error})")
+            # Finish validation of every shell, including those after this body.
+            uncertain = UncertainVolume(
+                f"{label}: unreliable solid volume {props.Mass()} (error {error})"
+            )
         properties.append(props)
+    if uncertain:
+        raise uncertain
     return properties
 
 

@@ -14,11 +14,23 @@ from zipfile import ZipFile
 
 import pymupdf
 
-from case_tools.nx75_demo import block, clamp_sheet, envelope, generic, native_sheet
+from case_tools.nx75_demo import (
+    axial,
+    block,
+    clamp_sheet,
+    contour,
+    details,
+    envelope,
+    generic,
+    native_sheet,
+    on_view,
+    prism,
+    turning,
+)
 from case_tools.nx75_demo.exchange.plot import export_plot
 from case_tools.nx75_demo.prepare import ARCHIVE_SHA, KP08_SHA, REPO, nx_environment
 
-from . import NX_RECIPE, PROJECT_URL
+from . import NX_RECIPE, PROJECT_URL, nx_features, nx_links, nx_reverse, nx_rules
 from .nx_audit import layout, proposal_checks, read, reconcile, require
 from .storage import atomic_json, digest, writer
 
@@ -65,11 +77,17 @@ def run_tool(args, log, env, stdout=None, timeout=300):
         raise RuntimeError(f"Tool exit {result.returncode}, see {log}\n{detail}")
 
 
+def overview_only(step):
+    # KP08 enters analyse without a prior scan and has a dedicated interface sheet.
+    return bool(step and step["solids"] > 1 and "clamp" not in step)
+
+
 def analyse(source, job, env, step=None):
     # Keep content hashes out of candidate title blocks. The immutable binding
     # remains the STEP digest, never this human-readable name.
     drawing_source = job / ("KP08.step" if digest(source) == KP08_SHA else "model.step")
     shutil.copyfile(source, drawing_source)
+    overview = overview_only(step)
     with ThreadPoolExecutor(max_workers=3) as pool:
         if step is None:
             occt = pool.submit(
@@ -100,6 +118,7 @@ def analyse(source, job, env, step=None):
                     "mm",
                     "--paper",
                     "iso",
+                    *(["--no-features"] if overview else []),
                 ],
                 job / "plan.log",
                 env,
@@ -120,6 +139,8 @@ def analyse(source, job, env, step=None):
     summary["feature_dispositions"] = plan.get("feature_dispositions", [])
     summary["sheet_basis"] = plan["sheet"]["basis"]
     summary["problems"] = dict(Counter(p["code"] for p in plan.get("problems", [])))
+    if overview:
+        summary["scope"] = "assembly_envelope"
     summary["dimensions"] = [
         {
             k: d.get(k)
@@ -191,28 +212,56 @@ def draw_kp08(source, job, out, env):
     }
 
 
-def draw_part(source, job, out, title, step, q):
+def draw_part(source, job, out, title, step, q, intent):
     native = job / "native"
 
     def overview(reason):
         rows = envelope.bore_schedule(step, q)
+        step["clipped_drills"] = True
+        step["local_edges"] = True
+        partial = (
+            on_view.local_bores(step, q)
+            if not rows and not intent["details"] and step["solids"] == 1
+            else []
+        )
+
+        def plan(bodies):
+            if partial:
+                try:
+                    candidate = on_view.plan(
+                        dict(step, partial_bores=True, coordinate_pending=True),
+                        partial,
+                        bodies,
+                    )
+                except contour.LayoutUnavailable:
+                    pass
+                else:
+                    step["partial_bores"] = partial
+                    return candidate
+            sheet = envelope.plan(step, bodies, rows)
+            details.annotate(sheet, step, bodies, intent["details"])
+            return sheet
+
         evidence = native_sheet.convert(
             HOME,
             source,
             native,
             step,
-            lambda bodies: envelope.plan(step, bodies, rows),
+            plan,
             envelope.KIND,
         )
         evidence["bore_segments"] = rows
+        if step.get("partial_bores"):
+            evidence["limited_scope"] = "已标出外形和已确认的圆柱段，其他结构待复核"
+            return evidence
         evidence["limited_scope"] = (
-            "仅核对图示外形及孔径"
+            "仅核对已标出的外形与局部特征"
             if any(d["id"].startswith("BORE_") for d in evidence["dimensions"])
             else reason
         )
         return evidence
 
-    spec = block.feature_spec(step, q)
+    spec = intent["spec"]
     if "clamp" in step:
         evidence = native_sheet.convert(
             HOME,
@@ -224,19 +273,36 @@ def draw_part(source, job, out, title, step, q):
         )
         for name in step["clamp"]["artifacts"]:
             shutil.copyfile(job / name, out / name)
-    elif spec and block.scale(spec):
+    elif intent["route"] in (
+        block.KIND,
+        prism.KIND,
+        turning.KIND,
+        axial.KIND,
+        contour.KIND,
+    ):
+        family = {part.KIND: part for part in (block, turning, prism, axial, contour)}[
+            intent["route"]
+        ]
         evidence = native_sheet.convert(
             HOME,
             source,
             native,
             step,
-            lambda bodies: block.plan(step, spec, bodies),
-            block.KIND,
+            lambda bodies: (on_view if family is contour else family).plan(
+                step, spec, bodies
+            ),
+            family.KIND,
         )
-        decoded = block.decode(spec, evidence["dimensions"])
+        decoded = (
+            on_view.readback(step, evidence)[0]
+            if family is contour
+            else family.decode(spec, evidence["dimensions"], evidence["notes"])
+            if family in (axial, block)
+            else family.decode(spec, evidence["dimensions"])
+        )
         atomic_json(job / "displayed.json", decoded)
         run_tool(
-            [OCCT, "-m", "case_tools.nx75_demo.block_proof", source, job],
+            [OCCT, "-m", family.__name__ + "_proof", source, job],
             job / "rebuild.log",
             nx_environment(),
         )
@@ -248,6 +314,8 @@ def draw_part(source, job, out, title, step, q):
         )
     elif step["solids"] > 1:
         evidence = overview("多实体，仅核对整体外形")
+    elif any(f["kind"] == "bspline" for f in step["topology"]["faces"]):
+        evidence = overview("样条曲面，仅核对外形")
     else:
         try:
             evidence = generic.convert(HOME, source, native, title, step=step)
@@ -345,7 +413,7 @@ def export_sheets(out, name, native):
     return pages
 
 
-def feature_graph(step, q, draft, native):
+def feature_graph(step, q, draft, native, intent):
     rules = HOME / "gb/references"
     policy = read(rules / "gb-policy.json")
     matrix = read(rules / "clause-matrix.json")
@@ -377,6 +445,8 @@ def feature_graph(step, q, draft, native):
         }
     }
     rows, hole_check = reconcile(step, q, native)
+    coverage = nx_features.coverage(step, intent, native, rows)
+    checks = nx_rules.evaluate(step, intent, native, rows, coverage)
     sheets = native["sheets"]
     issues = draft["problems"]
     risks = {
@@ -412,11 +482,17 @@ def feature_graph(step, q, draft, native):
             links.extend(
                 [proposal["candidate"], "resolved_by", k] for k in proposal["require"]
             )
+    annotations = nx_links.build(step, native, intent)
+    reverse = nx_reverse.build(step, q, intent, native, annotations)
     return {
-        "schema": "nx75-feature-graph/1",
+        "schema": "nx75-feature-graph/2",
+        "coverage": coverage,
+        "rule_checks": checks,
         "source_sha256": step["source_sha256"],
         "dimensions": rows,
-        "relations": links,
+        "annotation_links": annotations,
+        "reverse": reverse,
+        "relations": links + intent["relations"] + coverage["relations"],
         "standards": clauses,
         "policy_sha256": digest(rules / "gb-policy.json"),
         "hole_check": hole_check,
@@ -426,13 +502,19 @@ def feature_graph(step, q, draft, native):
         "reconstruction": native.get("reconstruction"),
         "view_checks": layout(sheets),
         "proposal_checks": proposals,
-        "design_confirmation": ["材料、配合、公差与表面要求", "紧定螺钉螺纹和内圈孔形"]
-        if hole_check
-        else ["材料、配合、公差与表面要求"],
+        "design_confirmation": [],
         "interference": step.get("interference"),
         "layout": {
             "strategy": "KP08 两页专用布局"
             if hole_check
+            else "三视图及特征尺寸引注"
+            if native["certificate_kind"] == contour.KIND
+            else "异形板局部坐标与正投影视图"
+            if native["certificate_kind"] == prism.KIND
+            else "阶梯轴主视与两端投影"
+            if native["certificate_kind"] == turning.KIND
+            else "回转件端视图与轴向全剖视"
+            if native["certificate_kind"] == axial.KIND
             else "管夹单页总图、实测峰距尺寸链和三处放大"
             if "clamp" in step
             else "孔槽板主视图、关联孔径与深度剖视"
@@ -443,18 +525,59 @@ def feature_graph(step, q, draft, native):
             "proposal_risks": risks,
             "pages": len(sheets),
             "native_views": len(native["views"]),
+            "reflow": nx_rules.placement(native),
         },
     }
 
 
 def review(step, draft, graph):
     sha = step["source_sha256"]
-    issues = []
+    issues = [
+        {"code": "reverse_geometry", "message": message}
+        for message in graph.get("reverse", {}).get("issues", [])
+    ]
+    if unresolved := graph.get("annotation_links", {}).get("unresolved"):
+        issues.append(
+            {
+                "code": "geometry_link",
+                "message": f"有 {len(unresolved)} 项标注尚未可靠关联到源模型，请核对。",
+            }
+        )
+    coverage = graph["coverage"]
+    layout = graph["layout"]["reflow"]
+    if coverage["mode"] == "reconstruction_pending":
+        issues.append(
+            {
+                "code": "rebuild_difference",
+                "message": "图示尺寸已读回，复建体积与原件的偏差超过核验限值，请复核相交特征。",
+            }
+        )
+    if coverage["mode"] == "partial":
+        issues.append(
+            {
+                "code": "feature_gap",
+                "message": f"有 {coverage['unresolved']} 组几何特征缺少充分标注或独立证据。",
+            }
+        )
+    if layout.get("remaining"):
+        issues.append(
+            {
+                "code": "layout_conflict",
+                "message": f"重排后仍有 {layout['remaining']} 处图面冲突需复核。",
+            }
+        )
     if graph.get("limited_scope"):
         issues.append(
             {
                 "code": "envelope_only",
                 "message": graph["limited_scope"] + "。特征未完整标注，不能据此复建。",
+            }
+        )
+    if draft.get("scope") == "assembly_envelope":
+        issues.append(
+            {
+                "code": "assembly_envelope",
+                "message": "总装仅规划外形，零件明细、接口和装配关系待核对。",
             }
         )
     if any(p["status"] == "review" for p in graph["proposal_checks"]):
@@ -467,16 +590,19 @@ def review(step, draft, graph):
     screening = step.get("interference", {})
     if screening.get("overlaps"):
         count = len(screening["overlaps"])
-        details = "、".join(f"{r['volume_mm3']:.6f}" for r in screening["overlaps"])
+        details = "、".join(
+            f"实体 {r['solid_indices'][0] + 1} 与 {r['solid_indices'][1] + 1} 交叠 {r['volume_mm3']:.6f} mm³"
+            for r in screening["overlaps"][:3]
+        )
         issues.append(
             {
                 "code": "solid_overlap",
                 "message": f"检查 {screening['pairs']} 对实体，发现 {count} 处交叠"
-                f"（{details} mm³）。请核实紧定螺钉螺纹与内圈孔形。",
+                f"（{details}）。请核实装配位置和配合关系。",
             }
         )
     missing = draft["completeness"]["unplanned_features"]
-    if missing:
+    if missing and coverage["mode"] != "solid_verified":
         issues.append(
             {
                 "code": "draft_unplanned",
@@ -492,10 +618,23 @@ def review(step, draft, graph):
                 "message": f"{len(rows) - count} 项仅通过 NX 原生检查，缺独立测量。",
             }
         )
+    if coverage["mode"] != "solid_verified" and not issues:
+        issues.append(
+            {"code": "shape_review", "message": "尺寸已核对，仍需验证完整实体。"}
+        )
+    for rule in graph["rule_checks"]["rules"]:
+        if rule["status"] == "review":
+            issues.append(
+                {"code": "drawing_rule", "message": rule["label"] + "需复核。"}
+            )
     return {
         "source_sha256": sha,
         "expected_source_sha256": sha,
-        "status": "needs_input",
+        "status": "needs_revision" if issues else "mechanical_checks_passed",
+        "geometry_only": True,
+        "drawing_size_mm": step.get("coordinate_spec", {}).get("size"),
+        "coordinate_rows": 0,
+        "on_view": bool(step.get("on_view")),
         "mechanical_checks_passed": not issues,
         "manufacturing_release": False,
         "complete_review_passed": False,
@@ -504,13 +643,14 @@ def review(step, draft, graph):
         "issues": issues,
         "dimensions_verified": count,
         "dimension_count": len(rows),
+        "feature_coverage": coverage,
+        "rule_checks": graph["rule_checks"],
+        "layout_check": layout,
         "questions": [{"prompt": s} for s in graph["design_confirmation"]],
         "scope": "精确复建依赖原大轮廓 profile.dxf 和图示宽度。可从随附轮廓的单页 PDF 提取 DXF。"
         if "clamp" in step
-        else "名义几何与安装接口，保留设计确认。图面 DXF、SVG 为矢量轮廓，关联标注在 PRT 内。",
+        else "核对名义几何、视图与图面标注。关联尺寸保存在 NX 图纸中。",
         "uncovered_checks": [
-            "完整制造特征覆盖",
-            "公差、材料、粗糙度和签审",
             "标注引线与文字的全页人工复核",
         ],
         "checks": [
@@ -561,17 +701,51 @@ def convert(args, env):
         elif not step["closed_solid"] and not step.get("body_bounds_mm"):
             raise generic.Rejected("无法确认 STEP 中的实体全部闭合且有效，未生成图纸。")
     step, q, draft = analyse(source, job, env, step)
+    step["geometry_only"] = True
+    step["view_annotations"] = 6
+    intent = nx_features.inventory(step, q, draft)
+    if (
+        intent["route"] == "generic"
+        and step.get("closed_solid")
+        and not step.get("round_stock")
+    ):
+        try:
+            run_tool(
+                [OCCT, "-m", contour.__name__ + "_proof", source, job],
+                job / "coordinate.log",
+                env,
+            )
+            spec = read(job / "contour.json")
+            on_view.format_for(spec)
+        except (RuntimeError, ValueError, subprocess.TimeoutExpired):
+            pass
+        else:
+            step["coordinate_spec"] = spec
+            step["on_view"] = True
+            step["coordinate_pending"] = (job / "pending.json").exists()
+            intent = nx_features.inventory(step, q, draft)
+    atomic_json(job / "intent.json", intent)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.output.parent) as root:
         out = Path(root) / "out"
         out.mkdir()
         with writer(HOME / "session", wait_seconds=300):
-            native = (
-                draw_kp08(source, job, out, env)
-                if sha == KP08_SHA
-                else draw_part(source, job, out, args.part_name, step, q)
-            )
-        graph = feature_graph(step, q, draft, native)
+            try:
+                native = (
+                    draw_kp08(source, job, out, env)
+                    if sha == KP08_SHA
+                    else draw_part(source, job, out, args.part_name, step, q, intent)
+                )
+            except contour.LayoutUnavailable:
+                # Only a pre-draw planning failure may switch to the normal
+                # generic planner. Never hide failed dimension or proof checks.
+                step.pop("coordinate_spec")
+                step.pop("on_view")
+                step.pop("coordinate_pending")
+                intent = nx_features.inventory(step, q, draft)
+                atomic_json(job / "intent.json", intent)
+                native = draw_part(source, job, out, args.part_name, step, q, intent)
+        graph = feature_graph(step, q, draft, native, intent)
         report = review(step, draft, graph)
         documents = export_sheets(out, args.part_name, native)
         facts = {
@@ -583,6 +757,7 @@ def convert(args, env):
         }
         for name, data in (
             ("model", facts),
+            ("intent", intent),
             ("step", step),
             ("quiddity", q),
             ("draftwright", draft),

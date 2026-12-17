@@ -1,0 +1,852 @@
+{
+  "schema": "draftwright.plan/1",
+  "binding": {
+    "face_count": 12,
+    "loader": "haecceity via draftwright 0.6.0-alpha.2",
+    "part": "model",
+    "source_sha256": "75d5f66229fff5f373beec5bdea2bc4bcc662d57939d9312f69c2fc3ca64f014"
+  },
+  "status": "needs_attention",
+  "completeness": {
+    "claimed_faces": 12,
+    "faces": 12,
+    "unplanned_features": 0
+  },
+  "feature_dispositions": [
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:0"
+    },
+    {
+      "disposition": "evidence_only",
+      "reason_code": "riser_projection_evidence",
+      "severity": "info",
+      "subject": "recognition:evidence:1"
+    }
+  ],
+  "sheet_basis": "selected A4 1:2 fill 15.9% (0 annotation conflicts); smallest fit A4 at 1:2; at most one larger sheet only with enlargement; drawn-item fill 15.9%, target 60–85% (validity and completeness first); first estimate A3 at 1:1 (valid and complete); candidates: A4 10:1 (principal ink exceeds usable paper; not a fit candidate); A4 5:1 (principal ink exceeds usable paper; not a fit candidate); A4 2:1 (principal ink exceeds usable paper; not a fit candidate); A4 1:1 fill 35.0% (3 hard layout findings [annotation_off_sheet: 1, finished_items_do_not_fit: 1, page_fit_uncertain: 1], 1 hole location too close to read, 1 hole item dropped for want of room, 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); A4 1:2 fill 15.9% (valid and complete, 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); A4 1:5 fill 5.5% (valid and complete, 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); A3 10:1 (principal ink exceeds usable paper; not a fit candidate); A3 5:1 (principal ink exceeds usable paper; not a fit candidate); A3 2:1 fill 34.6% (3 hard layout findings [annotation_off_sheet: 1, finished_items_do_not_fit: 1, page_fit_uncertain: 1], 1 hole location too close to read, 1 hole item dropped for want of room, 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); A3 1:1 fill 15.5% (valid and complete, 0 additional view conflicts, 0 additional material crossings, 0 annotation conflicts, 0 unreadable step spans, columns); initial paper search preferred scale trials: A4 at 10:1: not planned: the front view with its annotation bands needs at least 580 × 1125 mm at 10:1; A4 drawable area is 271 × 184 mm; A4 at 5:1: not planned: the front view with its annotation bands needs at least 340 × 575 mm at 5:1; A4 drawable area is 271 × 184 mm; A4 at 2:1: not planned: the front view with its annotation bands needs at least 196 × 245 mm at 2:1; A4 drawable area is 271 × 184 mm; A4 at 1:1: not planned: aligned front and plan views need at least 227 mm high at 1:1; A4 drawable area is 271 × 184 mm; A4 at 1:2 (Normal): valid and complete; usable; 0 final annotation conflicts; sheet/preferred_max_size A3, sheet/preferred_max_sheets 2; sheet choice: A4: usable at 1:2 (1 sheet(s)); nothing clipped, readable scale, no unreadable ink or required losses; A4 up to 1 sheet(s), scales [1:2]: A4: usable at 1:2 (1 sheet(s)); nothing clipped, readable scale, no unreadable ink or required losses; largest-clean-scale search preferred scale trials: A4 at 10:1: not planned: the front view with its annotation bands needs at least 568 × 1119 mm at 10:1; A4 drawable area is 271 × 184 mm; A4 at 5:1: not planned: the front view with its annotation bands needs at least 328 × 569 mm at 5:1; A4 drawable area is 271 × 184 mm; A4 at 2:1: not planned: the front view with its annotation bands needs at least 184 × 239 mm at 2:1; A4 drawable area is 271 × 184 mm; A4 at 1:1: not planned: aligned front and plan views need at least 215 mm high at 1:1; A4 drawable area is 271 × 184 mm; A4 at 1:2 (Normal): base retained without a replacement; initial automatic reference A4 at 1:2; base retained without changing its findings; Spec: part; Frame changes require reanalysis (#309); Spec: sheet keys [size, scale, preferred_max_size, preferred_max_sheets, view_gutter, dimension_spacing, projection]; sheets; views/<view> keys [sheet, place]; iso_scale_factor; Captions state actual scale; caption placement unavailable (#309); Spec: hole_table; sheet keys [table_columns, title]; notes; tables; Automatic tag order and block placement unavailable (#309); Spec: precision; features/<feature>/callouts/style; sheet/callouts/style; Keep measured values; wrap width unavailable (#309); Spec: feature_declarations; features/<feature> keys [reclassify, suppress, split, pattern]; Unrelated GD&T moves report gdt_position_changed; named support overrides unavailable (#309)",
+  "problems": {
+    "general_tolerance_missing": 1
+  },
+  "dimensions": [
+    {
+      "id": "d:envelope/od.diameter",
+      "label": "ø48",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "envelope",
+          "parameter": "od.diameter",
+          "value": 48.0
+        },
+        {
+          "feature": "f:turned_body:f0",
+          "parameter": "turned_body.diameter",
+          "value": 48.0
+        },
+        {
+          "feature": "f:turned_step:f7",
+          "parameter": "step.diameter",
+          "value": 48.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              53.0,
+              31.500000000000007
+            ],
+            [
+              55.7,
+              31.500000000000007
+            ]
+          ],
+          [
+            [
+              77.0,
+              31.500000000000007
+            ],
+            [
+              74.3,
+              31.500000000000007
+            ]
+          ]
+        ],
+        "label_at": [
+          62.312000000000005,
+          32.50000000000001
+        ],
+        "label_box": [
+          62.453,
+          32.38000000000001,
+          67.547,
+          34.63000000000001
+        ],
+        "lines": [
+          [
+            [
+              53.0,
+              40.50000000000001
+            ],
+            [
+              53.0,
+              29.500000000000007
+            ]
+          ],
+          [
+            [
+              77.0,
+              40.50000000000001
+            ],
+            [
+              77.0,
+              29.500000000000007
+            ]
+          ],
+          [
+            [
+              53.0,
+              31.500000000000007
+            ],
+            [
+              77.0,
+              31.500000000000007
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:envelope/height.length",
+      "label": "110",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "envelope",
+          "parameter": "height.length",
+          "value": 110.0
+        },
+        {
+          "feature": "f:turned_step:f8",
+          "parameter": "step_position.length",
+          "value": 110.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              115.0,
+              41.50000000000001
+            ],
+            [
+              115.0,
+              44.20000000000001
+            ]
+          ],
+          [
+            [
+              115.0,
+              96.5
+            ],
+            [
+              115.0,
+              93.8
+            ]
+          ]
+        ],
+        "label_at": [
+          114.0,
+          66.30449999999999
+        ],
+        "label_box": [
+          111.87,
+          66.4635,
+          114.036,
+          71.53649999999999
+        ],
+        "lines": [
+          [
+            [
+              78.0,
+              41.50000000000001
+            ],
+            [
+              117.0,
+              41.50000000000001
+            ]
+          ],
+          [
+            [
+              78.0,
+              96.5
+            ],
+            [
+              117.0,
+              96.5
+            ]
+          ],
+          [
+            [
+              115.0,
+              41.50000000000001
+            ],
+            [
+              115.0,
+              96.5
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:turned_step:f0/step.diameter",
+      "label": "ø24",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f0",
+          "parameter": "step.diameter",
+          "value": 24.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              59.0,
+              47.50000000000001
+            ],
+            [
+              56.3,
+              47.50000000000001
+            ]
+          ]
+        ],
+        "label_at": [
+          40.714,
+          46.45000000000001
+        ],
+        "label_box": [
+          40.855,
+          46.33000000000001,
+          46.0,
+          48.58000000000001
+        ],
+        "lines": [
+          [
+            [
+              59.0,
+              47.50000000000001
+            ],
+            [
+              50.0,
+              47.50000000000001
+            ]
+          ],
+          [
+            [
+              50.0,
+              47.50000000000001
+            ],
+            [
+              47.0,
+              47.50000000000001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:turned_step:f3/step.diameter",
+      "label": "ø32",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f3",
+          "parameter": "step.diameter",
+          "value": 32.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              73.0,
+              58.50000000000001
+            ],
+            [
+              75.7,
+              58.50000000000001
+            ]
+          ]
+        ],
+        "label_at": [
+          83.859,
+          57.45000000000001
+        ],
+        "label_box": [
+          84.0,
+          57.330000000000005,
+          89.07,
+          59.580000000000005
+        ],
+        "lines": [
+          [
+            [
+              73.0,
+              58.50000000000001
+            ],
+            [
+              80.0,
+              58.50000000000001
+            ]
+          ],
+          [
+            [
+              80.0,
+              58.50000000000001
+            ],
+            [
+              83.0,
+              58.50000000000001
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:turned_step:f8/step.diameter",
+      "label": "ø22",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f8",
+          "parameter": "step.diameter",
+          "value": 22.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              70.5,
+              91.5
+            ],
+            [
+              73.2,
+              91.5
+            ]
+          ]
+        ],
+        "label_at": [
+          83.859,
+          90.45
+        ],
+        "label_box": [
+          84.0,
+          90.33,
+          89.07,
+          92.58
+        ],
+        "lines": [
+          [
+            [
+              70.5,
+              91.5
+            ],
+            [
+              80.0,
+              91.5
+            ]
+          ],
+          [
+            [
+              80.0,
+              91.5
+            ],
+            [
+              83.0,
+              91.5
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:turned_step:f11/step.diameter",
+      "label": "ø36",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f11",
+          "parameter": "step.diameter",
+          "value": 36.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              74.0,
+              79.0
+            ],
+            [
+              76.7,
+              79.0
+            ]
+          ]
+        ],
+        "label_at": [
+          83.859,
+          77.95
+        ],
+        "label_box": [
+          84.0,
+          77.83,
+          89.067,
+          80.08
+        ],
+        "lines": [
+          [
+            [
+              74.0,
+              79.0
+            ],
+            [
+              80.0,
+              79.0
+            ]
+          ],
+          [
+            [
+              80.0,
+              79.0
+            ],
+            [
+              83.0,
+              79.0
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:turned_step:f0/step.length",
+      "label": "24",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f0",
+          "parameter": "step.length",
+          "value": 24.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              87.0,
+              41.50000000000001
+            ],
+            [
+              87.0,
+              44.20000000000001
+            ]
+          ],
+          [
+            [
+              87.0,
+              53.50000000000001
+            ],
+            [
+              87.0,
+              50.800000000000004
+            ]
+          ]
+        ],
+        "label_at": [
+          86.0,
+          45.65950000000001
+        ],
+        "label_box": [
+          83.87,
+          45.85450000000001,
+          86.0,
+          49.145500000000006
+        ],
+        "lines": [
+          [
+            [
+              78.0,
+              41.50000000000001
+            ],
+            [
+              89.0,
+              41.50000000000001
+            ]
+          ],
+          [
+            [
+              78.0,
+              53.50000000000001
+            ],
+            [
+              89.0,
+              53.50000000000001
+            ]
+          ],
+          [
+            [
+              87.0,
+              41.50000000000001
+            ],
+            [
+              87.0,
+              53.50000000000001
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:turned_step:f3/step_position.length",
+      "label": "44",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f3",
+          "parameter": "step_position.length",
+          "value": 44.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              94.0,
+              41.50000000000001
+            ],
+            [
+              94.0,
+              44.20000000000001
+            ]
+          ],
+          [
+            [
+              94.0,
+              63.50000000000001
+            ],
+            [
+              94.0,
+              60.800000000000004
+            ]
+          ]
+        ],
+        "label_at": [
+          93.0,
+          50.70600000000001
+        ],
+        "label_box": [
+          90.906,
+          50.80800000000001,
+          93.0,
+          54.192000000000014
+        ],
+        "lines": [
+          [
+            [
+              78.0,
+              41.50000000000001
+            ],
+            [
+              96.0,
+              41.50000000000001
+            ]
+          ],
+          [
+            [
+              78.0,
+              63.50000000000001
+            ],
+            [
+              96.0,
+              63.50000000000001
+            ]
+          ],
+          [
+            [
+              94.0,
+              41.50000000000001
+            ],
+            [
+              94.0,
+              63.50000000000001
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:turned_step:f7/step_position.length",
+      "label": "60",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f7",
+          "parameter": "step_position.length",
+          "value": 60.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              101.0,
+              41.50000000000001
+            ],
+            [
+              101.0,
+              44.20000000000001
+            ]
+          ],
+          [
+            [
+              101.0,
+              71.5
+            ],
+            [
+              101.0,
+              68.8
+            ]
+          ]
+        ],
+        "label_at": [
+          100.0,
+          54.68800000000001
+        ],
+        "label_box": [
+          97.87,
+          54.88,
+          100.036,
+          58.12000000000001
+        ],
+        "lines": [
+          [
+            [
+              78.0,
+              41.50000000000001
+            ],
+            [
+              103.0,
+              41.50000000000001
+            ]
+          ],
+          [
+            [
+              78.0,
+              71.5
+            ],
+            [
+              103.0,
+              71.5
+            ]
+          ],
+          [
+            [
+              101.0,
+              41.50000000000001
+            ],
+            [
+              101.0,
+              71.5
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:turned_step:f11/step_position.length",
+      "label": "90",
+      "view": "v:front",
+      "measurements": [
+        {
+          "feature": "f:turned_step:f11",
+          "parameter": "step_position.length",
+          "value": 90.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              108.0,
+              41.50000000000001
+            ],
+            [
+              108.0,
+              44.20000000000001
+            ]
+          ],
+          [
+            [
+              108.0,
+              86.5
+            ],
+            [
+              108.0,
+              83.8
+            ]
+          ]
+        ],
+        "label_at": [
+          107.0,
+          62.18800000000001
+        ],
+        "label_box": [
+          104.87,
+          62.38,
+          107.036,
+          65.62
+        ],
+        "lines": [
+          [
+            [
+              78.0,
+              41.50000000000001
+            ],
+            [
+              110.0,
+              41.50000000000001
+            ]
+          ],
+          [
+            [
+              78.0,
+              86.5
+            ],
+            [
+              110.0,
+              86.5
+            ]
+          ],
+          [
+            [
+              108.0,
+              41.50000000000001
+            ],
+            [
+              108.0,
+              86.5
+            ]
+          ]
+        ],
+        "rotation": 90.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    },
+    {
+      "id": "d:f:hole:f4/bore.diameter",
+      "label": "⌀12 THRU",
+      "view": "v:plan",
+      "measurements": [
+        {
+          "feature": "f:hole:f4",
+          "parameter": "bore.diameter",
+          "value": 12.0
+        }
+      ],
+      "placed": {
+        "arrows": [
+          [
+            [
+              67.97368370204791,
+              156.8964911602731
+            ],
+            [
+              70.64999903389102,
+              157.25333320451884
+            ]
+          ]
+        ],
+        "label_at": [
+          83.259,
+          157.45000000000002
+        ],
+        "label_box": [
+          84.0,
+          157.33,
+          99.519,
+          159.58
+        ],
+        "lines": [
+          [
+            [
+              67.97368370204791,
+              156.8964911602731
+            ],
+            [
+              80.0,
+              158.50000000000003
+            ]
+          ],
+          [
+            [
+              80.0,
+              158.50000000000003
+            ],
+            [
+              83.0,
+              158.50000000000003
+            ]
+          ]
+        ],
+        "rotation": 0.0
+      },
+      "state": {
+        "kind": "shown"
+      }
+    }
+  ]
+}

@@ -1,16 +1,16 @@
 # STEP 批量制图与审图工作台
 
-**默认使用 NX 7.5 R4**　[复合孔槽板单页图](cases/nx75-direct/flange/drawing.pdf) · [自建 STEP](cases/nx75-direct/flange.step) · [复建证据和制图依据](cases/nx75-direct/README.md) · [部署和排查](docs/nx75-pipeline-handoff.md)
+**默认使用 NX 7.5 R5**　[双面孔槽板单页图](cases/nx75-direct/advanced/drawing.pdf) · [空间异形板](cases/nx75-direct/prism/drawing.pdf) · [阶梯空心轴](cases/nx75-direct/shaft/drawing.pdf) · [自建 STEP](cases/nx75-direct/advanced.step) · [复建证据和制图依据](cases/nx75-direct/README.md) · [部署和排查](docs/nx75-pipeline-handoff.md)
 
-工作台上传 STEP/STP、批处理、重新出图与新计划任务默认使用 `nx75-gb-20261214-r4`。尺寸标在相应视图、剖视或放大图上。优先单页，保留必要分图。复杂模型可能只生成注明范围的审阅图，证据不足时拒绝出图。所有 NX 图纸保留设计确认状态。
+工作台上传 STEP/STP、批处理、重新出图与新计划任务默认使用 `nx75-gb-20261214-r5`。尺寸标在相应视图、剖视或放大图上。优先单页，保留必要分图。复杂模型可能只生成注明范围的审阅图，证据不足时拒绝出图。所有 NX 图纸保留设计确认状态。
 
-在已按[交接文档](docs/nx75-pipeline-handoff.md#新机器准备)配置 NX 的 Windows 工作区执行。打开[本机工作台](http://127.0.0.1:8776/#parts)，在“采集与转换”上传模型，在审图页下载 PDF、原生 PRT 和全部 DXF。管夹精确复建需同时使用 PDF 附件里的原大曲线和图示宽度。
+在已按[交接文档](docs/nx75-pipeline-handoff.md#新机器准备)配置 NX 的 Windows 工作区执行。打开[本机工作台](http://127.0.0.1:8777/#parts)，在“采集与转换”上传模型，在审图页下载 PDF、原生 PRT 和全部 DXF。管夹精确复建需同时使用 PDF 附件里的原大曲线和图示宽度。
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
-& $py pipeline.py run --work-dir .pipeline/nx-r4/platform --local-file cases/nx75-direct/flange.step --convert-count 1
-& $py pipeline.py verify --work-dir .pipeline/nx-r4/platform
-& $py pipeline.py serve --work-dir .pipeline/nx-r4/platform --port 8776
+& $py pipeline.py run --work-dir .pipeline/nx-r5/platform --local-file cases/nx75-direct/advanced.step --convert-count 1
+& $py pipeline.py verify --work-dir .pipeline/nx-r5/platform
+& $py pipeline.py serve --work-dir .pipeline/nx-r5/platform --port 8777
 ```
 
 历史图版均保留。子命令后可传 `--engine interx` 或将进程变量 `CAD_DRAWING_ENGINE` 设为 `interx` 以使用旧版。[interX 对照](docs/kp08-interx-handoff.md) · [KP08 两页装配图](cases/kp08-nx75-r2/drawing/drawing.pdf) · [KP08 设计待确认项](cases/kp08-nx75-r2/README.md)

@@ -1,6 +1,7 @@
-"""Independent OCCT reconstruction of world-aligned R4 plates, in millimetres."""
+"""Independent OCCT reconstruction of machined plates in mm."""
 
-from math import hypot, isfinite
+from itertools import combinations
+from math import dist, hypot, isfinite, pi
 from pathlib import Path
 
 from OCP.Bnd import Bnd_Box
@@ -11,12 +12,14 @@ from OCP.BRepBndLib import BRepBndLib
 from OCP.BRepBuilderAPI import (
     BRepBuilderAPI_MakeEdge,
     BRepBuilderAPI_MakeFace,
+    BRepBuilderAPI_MakePolygon,
     BRepBuilderAPI_MakeWire,
 )
 from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.BRepGProp import BRepGProp
 from OCP.BRepPrimAPI import (
     BRepPrimAPI_MakeBox,
+    BRepPrimAPI_MakeCone,
     BRepPrimAPI_MakeCylinder,
     BRepPrimAPI_MakePrism,
 )
@@ -55,6 +58,36 @@ def fixture_spec() -> dict:
         "size": [160, 100, 16],
         "holes": holes,
         "slots": [{"a": [110, 50], "b": [128, 50], "width": 12}],
+    }
+
+
+def advanced_spec() -> dict:
+    """Two opposed pairs of equal profiles, with four equal-width slots."""
+    holes = []
+    for y, recess_side, blind_side in ((24, "bottom", "top"), (136, "top", "bottom")):
+        holes.extend(
+            [
+                {
+                    "x": 24,
+                    "y": y,
+                    "diameter": 10,
+                    "depth": 20,
+                    "side": recess_side,
+                    "cbore": {"diameter": 18, "depth": 7},
+                },
+                {"x": 216, "y": y, "diameter": 12, "depth": 11, "side": blind_side},
+            ]
+        )
+    holes.insert(2, {"x": 120, "y": 80, "diameter": 24, "depth": 20, "side": "top"})
+    return {
+        "size": [240, 160, 20],
+        "holes": holes,
+        "slots": [
+            {"a": [24, 60], "b": [24, 100], "width": 12},
+            {"a": [216, 60], "b": [216, 100], "width": 12},
+            {"a": [64, 80], "b": [96, 80], "width": 12},
+            {"a": [144, 80], "b": [176, 80], "width": 12},
+        ],
     }
 
 
@@ -159,6 +192,16 @@ def _validate_spec(spec):
                 )
             diameter = outer
         check_inside(x, y, diameter)
+    # Two facing flat bottoms that just meet lose their web with zero
+    # volumetric overlap, so the removal-volume check alone cannot catch it.
+    for a, b in combinations(spec["holes"], 2):
+        if (
+            a["side"] != b["side"]
+            and a["depth"] + b["depth"] >= thickness
+            and hypot(a["x"] - b["x"], a["y"] - b["y"])
+            <= (a["diameter"] + b["diameter"]) / 2
+        ):
+            raise ValueError("Opposing holes meet or overlap")
     for slot in spec["slots"]:
         a = _dimensions(slot.get("a"), 2, "slot start")
         b = _dimensions(slot.get("b"), 2, "slot end")
@@ -196,20 +239,49 @@ def _rebuild(spec):
     _validate_spec(spec)
     length, width, thickness = spec["size"]
     body = BRepPrimAPI_MakeBox(length, width, thickness).Shape()
+    # A partially overlapping tool can still make a valid solid. Check the
+    # full removal of every displayed feature, including the annular step.
+    expected = length * width * thickness
+    if "loop" in spec:
+        from .block import outline_area
+
+        wire = BRepBuilderAPI_MakePolygon()
+        for x, y in spec["loop"]:
+            wire.Add(gp_Pnt(x, y, 0))
+        wire.Close()
+        face = BRepBuilderAPI_MakeFace(wire.Wire()).Face()
+        body = BRepPrimAPI_MakePrism(face, gp_Vec(0, 0, thickness)).Shape()
+        expected = outline_area(spec["loop"]) * thickness
     for hole in spec["holes"]:
         top = hole["side"] == "top"
         start = gp_Pnt(hole["x"], hole["y"], thickness + 1 if top else -1)
         axis = gp_Ax2(start, gp_Dir(0, 0, -1 if top else 1))
         # Both depths are measured from the same face. Only break through
         # the far face when the displayed depth equals the plate thickness.
+        inner = 0
         for bore in (hole, hole.get("cbore")):
             if bore is not None:
                 depth = bore["depth"]
                 height = depth + (2 if depth == thickness else 1)
-                tool = BRepPrimAPI_MakeCylinder(axis, bore["diameter"] / 2, height)
+                radius = bore["diameter"] / 2
+                tool = BRepPrimAPI_MakeCylinder(axis, radius, height)
                 body = _cut(body, tool.Shape())
+                expected -= pi * (radius**2 - inner**2) * depth
+                inner = radius
+        for side, c in hole.get("bevel", {}).items():
+            z, sign = (thickness, -1) if side == "top" else (0, 1)
+            axis = gp_Ax2(gp_Pnt(hole["x"], hole["y"], z), gp_Dir(0, 0, sign))
+            tool = BRepPrimAPI_MakeCone(axis, inner + c, inner, c).Shape()
+            body = _cut(body, tool)
+            expected -= pi * c * c * (inner + c / 3)
     for slot in spec["slots"]:
         body = _cut(body, _slot_tool(slot["a"], slot["b"], slot["width"], thickness))
+        span = slot["width"]
+        expected -= thickness * (
+            dist(slot["a"], slot["b"]) * span + pi * (span / 2) ** 2
+        )
+    if abs(_volume(body) - expected) > VOLUME_TOL_MM3:
+        raise ValueError("Overlapping features or incomplete plate cuts")
     return body
 
 
@@ -226,6 +298,11 @@ def _write_step(target, solid):
 def fixture(target: Path) -> None:
     """Generate the main R4 test flange at the world origin."""
     _write_step(target, _rebuild(fixture_spec()))
+
+
+def advanced_fixture(target: Path) -> None:
+    """Export the two-sided regression plate without altering the R4 fixture."""
+    _write_step(target, _rebuild(advanced_spec()))
 
 
 def _read_step(source):
@@ -247,8 +324,8 @@ def _difference_volume(left, right):
 def verify(source: Path, spec: dict, output: Path | None = None) -> dict:
     """Rebuild from displayed mm dimensions and prove equality or raise ValueError.
 
-    The only placement datum is the source bounding box minimum. XY coordinates
-    are local to that corner. Both bore depths start at the nominated Z face.
+    XY coordinates use the stock frame or, for legacy plates, the bounding
+    box minimum. Both bore depths start at the nominated local Z face.
     On success, return volumes in mm³ and optionally write the aligned plate
     to the given STEP path (or rebuilt.step in an existing directory).
     """
@@ -257,7 +334,16 @@ def verify(source: Path, spec: dict, output: Path | None = None) -> dict:
     box = Bnd_Box()
     BRepBndLib.AddOptimal_s(original, box, False, False)
     translation = gp_Trsf()
-    translation.SetTranslation(gp_Vec(*box.Get()[:3]))
+    if frame := spec.get("frame"):
+        translation.SetValues(
+            *(
+                v
+                for row in zip(*frame["axes"], frame["origin"], strict=True)
+                for v in row
+            )
+        )
+    else:
+        translation.SetTranslation(gp_Vec(*box.Get()[:3]))
     rebuilt = rebuilt.Moved(TopLoc_Location(translation))
     if not all(BRepAlgoAPI_Check(s).IsValid() for s in (original, rebuilt)):
         raise ValueError("Invalid solid for Boolean comparison")

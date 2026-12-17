@@ -10,8 +10,9 @@ from simplecadapi._cpp._native import _occt as occ
 from simplecadapi.kernel.ocp_mesh import tessellate_face
 
 from case_tools.compare_step import read_step
-from case_tools.model import indexed
+from case_tools.model import bounds, indexed
 
+from .. import NX_R8, NX_R9, NX_RECIPE, nx_links, nx_reverse
 from ..storage import atomic_json, digest
 from .library import NEMA, fingerprint, read
 
@@ -48,20 +49,128 @@ LABELS = dict(
 )
 
 
+def linked_nx(rev):
+    return bool(
+        rev.upstream_manifest
+        and rev.upstream_manifest["recipe"] in (NX_R8, NX_R9, NX_RECIPE)
+    )
+
+
+def geometry_review(rev):
+    """Recompute the reverse index for old drawings without changing their receipts."""
+    step, native, intent = [
+        read(rev.upstream_asset(k + ".json")) for k in ("step", "nx-check", "intent")
+    ]
+    if step["source_sha256"] != rev.sha:
+        raise ValueError("图版和源几何不一致")
+    links = nx_links.build(step, native, intent)
+    graph = read(rev.upstream_asset("feature-graph.json"))
+    if rev.upstream_manifest["recipe"] in (NX_R9, NX_RECIPE) and links != graph.get(
+        "annotation_links"
+    ):
+        raise ValueError("图版标注关联已改变")
+    anchors = nx_links.paper_anchors(step, native)
+    q = read(rev.upstream_asset("quiddity.json"))
+    reverse = nx_reverse.build(step, q, intent, native, links)
+    if rev.upstream_manifest["recipe"] == NX_RECIPE and reverse != graph.get("reverse"):
+        raise ValueError("图版反查依据已改变")
+    screen = step.get("interference")
+    reverse.update(
+        assembly=step["solids"] > 1,
+        pairs=screen["pairs"] if screen else None,
+        overlaps=screen["overlaps"] if screen else [],
+        archived=rev.upstream_manifest["recipe"] == NX_RECIPE,
+    )
+    rows = [dict(row, anchors=anchors.get(row["id"], [])) for row in links["rows"]]
+    return dict(rows=rows, reverse=reverse)
+
+
+def annotation_rows(rev):
+    return geometry_review(rev)["rows"]
+
+
+def review_targets(reverse):
+    return (
+        {"drawing"}
+        | {item["id"] for kind in ("faces", "holes") for item in reverse[kind]}
+        | {f"pair-{i}" for i in range(len(reverse["overlaps"]))}
+    )
+
+
+def source_faces(shape, topology):
+    """Cross-check solid-local occurrence keys against the geometry actually tessellated."""
+    global_faces = occ.TopTools_IndexedMapOfShape()
+    occ.TopExp.MapShapes_s(shape, occ.TopAbs_FACE, global_faces)
+    mapping = {}
+    solids = occ.TopExp_Explorer(shape, occ.TopAbs_SOLID)
+    body = 0
+    count = 0
+    for_body = {f["id"]: f for f in topology["faces"]}
+    while solids.More():
+        body += 1
+        for local, face in enumerate(indexed(solids.Current(), occ.TopAbs_FACE), 1):
+            name = f"B{body}.F{local}"
+            expected = for_body.get(name)
+            index = global_faces.FindIndex(face)
+            if (
+                not index
+                or not expected
+                or math.dist(bounds(face), expected["bounds_mm"]) > 1e-4
+            ):
+                raise ValueError("STEP 预览面与源几何不一致")
+            props = occ.GProp_GProps()
+            occ.BRepGProp.SurfaceProperties_s(face, props, 1e-8)
+            if math.dist(
+                props.CentreOfMass().Coord(), expected["centroid_mm"]
+            ) > 1e-4 or not math.isclose(
+                props.Mass(), expected["area_mm2"], abs_tol=1e-5, rel_tol=1e-8
+            ):
+                raise ValueError("STEP 预览面的面积或形心不一致")
+            mapping.setdefault(index, []).append(name)
+            count += 1
+        solids.Next()
+    if count != len(for_body):
+        raise ValueError("STEP 预览缺少源几何面")
+    return mapping
+
+
 def triangulation(lib, rev):
     target = lib.home / "meshes" / (rev.sha + ".json")
+    linked = linked_nx(rev)
+    if linked:
+        if digest(rev.step) != rev.sha:
+            raise ValueError("预览源件已改变")
+        step = read(rev.upstream_asset("step.json"))
+        if step["source_sha256"] != rev.sha:
+            raise ValueError("模型与图版不匹配")
+        topology = step["topology"]
+        binding = fingerprint(topology)
     if target.is_file():
-        return target
-    if digest(rev.step) != rev.sha:
+        if not linked:
+            return target
+        cache = read(target)
+        if cache.get("topology") == binding and cache.get("sha") == rev.sha:
+            return target
+    if not linked and digest(rev.step) != rev.sha:
         raise ValueError("源件 SHA-256 冲突")
     shape = read_step(rev.step)
+    ids = source_faces(shape, topology) if linked else {}
     faces = []
     for i, f in enumerate(indexed(shape, occ.TopAbs_FACE), 1):
         vertices, triangles = tessellate_face(occ.TopoDS.Face_s(f), 0.12, 0.15)
         faces.append(
-            dict(id=i, v=[round(x, 5) for p in vertices for x in p], t=[x for tri in triangles for x in tri])
+            dict(
+                id=i,
+                v=[round(x, 5) for p in vertices for x in p],
+                t=[x for tri in triangles for x in tri],
+            )
         )
-    atomic_json(target, dict(sha=rev.sha, faces=faces))
+        if linked:
+            faces[-1]["source_faces"] = ids.get(i, [])
+    atomic_json(
+        target,
+        {"sha": rev.sha, "faces": faces, "topology": binding if linked else None},
+    )
     return target
 
 
@@ -88,7 +197,10 @@ def marks(doc, handles, boxes):
             continue
         low, high = ext.extmin, ext.extmax
         for page, (x, y, w, h) in enumerate(boxes, 1):
-            if x <= (low.x + high.x) / 2 <= x + w and y <= (low.y + high.y) / 2 <= y + h:
+            if (
+                x <= (low.x + high.x) / 2 <= x + w
+                and y <= (low.y + high.y) / 2 <= y + h
+            ):
                 result.append(
                     dict(
                         page=page,
@@ -134,31 +246,56 @@ def inspect(rev):
     if rev.upstream_manifest:
         report = rev.upstream_report()
         manifest = rev.upstream_manifest
-        return dict(policy=manifest["template"], binding=fingerprint(manifest),
-                    dxf_sha256=manifest["files"]["drawing.dxf"]["sha256"], facts=rev.model_facts(),
-                    upstream_review=report, issues=[i["message"] for i in report["issues"]],
-                    rows=[], covered=None, total=None)
+        return dict(
+            policy=manifest["template"],
+            binding=fingerprint(manifest),
+            dxf_sha256=manifest["files"]["drawing.dxf"]["sha256"],
+            facts=rev.model_facts(),
+            upstream_review=report,
+            issues=[i["message"] for i in report["issues"]],
+            rows=[],
+            covered=None,
+            total=None,
+        )
     if rev.benchmark:
         from ..storage import check_drawing
+
         folder = rev.dxf.parent
         manifest = check_drawing(folder, rev.sha, read(rev.manifest)["recipe"])
-        numeric = read(folder/"numeric-review.json")
+        numeric = read(folder / "numeric-review.json")
         signature = fingerprint(manifest)
-        return dict(dxf_sha256=manifest["files"]["drawing.dxf"]["sha256"],binding=signature,
-                    dimension_digest=fingerprint(numeric["rows"]),format_digest=fingerprint(numeric["pages"]),
-                    geometry_report=numeric,format_report={"pages":numeric["pages"]},rows=numeric["rows"],
-                    issues=numeric["issues"],covered=numeric["covered"],total=numeric["total"],
-                    policy=manifest["template"],facts=read(rev.facts))
+        return dict(
+            dxf_sha256=manifest["files"]["drawing.dxf"]["sha256"],
+            binding=signature,
+            dimension_digest=fingerprint(numeric["rows"]),
+            format_digest=fingerprint(numeric["pages"]),
+            geometry_report=numeric,
+            format_report={"pages": numeric["pages"]},
+            rows=numeric["rows"],
+            issues=numeric["issues"],
+            covered=numeric["covered"],
+            total=numeric["total"],
+            policy=manifest["template"],
+            facts=read(rev.facts),
+        )
     files = list(rev.assets().values()) + [rev.facts]
     if rev.manifest:
         files.append(rev.manifest)
     if rev.evidence:
         files += [
             rev.evidence / f
-            for f in ("drawing-review.json", "format-review.json", "legacy-review.json", "catalog.json")
+            for f in (
+                "drawing-review.json",
+                "format-review.json",
+                "legacy-review.json",
+                "catalog.json",
+            )
             if (rev.evidence / f).is_file()
         ]
-    signature = tuple((str(p), p.stat().st_mtime_ns, p.stat().st_ctime_ns, p.stat().st_size) for p in files)
+    signature = tuple(
+        (str(p), p.stat().st_mtime_ns, p.stat().st_ctime_ns, p.stat().st_size)
+        for p in files
+    )
     return _inspect(
         rev.id,
         rev.sha,
@@ -185,8 +322,13 @@ def geometry_issues(rev, report):
         return [*issues, "标准 STEP 摘要不符"]
     if rev.benchmark:
         from ..drawing_checks import check_documents
+
         facts = report["facts"]
-        if facts.get("drawing_format") and not facts.get("master") and facts["documents"][0].get("part_name") != rev.name:
+        if (
+            facts.get("drawing_format")
+            and not facts.get("master")
+            and facts["documents"][0].get("part_name") != rev.name
+        ):
             issues.append("图纸标题栏名称与所选零件不符")
         reopened = check_documents(rev.dxf.parent, facts, source=rev.step)
         issues.extend(reopened["issues"])
@@ -194,9 +336,11 @@ def geometry_issues(rev, report):
             issues.extend(r["label"] for r in reopened["rows"] if r["issues"])
         if facts.get("drawing_format") and not facts.get("master"):
             from .contours import benchmark_contours
+
             issues.extend(benchmark_contours(rev.step, rev.dxf.parent, facts)["issues"])
     else:
         from .contours import compare
+
         if not compare(rev)["passed"]:
             issues.append("STEP 重新投影发现图纸轮廓冲突")
     return list(dict.fromkeys(issues))
@@ -213,13 +357,18 @@ def _inspect(rev_id, sha, version, dxf, model, evidence, pages, expected, signat
     if expected.get("drawing.dxf") != actual:
         problems.append("DXF 摘要与附件清单冲突")
     if (
-        len([k for k in expected if k.startswith("sheet-") and k.endswith(".png")]) != len(pages)
+        len([k for k in expected if k.startswith("sheet-") and k.endswith(".png")])
+        != len(pages)
         and version != "01"
     ):
         problems.append("渲染页数与图版清单冲突")
     for p in (
         model,
-        *(Path(item[0]) for item in signature if item[0].endswith((".pdf", "-review.json", "catalog.json"))),
+        *(
+            Path(item[0])
+            for item in signature
+            if item[0].endswith((".pdf", "-review.json", "catalog.json"))
+        ),
     ):
         if p.name in expected and digest(p) != expected[p.name]:
             problems.append(p.name + " 摘要与产物清单冲突")
@@ -239,11 +388,17 @@ def _inspect(rev_id, sha, version, dxf, model, evidence, pages, expected, signat
         if layout.name == "Model":
             continue
         fmt["pages"].append(
-            {"layout": layout.name, "paper_mm": [layout.dxf.paper_width, layout.dxf.paper_height]}
+            {
+                "layout": layout.name,
+                "paper_mm": [layout.dxf.paper_width, layout.dxf.paper_height],
+            }
         )
     if sha == NEMA:
         catalog = read(evidence / "catalog.json")
-        dim = read(evidence / ("legacy-review.json" if version == "01" else "drawing-review.json"))
+        dim = read(
+            evidence
+            / ("legacy-review.json" if version == "01" else "drawing-review.json")
+        )
         if dim["dxf_sha256"] != actual or dim["model_sha256"] != sha:
             problems.append("尺寸报告引用了其他图版或源件")
         if dim.get("canonical_catalog_sha256") != fingerprint(catalog):
@@ -260,7 +415,9 @@ def _inspect(rev_id, sha, version, dxf, model, evidence, pages, expected, signat
     else:
         b = facts["bounds_mm"]
         for item, (key, axis) in zip(
-            facts["dimensions"], (("width", 0), ("height", 2), ("depth", 1)), strict=True
+            facts["dimensions"],
+            (("width", 0), ("height", 2), ("depth", 1)),
+            strict=True,
         ):
             handle = item["handle"]
             e = doc.entitydb.get(handle)
@@ -279,7 +436,8 @@ def _inspect(rev_id, sha, version, dxf, model, evidence, pages, expected, signat
             )
             try:
                 display_ok = (
-                    len(visible_text) == 1 and abs(float(visible_text[0].replace(",", ".")) - nominal) < 0.01
+                    len(visible_text) == 1
+                    and abs(float(visible_text[0].replace(",", ".")) - nominal) < 0.01
                 )
             except ValueError:
                 display_ok = False
@@ -289,7 +447,8 @@ def _inspect(rev_id, sha, version, dxf, model, evidence, pages, expected, signat
                 and e.dxf.text in ("<>", "")
                 and display_ok
                 and all(
-                    math.dist(p, list(q)[:2]) < 0.01 for p, q in zip(points, [e.dxf.defpoint2, e.dxf.defpoint3])
+                    math.dist(p, list(q)[:2]) < 0.01
+                    for p, q in zip(points, [e.dxf.defpoint2, e.dxf.defpoint3])
                 )
             )
             rows.append(
@@ -326,7 +485,11 @@ def _inspect(rev_id, sha, version, dxf, model, evidence, pages, expected, signat
                 wall["axis"],
                 *[
                     f"{v:.3f}".rstrip("0").rstrip(".")
-                    for v in (*wall["center_uv_mm"], wall["diameter_mm"], *wall["axial_interval_mm"])
+                    for v in (
+                        *wall["center_uv_mm"],
+                        wall["diameter_mm"],
+                        *wall["axial_interval_mm"],
+                    )
                 ],
             ]
             handles, issues = [], []
@@ -335,7 +498,8 @@ def _inspect(rev_id, sha, version, dxf, model, evidence, pages, expected, signat
                     (
                         e
                         for e in all_text
-                        if abs(e.dxf.insert.x - (x + col * s)) < 0.01 and abs(e.dxf.insert.y - y) < 0.01
+                        if abs(e.dxf.insert.x - (x + col * s)) < 0.01
+                        and abs(e.dxf.insert.y - y) < 0.01
                     ),
                     None,
                 )
@@ -370,7 +534,11 @@ def _inspect(rev_id, sha, version, dxf, model, evidence, pages, expected, signat
             rows.append(
                 dict(
                     id="feature-" + row["handle"],
-                    label={"plane": "基准平面", "slot": "长圆槽", "outer cylinder": "轴段"}[row["kind"]]
+                    label={
+                        "plane": "基准平面",
+                        "slot": "长圆槽",
+                        "outer cylinder": "轴段",
+                    }[row["kind"]]
                     + " · "
                     + row["axis"],
                     expected=row["values"][-1],
@@ -391,25 +559,33 @@ def _inspect(rev_id, sha, version, dxf, model, evidence, pages, expected, signat
         for i, p in enumerate(fmt["pages"]):
             x, y, w, h = boxes[i] if i < len(boxes) else (0, 0, 0, 0)
             vp = [
-                v for v in doc.layouts.get(p["layout"]).query("VIEWPORT") if v.dxf.id > 1 and v.dxf.status > 0
+                v
+                for v in doc.layouts.get(p["layout"]).query("VIEWPORT")
+                if v.dxf.id > 1 and v.dxf.status > 0
             ]
             if (
                 len(vp) != 1
-                or math.dist(tuple(vp[0].dxf.view_center_point)[:2], (x + w / 2, y + h / 2)) > 0.01
+                or math.dist(
+                    tuple(vp[0].dxf.view_center_point)[:2], (x + w / 2, y + h / 2)
+                )
+                > 0.01
                 or abs(vp[0].dxf.view_height - 209 * w / 297) > 0.01
             ):
                 problems.append(p["layout"] + " 视口中心或打印比例冲突")
         for e in doc.modelspace().query("TEXT"):
             ext = bbox.extents([e])
             if ext.has_data and not any(
-                x <= ext.extmin.x <= ext.extmax.x <= x + w and y <= ext.extmin.y <= ext.extmax.y <= y + h
+                x <= ext.extmin.x <= ext.extmax.x <= x + w
+                and y <= ext.extmin.y <= ext.extmax.y <= y + h
                 for x, y, w, h in boxes
             ):
                 problems.append(f"文字 #{e.dxf.handle} 超出打印区域")
         dim = {"dxf_sha256": actual, "model_sha256": sha, "items": rows}
         policy = "third-angle-a4"
     fmt_hash, dim_hash = fingerprint(fmt), fingerprint(dim)
-    binding = fingerprint([sha, actual, dim_hash, fmt_hash, [(p.name, digest(p)) for p in pages]])
+    binding = fingerprint(
+        [sha, actual, dim_hash, fmt_hash, [(p.name, digest(p)) for p in pages]]
+    )
     return dict(
         dxf_sha256=actual,
         binding=binding,

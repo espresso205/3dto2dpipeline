@@ -1,0 +1,26 @@
+{
+  "part_name": "prism",
+  "source_sha256": "01e5ad2341fc1a607bcae4c805cde85fd5d49f360b21b79e5aa3f2ce5ce4f898",
+  "bounds_mm": [
+    -9.76,
+    -9.32,
+    23.0,
+    91.76,
+    108.28,
+    75.8
+  ],
+  "solids": 1,
+  "documents": [
+    {
+      "number": "PROFILE",
+      "part_name": "prism",
+      "pages": [
+        "sheet-1.png"
+      ],
+      "preview": "sheet-1.png",
+      "pdf": "sheet-1.pdf",
+      "svg": "sheet-1.svg",
+      "dxf": "sheet-1.dxf"
+    }
+  ]
+}

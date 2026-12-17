@@ -1,0 +1,26 @@
+{
+  "part_name": "advanced",
+  "source_sha256": "6959fa4957ab05abb555d7a5d3351793a4b2e4e2213e706f75c0964598adec86",
+  "bounds_mm": [
+    0.0,
+    0.0,
+    0.0,
+    240.0,
+    160.0,
+    20.0
+  ],
+  "solids": 1,
+  "documents": [
+    {
+      "number": "PLATE",
+      "part_name": "advanced",
+      "pages": [
+        "sheet-1.png"
+      ],
+      "preview": "sheet-1.png",
+      "pdf": "sheet-1.pdf",
+      "svg": "sheet-1.svg",
+      "dxf": "sheet-1.dxf"
+    }
+  ]
+}

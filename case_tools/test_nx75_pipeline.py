@@ -32,6 +32,29 @@ OCCT = CASES / "nx75-occt-plate"
 
 
 class NX75Drawing(unittest.TestCase):
+    def test_tall_assembly_enlarged_with_isometric_and_three_dimensions(self):
+        from case_tools.nx75_demo import envelope
+
+        step = dict(solids=2, bbox_mm=[0, 0, 0, 78, 158, 383], source_sha256="a" * 64)
+        bodies = [
+            dict(body_index=i, exact_bbox_mm=[0, 0, lo, 78, 158, hi],
+                 edges=[dict(kind="Linear", index=0, journal_id=str(i),
+                             a=[0, 0, lo], b=[78, 158, hi])])
+            for i, (lo, hi) in enumerate(((0, 90), (90, 383)))
+        ]
+        sheet = envelope.plan(step, bodies)
+        self.assertEqual(sheet["scale_denominator"], 2)
+        self.assertEqual([v["id"] for v in sheet["views"]], ["FRONT", "TOP", "LEFT", "ISO"])
+        self.assertEqual([d["expected_mm"] for d in sheet["dimensions"]], [78, 158, 383])
+        self.assertEqual(sheet["height_mm"], 420)
+
+    def test_assembly_planner_keeps_feature_recognition_for_certified_routes(self):
+        from cad_pipeline import nx75
+
+        self.assertTrue(nx75.overview_only(dict(solids=25)))
+        for s in (dict(solids=1), dict(solids=2, clamp={}), None):
+            self.assertFalse(nx75.overview_only(s))
+
     def test_cylindrical_segments_require_matching_direction_and_depth(self):
         from case_tools.nx75_demo.envelope import bore_schedule
 

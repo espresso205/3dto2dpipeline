@@ -1,0 +1,399 @@
+{
+  "schema": "nx75-intent/1",
+  "source_sha256": "75d5f66229fff5f373beec5bdea2bc4bcc662d57939d9312f69c2fc3ca64f014",
+  "route": "nx75-stepped-shaft",
+  "face_count": 12,
+  "features": [
+    {
+      "id": "JOURNAL1",
+      "label": "轴段",
+      "faces": [
+        "B1.F1"
+      ],
+      "requires": [
+        "J1_D",
+        "J1_L"
+      ]
+    },
+    {
+      "id": "JOURNAL2",
+      "label": "轴段",
+      "faces": [
+        "B1.F4"
+      ],
+      "requires": [
+        "J2_D",
+        "J2_L"
+      ]
+    },
+    {
+      "id": "JOURNAL3",
+      "label": "轴段",
+      "faces": [
+        "B1.F8"
+      ],
+      "requires": [
+        "J3_D",
+        "J3_L"
+      ]
+    },
+    {
+      "id": "JOURNAL4",
+      "label": "轴段",
+      "faces": [
+        "B1.F12"
+      ],
+      "requires": [
+        "J4_D",
+        "J4_L"
+      ]
+    },
+    {
+      "id": "JOURNAL5",
+      "label": "轴段",
+      "faces": [
+        "B1.F9"
+      ],
+      "requires": [
+        "J5_D",
+        "J5_L"
+      ]
+    },
+    {
+      "id": "THRU",
+      "label": "轴向通孔",
+      "faces": [
+        "B1.F5"
+      ],
+      "requires": [
+        "AXIAL_BORE"
+      ]
+    },
+    {
+      "id": "SHOULDERS",
+      "label": "轴肩与端面",
+      "faces": [
+        "B1.F10",
+        "B1.F11",
+        "B1.F2",
+        "B1.F3",
+        "B1.F6",
+        "B1.F7"
+      ],
+      "requires": [
+        "J1_L",
+        "J2_L",
+        "J3_L",
+        "J4_L",
+        "J5_L"
+      ],
+      "derived": true
+    }
+  ],
+  "relations": [
+    [
+      "B1.F1",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "B1.F1",
+      "adjacent",
+      "B1.F2"
+    ],
+    [
+      "B1.F1",
+      "adjacent",
+      "B1.F3"
+    ],
+    [
+      "B1.F2",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "B1.F2",
+      "adjacent",
+      "B1.F4"
+    ],
+    [
+      "B1.F3",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "B1.F3",
+      "adjacent",
+      "B1.F5"
+    ],
+    [
+      "B1.F4",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "B1.F4",
+      "adjacent",
+      "B1.F6"
+    ],
+    [
+      "B1.F5",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "B1.F5",
+      "adjacent",
+      "B1.F7"
+    ],
+    [
+      "B1.F6",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "B1.F6",
+      "adjacent",
+      "B1.F8"
+    ],
+    [
+      "B1.F7",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "B1.F7",
+      "adjacent",
+      "B1.F9"
+    ],
+    [
+      "B1.F8",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "B1.F9",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "B1.F10",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "B1.F10",
+      "adjacent",
+      "B1.F8"
+    ],
+    [
+      "B1.F10",
+      "adjacent",
+      "B1.F12"
+    ],
+    [
+      "B1.F11",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "B1.F11",
+      "adjacent",
+      "B1.F9"
+    ],
+    [
+      "B1.F11",
+      "adjacent",
+      "B1.F12"
+    ],
+    [
+      "B1.F12",
+      "belongs_to",
+      "B1"
+    ],
+    [
+      "JOURNAL1",
+      "bounded_by",
+      "B1.F1"
+    ],
+    [
+      "JOURNAL1",
+      "requires",
+      "J1_D"
+    ],
+    [
+      "JOURNAL1",
+      "requires",
+      "J1_L"
+    ],
+    [
+      "JOURNAL2",
+      "bounded_by",
+      "B1.F4"
+    ],
+    [
+      "JOURNAL2",
+      "requires",
+      "J2_D"
+    ],
+    [
+      "JOURNAL2",
+      "requires",
+      "J2_L"
+    ],
+    [
+      "JOURNAL3",
+      "bounded_by",
+      "B1.F8"
+    ],
+    [
+      "JOURNAL3",
+      "requires",
+      "J3_D"
+    ],
+    [
+      "JOURNAL3",
+      "requires",
+      "J3_L"
+    ],
+    [
+      "JOURNAL4",
+      "bounded_by",
+      "B1.F12"
+    ],
+    [
+      "JOURNAL4",
+      "requires",
+      "J4_D"
+    ],
+    [
+      "JOURNAL4",
+      "requires",
+      "J4_L"
+    ],
+    [
+      "JOURNAL5",
+      "bounded_by",
+      "B1.F9"
+    ],
+    [
+      "JOURNAL5",
+      "requires",
+      "J5_D"
+    ],
+    [
+      "JOURNAL5",
+      "requires",
+      "J5_L"
+    ],
+    [
+      "THRU",
+      "bounded_by",
+      "B1.F5"
+    ],
+    [
+      "THRU",
+      "requires",
+      "AXIAL_BORE"
+    ],
+    [
+      "SHOULDERS",
+      "bounded_by",
+      "B1.F10"
+    ],
+    [
+      "SHOULDERS",
+      "bounded_by",
+      "B1.F11"
+    ],
+    [
+      "SHOULDERS",
+      "bounded_by",
+      "B1.F2"
+    ],
+    [
+      "SHOULDERS",
+      "bounded_by",
+      "B1.F3"
+    ],
+    [
+      "SHOULDERS",
+      "bounded_by",
+      "B1.F6"
+    ],
+    [
+      "SHOULDERS",
+      "bounded_by",
+      "B1.F7"
+    ],
+    [
+      "SHOULDERS",
+      "requires",
+      "J1_L"
+    ],
+    [
+      "SHOULDERS",
+      "requires",
+      "J2_L"
+    ],
+    [
+      "SHOULDERS",
+      "requires",
+      "J3_L"
+    ],
+    [
+      "SHOULDERS",
+      "requires",
+      "J4_L"
+    ],
+    [
+      "SHOULDERS",
+      "requires",
+      "J5_L"
+    ]
+  ],
+  "spec": {
+    "origin": [
+      15.0,
+      -9.0,
+      -38.0
+    ],
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "lengths": [
+      24.0,
+      20.0,
+      16.0,
+      30.0,
+      20.0
+    ],
+    "diameters": [
+      24.0,
+      32.0,
+      48.0,
+      36.0,
+      22.0
+    ],
+    "bore": 12.0
+  },
+  "details": [],
+  "draft_candidates": [
+    "d:envelope/od.diameter",
+    "d:envelope/height.length",
+    "d:f:turned_step:f0/step.diameter",
+    "d:f:turned_step:f3/step.diameter",
+    "d:f:turned_step:f8/step.diameter",
+    "d:f:turned_step:f11/step.diameter",
+    "d:f:turned_step:f0/step.length",
+    "d:f:turned_step:f3/step_position.length",
+    "d:f:turned_step:f7/step_position.length",
+    "d:f:turned_step:f11/step_position.length",
+    "d:f:hole:f4/bore.diameter"
+  ],
+  "draft_risks": {
+    "general_tolerance_missing": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "source_sha256": "75d5f66229fff5f373beec5bdea2bc4bcc662d57939d9312f69c2fc3ca64f014",
+  "version": "0.3.12",
+  "solids": [
+    {
+      "index": 0,
+      "volume_mm3": 81593.44439903552,
+      "errors": [],
+      "holes": [
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "location": [
+            15.0,
+            -9.0,
+            72.0
+          ],
+          "diameter": 12.0,
+          "depth": 110.0,
+          "bottom": "through",
+          "cbore": null,
+          "spotface": null,
+          "csink": null
+        }
+      ],
+      "chamfers": []
+    }
+  ]
+}

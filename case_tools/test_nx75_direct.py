@@ -61,14 +61,14 @@ class DirectDimensions(unittest.TestCase):
         self.assertAlmostEqual(vals["MIN_CLEAR"], p["min_gap"])
 
     def test_full_article_from_visible_dimensions_and_reject_altered_geometry(self):
-        from cad_pipeline import NX_RECIPE
+        from cad_pipeline import NX_R4
         from cad_pipeline.nx_audit import reconcile
         from cad_pipeline.storage import check_drawing, digest
         from case_tools.nx75_demo import block, block_proof
 
         source = DIRECT / "flange.step"
         folder = DIRECT / "flange"
-        check_drawing(folder, digest(source), NX_RECIPE)
+        check_drawing(folder, digest(source), NX_R4)
         step, q, native = [
             json.loads((folder / (k + ".json")).read_bytes())
             for k in ("step", "quiddity", "nx-check")
